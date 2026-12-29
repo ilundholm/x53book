@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Them Up</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+svg.pic{width:100%;max-width:400px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{gap:8px;margin:.4rem 0}
+#dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.4rem 0}
+.dim3{text-align:center;font-weight:600}.dim3 div{display:flex;justify-content:center;align-items:center;gap:4px}
+.dim3 button{padding:0;width:44px;flex:none}.dim3 output{min-width:1.7em;font-size:1.25rem;font-weight:800;color:#B34A0E}
+#say{min-height:3em;font-weight:600}
+#list{margin:.3rem 0 0;padding:0;list-style:none}
+#list li{display:grid;grid-template-columns:6.4em 1fr;align-items:center;gap:6px;font-size:.93rem;height:25px}
+#list i{display:block;height:19px;background:#F8C9A8;border:1.2px solid #B34A0E;border-radius:3px;font-style:normal;text-align:right;padding-right:5px;line-height:17px;font-weight:700;color:#23262B}
+#list li.new i{background:#BFDDE0;border-color:#1F6670}
+.hide{display:none!important}
+@media(max-width:430px){.card{padding:12px}.dim3 button{width:29px}.dim3 output{font-size:1.1rem;min-width:1.5em}.dim3 div{gap:1px}button{padding:.35rem .7rem}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="n">Cubes to ship</label><select id="n"></select></div>
+  <svg id="pile" class="pic" viewBox="0 0 360 190" role="img"></svg>
+  <div id="dims"></div>
+  <p id="say" aria-live="polite"></p>
+  <div class="row"><button id="wrap" class="main">Wrap it</button><button id="less" class="main">It takes less</button><button id="more" class="main">It takes more</button></div>
+  <svg id="net" class="pic hide" viewBox="0 0 360 110" role="img"></svg>
+  <ul id="list" aria-label="Boxes so far, with the squares of cardboard each one takes"></ul>
+</main>
+<script>
+// Pack a number of cubes into boxes, and see how much cardboard each box takes. MIT License.
+var $ = function (i) { return document.getElementById(i); }, S = Kit.svg, K = Kit.color, SIZES = [12, 24, 36, 48, 64, 100], DIM = ['Long', 'Wide', 'High'];
+var N = 24, d = [2, 2, 2], log = [], outs = [], last = null, calls = [0, 0];
+var divs = function (n) { var o = []; for (var i = 1; i <= n; i++) if (n % i === 0) o.push(i); return o; };
+var sorted = function (b) { return b.slice().sort(function (x, y) { return x - y; }); };
+var nameOf = function (b) { return sorted(b).join(' \u00d7 '); };
+var card = function (b) { return 2 * (b[0] * b[1] + b[0] * b[2] + b[1] * b[2]); };
+function allBoxes(n) { var o = [], v = divs(n); v.forEach(function (a) { v.forEach(function (b) { var c = n / a / b; if (c === Math.round(c) && a <= b && b <= c) o.push([a, b, c]); }); }); return o; }
+SIZES.forEach(function (n) { Kit.html('option', { value: n }, $('n'), n); });
+DIM.forEach(function (w, i) {
+  var b = Kit.html('div', { 'class': 'dim3' }, $('dims')); Kit.html('span', {}, b, w); var r = Kit.html('div', {}, b);
+  Kit.html('button', { 'aria-label': 'Less ' + w.toLowerCase(), onclick: function () { step(i, -1); } }, r, '\u2212');
+  outs[i] = Kit.html('output', { 'aria-label': w }, r);
+  Kit.html('button', { 'aria-label': 'More ' + w.toLowerCase(), onclick: function () { step(i, 1); } }, r, '+');
+});
+function step(i, s) { var v = divs(N), k = v.indexOf(d[i]) + s; if (v[k]) { d[i] = v[k]; show(); } }
+
+// the pile: x to the right, y back, z up; only the squares you could see
+function pile(svg, d, box) {
+  Kit.clear(svg);
+  var a = d[0], b = d[1], c = d[2], cx = Math.cos(.42), sx = Math.sin(.42), ce = Math.cos(.5), se = Math.sin(.5);
+  var P = function (x, y, z) { return [x * cx + y * sx, -(z * ce + (y * cx - x * sx) * se)]; };      // seen from the front left
+  var all = []; [0, a].forEach(function (x) { [0, b].forEach(function (y) { [0, c].forEach(function (z) { all.push(P(x, y, z)); }); }); });
+  var X = all.map(function (p) { return p[0]; }), Y = all.map(function (p) { return p[1]; }), x0 = Math.min.apply(0, X), x1 = Math.max.apply(0, X), y0 = Math.min.apply(0, Y), y1 = Math.max.apply(0, Y);
+  var k = Math.min(box[0] / (x1 - x0), box[1] / (y1 - y0), 42), at = function (x, y, z) { var p = P(x, y, z); return ((p[0] - (x0 + x1) / 2) * k + box[2]).toFixed(1) + ',' + ((p[1] - (y0 + y1) / 2) * k + box[3]).toFixed(1); };
+  var sw = Math.max(.5, Math.min(1.5, k / 12));
+  function face(q, fill, cls) { S('polygon', { points: q.map(function (p) { return at(p[0], p[1], p[2]); }).join(' '), fill: fill, stroke: K.ink, 'stroke-width': sw, 'stroke-linejoin': 'round', 'class': cls }, svg); }
+  var x, y, z;
+  for (x = 0; x < a; x++) for (z = 0; z < c; z++) face([[x, 0, z], [x + 1, 0, z], [x + 1, 0, z + 1], [x, 0, z + 1]], z % 2 ? '#F8C9A8' : '#F1B184', 'f');
+  for (y = 0; y < b; y++) for (z = 0; z < c; z++) face([[a, y, z], [a, y + 1, z], [a, y + 1, z + 1], [a, y, z + 1]], z % 2 ? '#E9A878' : '#DE945E', 'f');
+  for (x = 0; x < a; x++) for (y = 0; y < b; y++) face([[x, y, c], [x + 1, y, c], [x + 1, y + 1, c], [x, y + 1, c]], '#FDEBDD', 'f');
+}
+function net(svg, b) {                                               // lay the box on its largest side and open it out
+  Kit.clear(svg); var s = sorted(b), c = s[0], h = s[1], a = s[2], W = 2 * a + 2 * c, H = h + 2 * c, k = Math.min(340 / W, 96 / H, 16), ox = 180 - W * k / 2, oy = 55 - H * k / 2, n = 0;
+  [[0, c, c, h], [c, c, a, h], [c, 0, a, c], [c, c + h, a, c], [c + a, c, c, h], [2 * c + a, c, a, h]].forEach(function (r) {
+    for (var x = 0; x < r[2]; x++) for (var y = 0; y < r[3]; y++, n++) S('rect', { x: ox + (r[0] + x) * k, y: oy + (r[1] + y) * k, width: k, height: k, fill: '#EBCFAE', stroke: '#A87B4B', 'stroke-width': Math.min(.8, k / 14) }, svg);
+    S('rect', { x: ox + r[0] * k, y: oy + r[1] * k, width: r[2] * k, height: r[3] * k, fill: 'none', stroke: K.ink, 'stroke-width': 1.3, 'class': 'edge' }, svg);
+  });
+  svg.setAttribute('aria-label', 'The cardboard for this box, opened flat: ' + n + ' squares'); return n;
+}
+function buttons() {
+  var ok = d[0] * d[1] * d[2] === N, dup = log.some(function (b) { return nameOf(b) === nameOf(d); }), ask = ok && !dup;
+  $('wrap').classList.toggle('hide', !!last); $('less').classList.toggle('hide', !last); $('more').classList.toggle('hide', !last);
+  $('wrap').disabled = $('less').disabled = $('more').disabled = !ask;
+}
+function show() {
+  pile($('pile'), d, [320, 170, 180, 95]); $('pile').setAttribute('aria-label', 'A box ' + d[0] + ' long, ' + d[1] + ' wide and ' + d[2] + ' high, full of cubes');
+  var v = divs(N); d.forEach(function (x, i) { outs[i].textContent = x; var b = $('dims').children[i].querySelectorAll('button'); b[0].disabled = x === 1; b[1].disabled = x === N; });
+  var p = d[0] * d[1] * d[2], old = log.filter(function (b) { return nameOf(b) === nameOf(d); })[0];
+  $('say').textContent = p < N ? 'This box holds ' + p + '. You have ' + (N - p) + (N - p === 1 ? ' cube' : ' cubes') + ' left over.'
+    : p > N ? 'This box holds ' + p + ', and you only have ' + N + '. Make it smaller.'
+    : old ? "You've already wrapped this one. " + (old.join() === d.join() ? 'It takes ' : "It's the same box, turned. It takes ") + card(d) + ' squares.'
+    : last ? 'It fits! Will it take less cardboard than the last box, or more?' : 'It fits! Wrap it to see how much cardboard it takes.';
+  buttons(); if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function seal(call) {
+  var c = card(d), was = last ? card(last) : 0, right = call === (c < was ? 'less' : c > was ? 'more' : 'same');
+  var pre = !last ? '' : right ? 'You called it. ' : 'Surprise. '; if (last) { calls[1]++; if (right) calls[0]++; }
+  log.push(d.slice()); last = d.slice(); $('net').classList.remove('hide'); net($('net'), d); list(); show();
+  var done = log.length === allBoxes(N).length;
+  $('say').textContent = pre + 'This box takes ' + c + ' squares of cardboard.' + (done ? " And that's every box there is for " + N + ' cubes.' : ' Now try a different box.');
+}
+function list() {
+  Kit.clear($('list')); var max = Math.max.apply(0, log.map(card));
+  log.slice().sort(function (a, b) { return card(a) - card(b); }).forEach(function (b) {
+    var li = Kit.html('li', { 'class': last && nameOf(b) === nameOf(last) ? 'new' : null }, $('list')); Kit.html('span', {}, li, nameOf(b));
+    Kit.html('i', { style: 'width:' + (100 * card(b) / max) + '%' }, li, card(b));
+  });
+}
+function start(n) { N = n; d = [2, 2, 2]; if (n % 2) d = [1, 1, 1]; log = []; last = null; $('n').value = n; Kit.clear($('list')); $('net').classList.add('hide'); show(); }
+$('n').onchange = function () { start(+this.value); };
+$('wrap').onclick = function () { seal(); }; $('less').onclick = function () { seal('less'); }; $('more').onclick = function () { seal('more'); };
+start(24);
+
+window.selfTest = function () {
+  var out = [];
+  function skin(a, b, c) {                                           // count the outside squares of a real pile of cubes
+    var has = {}, n = 0, x, y, z; for (x = 0; x < a; x++) for (y = 0; y < b; y++) for (z = 0; z < c; z++) has[[x, y, z]] = 1;
+    Object.keys(has).forEach(function (k) { var p = k.split(',').map(Number); [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(function (q) { if (!has[[p[0] + q[0], p[1] + q[1], p[2] + q[2]]]) n++; }); });
+    return n;
+  }
+  SIZES.forEach(function (n) {
+    $('n').value = n; $('n').onchange();
+    var seen = {}, a, b, c; for (a = 1; a <= n; a++) for (b = a; b <= n; b++) for (c = b; c <= n; c++) { if (a * b * c === n) seen[[a, b, c]] = skin(a, b, c); if (a * b * c > n) break; }
+    var keys = Object.keys(seen), won = calls[0], prev = 0, wins = 0;
+    keys.forEach(function (k, i) {
+      var t = k.split(',').map(Number); if (i % 2) t.reverse();
+      t.forEach(function (v, j) { var g = 0; while (d[j] !== v && g++ < 40) $('dims').children[j].querySelectorAll('button')[d[j] < v ? 1 : 0].click(); });
+      if (d.join() !== t.join()) out.push('the buttons did not reach ' + t);
+      var f = $('pile').querySelectorAll('.f').length; if (f * 2 !== seen[k]) out.push('pile ' + k + ' shows ' + f);
+      if (i) { ['less', 'more'][i % 2 ? 0 : 1] === (seen[k] < prev ? 'less' : seen[k] > prev ? 'more' : '') && wins++; $(i % 2 ? 'less' : 'more').click(); } else $('wrap').click();
+      prev = seen[k];
+      if ($('say').textContent.indexOf('takes ' + seen[k] + ' squares') < 0) out.push(k + ': ' + $('say').textContent);
+      var e = [].filter.call($('net').querySelectorAll('rect'), function (r) { return r.getAttribute('class') !== 'edge'; });
+      if (e.length !== seen[k]) out.push('net of ' + k + ' has ' + e.length);
+      var spots = {}; e.forEach(function (r) { var x = +r.getAttribute('x'), y = +r.getAttribute('y'), w = +r.getAttribute('width'); if (x < 0 || y < 0 || x + w > 360.1 || y + w > 110.1) out.push('net of ' + k + ' runs off'); spots[Math.round(x / w * 4) + ',' + Math.round(y / w * 4)] = 1; });
+      if (Object.keys(spots).length !== e.length) out.push('net of ' + k + ' overlaps');
+      if (!$('more').disabled) out.push('the same box could be wrapped twice');
+    });
+    if (calls[0] - won !== wins) out.push('scoring for ' + n);
+    if (!/every box/.test($('say').textContent) || $('list').children.length !== keys.length) out.push('the end of ' + n + ' cubes');
+  });
+  start(24); d = [4, 4, 4]; show(); if (!/holds 64/.test($('say').textContent) || !$('wrap').disabled) out.push('too big');
+  start(24); return out;
+};
+</script>
+</body>
+</html>

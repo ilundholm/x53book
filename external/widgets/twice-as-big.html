@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow a Giant</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:420px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{gap:8px;margin:.4rem 0}
+#say{min-height:3em;font-weight:600}
+.slide{display:grid;grid-template-columns:5.4em 1fr 4em;gap:8px;align-items:center}
+.slide input{width:100%;min-width:0}.slide output,.bar b{font-weight:800;color:#B34A0E;text-align:right;white-space:nowrap}
+.bar{display:grid;grid-template-columns:5.4em 1fr 4em;gap:8px;align-items:center;height:27px;font-size:.95rem}
+.bar i{display:block;position:relative;height:17px;background:#F1F1F2;border-radius:4px}
+.bar i span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;border:1.2px solid #8F3A09}
+.bar i em{position:absolute;top:-4px;bottom:-4px;border-left:3px solid #1F6670}
+#key{margin:.2rem 0 0}
+.hide{display:none!important}
+@media(max-width:430px){.card{padding:12px}button{padding:.35rem .75rem}.slide,.bar{grid-template-columns:4.7em 1fr 3.9em;gap:6px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <p id="say" aria-live="polite"></p>
+  <svg id="pic" viewBox="0 0 360 230" role="img"></svg>
+  <div class="row" id="ask" role="group" aria-label="Your prediction"></div>
+  <div id="play" class="hide">
+    <div class="slide"><label for="k">Height</label><input type="range" id="k" min="1" max="8" step="0.25" value="3"><output id="kout"></output></div>
+    <div class="slide"><label for="m">Leg width</label><input type="range" id="m" min="1" max="1.5" step="0.05" value="1"><output id="mout"></output></div>
+    <div id="bars"></div>
+    <p id="key" class="dim"></p>
+  </div>
+</main>
+<script>
+// A block statue that you can scale up, until its legs give out. MIT License.
+var $ = function (i) { return document.getElementById(i); }, S = Kit.svg, K = Kit.color, LIMIT = 4;
+var k = 1, m = 1, stage = 0, wait = false;                              // m: how wide the legs are, compared with a true copy
+// The statue is made of boxes: [x, y, z, long, deep, high], in blocks of the original size. The original has 11 blocks.
+function parts(k, m) {
+  var w = k * m, y = -(w - k) / 2;
+  return [[0, y, 0, w, w, 2 * k], [3 * k - w, y, 0, w, w, 2 * k], [0, 0, 2 * k, 3 * k, k, 2 * k], [k, 0, 4 * k, k, k, k]];
+}
+function stone(k, m) { return parts(k, m).reduce(function (s, b) { return s + b[3] * b[4] * b[5]; }, 0); }
+function paint(k, m) {                                                  // the outside: every box, less the places where two boxes touch
+  var s = parts(k, m).reduce(function (s, b) { return s + 2 * (b[3] * b[4] + b[3] * b[5] + b[4] * b[5]); }, 0), w = k * m;
+  return s - 2 * (2 * w * k + k * k) - (2 * w >= 3 * k - 1e-9 ? 2 * w * 2 * k : 0);
+}
+function load(k, m) { return stone(k, m) / (2 * k * m * k * m); }        // blocks of stone resting on each square of foot
+var tall = function (k) { return 5 * k; }, times = function (v) { return '\u00d7' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : Math.round(v * 10) / 10); };
+
+function draw() {
+  var svg = Kit.clear($('pic')), cx = Math.cos(.42), sx = Math.sin(.42), ce = Math.cos(.3), se = Math.sin(.3);
+  var P = function (x, y, z) { return [x * cx + y * sx, -(z * ce + (y * cx - x * sx) * se)]; };
+  var u = Math.min(196 / (5.4 * k), 26), gx = 205 - 1.6 * k * u, ground = 210;
+  var line = Math.max(.35, Math.min(1.2, u / 14));
+  S('line', { x1: 14, y1: ground + 3, x2: 346, y2: ground + 3, stroke: K.light, 'stroke-width': 3 }, svg);
+  function statue(ps, ox, kk, cls) {
+    var at = function (x, y, z) { var p = P(x, y, z); return [ox + p[0] * u, ground + (p[1] - P(3 * kk, 0, 0)[1]) * u]; };
+    var str = function (q) { return q.map(function (p) { var a = at(p[0], p[1], p[2]); return a[0].toFixed(1) + ',' + a[1].toFixed(1); }).join(' '); };
+    ps.forEach(function (b) {
+      var x = b[0], y = b[1], z = b[2], X = x + b[3], Y = y + b[4], Z = z + b[5];
+      [[[x, y, z], [X, y, z], [X, y, Z], [x, y, Z], '#F8C9A8', 0, 2], [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z], '#E09A66', 1, 2], [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z], '#FDEBDD', 0, 1]].forEach(function (f) {
+        S('polygon', { points: str(f.slice(0, 4)), fill: f[4], stroke: K.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'class': cls }, svg);
+        if (kk === 1 && k > 1) return;
+        var o = f[0], A = f[5], B = f[6], hi = [X, Y, Z], v;              // the original-size blocks, as thin lines
+        [[A, B], [B, A]].forEach(function (d) { for (v = o[d[0]] + 1; v < hi[d[0]] - .01; v++) { var p = o.slice(), q = o.slice(); p[d[0]] = q[d[0]] = v; q[d[1]] = hi[d[1]]; p = at(p[0], p[1], p[2]); q = at(q[0], q[1], q[2]); S('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: '#8F3A09', 'stroke-width': line, opacity: .75 }, svg); } });
+      });
+    });
+    [[1.3, 0, 4.6], [1.7, 0, 4.6]].forEach(function (e) { var c = at(e[0] * kk, 0, e[2] * kk); S('ellipse', { cx: c[0], cy: c[1], rx: .085 * kk * u, ry: .12 * kk * u, fill: K.ink }, svg); });
+    return at;
+  }
+  if (k > 1) statue(parts(1, 1), 30, 1, 'small');
+  var at = statue(parts(k, m), gx, k, 'big');
+  if (stage > 1 && load(k, m) / 5.5 > LIMIT + 1e-9) parts(k, m).slice(0, 2).forEach(function (b, i) {   // a crack across each leg
+    var d = [0, .18, .3, .52, .66, .84, 1].map(function (f, j) { return at(b[0] + b[3] * f, b[1], k * ([1.15, .85, 1.2, .8, 1.15, .75, 1][j] + (i ? .1 : 0))).map(function (v) { return v.toFixed(1); }).join(' '); });
+    S('path', { d: 'M' + d.join('L'), fill: 'none', stroke: K.white, 'stroke-width': 7, 'stroke-linejoin': 'round' }, svg); S('path', { d: 'M' + d.join('L'), fill: 'none', stroke: K.ink, 'stroke-width': 3.2, 'stroke-linejoin': 'round', 'class': 'crack' }, svg);
+  });
+  S('text', { x: 14, y: 24, 'font-size': 16, 'font-weight': 700, fill: K.teal }, svg, tall(k) + ' feet tall');
+  svg.setAttribute('aria-label', 'A blocky stone statue, ' + tall(k) + ' feet tall' + (k > 1 ? ', beside the 5-foot original' : ''));
+}
+function meters() {
+  Kit.clear($('bars')); var L = load(k, m) / 5.5, v = [['Height', k, '#BFDDE0'], ['Paint', paint(k, m) / 42, '#F8C9A8'], ['Stone', stone(k, m) / 11, '#B34A0E']], top = Math.max(v[2][1], 4);
+  v.forEach(function (r) { bar(r[0], r[1], r[1] / top, r[2]); });
+  var e = bar('Load', L, Math.min(1, L / 8), L > LIMIT + 1e-9 ? '#23262B' : '#D9DBDE'); Kit.html('em', { style: 'left:' + 100 * LIMIT / 8 + '%' }, e);
+  $('key').textContent = 'Load is how much stone presses on each square foot of ground under its feet. The mark shows where our imaginary stone cracks.';
+}
+function bar(name, v, w, col) { var r = Kit.html('div', { 'class': 'bar' }, $('bars')); Kit.html('span', {}, r, name); var i = Kit.html('i', {}, r); Kit.html('span', { style: 'width:' + 100 * w + '%;background:' + col }, i); Kit.html('b', {}, r, times(v)); return i; }
+
+// ---------- two predictions, and then free play
+var Q = [{ k: 2, a: [22, 44, 66, 88] }, { k: 3, a: [33, 99, 198, 297] }];
+function ask() {
+  k = 1; wait = false; var q = Q[stage]; Kit.clear($('ask'));
+  $('say').textContent = stage ? 'Now the same statue, 3 times as tall. How many of the original blocks?' : 'This statue is made of 11 stone blocks. The town wants one just like it, twice as tall. How many blocks that size will it take?';
+  q.a.forEach(function (n) { Kit.html('button', { onclick: function () { answer(n); } }, $('ask'), n); }); draw(); fit();
+}
+function answer(n) {
+  if (wait) return; wait = true; var q = Q[stage]; k = q.k; draw(); Kit.clear($('ask'));
+  var want = q.a[3];
+  $('say').textContent = (n === want ? 'You called it: ' : 'You said ' + n + '. It takes ') + want + ' blocks. ' + (stage ? 'Count along one leg if you want to check.' : 'Look at one of the old blocks. How many new ones fill its place?');
+  Kit.html('button', { 'class': 'main', onclick: function () { stage++; stage < 2 ? ask() : free(); } }, $('ask'), stage ? 'Grow it yourself' : 'Next'); fit();
+}
+function free() {
+  stage = 2; $('ask').classList.add('hide'); $('play').classList.remove('hide'); k = 3; m = 1; $('k').value = 3; $('m').value = 1; show();
+}
+function show() {
+  var L = load(k, m) / 5.5; $('kout').textContent = tall(k) + ' ft'; $('mout').textContent = times(m).replace(/(\u00d7\d)$/, '$1.0'); if (m * 100 % 10) $('mout').textContent = '\u00d7' + m.toFixed(2);
+  $('say').textContent = L > LIMIT + 1e-9 ? 'Crack! The legs give out. Make it shorter, or give it wider legs.' : 'Still standing. How tall can you make it before the legs crack?';
+  $('k').setAttribute('aria-valuetext', tall(k) + ' feet'); $('m').setAttribute('aria-valuetext', m + ' times the width in a true copy');
+  draw(); meters(); fit();
+}
+function fit() { if (window.fitFrame) requestAnimationFrame(fitFrame); }
+$('k').oninput = function () { k = +this.value; show(); }; $('m').oninput = function () { m = Math.round(this.value * 100) / 100; show(); };
+ask();
+
+window.selfTest = function () {
+  var out = [], near = function (a, b) { return Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b)); };
+  // the original as a pile of blocks: count the blocks and the outside squares at whole-number scales
+  var MAN = [[0, 0], [0, 1], [2, 0], [2, 1], [0, 2], [1, 2], [2, 2], [0, 3], [1, 3], [2, 3], [1, 4]];
+  for (var s = 1; s <= 4; s++) {
+    var has = {}, n = 0, sq = 0, foot = 0;
+    MAN.forEach(function (c) { for (var a = 0; a < s; a++) for (var b = 0; b < s; b++) for (var d = 0; d < s; d++) has[[c[0] * s + a, b, c[1] * s + d]] = 1; });
+    Object.keys(has).forEach(function (p) { p = p.split(',').map(Number); n++; if (!p[2]) foot++; [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(function (q) { if (!has[[p[0] + q[0], p[1] + q[1], p[2] + q[2]]]) sq++; }); });
+    if (n !== 11 * s * s * s || !near(stone(s, 1), n)) out.push('blocks at ' + s + ': ' + n + ', ' + stone(s, 1));
+    if (sq !== 42 * s * s || !near(paint(s, 1), sq)) out.push('paint at ' + s + ': ' + sq + ', ' + paint(s, 1));
+    if (!near(load(s, 1), n / foot)) out.push('load at ' + s);
+  }
+  // legs that are 1.5 times as wide, at scale 2, are 3 blocks wide: count those, too
+  var h2 = {}, a, b, c; for (a = 0; a < 6; a++) for (b = 0; b < 3; b++) for (c = 0; c < 4; c++) h2[[a, b, c]] = 1;
+  for (a = 0; a < 6; a++) for (b = 0; b < 2; b++) for (c = 4; c < 8; c++) h2[[a, b, c]] = 1;
+  for (a = 2; a < 4; a++) for (b = 0; b < 2; b++) for (c = 8; c < 10; c++) h2[[a, b, c]] = 1;
+  var cnt = Object.keys(h2), out2 = 0; cnt.forEach(function (p) { p = p.split(',').map(Number); [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(function (q) { if (!h2[[p[0] + q[0], p[1] + q[1], p[2] + q[2]]]) out2++; }); });
+  if (!near(stone(2, 1.5), cnt.length) || !near(paint(2, 1.5), out2) || !near(load(2, 1.5), cnt.length / 18)) out.push('wide legs: ' + [cnt.length, out2, stone(2, 1.5), paint(2, 1.5)]);
+  // play it through
+  stage = 0; $('ask').classList.remove('hide'); $('play').classList.add('hide'); ask();
+  Q.forEach(function (q, i) {
+    var pick = $('ask').children[i ? 3 : 1]; pick.click();
+    if ($('say').textContent.indexOf(11 * q.k * q.k * q.k + ' blocks') < 0 || /called/.test($('say').textContent) !== !!i) out.push('question ' + i + ': ' + $('say').textContent);
+    $('ask').children[0].click();
+  });
+  if ($('play').classList.contains('hide')) out.push('free play did not open');
+  var best = [0, 0];
+  for (var hh = 1; hh <= 8; hh += .25) [1, 1.25, 1.5].forEach(function (w, i) {
+    $('k').value = hh; $('k').oninput(); $('m').value = w; $('m').oninput();
+    var weight = 7 * hh * hh * hh + 4 * hh * hh * hh * w * w, over = weight / (2 * hh * hh * w * w) > 22 + 1e-9, cr = $('pic').querySelectorAll('.crack').length;
+    if ((cr === 2) !== over || /Crack/.test($('say').textContent) !== over) out.push('crack at ' + hh + ', ' + w);
+    if (!over && i !== 1) best[i ? 1 : 0] = Math.max(best[i ? 1 : 0], hh);
+    if (/NaN/.test($('pic').innerHTML + $('bars').innerHTML)) out.push('NaN at ' + hh);
+    [].forEach.call($('pic').querySelectorAll('polygon'), function (p) { p.getAttribute('points').split(' ').forEach(function (q) { q = q.split(',').map(Number); if (q[0] < 8 || q[0] > 352 || q[1] < 2 || q[1] > 228) out.push('drawn off the edge at ' + hh + ', ' + w + ': ' + q); }); });
+  });
+  if (best.join() !== '4,6') out.push('tallest: ' + best);
+  stage = 0; m = 1; $('ask').classList.remove('hide'); $('play').classList.add('hide'); ask();
+  return out;
+};
+</script>
+</body>
+</html>

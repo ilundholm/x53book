@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide the Tip</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{justify-content:center;gap:4px 16px;margin:.4rem 0}
+#read{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:0 clamp(8px,4vw,30px);text-align:center;white-space:nowrap;font-size:.95rem}
+#read b{display:block;font-size:clamp(1.15rem,5.2vw,1.45rem);color:#B34A0E;line-height:1.3}
+#msg{text-align:center;margin:.3rem 0;min-height:1.45rem}
+#tip{outline:none}#tip:focus-visible .k{stroke:#1F6670;stroke-width:5}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg id="pic" viewBox="0 0 322 186" role="group"></svg>
+  <div id="read" aria-live="polite"></div>
+  <p id="msg" class="dim"></p>
+  <div class="row"><label class="chk"><input type="checkbox" id="slice"> Slice it</label><label class="chk"><input type="checkbox" id="twin"> Double it</label></div>
+  <div class="row"><button id="turn">Stand it on another side</button></div>
+</main>
+<script>
+// A triangle whose tip slides along a line parallel to its base. MIT License.
+// Home is base AB = 5 and height 4, with the tip C at (tip, 4). side = 1 or 2 stands the same triangle on BC or on CA.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, svg = $('pic'), U = 22, Y0 = 150, HOMEX = 106, B = 5, H = 4, N = 16;
+var tip = 1.5, side = 0, timer = 0, moving = false, instant = false, GOLD = '#F3D690';
+var back = Kit.svg('g', {}, svg), body = Kit.svg('g', {}, svg), notes = Kit.svg('g', {}, svg);
+var grip = Kit.svg('g', { id: 'tip', role: 'slider', 'aria-label': 'Tip of the triangle', 'aria-valuemin': -3, 'aria-valuemax': 8 }, svg);
+Kit.svg('circle', { r: 24, fill: '#fff', 'fill-opacity': .01 }, grip);
+Kit.svg('circle', { 'class': 'k', r: 9, fill: K.orange, stroke: '#fff', 'stroke-width': 2.5 }, grip);
+Kit.svg('path', { d: 'M-13 0L-19 0M-16 -4L-20 0L-16 4M13 0L19 0M16 -4L20 0L16 4', stroke: K.orange, 'stroke-width': 2, fill: 'none' }, grip);
+function r2(v) { return String(Math.round(v * 100) / 100); }
+function len(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]); }
+function abc() { return [[0, 0], [B, 0], [tip, H]]; }
+function frame(s) {                                         // the triangle standing on side s: base b along the ground, tip at height h over the point f
+  var T = abc(), p = T[s], q = T[(s + 1) % 3], r = T[(s + 2) % 3], b = len(p, q), ux = (q[0] - p[0]) / b, uy = (q[1] - p[1]) / b;
+  var f = (r[0] - p[0]) * ux + (r[1] - p[1]) * uy, h = (r[1] - p[1]) * ux - (r[0] - p[0]) * uy, d = f >= b / 2 ? f - b : f + b;
+  var lo = Math.min(0, f, d), hi = Math.max(b, f, d), x0 = s ? 161 - U * (lo + hi) / 2 : HOMEX;
+  return { b: b, f: f, h: h, d: d, x0: x0, at: function (x, y) { return [x0 + U * x, Y0 - U * y]; }, names: [s, (s + 1) % 3, (s + 2) % 3] };
+}
+function pts(l) { return l.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+function poly(l, a, g) { a.points = pts(l); return Kit.svg('polygon', a, g); }
+function line(p, q, a, g) { a.x1 = p[0]; a.y1 = p[1]; a.x2 = q[0]; a.y2 = q[1]; return Kit.svg('line', a, g); }
+function slices(F, c) {                         // N level strips. Every strip's length depends only on y
+  for (var i = 0; i < N; i++) {
+    var y = F.h * i / N, z = F.h * (i + 1) / N, a = F.f * y / F.h, b = F.b + (F.f - F.b) * y / F.h, e = F.f * z / F.h, g = F.b + (F.f - F.b) * z / F.h;
+    poly([F.at(a, y), F.at(b, y), F.at(g, z), F.at(e, z)], { 'class': 'slice', fill: i % 2 ? K.peach : '#E88B4F', stroke: K.ink, 'stroke-width': .5 }, c);
+  }
+}
+function draw() {
+  var F = frame(side), P = F.at(0, 0), Q = F.at(F.b, 0), R = F.at(F.f, F.h), D = F.at(F.d, F.h);
+  Kit.clear(back); Kit.clear(body); Kit.clear(notes);
+  if (!side) for (var i = -4; i <= 9; i++) { line(F.at(i, 0), F.at(i, 5), { stroke: '#E4E6E9', 'stroke-width': 1 }, back); if (i >= 0 && i <= 5) line(F.at(-4, i), F.at(9, i), { stroke: '#E4E6E9', 'stroke-width': 1 }, back); }
+  line([8, Y0], [314, Y0], { stroke: K.gray, 'stroke-width': 1.4, 'stroke-dasharray': '2 4' }, back);
+  line([8, R[1]], [314, R[1]], { 'class': 'rail', stroke: K.teal, 'stroke-width': 2, 'stroke-dasharray': '8 5' }, back);
+  if ($('twin').checked) poly([R, D, F.d < F.f ? P : Q], { 'class': 'twin', fill: GOLD, stroke: K.ink, 'stroke-width': 2, 'stroke-dasharray': '6 4', 'stroke-linejoin': 'round' }, body);
+  if ($('slice').checked) slices(F, body);
+  poly([P, Q, R], { 'class': 'tri', fill: $('slice').checked ? 'none' : K.peach, stroke: K.ink, 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, body);
+  line(P, Q, { stroke: K.ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, notes);
+  var G = F.at(F.f, 0), m = F.f > F.b / 2 ? -1 : 1;          // the height, with a square corner
+  line(R, G, { 'class': 'height', stroke: K.teal, 'stroke-width': 2.6 }, notes);
+  Kit.svg('path', { d: 'M' + (G[0] + 9 * m) + ' ' + Y0 + 'v-9h' + -9 * m, fill: 'none', stroke: K.teal, 'stroke-width': 1.8 }, notes);
+  [[P, 0], [Q, 1], [R, 2]].forEach(function (t) {
+    var low = t[1] < 2; Kit.svg('text', { x: t[0][0], y: low ? Y0 + 19 : R[1] - 13, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: K.ink }, notes, 'ABC'[F.names[t[1]]]);
+  });
+  grip.setAttribute('display', side ? 'none' : 'inline'); grip.setAttribute('transform', 'translate(' + R[0] + ' ' + R[1] + ')'); grip.setAttribute('aria-valuenow', tip);
+  report(F);
+}
+function report(F) {
+  var T = abc(), area = Math.abs((T[1][0] - T[0][0]) * (T[2][1] - T[0][1]) - (T[2][0] - T[0][0]) * (T[1][1] - T[0][1])) / 2, per = len(T[0], T[1]) + len(T[1], T[2]) + len(T[2], T[0]);
+  $('read').innerHTML = '<span>Base<b>' + r2(F.b) + '</b></span><span>Height<b>' + r2(F.h) + '</b></span><span>Area<b>' + r2(area) + '</b></span><span>Perimeter<b>' + r2(per) + '</b></span>';
+  $('msg').textContent = side ? 'Standing on side ' + 'ABC'[F.names[0]] + 'ABC'[F.names[1]] + '. Rounded to hundredths.' : 'Drag the tip, C, along the line.';
+  $('turn').textContent = side === 2 ? 'Back to side AB' : 'Stand it on side ' + (side ? 'CA' : 'BC');
+  svg.setAttribute('aria-label', 'Triangle ABC on base ' + r2(F.b) + ' with height ' + r2(F.h));
+}
+function put(v) { cancelAnimationFrame(timer); moving = false; tip = Math.max(-3, Math.min(8, Math.round(v * 4) / 4)); draw(); }
+function turn() {
+  if (moving) return;
+  var old = frame(side), next = (side + 1) % 3, F = frame(next), done = function () { moving = false; side = next; draw(); };
+  if (instant) return done();
+  // turn the paper triangle rigidly from the old place to the new one
+  var from = [], to = []; [[0, 0], [old.b, 0], [old.f, old.h]].forEach(function (p, i) { from[old.names[i]] = old.at(p[0], p[1]); }); [[0, 0], [F.b, 0], [F.f, F.h]].forEach(function (p, i) { to[F.names[i]] = F.at(p[0], p[1]); });
+  var mid = function (l) { return [(l[0][0] + l[1][0] + l[2][0]) / 3, (l[0][1] + l[1][1] + l[2][1]) / 3]; }, c = mid(from), e = mid(to);
+  var ang = Math.atan2(to[0][1] - e[1], to[0][0] - e[0]) - Math.atan2(from[0][1] - c[1], from[0][0] - c[0]); while (ang > 0) ang -= 2 * Math.PI; if (ang < -Math.PI * 1.999) ang = 0; if (ang < -Math.PI) ang += 2 * Math.PI;
+  moving = true; Kit.clear(back); Kit.clear(notes); grip.setAttribute('display', 'none'); var t0 = null;
+  timer = requestAnimationFrame(function tick(now) {
+    if (t0 === null) t0 = now; var s = Math.min(1, (now - t0) / 800); if (s >= 1) return done();
+    s = s * s * (3 - 2 * s); var co = Math.cos(ang * s), si = Math.sin(ang * s); Kit.clear(body);
+    poly(from.map(function (p) { var x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + (e[0] - c[0]) * s + x * co - y * si, c[1] + (e[1] - c[1]) * s + x * si + y * co]; }), { fill: K.peach, stroke: K.ink, 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, body);
+    timer = requestAnimationFrame(tick);
+  });
+}
+Kit.drag(grip, { move: function (x) { put((x - HOMEX) / U); }, key: function (dx) { if (dx) put(tip + .5 * dx); } });
+$('turn').onclick = turn; $('slice').onchange = $('twin').onchange = function () { if (!moving) draw(); };
+draw();
+
+window.selfTest = function () {                              // measure the drawn polygons
+  var bad = [], near = function (a, b, e) { return Math.abs(a - b) < (e || 1e-6); }; instant = true;
+  function get(sel) { return [].map.call(document.querySelectorAll(sel), function (n) { return n.getAttribute('points').split(' ').map(function (q) { return q.split(',').map(function (v) { return v / 22; }); }); }); }
+  function area(P) { var a = 0; P.forEach(function (p, i) { var q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; }); return Math.abs(a) / 2; }
+  $('slice').checked = $('twin').checked = true; side = 0; var want = null;
+  for (var v = -3; v <= 8; v += .25) {
+    put(v); if (tip !== v) bad.push('tip stuck at ' + v);
+    var sides = [5, Math.hypot(v - 5, 4), Math.hypot(v, 4)], per = sides[0] + sides[1] + sides[2];
+    for (var s = 0; s < 3; s++) {
+      var tag = v + ' on side ' + s, T = get('.tri')[0], W = get('.twin')[0], S = get('.slice'), all = T.concat(W);
+      if (!near(area(T), 10) || !near(area(W), 10)) bad.push(tag + ': area ' + area(T));
+      if (!near(len(T[0], T[1]), sides[s]) || !near(len(T[1], T[2]), sides[(s + 1) % 3])) bad.push(tag + ': not the same triangle');
+      if (!near(T[0][1], T[1][1])) bad.push(tag + ': base not level');
+      if (!near(W[0][1], W[1][1]) || !near(Math.abs(W[0][0] - W[1][0]), sides[s])) bad.push(tag + ': double is not a parallelogram');
+      if (S.length !== 16 || !near(S.reduce(function (a, p) { return a + area(p); }, 0), 10)) bad.push(tag + ': slices');
+      if (!s) { var L = S.map(function (p) { return p[1][0] - p[0][0]; }); if (want) L.forEach(function (x, i) { if (!near(x, want[i])) bad.push(tag + ': slice changed length'); }); else want = L; }
+      all.forEach(function (p) { if (p[0] * 22 < 6 || p[0] * 22 > 316 || p[1] * 22 < 24 || p[1] * 22 > 151) bad.push(tag + ': off the page ' + p); });
+      var R = [].map.call($('read').querySelectorAll('b'), function (n) { return +n.textContent; });
+      if (!near(R[0] * R[1] / 2, 10, .06) || R[2] !== 10 || !near(R[3], per, .006) || !near(R[1], 20 / sides[s], .006)) bad.push(tag + ': readout ' + R);
+      $('turn').click();
+    }
+    if (side) bad.push('three turns should come home');
+  }
+  $('slice').checked = $('twin').checked = false; instant = false; put(1.5);
+  return bad;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a Spinner</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:430px}
+.picks button{padding:.3rem .2rem;line-height:1.2}.picks svg{display:block;width:92%;max-width:104px;margin:0 auto 2px}
+.picks button[aria-pressed=true],.who button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}.picks button[aria-pressed=true]:disabled{opacity:1}
+.who{margin:.2rem 0}.who button{padding:.3rem .8rem}
+#arena{display:block;width:100%;max-width:470px;height:auto;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.5rem 0}
+.arrow{transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+#log table{font-size:.9rem;width:100%;max-width:470px}#log th,#log td{padding:.15rem .3rem}
+#msg{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row who"><span>Who picks first?</span><button id="meFirst">You</button><button id="pageFirst">The page</button></div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="picks" id="picks"></div>
+  <svg id="arena" viewBox="0 0 300 178" role="img"></svg>
+  <div class="row"><button class="main" id="spin">Spin</button><button id="finish">Finish the race</button><button id="again">New race</button></div>
+  <div id="log"></div>
+</main>
+<script>
+// Three spinners, five equal sections each. Bolt usually beats Anchor, Comet usually beats Bolt, Anchor usually beats Comet. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, GOAL = 10;
+var S = {
+  Anchor: { v: [3, 3, 3, 3, 3], fill: [c.mint, c.white] },
+  Bolt: { v: [4, 1, 4, 1, 4], fill: [c.peach, c.white] },
+  Comet: { v: [2, 5, 2, 5, 2], fill: ['#F3D690', c.white] }
+}, NAMES = Object.keys(S);
+var rnd = Kit.rng(), quick = false, first = 'you', you, page, score, races = [], turn = [0, 0], busy = 0;
+function beats(a, b) { var w = 0; S[a].v.forEach(function (x) { S[b].v.forEach(function (y) { w += x > y; }); }); return w; }
+function counter(n) { return NAMES.filter(function (m) { return m !== n; }).sort(function (a, b) { return beats(b, n) - beats(a, n); })[0]; }
+function wheel(svg, name, cx, cy, r, size) {
+  var g = Kit.svg('g', {}, svg);
+  S[name].v.forEach(function (v, i) {
+    var a = (72 * i - 90) * Math.PI / 180, b = (72 * (i + 1) - 90) * Math.PI / 180, m = (a + b) / 2;
+    var big = v === Math.max.apply(null, S[name].v);
+    Kit.svg('path', { d: 'M' + cx + ' ' + cy + 'L' + (cx + r * Math.cos(a)) + ' ' + (cy + r * Math.sin(a)) + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r * Math.cos(b)) + ' ' + (cy + r * Math.sin(b)) + 'Z',
+      fill: S[name].fill[big ? 0 : 1], stroke: c.ink, 'stroke-width': r / 45 }, g);
+    Kit.svg('text', { x: cx + .68 * r * Math.cos(m), y: cy + .68 * r * Math.sin(m) + size * .36, 'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, g, v);
+  });
+  return g;
+}
+var arrows = [], names = [], points = [], rings = [];
+function arena() {
+  var svg = Kit.clear($('arena')); arrows = []; names = []; points = [];
+  [['You', you], ['The page', page]].forEach(function (p, k) {
+    var cx = 75 + 150 * k, cy = 92;
+    names.push(Kit.svg('text', { x: cx, y: 19, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, svg, p[0] + (p[1] ? ': ' + p[1] : '')));
+    if (p[1]) wheel(svg, p[1], cx, cy, 62, 21); else Kit.svg('circle', { cx: cx, cy: cy, r: 62, fill: c.paper, stroke: c.gray, 'stroke-dasharray': '5 5' }, svg);
+    var g = Kit.svg('g', { class: 'arrow', style: 'transform-origin:' + cx + 'px ' + cy + 'px;transform:rotate(' + turn[k] + 'deg)' }, svg);
+    if (p[1]) { Kit.svg('path', { d: 'M' + (cx - 4) + ' ' + (cy + 9) + 'L' + cx + ' ' + (cy - 34) + 'L' + (cx + 4) + ' ' + (cy + 9) + 'Z', fill: c.ink }, g); Kit.svg('circle', { cx: cx, cy: cy, r: 5, fill: c.orange }, g); }
+    arrows.push(g);
+    points.push(Kit.svg('text', { x: cx, y: 173, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: c.orange }, svg, ''));
+  });
+  showScore();
+}
+function showScore() {
+  points.forEach(function (p, k) { p.textContent = (k ? page : you) ? score[k] + (score[k] === 1 ? ' point' : ' points') : ''; });
+  $('arena').setAttribute('aria-label', you && page ? 'You have ' + you + ' and ' + score[0] + ' points. The page has ' + page + ' and ' + score[1] + ' points.' : 'Two spinners, not chosen yet');
+}
+function over() { return score[0] >= GOAL || score[1] >= GOAL; }
+function say(t) { $('msg').textContent = t; }
+function buttons() {
+  var ready = you && page && !over() && !busy;
+  $('spin').disabled = $('finish').disabled = !ready; $('again').disabled = !you || busy > 0;
+  $('meFirst').setAttribute('aria-pressed', first === 'you'); $('pageFirst').setAttribute('aria-pressed', first === 'page');
+  $('meFirst').disabled = $('pageFirst').disabled = busy > 0;
+  NAMES.forEach(function (n) { var b = $('pick' + n); b.disabled = !!you || (first === 'page' && n === page); b.setAttribute('aria-pressed', n === you); });
+}
+function reset() {
+  you = null; score = [0, 0]; page = first === 'page' ? rnd.pick(NAMES) : null;
+  say(page ? 'The page takes ' + page + '. Which of the others do you want?' : 'Pick your spinner. High number wins each spin. First to ' + GOAL + ' points wins the race.');
+  arena(); buttons();
+}
+function choose(n) {
+  if (you || n === page) return;
+  you = n; if (!page) page = counter(n);
+  say('You have ' + you + ' and the page has ' + page + '. First to ' + GOAL + ' wins.'); arena(); buttons();
+}
+function one() {                                                          // one spin of both spinners; returns the two numbers
+  return [you, page].map(function (n, k) {
+    var i = rnd.int(0, 4), to = 72 * i + 10 + 52 * rnd();
+    turn[k] += 720 + ((to - turn[k]) % 360 + 360) % 360; arrows[k].style.transform = 'rotate(' + turn[k] + 'deg)';
+    return S[n].v[i];
+  });
+}
+function count(v) { score[v[0] > v[1] ? 0 : 1]++; showScore(); }
+function end() {
+  races.push([you, page, score[0], score[1]]);
+  say((score[0] > score[1] ? 'You win' : 'The page wins') + ' the race, ' + Math.max(score[0], score[1]) + ' to ' + Math.min(score[0], score[1]) + '.'); log();
+}
+function spin() {
+  if (!you || !page || over() || busy) return;
+  var v = one(), done = function () {
+    busy = 0; count(v); say('You spun ' + v[0] + '. The page spun ' + v[1] + '. Point for ' + (v[0] > v[1] ? 'you.' : 'the page.'));
+    if (over()) end(); buttons();
+  };
+  if (quick) return done();
+  busy = 1; buttons(); say('Spinning\u2026'); setTimeout(done, 800);
+}
+function finish() { if (!you || !page || busy) return; while (!over()) count(one()); end(); buttons(); }
+function log() {
+  var w = races.filter(function (r) { return r[2] > r[3]; }).length, box = Kit.clear($('log')), t = Kit.html('table', {}, box);
+  if (!races.length) return;
+  var h = Kit.html('tr', {}, Kit.html('thead', {}, t)); ['Race', 'You', 'The page', 'Score'].forEach(function (x) { Kit.html('th', { scope: 'col' }, h, x); });
+  var b = Kit.html('tbody', {}, t);
+  races.slice(-4).forEach(function (r, i) {
+    var tr = Kit.html('tr', {}, b); [Math.max(0, races.length - 4) + i + 1, r[0], r[1], r[2] + ' to ' + r[3]].forEach(function (x) { Kit.html('td', {}, tr, x); });
+  });
+  Kit.html('p', { class: 'dim' }, box, 'Races won so far: you ' + w + ', the page ' + (races.length - w) + '.');
+}
+NAMES.forEach(function (n) {
+  var b = Kit.html('button', { id: 'pick' + n, onclick: function () { choose(n); }, 'aria-label': n + ': ' + S[n].v.join(', ') }, $('picks'));
+  wheel(Kit.svg('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, b), n, 50, 50, 47, 20); Kit.html('span', {}, b, n);
+});
+$('meFirst').onclick = function () { first = 'you'; reset(); }; $('pageFirst').onclick = function () { first = 'page'; reset(); };
+$('spin').onclick = spin; $('finish').onclick = finish; $('again').onclick = reset;
+reset();
+window.selfTest = function () {
+  var bad = [], keep = rnd; quick = true; rnd = Kit.rng(11);
+  // independent answers, by hand: sections won out of 25
+  var want = { 'Bolt>Anchor': 15, 'Comet>Bolt': 16, 'Anchor>Comet': 15 };
+  Object.keys(want).forEach(function (k) { var p = k.split('>'); if (beats(p[0], p[1]) !== want[k] || beats(p[1], p[0]) !== 25 - want[k]) bad.push('wrong count for ' + k); });
+  var reply = { Anchor: 'Bolt', Bolt: 'Comet', Comet: 'Anchor' }, tally = {};
+  function angleValue(k, n) { return S[n].v[Math.floor(((turn[k] % 360) + 360) % 360 / 72)]; }
+  for (var i = 0; i < 900; i++) {
+    var n = NAMES[i % 3], key;
+    if (i < 600) {
+      $('meFirst').click(); $('pick' + n).click();
+      if (page !== reply[n]) bad.push('the page answered ' + n + ' with ' + page);
+    } else {
+      $('pageFirst').click(); if (!page || !$('pick' + page).disabled) bad.push('the page should pick first'); $('pick' + reply[page]).click();
+      if (you !== reply[page]) bad.push('could not pick ' + reply[page]);
+    }
+    key = you + '/' + page; tally[key] = tally[key] || [0, 0];
+    for (var s = 0; s < 3 && !over(); s++) {                              // the arrows must point at the numbers that score
+      var was = score.slice(); $('spin').click();
+      var a = angleValue(0, you), b = angleValue(1, page);
+      if (score[0] - was[0] !== (a > b ? 1 : 0) || score[1] - was[1] !== (b > a ? 1 : 0)) bad.push('scored wrong: ' + a + ' and ' + b);
+    }
+    if (!over()) $('finish').click();
+    if (Math.max(score[0], score[1]) !== GOAL || Math.min(score[0], score[1]) >= GOAL) bad.push('race ended at ' + score);
+    if (!$('spin').disabled) bad.push('spin still works after the race');
+    tally[key][0] += score[0]; tally[key][1] += score[1];
+  }
+  Object.keys(tally).forEach(function (k) {
+    var p = k.split('/'), w = want[k.replace('/', '>')], share = tally[k][0] / (tally[k][0] + tally[k][1]), th = (w || 25 - want[p[1] + '>' + p[0]]) / 25;
+    if (Math.abs(share - th) > .045) bad.push(k + ': share ' + share + ', wanted about ' + th);
+  });
+  if (races.length !== 900 || document.querySelectorAll('#log tbody tr').length !== 4) bad.push('log is wrong');
+  races = []; quick = false; rnd = keep; $('meFirst').click(); log();
+  return bad;
+};
+</script>
+</body>
+</html>

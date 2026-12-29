@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Broken Receipt</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#paper{background:#fff;border:1px dashed #B9BDC3;border-width:1.5px 0;max-width:480px;margin:0 auto;padding:3px 4px;font-family:Consolas,"Courier New",monospace}
+#lines button{display:grid;grid-template-columns:4.2em 1fr auto 1.1em;gap:4px;width:100%;min-height:35px;padding:0 4px;border:0;border-radius:6px;background:transparent;color:#23262B;font:inherit;font-size:.95rem;text-align:left;align-items:center}
+#lines button[aria-pressed=true]{background:#F6DFA6;font-weight:700}
+#lines .v{text-align:right}#lines span{white-space:nowrap}@media(max-width:340px){#lines button{font-size:.86rem;gap:2px;grid-template-columns:3.9em 1fr auto 1em}}
+#sum{display:grid;grid-template-columns:1fr auto;gap:0 8px;border-top:1px solid #B9BDC3;padding:3px 24px 2px 4px;font-size:.95rem}#sum span:nth-child(even){text-align:right}
+#dig{width:100%;max-width:440px;display:block;margin:.35rem auto 0;touch-action:none}
+.row{margin:.3rem 0;gap:7px;justify-content:center}.row button{padding:.3rem .6rem}
+#pic{width:100%;max-width:440px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.35rem auto}
+#msg{min-height:4.4em;margin:.2rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="paper"><div id="lines"></div><div id="sum" aria-live="polite"></div></div>
+  <svg id="dig" role="img" viewBox="0 0 320 66"></svg>
+  <div class="row"><button id="left" aria-label="Move the point left">&#9664; Point</button><button id="right" aria-label="Move the point right">Point &#9654;</button><button id="check" class="main">Check on a grid</button></div>
+  <svg id="pic" role="img" viewBox="0 0 320 190"></svg>
+  <p id="msg" class="dim" aria-live="polite"></p>
+  <div class="row"><button id="fresh">New receipt</button><button id="first">First receipt</button></div>
+</main>
+<script>
+// A receipt lost its decimal points. Put each one back; a scale drawing of amount times price shows how big it should be. MIT License.
+var $ = function (i) { return document.getElementById(i); };
+// name, unit, amount in tenths, price in tenths. Everything is kept in whole cents: tenths times tenths are hundredths.
+var FIRST = [['ribbon', 'yd', 32, 24], ['felt', 'yd', 45, 18], ['foam', 'lb', 6, 7], ['lace', 'yd', 25, 64], ['paper', 'lb', 4, 2], ['canvas', 'yd', 125, 32]];
+var ITEMS, at, cur = 0, seen, bank;
+function strip(c) { var s = String(c); while (s.length > 1 && /0$/.test(s)) s = s.slice(0, -1); return s; }   // the digits that got printed
+function tenths(t) { return t % 10 ? Math.floor(t / 10) + '.' + t % 10 : String(t / 10); }
+// at[i] counts the digits to the right of the point; a negative count means zeros were added on the right
+function cents(i) { return +strip(ITEMS[i][2] * ITEMS[i][3]) * Math.pow(10, 2 - at[i]); }
+var FMT = {};
+function money(c) { var d = c / 100, k = 2; while (k < 7 && Math.abs(d * Math.pow(10, k) - Math.round(d * Math.pow(10, k))) > 1e-6) k++; return '$' + (FMT[k] = FMT[k] || new Intl.NumberFormat('en-US', { minimumFractionDigits: k, maximumFractionDigits: k })).format(d); }
+function right_(i) { return Math.abs(cents(i) - ITEMS[i][2] * ITEMS[i][3]) < 1e-6; }
+function begin(list) {
+  ITEMS = list; at = list.map(function () { return 0; }); seen = list.map(function () { return false; }); cur = 0;
+  bank = list.reduce(function (s, l) { return s + l[2] * l[3]; }, 0); draw();
+}
+function ways(list, goal) {                                             // how many ways to place all the points give this total?
+  var sums = new Map([[0, 1]]);
+  list.forEach(function (l) {
+    var s = strip(l[2] * l[3]), next = new Map();
+    for (var p = -2; p <= s.length + 1; p++) { var v = Math.round(+s * Math.pow(10, 5 - p)); sums.forEach(function (k, t) { if (t + v <= goal * 1000) next.set(t + v, (next.get(t + v) || 0) + k); }); }
+    sums = next;
+  });
+  return sums.get(goal * 1000) || 0;
+}
+function invent(r) {
+  var NAMES = r.shuffle([['ribbon', 'yd'], ['felt', 'yd'], ['foam', 'lb'], ['lace', 'yd'], ['paper', 'lb'], ['canvas', 'yd'], ['beads', 'lb'], ['wool', 'yd'], ['cork', 'lb']]), list, goal;
+  function pick(test, A, B) { var a, b, n = 0; do { a = r.int(A[0], A[1]); b = r.int(B[0], B[1]); } while (!(a % 10 && b % 10 && test(a * b)) && n++ < 5000); return [a, b]; }
+  do {
+    var whole = function (c) { return c % 10 !== 0; }, short_ = function (c) { return c % 10 === 0 && c % 100; };
+    list = [pick(whole, [21, 69], [12, 58]), pick(short_, [12, 85], [12, 65]), pick(whole, [3, 9], [3, 9]), pick(function (c) { return c % 100 === 0 && c < 6000; }, [12, 148], [12, 75]), pick(function (c) { return c < 10; }, [2, 4], [2, 4]), pick(whole, [105, 149], [2, 38])];
+    list = r.shuffle(list).map(function (p, i) { return [NAMES[i][0], NAMES[i][1], p[0], p[1]]; });
+    goal = list.reduce(function (s, l) { return s + l[2] * l[3]; }, 0);
+  } while (ways(list, goal) !== 1);
+  return list;
+}
+function move(p) { var s = strip(ITEMS[cur][2] * ITEMS[cur][3]); at[cur] = Math.max(-2, Math.min(s.length + 1, p)); draw(); }
+function draw() {
+  var box = Kit.clear($('lines')), tot = 0;
+  ITEMS.forEach(function (l, i) {
+    tot += cents(i);
+    var b = Kit.html('button', { 'aria-pressed': i === cur, 'aria-label': l[0] + ', ' + tenths(l[2]) + ' ' + l[1] + ' at ' + tenths(l[3]) + ' dollars each, now ' + money(cents(i)) + (seen[i] && right_(i) ? ', checked' : ''), onclick: function () { cur = i; draw(); } }, box);
+    Kit.html('span', {}, b, l[0]); Kit.html('span', {}, b, tenths(l[2]) + ' ' + l[1] + ' \u00d7 ' + tenths(l[3])); Kit.html('span', { 'class': 'v' }, b, money(cents(i))); Kit.html('span', {}, b, seen[i] && right_(i) ? '\u2713' : '');
+  });
+  var done = Math.abs(tot - bank) < 1e-6, s = Kit.clear($('sum'));
+  Kit.html('span', {}, s, 'Your total'); Kit.html('strong', {}, s, money(tot)); Kit.html('span', {}, s, 'The bank took'); Kit.html('span', {}, s, money(bank));
+  digits(); picture();
+  var l = ITEMS[cur], v = cents(cur), want = l[2] * l[3], m;
+  if (!seen[cur]) m = 'About how much should ' + tenths(l[2]) + ' ' + l[1] + ' of ' + l[0] + ' cost, at $' + tenths(l[3]) + ' each? Put the point where it makes sense. Then check.';
+  else m = 'Each square is $1. The shaded part is ' + tenths(l[2]) + ' \u00d7 ' + tenths(l[3]) + '. The dashed box holds ' + money(v) + ', and it ' + (right_(cur) ? 'fits exactly.' : v < want ? 'comes up short.' : 'sticks out past the top.');
+  if (done) m += ' Your total matches the bank.';
+  $('msg').textContent = m; $('check').disabled = seen[cur];
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+var knob;
+function layout() { var s = strip(ITEMS[cur][2] * ITEMS[cur][3]), n = s.length + 4, w = Math.min(46, 308 / n); return { s: s, n: n, w: w, x0: 160 - n * w / 2 }; }
+function digits() {
+  var g = $('dig'), L = layout(), pt = L.s.length + 2 - at[cur], keep = document.activeElement === knob; Kit.clear(g);
+  Kit.svg('rect', { x: 0, y: 0, width: 320, height: 66, fill: 'transparent' }, g);
+  ('00' + L.s + '00').split('').forEach(function (d, i) {
+    var real = i >= 2 && i < L.s.length + 2, used = real || (i < 2 ? i >= pt - 1 : i < pt);        // a zero counts only if it's between the digits and the point
+    Kit.svg('text', { x: L.x0 + (i + .5) * L.w, y: 43, 'text-anchor': 'middle', 'font-size': 36, 'font-weight': real ? 700 : 400, fill: real ? '#23262B' : used ? '#1F6670' : '#C9CCD1', 'class': used ? 'on' : 'off' }, g, d);
+  });
+  knob = Kit.svg('g', { role: 'slider', 'aria-label': 'Decimal point', 'aria-valuemin': 1, 'aria-valuemax': L.n, 'aria-valuenow': pt, 'aria-valuetext': money(cents(cur)), transform: 'translate(' + (L.x0 + pt * L.w) + ' 0)' }, g);
+  Kit.svg('rect', { x: -15, y: 0, width: 30, height: 66, fill: 'transparent' }, knob); Kit.svg('circle', { cx: 0, cy: 42, r: 5.2, fill: '#B34A0E' }, knob); Kit.svg('path', { d: 'M0 51L-7 63H7Z', fill: '#B34A0E' }, knob);
+  knob.setAttribute('tabindex', '0'); if (keep) knob.focus();
+}
+function toGap(ev) { var L = layout(), x = Kit.point($('dig'), ev)[0], g = Math.max(1, Math.min(L.n, Math.round((x - L.x0) / L.w))), p = L.s.length + 2 - g; if (p !== at[cur]) move(p); }
+var held = false;                                                      // the listeners live on the picture, so redrawing the point doesn't lose the grip
+$('dig').addEventListener('pointerdown', function (e) { held = true; $('dig').setPointerCapture(e.pointerId); toGap(e); });
+$('dig').addEventListener('pointermove', function (e) { if (held) toGap(e); });
+['pointerup', 'pointercancel'].forEach(function (t) { $('dig').addEventListener(t, function () { held = false; }); });
+$('dig').addEventListener('keydown', function (e) { var d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); move(at[cur] + d); } });
+function picture() {
+  var g = Kit.clear($('pic')), l = ITEMS[cur], a = l[2] / 10, b = l[3] / 10, A = Math.ceil(a), B = Math.ceil(b), i, j;
+  var TOP = 26, BOT = 160, u = Math.min(262 / A, (BOT - TOP) / B), x0 = 42 + (262 - u * A) / 2, X = function (t) { return x0 + u * t; }, Y = function (t) { return BOT - u * t; };
+  function t(x, y, w, o) { Kit.svg('text', Object.assign({ x: x, y: y, 'font-size': 14.5, fill: '#23262B', 'text-anchor': 'middle' }, o || {}), g, w); }
+  if (!seen[cur]) { t(160, 100, 'Decide first. Then check.', { fill: '#5B5F66' }); g.setAttribute('aria-label', 'Nothing here until you check this line'); return; }
+  Kit.svg('rect', { id: 'shade', x: X(0), y: Y(b), width: u * a, height: u * b, fill: '#F8C9A8' }, g);
+  var d = '';                                                           // tenths, when there's room to see them
+  if (u > 40) { for (i = 1; i < 10 * A; i++) if (i % 10) d += 'M' + X(i / 10) + ' ' + Y(0) + 'V' + Y(B); for (j = 1; j < 10 * B; j++) if (j % 10) d += 'M' + X(0) + ' ' + Y(j / 10) + 'H' + X(A); }
+  Kit.svg('path', { d: d, stroke: '#D9A37C', 'stroke-width': .6, fill: 'none' }, g);
+  for (i = 0; i <= A; i++) Kit.svg('line', { x1: X(i), x2: X(i), y1: Y(0), y2: Y(B), stroke: '#5B5F66', 'stroke-width': 1 }, g);
+  for (j = 0; j <= B; j++) Kit.svg('line', { x1: X(0), x2: X(A), y1: Y(j), y2: Y(j), stroke: '#5B5F66', 'stroke-width': 1 }, g);
+  var h = cents(cur) / 100 / a, y = Y(h), out = y < 5;                  // the same width as the shaded part, and exactly as many squares as the answer
+  if (out) y = 5;
+  Kit.svg('path', { id: 'yours', 'data-h': h, d: out ? 'M' + X(0) + ' ' + y + 'V' + Y(0) + 'H' + X(a) + 'V' + y : 'M' + X(0) + ' ' + Y(0) + 'V' + y + 'H' + X(a) + 'V' + Y(0) + 'Z', fill: '#1F6670', 'fill-opacity': .14, stroke: '#1F6670', 'stroke-width': 3, 'stroke-dasharray': '7 5' }, g);
+  if (out) { var k = Math.round(h / b), w = k + ' times as tall'; Kit.svg('rect', { x: X(a / 2) - 62, y: 4, width: 124, height: 20, rx: 4, fill: '#fff', opacity: .92 }, g); t(X(a / 2), 19, w, { fill: '#1F6670', 'font-weight': 700 }); }
+  t(X(a / 2), 180, tenths(l[2]) + ' ' + l[1]); t(X(0) - 6, (Y(0) + Y(b)) / 2 + 5, tenths(l[3]), { 'text-anchor': 'end' });
+  g.setAttribute('aria-label', 'A rectangle ' + tenths(l[2]) + ' by ' + tenths(l[3]) + ' on a grid of one-dollar squares, and a dashed box with the area of your answer');
+}
+$('left').onclick = function () { move(at[cur] + 1); }; $('right').onclick = function () { move(at[cur] - 1); };
+$('check').onclick = function () { seen[cur] = true; draw(); };
+$('fresh').onclick = function () { begin(invent(Kit.rng())); }; $('first').onclick = function () { begin(FIRST); };
+begin(FIRST);
+window.selfTest = function () {
+  var bad = [], keep = [ITEMS, at, cur, seen, bank];
+  function run(list, tag) {
+    begin(list); var guard;
+    if (ways(list, bank) !== 1) bad.push(tag + ways(list, bank) + ' ways to reach the bank total');
+    list.forEach(function (l, i) {
+      $('lines').children[i].click(); $('check').click();
+      var a = tenths(l[2]), b = tenths(l[3]), want = Math.round(parseFloat(a) * parseFloat(b) * 100) / 100, hits = 0;
+      for (guard = 0; guard < 9; guard++) $('right').click();
+      for (guard = 0; guard < 9; guard++) {
+        var on = [].map.call($('dig').querySelectorAll('.on'), function (t) { return t.textContent; }).join(''), all = [].slice.call($('dig').querySelectorAll('text')), px = +/translate\(([\d.]+)/.exec(knob.getAttribute('transform'))[1];
+        var L = all.filter(function (t) { return +t.getAttribute('x') < px && t.classList.contains('on'); }).map(function (t) { return t.textContent; }).join(''), shown = parseFloat(L + '.' + on.slice(L.length));   // read the number off the screen
+        var row = parseFloat($('lines').children[i].children[2].textContent.replace(/[$,]/g, '')), h = +$('yours').getAttribute('data-h');
+        if (Math.abs(shown - row) > 1e-9) bad.push(tag + l[0] + ' shows ' + shown + ' and ' + row);
+        if (Math.abs(h * parseFloat(a) - shown) > 1e-6) bad.push(tag + l[0] + ' box holds the wrong amount');
+        var ok = /fits exactly/.test($('msg').textContent); if (ok !== (Math.abs(shown - want) < 1e-6)) bad.push(tag + l[0] + ' at ' + shown + ' says ' + ok);
+        if (ok && (Math.abs($('yours').getBBox().height - $('shade').getBBox().height) > .01 || !/\u2713/.test($('lines').children[i].textContent))) bad.push(tag + 'box does not match ' + l[0]);
+        if (ok) { hits++; var at_ = at[i]; }
+        if ($('dig').querySelectorAll('text').length * layout().w > 320) bad.push(tag + 'digits too wide');
+        var p0 = at[cur]; $('left').click(); if (at[cur] === p0) break;
+      }
+      if (hits !== 1) bad.push(tag + l[0] + ' has ' + hits + ' right places'); at[i] = at_; draw();
+    });
+    if (!/matches the bank/.test($('msg').textContent) || $('sum').children[1].textContent !== $('sum').children[3].textContent) bad.push(tag + 'solved but the totals differ');
+  }
+  run(FIRST, 'first: ');
+  for (var s = 1; s <= 35; s++) { var list = invent(Kit.rng(s)); if (list.some(function (l) { return !(l[2] % 10 && l[3] % 10); })) bad.push('seed ' + s + ' has a whole number'); run(list, 'seed ' + s + ': '); }
+  ITEMS = keep[0]; at = keep[1]; cur = keep[2]; seen = keep[3]; bank = keep[4]; draw();
+  return bad.slice(0, 12);
+};
+</script>
+</body>
+</html>

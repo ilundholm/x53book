@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color What You See</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:470px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#pic .cell{touch-action:none;cursor:pointer}
+.row{gap:8px;margin:.45rem 0}.brush{min-width:44px;padding:.2rem .5rem;border-color:#5B5F66;color:#23262B}
+.brush[aria-pressed=true]{outline:3px solid #23262B;outline-offset:1px}
+#expr{font-size:1.35rem;font-weight:700;color:#8F3A09;min-height:2rem}#msg{min-height:2.7rem}
+.dare{background:#fff;border-left:4px solid #1F6670;padding:.35rem .7rem;margin:.4rem 0}.dare:empty{display:none}
+#log{font-size:.95rem;width:100%}#log th,#log td{padding:.2rem .4rem}#log td:first-child,#log th:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="pat">Pattern</label><select id="pat"></select><button id="dare">Dare me</button></div>
+  <div class="dare" id="darebox" aria-live="polite"></div>
+  <div class="row" id="brushes" role="group" aria-label="Colors"></div>
+  <svg id="pic" tabindex="0" role="application"></svg>
+  <div id="expr" aria-live="polite"></div>
+  <p id="msg" class="dim" aria-live="polite"></p>
+  <table id="log" hidden><thead><tr><th>Ways you found</th><th>Size 10</th><th>Size 100</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+// Color three sizes of a growing pattern in groups. The counts of each color become a term of an expression in n. MIT License.
+var $ = function (i) { return document.getElementById(i); }, S = [2, 3, 4], U = 30;
+// each pattern: size of its box, whether a cell is a real tile, and expressions to match
+var PAT = {
+  arch: { name: 'The arch', w: function (n) { return n + 2; }, h: function (n) { return n + 1; }, tile: function (n, c, r) { return r === 0 || c === 0 || c === n + 1; },
+    dares: ['3n + 2', '2(n + 1) + n', '2n + (n + 2)', '(n + 1)(n + 2) \u2212 n\u00b2'] },
+  bite: { name: 'The bite', w: function (n) { return n + 1; }, h: function (n) { return n + 1; }, tile: function (n, c, r) { return !(c === n && r === 0); },
+    dares: ['n\u00b2 + 2n', '(n + 1)\u00b2 \u2212 1', 'n(n + 1) + n'] },
+  steps: { name: 'The steps', w: function (n) { return n + 1; }, h: function (n) { return n; }, tile: function (n, c, r) { return c < n && r >= n - 1 - c; },
+    dares: ['n(n \u2212 1)/2 + n', 'n(n + 1) \u2212 n(n + 1)/2', 'n\u00b2 \u2212 n(n \u2212 1)/2'] }
+};
+var INK = { A: ['#F8C9A8', '#23262B'], B: ['#1F6670', '#FFFFFF'], C: ['#E0A526', '#23262B'], D: ['#5B5F66', '#FFFFFF'] };
+var q = new URLSearchParams(location.search), key = PAT[q.get('p')] ? q.get('p') : 'arch', P, cells, brush = 'A', cur = 0, showCur = false, dareAt = -1, found, stroke = null;
+
+function mod(k, m, c) { return { q: 0, m: m, c: c, k: k }; }
+function fit(v) {                                   // counts at sizes 2, 3, 4 -> a rule, or null if it isn't steady
+  var s = v[0] - 2 * v[1] + v[2], d = v[1] - v[0];
+  if (s === 0) return d < 0 ? null : { a: 0, m: d, c: v[0] - 2 * d };
+  if (s < 0) return null;
+  for (var p = -3; p <= 4; p++) for (var r = p; r <= 4; r++)
+    if (S.every(function (n, i) { return s * (n + p) * (n + r) === 2 * v[i]; })) return { a: s, p: p, r: r };
+  return null;
+}
+function lin(m, c) { return (m === 1 ? 'n' : m + 'n') + (c > 0 ? ' + ' + c : c < 0 ? ' \u2212 ' + -c : ''); }
+function fac(p) { return p === 0 ? 'n' : '(' + lin(1, p) + ')'; }
+function terms(rules) {                             // like terms with the same factor are gathered: n+1 and n+1 -> 2(n+1)
+  var bag = {}, konst = 0;
+  rules.forEach(function (r) {
+    if (r.a) { var f = r.p === r.r ? fac(r.p) + '\u00b2' : r.p === 0 || r.r === 0 ? 'n' + fac(r.p + r.r) : fac(r.p) + fac(r.r);
+      bag[f] = bag[f] || { f: f, k: 0, half: true, w: 100 }; bag[f].k += r.a; return; }
+    if (!r.m) { konst += r.c; return; }
+    var g = Kit.gcd(r.m, r.c), t = lin(r.m / g, r.c / g); bag[t] = bag[t] || { f: t, k: 0, w: 0 }; bag[t].k += g; bag[t].w += r.m;
+  });
+  var l = Object.keys(bag).map(function (t) { return bag[t]; }).sort(function (a, b) { return b.w - a.w || (a.f < b.f ? 1 : -1); });
+  var out = l.map(function (t) {
+    if (t.half) return t.k % 2 ? (t.k === 1 ? '' : t.k) + t.f + '/2' : (t.k === 2 ? '' : t.k / 2) + t.f;
+    var many = /[+\u2212]/.test(t.f);
+    return many ? (t.k === 1 ? '' : t.k) + '(' + t.f + ')' : (t.k === 1 ? '' : t.k) + t.f;
+  });
+  if (konst) out.push(String(konst));
+  if (out.length === 1 && l.length === 1 && l[0].k === 1 && !l[0].half) out[0] = l[0].f;
+  return out;
+}
+function value(r, n) { return r.a ? r.a * (n + r.p) * (n + r.r) / 2 : r.m * n + r.c; }
+function read() {                                   // what does the coloring say?
+  var cnt = {}, ghost = [0, 0, 0], left = 0;
+  cells.forEach(function (c) {
+    if (c.ink) { (cnt[c.ink] = cnt[c.ink] || [0, 0, 0])[c.s]++; if (!c.tile) ghost[c.s]++; } else if (c.tile) left++;
+  });
+  var used = Object.keys(cnt).sort(), g = ghost[0] + ghost[1] + ghost[2];
+  if (!used.length) return { say: 'Pick a color and paint the tiles that go together in your mind. Color all three sizes the same way.' };
+  if (left) return { say: left + (left === 1 ? ' tile' : ' tiles') + ' to go.' };
+  if (used.length === 1 && !g) return { say: 'All one color. How would you break it into parts that are quick to count?' };
+  var rules = [];
+  for (var i = 0; i < used.length; i++) {
+    var r = fit(cnt[used[i]]);
+    if (!r) return { say: 'Color ' + used[i] + ' goes ' + cnt[used[i]].join(', ') + '. I can\u2019t find a steady rule. Is it the same part of the picture every time?' };
+    rules.push(r);
+  }
+  var gr = g ? fit(ghost) : null;
+  if (g && !gr) return { say: 'The empty spaces you filled go ' + ghost.join(', ') + '. Fill the same part every time.' };
+  var t = terms(rules).join(' + ');
+  if (gr) { var u = terms([gr]).join(' + '); t += ' \u2212 ' + (/[+\u2212]/.test(u) && u.indexOf('(') < 0 ? '(' + u + ')' : u); }
+  return { expr: t, at: function (n) { return rules.reduce(function (a, r) { return a + value(r, n); }, 0) - (gr ? value(gr, n) : 0); },
+    say: used.map(function (k) { return k + ': ' + cnt[k].join(', '); }).join('. ') + (g ? '. Not really there: ' + ghost.join(', ') : '') + '.' };
+}
+function html(t) { return t.replace(/n/g, '<i>n</i>'); }
+function layout() {
+  P = PAT[key]; cells = []; cur = 0;
+  var x = 0, top = 0, w2 = P.w(2), w3 = P.w(3), w4 = P.w(4), W = Math.max(w2 + 1.4 + w3, w4), h1 = P.h(3);
+  S.forEach(function (n, s) {
+    var ox = s === 0 ? (W - w2 - w3 - 1.4) / 2 : s === 1 ? (W - w2 - w3 - 1.4) / 2 + w2 + 1.4 : (W - w4) / 2, oy = s < 2 ? h1 - P.h(n) : h1 + 1.1;
+    for (var r = 0; r < P.h(n); r++) for (var c = 0; c < P.w(n); c++) cells.push({ s: s, n: n, c: c, r: r, x: 8 + U * (ox + c), y: 8 + U * (oy + r), tile: P.tile(n, c, r), ink: null });
+  });
+  var svg = Kit.clear($('pic')), H = h1 + 1.1 + P.h(4) + .9;
+  svg.setAttribute('viewBox', '0 0 ' + (W * U + 16) + ' ' + (H * U + 8));
+  cells.forEach(function (c, i) {
+    c.box = Kit.svg('rect', { x: c.x + 1, y: c.y + 1, width: U - 2, height: U - 2, rx: 3, 'class': 'cell', 'data-i': i }, svg);
+    c.tag = Kit.svg('text', { x: c.x + U / 2, y: c.y + U / 2 + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, 'pointer-events': 'none' }, svg);
+  });
+  S.forEach(function (n, s) {
+    var f = cells.filter(function (c) { return c.s === s; }), l = f[f.length - 1];
+    Kit.svg('text', { x: (f[0].x + l.x + U) / 2, y: l.y + U + 17, 'text-anchor': 'middle', 'font-size': 15, fill: '#5B5F66' }, svg, 'size ' + n);
+  });
+  mark = Kit.svg('rect', { width: U + 2, height: U + 2, fill: 'none', stroke: '#B34A0E', 'stroke-width': 3, rx: 5, 'pointer-events': 'none' }, svg);
+}
+var mark;
+function draw() {
+  cells.forEach(function (c) {
+    var k = c.ink && INK[c.ink];
+    c.box.setAttribute('fill', k ? k[0] : c.tile ? '#EDEEF0' : '#FFFFFF');
+    c.box.setAttribute('stroke', c.tile ? '#23262B' : k ? '#B34A0E' : '#D9DBDE');
+    c.box.setAttribute('stroke-width', c.tile ? 1.4 : k ? 2.4 : 1);
+    c.box.setAttribute('stroke-dasharray', c.tile ? 'none' : '4 3');
+    c.box.setAttribute('fill-opacity', k && !c.tile ? .45 : 1);
+    c.tag.textContent = c.ink || ''; c.tag.setAttribute('fill', k && c.tile ? k[1] : '#23262B');
+  });
+  mark.setAttribute('x', cells[cur].x - 1); mark.setAttribute('y', cells[cur].y - 1); mark.setAttribute('visibility', showCur ? 'visible' : 'hidden');
+  [].forEach.call(document.querySelectorAll('.brush'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === (brush || ''))); });
+  var r = read(); state = r;
+  $('expr').innerHTML = r.expr ? html(r.expr) : '\u00a0';
+  $('msg').textContent = r.say;
+  if (r.expr && !stroke && !found.some(function (f) { return f.expr === r.expr; })) { found.push(r); log(); }
+  dareText();
+  $('pic').setAttribute('aria-label', P.name + ' at sizes 2, 3 and 4. Arrow keys move, space paints. ' + (function (c) { return 'Now at size ' + c.n + ', row ' + (c.r + 1) + ', column ' + (c.c + 1) + ', ' + (c.tile ? 'tile' : 'empty space') + (c.ink ? ', color ' + c.ink : ''); })(cells[cur]));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+var state = {};
+function log() {
+  $('log').hidden = !found.length; var b = Kit.clear($('log').querySelector('tbody'));
+  found.slice(-5).forEach(function (f) { var tr = Kit.html('tr', {}, b); Kit.html('td', {}, tr).innerHTML = html(f.expr); Kit.html('td', {}, tr, String(f.at(10))); Kit.html('td', {}, tr, f.at(100).toLocaleString('en-US')); });
+}
+function dareText() {
+  if (dareAt < 0) { $('darebox').innerHTML = ''; return; }
+  var d = P.dares[dareAt];
+  $('darebox').innerHTML = 'Someone wrote <strong>' + html(d) + '</strong>. ' + (state.expr === d ? 'You colored it their way.' : 'Color what they saw.');
+}
+function paint(i, first) {
+  var c = cells[i]; if (first) stroke = { ink: c.ink === brush ? null : brush };
+  if (c.ink !== stroke.ink) { c.ink = stroke.ink; draw(); }
+}
+function reset() { cells.forEach(function (c) { c.ink = null; }); stroke = null; draw(); }
+function choose(k) { key = k; $('pat').value = k; dareAt = -1; found = []; layout(); log(); draw(); }
+Object.keys(PAT).forEach(function (k) { Kit.html('option', { value: k }, $('pat'), PAT[k].name); });
+Object.keys(INK).forEach(function (k) {
+  Kit.html('button', { 'class': 'brush', 'data-k': k, 'aria-label': 'Color ' + k, style: 'background:' + INK[k][0] + ';color:' + INK[k][1], onclick: function () { brush = k; draw(); } }, $('brushes'), k);
+});
+Kit.html('button', { 'class': 'brush', 'data-k': '', onclick: function () { brush = null; draw(); } }, $('brushes'), 'Erase');
+Kit.html('button', { id: 'clear', 'class': 'brush', 'data-k': 'x', onclick: reset }, $('brushes'), 'Clear');
+$('pat').onchange = function () { choose(this.value); };
+$('dare').onclick = function () { dareAt = (dareAt + 1) % P.dares.length; reset(); };
+var pic = $('pic');
+pic.addEventListener('pointerdown', function (e) {
+  var i = e.target.getAttribute && e.target.getAttribute('data-i'); if (i === null) return;
+  if (e.target.releasePointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+  showCur = false; cur = +i; paint(+i, true);
+});
+window.addEventListener('pointermove', function (e) {
+  if (!stroke) return; var t = document.elementFromPoint(e.clientX, e.clientY), i = t && t.getAttribute('data-i'); if (i !== null && i !== undefined) paint(+i);
+});
+['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, function () { if (stroke) { stroke = null; draw(); } }); });
+pic.addEventListener('keydown', function (e) {
+  var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], c = cells[cur];
+  if (d) {
+    e.preventDefault(); showCur = true; var best = -1, bd = 1e9;
+    cells.forEach(function (o, i) { var a = (o.x - c.x) * d[0] + (o.y - c.y) * d[1], b = Math.abs((o.x - c.x) * d[1]) + Math.abs((o.y - c.y) * d[0]); if (a > 5 && a + 3 * b < bd) { bd = a + 3 * b; best = i; } });
+    if (best >= 0) cur = best; draw();
+  } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); showCur = true; paint(cur, true); stroke = null; draw(); }
+});
+pic.addEventListener('blur', function () { showCur = false; draw(); });
+choose(key);
+
+window.selfTest = function () {
+  var bad = [], was = key;
+  // independent check: turn the printed expression back into arithmetic
+  function calc(t, n) { return Function('n', 'return ' + t.replace(/\u2212/g, '-').replace(/\u00b2/g, '**2').replace(/(\d)([n(])/g, '$1*$2').replace(/n\(/g, 'n*(').replace(/\)\(/g, ')*('))(n); }
+  var TOTAL = { arch: function (n) { return 3 * n + 2; }, bite: function (n) { return n * n + 2 * n; }, steps: function (n) { return n * (n + 1) / 2; } };
+  var SEE = {
+    arch: [function (n, c, r) { return r && c && c <= n ? null : r === 0 && c === 0 || r === 0 && c === n + 1 ? 'D' : c === 0 ? 'A' : c === n + 1 ? 'B' : 'C'; },
+      function (n, c, r) { return c === 0 ? 'A' : c === n + 1 ? 'B' : r ? null : 'C'; }, function (n, c, r) { return r === 0 ? 'C' : c === 0 ? 'A' : c === n + 1 ? 'B' : null; }, function () { return 'A'; }],
+    bite: [function (n, c, r) { return c < n && r > 0 ? 'A' : c === n && r === 0 ? null : 'B'; }, function () { return 'A'; }, function (n, c, r) { return r ? 'A' : c < n ? 'B' : null; }],
+    steps: [function (n, c, r) { return c === n || r < n - 1 - c ? null : r === n - 1 - c ? 'B' : 'A'; }, function () { return 'A'; }, function (n, c) { return c < n ? 'A' : null; }]
+  };
+  Object.keys(PAT).forEach(function (k) {
+    choose(k);
+    S.forEach(function (n, s) { var m = cells.filter(function (c) { return c.s === s && c.tile; }).length; if (m !== TOTAL[k](n)) bad.push(k + ' size ' + n + ' has ' + m + ' tiles'); });
+    SEE[k].forEach(function (f, d) {
+      $('dare').click(); cells.forEach(function (c, i) { brush = f(c.n, c.c, c.r); if (brush) { paint(i, true); stroke = null; } }); draw();
+      if (state.expr !== P.dares[d]) bad.push(k + ' dare ' + d + ': read ' + state.expr + ', wanted ' + P.dares[d]);
+      if (!/their way/.test($('darebox').textContent)) bad.push('dare not noticed');
+      [1, 2, 3, 4, 10, 100].forEach(function (n) { if (calc(P.dares[d], n) !== TOTAL[k](n) || state.at && state.at(n) !== TOTAL[k](n)) bad.push(P.dares[d] + ' is wrong at ' + n); });
+    });
+    // random colorings built from random row, column and diagonal rules: whatever is accepted must be true
+    var R = Kit.rng(7), ok = 0;
+    for (var t = 0; t < 400; t++) {
+      var pick = [0, 1, 2, 3, 4, 5].map(function () { return R.pick(['A', 'B', 'C', 'D']); }), gh = R.int(0, 3), mess = R() < .2;
+      cells.forEach(function (c) {
+        var z = c.r === 0 ? 0 : c.c === 0 ? 1 : c.c === P.w(c.n) - 1 ? 2 : c.r === P.h(c.n) - 1 ? 3 : c.r + c.c === c.n - 1 ? 4 : 5;
+        c.ink = c.tile ? mess && R() < .1 ? 'D' : pick[z] : gh === 0 || gh === 1 && c.c < c.n ? pick[z] : null;
+      });
+      var r = read(); if (!r.expr) continue; ok++;
+      [2, 3, 4].forEach(function (n) { if (calc(r.expr, n) !== TOTAL[k](n)) bad.push(k + ': ' + r.expr + ' is wrong at ' + n); });
+      if (r.at(10) !== TOTAL[k](10) || calc(r.expr, 10) !== TOTAL[k](10)) bad.push(k + ': ' + r.expr + ' is wrong at 10');
+    }
+    if (ok < 60) bad.push(k + ': only ' + ok + ' colorings were read');
+  });
+  brush = 'A'; choose(was);
+  return bad;
+};
+</script>
+</body>
+</html>

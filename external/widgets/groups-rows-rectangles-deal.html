@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One From Each Bag</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:430px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{justify-content:center;gap:8px 12px;margin:.4rem 0}
+.dot{transition:transform .45s ease}
+#now{text-align:center;margin:.3rem 0;min-height:3rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="g">Bags</label><select id="g"></select><label for="k">In each</label><select id="k"></select></div>
+  <svg id="pic" viewBox="0 0 320 352" role="img"></svg>
+  <p id="now" aria-live="polite"></p>
+  <div class="row"><button id="take" class="main">Take one from each</button><button id="back">Start over</button></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="line"> Line them up</label></div>
+</main>
+<script>
+// g bags of k. Each press takes one thing from every bag and makes a new bag of g. "Line them up" shows the same moment as rows and columns. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, LET = 'ABCDEF';
+var FILL = ['#F8C9A8', '#BFDDE0', '#F6E3A6', '#D9DBDE', '#E9B7C4', '#CFE3B4'];
+var g = 4, k = 7, deals = 0, lined = false, dots = [], loops, layer, rng;
+[2, 3, 4, 5, 6].forEach(function (n) { Kit.html('option', { value: n }, $('g'), n); });
+[2, 3, 4, 5, 6, 7, 8].forEach(function (n) { Kit.html('option', { value: n }, $('k'), n); });
+function cell(i, n, top) {                                // the center of bag i out of n, in the top or bottom half, four to a line
+  var line = Math.floor(i / 4), inLine = Math.min(4, n - 4 * line), lines = n > 4 ? 2 : 1;
+  return [160 + 78 * (i % 4 - (inLine - 1) / 2), (top ? 100 : 274) + (lines === 2 ? 74 * (line - .5) : 0)];
+}
+var SPOT = [[-19, -19], [19, 19], [19, -19], [-19, 19], [0, 0], [0, -21], [0, 21], [-22, 0]];
+function reset() {
+  Kit.clear($('pic')); deals = 0; rng = Kit.rng(100 * g + k); loops = Kit.svg('g', {}, $('pic')); layer = Kit.svg('g', {}, $('pic')); dots = [];
+  for (var i = 0; i < g; i++) {
+    var spots = rng.shuffle(SPOT.slice(0, k));
+    for (var j = 0; j < k; j++) {
+      var n = Kit.svg('g', { 'class': 'dot' }, layer);
+      Kit.svg('circle', { r: 9.6, fill: FILL[i], stroke: K.ink, 'stroke-width': 1.2 }, n);
+      Kit.svg('text', { y: 4.7, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: K.ink }, n, LET[i]);
+      dots.push({ i: i, j: j, spot: spots[j], node: n });
+    }
+  }
+  draw();
+}
+function draw() {
+  Kit.clear(loops);
+  var put = function (d, x, y) { d.x = x; d.y = y; d.node.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }, i, c;
+  var loop = function (x, y, w, h, kind) { Kit.svg('rect', { x: x, y: y, width: w, height: h, rx: 16, fill: kind === 'old' ? '#FDF6F0' : '#EFF6F7', stroke: kind === 'old' ? K.orange : K.teal, 'stroke-width': 2, 'stroke-dasharray': kind === 'old' ? null : '6 4', 'class': kind }, loops); };
+  if (lined) {
+    var s = 36, x0 = 160 - s * (k - 1) / 2, y0 = 180 - s * (g - 1) / 2;
+    for (i = 0; i < g; i++) if (deals < k) loop(x0 + s * deals - 15, y0 + s * i - 15, s * (k - 1 - deals) + 30, 30, 'old');
+    for (i = 0; i < deals; i++) loop(x0 + s * i - 15, y0 - 15, 30, s * (g - 1) + 30, 'new');
+    dots.forEach(function (d) { put(d, x0 + s * d.j, y0 + s * d.i); });
+  } else {
+    Kit.svg('text', { x: 10, y: 20, 'font-size': 15, 'font-weight': 700, fill: K.orange }, loops, 'Old bags');
+    Kit.svg('text', { x: 10, y: 198, 'font-size': 15, 'font-weight': 700, fill: K.teal }, loops, 'New bags');
+    Kit.svg('line', { x1: 0, x2: 320, y1: 179, y2: 179, stroke: K.light, 'stroke-width': 2 }, loops);
+    for (i = 0; i < g; i++) { c = cell(i, g, true); loop(c[0] - 36, c[1] - 34, 72, 68, 'old'); }
+    for (i = 0; i < deals; i++) { c = cell(i, k, false); loop(c[0] - 36, c[1] - 34, 72, 68, 'new'); }
+    dots.forEach(function (d) { var nw = d.j < deals, q = nw ? cell(d.j, k, false) : cell(d.i, g, true), p = nw ? SPOT[d.i] : d.spot; put(d, q[0] + p[0], q[1] + p[1]); });
+  }
+  $('g').value = g; $('k').value = k; $('line').checked = lined; $('take').disabled = deals === k; $('back').disabled = deals === 0;
+  var bags = function (a, b) { return a + (a === 1 ? ' bag of ' : ' bags of ') + b; };
+  $('now').textContent = deals === 0 ? bags(g, k) + '.' : deals === k ? 'Old bags: all empty. New bags: ' + bags(k, g) + '.' : 'Old: ' + bags(g, k - deals) + '. New: ' + bags(deals, g) + '.';
+  $('pic').setAttribute('aria-label', $('now').textContent + (lined ? ' Lined up in ' + g + ' rows and ' + k + ' columns.' : ''));
+}
+$('take').onclick = function () { if (deals < k) { deals++; draw(); } };
+$('back').onclick = function () { deals = 0; draw(); };
+$('line').onchange = function () { lined = this.checked; draw(); };
+$('g').onchange = function () { g = +this.value; reset(); }; $('k').onchange = function () { k = +this.value; reset(); };
+reset();
+window.selfTest = function () {                           // look inside every drawn loop and count the dots there
+  var bad = [], inside = function (r) { var a = function (n) { return +r.getAttribute(n); }; return dots.filter(function (d) { return d.x > a('x') && d.x < a('x') + a('width') && d.y > a('y') && d.y < a('y') + a('height'); }); };
+  for (var a = 2; a <= 6; a++) for (var b = 2; b <= 8; b++) {
+    $('g').value = a; $('g').onchange(); $('k').value = b; $('k').onchange();
+    for (var n = 0; n <= b; n++) {
+      [false, true].forEach(function (v) {
+        $('line').checked = v; $('line').onchange();
+        var o = [].map.call(document.querySelectorAll('rect.old'), inside), w = [].map.call(document.querySelectorAll('rect.new'), inside), tot = 0, name = [a, b, n, v].join(' ');
+        o.concat(w).forEach(function (l) { tot += l.length; });
+        if (tot !== a * b || dots.length !== a * b) bad.push(name + ': ' + tot + ' dots in bags');
+        if (w.length !== n || w.some(function (l) { return l.length !== a || new Set(l.map(function (d) { return d.i; })).size !== a; })) bad.push(name + ': new bags wrong');
+        if (o.some(function (l) { return l.length !== b - n || new Set(l.map(function (d) { return d.i; })).size > 1; })) bad.push(name + ': old bags wrong');
+        dots.forEach(function (d, i) { if (d.x < 9 || d.x > 311 || d.y < 9 || d.y > 343) bad.push(name + ': dot outside'); for (var j = 0; j < i; j++) if (Math.hypot(d.x - dots[j].x, d.y - dots[j].y) < 19) bad.push(name + ': dots overlap'); });
+      });
+      if (n < b) $('take').click();
+    }
+    if (!$('take').disabled) bad.push('can take from empty bags');
+  }
+  lined = false; g = 4; k = 7; reset();
+  return bad;
+};
+</script>
+</body>
+</html>

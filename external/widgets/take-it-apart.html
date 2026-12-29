@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Pieces</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:460px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.3rem auto;touch-action:none}
+.row{justify-content:center;margin:.4rem 0;gap:7px}#tabs button{padding:.3rem .6rem}
+button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+#msg{text-align:center;min-height:1.6rem;margin:.2rem 0}
+.piece{outline:none}.piece:focus-visible .edge{stroke:#1F6670;stroke-width:4}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row" id="tabs"></div>
+  <svg id="pic" viewBox="0 0 360 420" role="group" aria-label="Seven tangram pieces that you can move"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button id="turn" class="main">Turn</button><button id="flip" class="main">Flip</button><button id="hint">Hint</button><button id="back">Start over</button></div>
+</main>
+<script>
+// A tangram: drag, turn by 45 degrees, flip. The legs of a small triangle are 1 unit (44 picture units). MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, U = 44, r = Math.SQRT2, h = r / 2, svg = $('pic');
+var SHAPE = { L: [[0, 0], [2, 0], [0, 2]], M: [[0, 0], [r, 0], [0, r]], S: [[0, 0], [1, 0], [0, 1]], Q: [[0, 0], [1, 0], [1, 1], [0, 1]], P: [[0, 0], [1, 0], [2, 1], [1, 1]] };
+var KIND = ['L', 'L', 'M', 'S', 'S', 'Q', 'P'], WORD = { L: 'large triangle', M: 'medium triangle', S: 'small triangle', Q: 'square', P: 'parallelogram' }, INK = { L: K.peach, M: K.gold, S: K.mint, Q: K.bright, P: '#7FB3B9' };
+Object.keys(SHAPE).forEach(function (k) { var p = SHAPE[k], c = [0, 1].map(function (i) { return p.reduce(function (s, v) { return s + v[i]; }, 0) / p.length; }); SHAPE[k] = p.map(function (v) { return [v[0] - c[0], v[1] - c[1]]; }); });
+// one way to fill each silhouette (any other way counts, too); y points down
+var HEAD = [2 - 2 * 2 + r, -r - h], A = HEAD[0], B = HEAD[1], T = -2 * r, E = .35, G = 2.7, z = 1 / r;
+var GOALS = [
+  { name: 'Square', put: [['L', [0, 0], [4, 0], [2, 2]], ['L', [0, 0], [0, 4], [2, 2]], ['M', [4, 4], [4, 2], [2, 4]], ['S', [4, 0], [4, 2], [3, 1]], ['S', [2, 2], [3, 3], [1, 3]], ['Q', [3, 1], [4, 2], [3, 3], [2, 2]], ['P', [0, 4], [2, 4], [3, 3], [1, 3]]].map(function (q) { return q.map(function (v) { return typeof v === 'string' ? v : [v[0] * z, v[1] * z]; }); }) },
+  { name: 'Cat', put: [['L', [0, 0], [-2, 0], [0, -2]], ['L', [0, 0], [2, 0], [0, -2]], ['M', [-2, -r], [-2, 0], [-2 + r, -r]], ['Q', [A, B - h], [A + h, B], [A, B + h], [A - h, B]], ['S', [A, B - h], [A - h, B], [A - h, B - r]], ['S', [A, B - h], [A + h, B], [A + h, B - r]], ['P', [1, -1], [2, -1], [3, 0], [2, 0]]] },
+  // the straight stern matters: with a slanted one, the hull could be built backward and the parallelogram would fit without a flip
+  { name: 'Boat', put: [['Q', [0, 0], [1, 0], [1, 1], [0, 1]], ['S', [1, 0], [2, 0], [1, 1]], ['P', [2, 0], [3, 0], [2, 1], [1, 1]], ['L', [G - r, -r], [G, 0], [G, -2 * r]], ['L', [G - r, -r], [G, 0], [G - 2 * r, 0]], ['M', [G, 0], [G + r, 0], [G, -r]], ['S', [G, -2 * r], [G, -2 * r - 1], [G - 1, -2 * r]]] },
+  { name: 'Rabbit', put: [['L', [-r, -r], [0, 0], [0, T]], ['L', [-r, -r], [0, 0], [T, 0]], ['M', [-r, T], [0, T], [-r, -r]], ['Q', [E - 1, T - 1], [E, T - 1], [E, T], [E - 1, T]], ['P', [E - 1, T - 1], [E, T - 1], [E - 1, T - 2], [E - 2, T - 2]], ['S', [0, 0], [1, 0], [0, -1]], ['S', [T, 0], [T, -1], [T + 1, -1]]] },
+  { name: 'Open table', put: [] }];
+function bounds(list) { var X = [], Y = []; list.forEach(function (p) { p.forEach(function (v) { X.push(v[0]); Y.push(v[1]); }); }); return [Math.min.apply(0, X), Math.max.apply(0, X), Math.min.apply(0, Y), Math.max.apply(0, Y)]; }
+GOALS.forEach(function (g) {                                                    // to picture units, centered in the upper part
+  var b = g.put.length ? bounds(g.put.map(function (q) { return q.slice(1); })) : [0, 0, 0, 0];
+  g.fill = g.put.map(function (q) { return { k: q[0], p: q.slice(1).map(function (v) { return [180 + U * (v[0] - (b[0] + b[1]) / 2), 122 + U * (v[1] - (b[2] + b[3]) / 2)]; }) }; });
+  g.done = false; g.hints = 0; g.pcs = null;
+});
+var TRAY = [[50, 296, 0], [130, 330, 4], [195, 293, 3], [37, 390, 1], [322, 384, 5], [272, 278, 0], [232, 376, 0]];
+function fresh() { return KIND.map(function (k, i) { return { k: k, x: TRAY[i][0], y: TRAY[i][1], rot: TRAY[i][2], flip: false }; }); }
+function corners(q) {
+  var a = q.rot * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+  return SHAPE[q.k].map(function (v) { var x = q.flip ? -v[0] : v[0], y = v[1]; return [q.x + U * (x * c - y * s), q.y + U * (x * s + y * c)]; });
+}
+function inside(p, poly) { for (var i = 0, j = poly.length - 1, t = false; i < poly.length; j = i++) { var a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) t = !t; } return t; }
+function gap(p, poly) { var m = 1e9; poly.forEach(function (a, i) { var b = poly[(i + 1) % poly.length], d = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] * d[0] + d[1] * d[1]))); m = Math.min(m, Math.hypot(p[0] - a[0] - t * d[0], p[1] - a[1] - t * d[1])); }); return m; }
+var now = 0, pcs, sel = -1, ghost, layer, over;
+function covered() {                                                            // what part of the silhouette is covered?
+  var g = GOALS[now], all = 0, hit = 0, P = pcs.map(corners);
+  g.fill.forEach(function (f) { var b = bounds([f.p]); for (var x = b[0] + 2; x < b[1]; x += 5) for (var y = b[2] + 2; y < b[3]; y += 5) { var q = [x, y]; if (!inside(q, f.p) || gap(q, f.p) < 2.5) continue; all++; if (P.some(function (c) { return inside(q, c); })) hit++; } });
+  return all ? hit / all : 0;
+}
+function snap(i, reach) {                                                       // slide a corner onto a nearby corner; prefer the slide that matches the most corners
+  var me = corners(pcs[i]), spots = [], best = null;
+  GOALS[now].fill.forEach(function (f) { spots = spots.concat(f.p); });
+  pcs.forEach(function (q, j) { if (j !== i) spots = spots.concat(corners(q)); });
+  me.forEach(function (c) { spots.forEach(function (s) {
+    var d = [s[0] - c[0], s[1] - c[1]], n = Math.hypot(d[0], d[1]); if (n > reach) return;
+    var hits = me.filter(function (m) { return spots.some(function (t) { return Math.hypot(m[0] + d[0] - t[0], m[1] + d[1] - t[1]) < .6; }); }).length;
+    if (!best || hits > best.hits || (hits === best.hits && n < best.n)) best = { hits: hits, n: n, d: d };
+  }); });
+  if (best) { pcs[i].x += best.d[0]; pcs[i].y += best.d[1]; }
+}
+function keepIn(q) { var b = bounds([corners(q)]); q.x += Math.max(0, 3 - b[0]) - Math.max(0, b[1] - 357); q.y += Math.max(0, 3 - b[2]) - Math.max(0, b[3] - 417); }
+var nodes = [];
+function build() {
+  Kit.clear(svg); var g = GOALS[now]; ghost = Kit.svg('g', {}, svg);
+  g.fill.forEach(function (f) { Kit.svg('polygon', { points: f.p.map(function (v) { return v.join(','); }).join(' '), fill: '#8D929A', stroke: '#8D929A', 'stroke-width': 2, 'stroke-linejoin': 'round' }, ghost); });
+  over = Kit.svg('g', { 'pointer-events': 'none' }); layer = Kit.svg('g', {}, svg);
+  nodes = pcs.map(function (q, i) {
+    var n = Kit.svg('g', { 'class': 'piece', role: 'button' }, layer);
+    Kit.svg('polygon', { 'class': 'pad', fill: '#fff', 'fill-opacity': .01, stroke: '#fff', 'stroke-opacity': .01, 'stroke-width': 12 }, n); Kit.svg('polygon', { 'class': 'edge', fill: INK[q.k], 'stroke-linejoin': 'round' }, n);
+    n.addEventListener('pointerdown', function () { if (layer.lastChild !== n) layer.appendChild(n); });      // bring it to the front before the drag starts
+    Kit.drag(n, { start: function () { pick(i); }, move: function (x, y, dx, dy) { q.x += dx; q.y += dy; keepIn(q); show(i); }, end: function () { snap(i, 11); show(i); judge(); }, key: function (dx, dy) { if (sel !== i) pick(i); q.x += dx * 12; q.y += dy * 12; keepIn(q); snap(i, 5); show(i); judge(); } });
+    n.addEventListener('focus', function () { if (sel !== i) pick(i); });
+    return n;
+  });
+  svg.appendChild(over); hints(); pcs.forEach(function (q, i) { show(i); });
+}
+function show(i) {
+  var pts = corners(pcs[i]).map(function (v) { return v[0].toFixed(2) + ',' + v[1].toFixed(2); }).join(' '), n = nodes[i];
+  n.children[0].setAttribute('points', pts); n.children[1].setAttribute('points', pts);
+  n.children[1].setAttribute('stroke', K.ink); n.children[1].setAttribute('stroke-width', i === sel ? 3.6 : 1.4);
+  n.setAttribute('aria-label', WORD[pcs[i].k] + (i === sel ? ', chosen' : '') + '. Arrow keys move it.');
+}
+function pick(i) { var old = sel; sel = i; if (old >= 0 && nodes[old]) show(old); if (i >= 0) show(i); $('turn').disabled = $('flip').disabled = i < 0; }
+function hints() {
+  Kit.clear(over); var g = GOALS[now];
+  g.fill.slice(0, g.hints).forEach(function (f) { Kit.svg('polygon', { points: f.p.map(function (v) { return v.join(','); }).join(' '), fill: 'none', stroke: '#fff', 'stroke-width': 4.5 }, over); Kit.svg('polygon', { points: f.p.map(function (v) { return v.join(','); }).join(' '), fill: 'none', stroke: K.ink, 'stroke-width': 2, 'stroke-dasharray': '6 5' }, over); });
+  $('hint').disabled = !g.fill.length || g.hints >= 6;
+}
+function judge() {
+  var g = GOALS[now]; if (!g.fill.length) return;
+  var ok = covered() > .985; if (ok && !g.done) { g.done = true; tabs(); }
+  $('msg').textContent = ok ? 'All seven pieces fit.' : '';
+}
+function tabs() { var b = Kit.clear($('tabs')); GOALS.forEach(function (g, i) { Kit.html('button', { 'aria-pressed': String(i === now), onclick: function () { open(i); } }, b, g.name + (g.done ? ' \u2713' : '')); }); if (window.fitFrame) requestAnimationFrame(fitFrame); }
+function open(i) { now = i; var g = GOALS[i]; if (!g.pcs) g.pcs = fresh(); pcs = g.pcs; sel = -1; tabs(); build(); pick(-1); $('msg').textContent = g.fill.length ? 'Fill the gray shape with all seven pieces.' : 'Make anything you like.'; if (g.fill.length && covered() > .985) judge(); }
+$('turn').onclick = function () { if (sel < 0) return; pcs[sel].rot = (pcs[sel].rot + 1) % 8; keepIn(pcs[sel]); show(sel); judge(); };
+$('flip').onclick = function () { if (sel < 0) return; var q = pcs[sel]; q.flip = !q.flip; q.rot = (8 - q.rot) % 8; keepIn(q); show(sel); judge(); };   // flips left and right on the screen
+$('hint').onclick = function () { GOALS[now].hints++; hints(); };
+$('back').onclick = function () { GOALS[now].pcs = null; GOALS[now].hints = 0; open(now); };
+open(0);
+
+window.selfTest = function () {
+  var bad = [], area = function (p) { var s = 0; p.forEach(function (a, i) { var b = p[(i + 1) % p.length]; s += a[0] * b[1] - a[1] * b[0]; }); return Math.abs(s) / 2 / U / U; };
+  var same = function (a, b) { return a.length === b.length && a.every(function (p) { return b.some(function (q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) < .01; }); }); };
+  var f = fresh(), tot = 0; f.forEach(function (q, i) { var c = corners(q), b = bounds([c]); tot += area(c); if (b[0] < 0 || b[1] > 360 || b[2] < 246 || b[3] > 420) bad.push('tray piece ' + i + ' is out of place: ' + b.map(Math.round)); f.forEach(function (w, j) { if (j > i) { var d = corners(w); for (var x = b[0]; x < b[1]; x += 3) for (var y = b[2]; y < b[3]; y += 3) if (inside([x, y], c) && inside([x, y], d)) { bad.push('tray pieces overlap: ' + i + ', ' + j); return; } } }); });
+  if (Math.abs(tot - 8) > 1e-9) bad.push('total area ' + tot);
+  Object.keys(SHAPE).forEach(function (k) {                                     // only the parallelogram looks different after a flip, whatever turn you use
+    var turned = [0, 1, 2, 3, 4, 5, 6, 7].some(function (t) { var a = corners({ k: k, x: 100, y: 100, rot: 0, flip: true }), b = corners({ k: k, x: 100, y: 100, rot: t, flip: false }); return same(a, b); });
+    if (turned !== (k !== 'P')) bad.push('flip rule fails for ' + k);
+  });
+  var need = {};
+  GOALS.slice(0, 4).forEach(function (g, n) {
+    g.pcs = null; open(n); if (covered() > .2) bad.push(g.name + ' starts out covered'); var used = {};
+    var S = g.fill.reduce(function (s, q) { return s + area(q.p); }, 0); if (Math.abs(S - 8) > 1e-6) bad.push(g.name + ' has area ' + S);
+    var bb = bounds(g.fill.map(function (q) { return q.p; })); if (bb[0] < 4 || bb[1] > 356 || bb[2] < 4 || bb[3] > 246) bad.push(g.name + ' does not fit: ' + bb.map(Math.round));
+    g.fill.forEach(function (w, m) {
+      var i = KIND.findIndex(function (k, j) { return k === w.k && !used[j]; }); used[i] = 1; nodes[i].focus(); pick(i);
+      var c = [0, 1].map(function (t) { return w.p.reduce(function (s, v) { return s + v[t]; }, 0) / w.p.length; }), ok = false, q = pcs[i];
+      for (var fl = 0; fl < 2 && !ok; fl++) { for (var t = 0; t < 8 && !ok; t++) { if (same(corners({ k: q.k, x: c[0], y: c[1], rot: q.rot, flip: q.flip }), w.p)) ok = true; else $('turn').click(); } if (!ok) { $('flip').click(); need[g.name + ' ' + q.k] = 1; } }
+      if (!ok) { bad.push(g.name + ': piece ' + w.k + ' never matches'); return; }
+      q.x = c[0] + 5; q.y = c[1] - 4; snap(i, 11); if (Math.hypot(q.x - c[0], q.y - c[1]) > .6) { bad.push(g.name + ': ' + w.k + ' snapped to the wrong place'); q.x = c[0]; q.y = c[1]; }
+      show(i); judge(); if (g.done !== (m === 6)) { bad.push(g.name + ' judged wrong after ' + (m + 1) + ' pieces: ' + covered()); g.done = false; }
+    });
+    pcs[0].x += 20; if (covered() > .985) bad.push('a piece out of place was not noticed'); g.done = false; g.pcs = null;
+  });
+  if (Object.keys(need).join() !== 'Boat P') bad.push('pieces that needed a flip: ' + Object.keys(need));
+  open(4); if (!$('hint').disabled) bad.push('hint on the open table'); GOALS[4].pcs = null; open(0); return bad;
+};
+</script>
+</body>
+</html>

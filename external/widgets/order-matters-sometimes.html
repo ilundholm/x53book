@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which One First?</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;min-height:92px;background:#fff;border:1px solid #E8C9B2;border-radius:12px;padding:8px 4px;margin:.5rem 0}
+#stage .num{font-size:1.7rem;font-weight:700;padding:0 2px}
+#stage .made{background:#F8C9A8;border:1.5px solid #B34A0E;border-radius:9px;padding:0 8px;line-height:1.6}
+#stage .par{font-size:2.1rem;font-weight:300;color:#5B5F66}
+#stage button{min-width:42px;padding:0;font-size:1.35rem}
+#stage button.implied{border-style:dashed;border-color:#5B5F66;color:#5B5F66}
+#stage button.pow{align-self:flex-start;min-width:36px;font-size:1.05rem;margin-left:-3px}
+#own{display:flex;flex-wrap:wrap;gap:4px;margin:.5rem 0}#own select{padding:0 2px;min-width:48px}
+#found{list-style:none;margin:.3rem 0;padding:0}
+#found li{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px solid #E8C9B2}
+#found b{min-width:3.4rem;text-align:right;font-size:1.2rem;color:#8F3A09}
+#say{min-height:1.5em;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="pick">Expression</label><select id="pick"></select></div>
+  <div id="own" role="group" aria-label="Make your own expression"></div>
+  <div id="stage" role="group" aria-label="The expression"></div>
+  <p id="say" aria-live="polite"></p>
+  <div class="row"><button id="undo">Undo</button><button id="again">Start over</button><button id="all" class="main">That's all of them</button></div>
+  <p class="dim" id="head">Answers you've found</p>
+  <ul id="found"></ul>
+  <p id="verdict" aria-live="polite"></p>
+</main>
+<script>
+// Press the operations of an expression in any order you like, and collect every answer it could give. MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search);
+var SUP = { 2: '\u00b2', 3: '\u00b3' }, NAME = { '+': 'add', '\u2212': 'subtract', '\u00d7': 'multiply', '\u00f7': 'divide' };
+// i marks a times sign that nobody wrote; ^ is an exponent
+var SETS = [
+  { name: 'The post', t: [8, '\u00f7', 2, 'i', [2, '+', 2]], open: true },
+  { t: [10, '\u2212', 4, '+', 3] }, { t: [10, '+', 4, '\u2212', 3] }, { t: [12, '\u00f7', 2, '\u00d7', 3] }, { t: [2, '\u00d7', 3, '\u00d7', 4] },
+  { t: [1, '+', 2, '\u00d7', 3, '^', 2] }, { name: 'Make your own', own: true }];
+var mine = [9, '\u2212', 4, '\u00d7', 2, '+', 1], at = 0, tree, past, found, solved, done;
+
+function group(t) {                                  // [8, '÷', 2, ...] -> {items, ops}
+  var g = { items: [], ops: [] };
+  t.forEach(function (x, i) { if (i % 2) g.ops.push(x); else g.items.push(Array.isArray(x) ? group(x) : { n: x, d: 1, src: String(x), bare: true }); });
+  return g;
+}
+function write(t) {
+  return t.map(function (x, i) {
+    if (Array.isArray(x)) return '(' + write(x) + ')';
+    if (i % 2) return x === 'i' || x === '^' ? '' : ' ' + x + ' ';
+    return i && t[i - 1] === '^' ? SUP[x] : String(x);
+  }).join('');
+}
+function apply(a, op, b) {
+  var w = function (v) { return v.bare ? v.src : '(' + v.src + ')'; }, r;
+  if (op === '^') { r = { n: Math.pow(a.n, b.n), d: Math.pow(a.d, b.n), src: w(a) + SUP[b.n], bare: true }; r.bad = a.bad; return r; }
+  r = { src: w(a) + ' ' + (op === 'i' ? '\u00d7' : op) + ' ' + w(b) };
+  if (a.bad || b.bad) { r.bad = true; return r; }
+  var n, d;
+  if (op === '+' || op === '\u2212') { n = a.n * b.d + (op === '+' ? 1 : -1) * b.n * a.d; d = a.d * b.d; }
+  else if (op === '\u00f7') { n = a.n * b.d; d = a.d * b.n; } else { n = a.n * b.n; d = a.d * b.d; }
+  if (d === 0) { r.bad = true; return r; }
+  var f = Kit.frac(n, d); r.n = f[0]; r.d = f[1]; return r;
+}
+function show(v) { return v.bad ? 'no answer' : String(v.n).replace('-', '\u2212') + (v.d === 1 ? '' : '/' + v.d); }
+function doOp(g, i) {                                // a new tree with operation i of group g done (g is found by identity)
+  function copy(h) {
+    if (!h.items) return h;
+    var c = { items: h.items.map(copy), ops: h.ops.slice() };
+    if (h === g) { c.items.splice(i, 2, apply(h.items[i], h.ops[i], h.items[i + 1])); c.ops.splice(i, 1); if (!c.ops.length) return c.items[0]; }
+    return c;
+  }
+  return copy(tree);
+}
+function outcomes(h) {                               // every value this expression can take, whatever the grouping
+  if (!h.items) return [h];
+  var parts = h.items.map(outcomes), memo = {};
+  function span(i, j) {
+    if (i === j) return parts[i];
+    if (memo[i + '-' + j]) return memo[i + '-' + j];
+    var out = [];
+    for (var k = i; k < j; k++) span(i, k).forEach(function (a) { span(k + 1, j).forEach(function (b) { out.push(apply(a, h.ops[k], b)); }); });
+    return memo[i + '-' + j] = out;
+  }
+  return span(0, h.items.length - 1);
+}
+function usual(h) {                                  // powers, then times and divided by from the left, then plus and minus from the left
+  if (!h.items) return h;
+  var it = h.items.map(usual), ops = h.ops.slice();
+  [['^'], ['\u00d7', '\u00f7', 'i'], ['+', '\u2212']].forEach(function (level) {
+    for (var i = 0; i < ops.length;) if (level.indexOf(ops[i]) >= 0) { it.splice(i, 2, apply(it[i], ops[i], it[i + 1])); ops.splice(i, 1); } else i++;
+  });
+  return it[0];
+}
+function current() { return SETS[at].own ? mine : SETS[at].t; }
+function distinct(l) { var s = {}; l.forEach(function (v) { if (!v.bad) s[show(v)] = v; }); return Object.keys(s); }
+
+function draw() {
+  var st = Kit.clear($('stage'));
+  (function put(h) {
+    if (!h.items) { Kit.html('span', { class: 'num' + (h.bare && h.d === 1 && String(h.n) === h.src ? '' : ' made') }, st, show(h)); return; }
+    h.items.forEach(function (x, i) {
+      if (i && h.ops[i - 1] === '^') return;         // the exponent is drawn as its own button
+      if (x.items) { Kit.html('span', { class: 'par' }, st, '('); put(x); Kit.html('span', { class: 'par' }, st, ')'); } else put(x);
+      if (i === h.ops.length) return;
+      var op = h.ops[i], ready = !x.items && !h.items[i + 1].items, pow = op === '^';
+      var label = pow ? 'raise ' + show(x) + ' to the power ' + h.items[i + 1].n : (op === 'i' ? 'multiply (no sign was written)' : NAME[op]) + (ready ? ' ' + show(x) + ' and ' + show(h.items[i + 1]) : '');
+      Kit.html('button', { class: pow ? 'pow' : op === 'i' ? 'implied' : null, disabled: !ready, 'aria-label': label, onclick: function () { press(h, i); } }, st, pow ? h.items[i + 1].n : op === 'i' ? '\u00d7' : op);
+    });
+  })(tree);
+  $('undo').disabled = !past.length; $('all').disabled = !found.length || solved;
+  var ul = Kit.clear($('found'));
+  found.forEach(function (f) { var li = Kit.html('li', {}, ul); Kit.html('b', {}, li, show(f)); Kit.html('span', {}, li, f.src); });
+  $('head').hidden = !found.length;
+}
+function press(h, i) { past.push(tree); tree = doOp(h, i); $('verdict').textContent = solved ? $('verdict').textContent : ''; finish(); draw(); }
+function finish() {
+  if (tree.items) { $('say').textContent = 'Which one next?'; return; }
+  var s = show(tree), old = found.filter(function (f) { return show(f) === s; })[0];
+  if (tree.bad) $('say').textContent = 'That way divides by 0, so it has no answer.';
+  else if (!old) { found.push(tree); $('say').textContent = 'You got ' + s + '. That\u2019s a new one.'; }
+  else $('say').textContent = old.src === tree.src ? 'You got ' + s + ', the same way as before.' : 'You got ' + s + ' again, by a different road: ' + tree.src + '.';
+}
+function restart() { tree = group(current()); past = []; $('say').textContent = 'Press the operation you want to do first.'; draw(); }
+function load(k) { at = k; found = []; solved = false; $('verdict').textContent = ''; $('pick').value = k; $('own').style.display = SETS[k].own ? '' : 'none'; restart(); }
+function check() {
+  var all = distinct(outcomes(group(current())));
+  if (found.length < all.length) { $('verdict').textContent = 'Not quite. There\u2019s at least one more answer hiding in there.'; return; }
+  solved = true;
+  $('verdict').textContent = (all.length === 1 ? 'Yes. No matter what order you use, there\u2019s only one answer.' : 'Yes, there are exactly ' + all.length + '. Every order gives one of these.')
+    + (SETS[at].open ? ' Which one did the person who wrote the post mean? We can\u2019t tell from here.' : all.length === 1 ? '' : ' By the usual agreement, it\u2019s ' + show(usual(group(current()))) + '.');
+  draw();
+}
+SETS.forEach(function (s, k) { Kit.html('option', { value: k }, $('pick'), s.own ? s.name : (s.name ? s.name + ': ' : '') + write(s.t)); });
+mine.forEach(function (v, i) {
+  var s = Kit.html('select', { 'aria-label': i % 2 ? 'Operation ' + (i + 1) / 2 : 'Number ' + (i / 2 + 1) }, $('own'));
+  (i % 2 ? ['+', '\u2212', '\u00d7', '\u00f7'] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]).forEach(function (o) { Kit.html('option', { value: o }, s, o); });
+  s.value = v; s.onchange = function () { mine[i] = i % 2 ? s.value : +s.value; load(at); };
+});
+$('pick').onchange = function () { load(+this.value); };
+$('undo').onclick = function () { if (past.length) { tree = past.pop(); $('say').textContent = 'Which one next?'; draw(); } };
+$('again').onclick = restart; $('all').onclick = check;
+load(q.get('own') === '1' ? SETS.length - 1 : 0);
+
+window.selfTest = function () {                      // press real buttons in random orders; compare with JavaScript's own arithmetic
+  var bad = [], r = Kit.rng(5), keep = at, keepMine = mine.slice();
+  var js = function (s) { return Function('return ' + s.replace(/\u2212/g, '-').replace(/\u00d7/g, '*').replace(/\u00f7/g, '/').replace(/\u00b2/g, '**2').replace(/(\d)\(/g, '$1*('))(); };
+  var near = function (v, x) { return v.bad ? !isFinite(x) || isNaN(x) : Math.abs(v.n / v.d - x) < 1e-9; };
+  var count = { 0: 2, 1: 2, 2: 1, 3: 2, 4: 1, 5: 5 };
+  for (var k = 0; k < SETS.length + 40; k++) {
+    if (k >= SETS.length - 1) for (var m = 0; m < 7; m++) mine[m] = m % 2 ? r.pick(['+', '\u2212', '\u00d7', '\u00f7']) : r.int(1, 9);
+    load(Math.min(k, SETS.length - 1));
+    if (!near(usual(group(current())), js(write(current())))) bad.push('usual value of ' + write(current()));
+    for (var t = 0; t < 45; t++) {
+      restart(); var n = 0;
+      while (tree.items && n++ < 9) r.pick([].slice.call(document.querySelectorAll('#stage button:not([disabled])'))).click();
+      if (tree.items) { bad.push('stuck on ' + write(current())); break; }
+      if (!near(tree, js(tree.src))) bad.push(tree.src + ' is not ' + show(tree));
+    }
+    $('all').click();
+    if (found.length && !solved) bad.push('random play missed an answer of ' + write(current()));
+    if (count[k] && found.length !== count[k]) bad.push(write(current()) + ' gave ' + found.length + ' answers');
+  }
+  mine = keepMine; [].forEach.call($('own').children, function (s, i) { s.value = mine[i]; }); load(keep);
+  return bad;
+};
+</script>
+</body>
+</html>

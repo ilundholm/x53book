@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Locker Problem</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#hall{width:100%;max-width:400px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.5rem auto;cursor:pointer;touch-action:manipulation}
+#hall:focus-visible{outline:3px solid #1F6670;outline-offset:2px}
+.row{justify-content:center}.mid{text-align:center}#info{min-height:4.4rem;text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><button id="next" class="main"></button><button id="ten">Skip ahead 10</button></div>
+  <svg id="hall" viewBox="0 0 306 366" tabindex="0" role="application" aria-label="One hundred lockers in rows of ten. Use the arrow keys to inspect a locker."></svg>
+  <p class="mid" id="state" aria-live="polite"></p>
+  <p class="dim" id="info" aria-live="polite"></p>
+  <div class="row"><button id="all">Finish the job</button><button id="over">Start over</button></div>
+  <div class="row"><label for="who">Who shows up?</label><select id="who"><option value="all">All 100 students</option><option value="odd">Only odd numbers</option><option value="even">Only even numbers</option></select></div>
+</main>
+<script>
+// 100 lockers, 100 students. Student s flips lockers s, 2s, 3s, ... MIT License.
+var $ = function (i) { return document.getElementById(i); }, N = 100, open = [], line = [], sent = 0, sel = 0;
+var RULE = { all: function () { return true; }, odd: function (s) { return s % 2 === 1; }, even: function (s) { return s % 2 === 0; } };
+function reset() { line = []; for (var s = 1; s <= N; s++) if (RULE[$('who').value](s)) line.push(s); open = []; for (s = 0; s <= N; s++) open.push(false); sent = 0; draw(); }
+function send(count) { while (count-- > 0 && sent < line.length) { var s = line[sent++]; for (var k = s; k <= N; k += s) open[k] = !open[k]; } draw(); }
+function visitors(k) { return line.slice(0, sent).filter(function (s) { return k % s === 0; }); }
+function draw() {
+  var svg = Kit.clear($('hall')), last = sent ? line[sent - 1] : 0;
+  for (var k = 1; k <= N; k++) {
+    var x = 3 + 30 * ((k - 1) % 10), y = 3 + 36 * Math.floor((k - 1) / 10), o = open[k], g = Kit.svg('g', { 'class': o ? 'open' : 'shut', 'data-k': k }, svg);
+    Kit.svg('rect', { x: x + 1.5, y: y + 1.5, width: 27, height: 33, rx: 2, fill: o ? Kit.color.ink : '#FBE3D2', stroke: Kit.color.gray, 'stroke-width': 1 }, g);
+    if (o) Kit.svg('path', { d: 'M' + (x + 1.5) + ' ' + (y + 1.5) + 'l6 4v25l-6 4z', fill: Kit.color.bright, stroke: Kit.color.ink, 'stroke-width': .8 }, g);
+    else { Kit.svg('circle', { cx: x + 23.5, cy: y + 27, r: 2, fill: Kit.color.gray }, g); Kit.svg('path', { d: 'M' + (x + 8) + ' ' + (y + 6) + 'h14', stroke: Kit.color.gray, 'stroke-width': 1.3 }, g); }
+    Kit.svg('text', { x: x + (o ? 18 : 15), y: y + 23, 'text-anchor': 'middle', 'font-size': k === 100 ? 13.3 : 14, 'letter-spacing': k === 100 ? -.8 : 0, 'font-weight': o ? 800 : 500, fill: o ? '#fff' : Kit.color.ink }, g, k);
+    if (last && k % last === 0) Kit.svg('rect', { 'class': 'hot', x: x + .5, y: y + .5, width: 29, height: 35, rx: 3, fill: 'none', stroke: Kit.color.teal, 'stroke-width': 2.4 }, g);
+    if (k === sel) Kit.svg('rect', { x: x - .5, y: y - .5, width: 31, height: 37, rx: 3, fill: 'none', stroke: Kit.color.gold, 'stroke-width': 3, 'stroke-dasharray': '4 2' }, g);
+  }
+  var done = sent >= line.length, many = open.filter(Boolean).length;
+  $('next').textContent = done ? 'Everyone has gone' : 'Send student ' + line[sent];
+  $('next').disabled = $('ten').disabled = $('all').disabled = done; $('over').disabled = !sent;
+  $('state').textContent = sent ? 'Student ' + last + ' just went. ' + many + (many === 1 ? ' locker is' : ' lockers are') + ' open.' : 'All 100 lockers are closed.';
+  if (sel) {
+    var v = visitors(sel);
+    $('info').textContent = 'Locker ' + sel + ' is ' + (open[sel] ? 'open' : 'closed') + '. ' + (v.length ? 'Touched so far by ' + v.join(', ') + '.' : 'Nobody has touched it yet.');
+  } else $('info').textContent = 'Tap a locker to see who has touched it.';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('next').onclick = function () { send(1); }; $('ten').onclick = function () { send(10); }; $('all').onclick = function () { send(N); };
+$('over').onclick = reset; $('who').onchange = reset;
+$('hall').addEventListener('click', function (e) { var g = e.target.closest('g[data-k]'); if (g) { sel = +g.getAttribute('data-k'); draw(); } });
+$('hall').addEventListener('keydown', function (e) {
+  var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -10, ArrowDown: 10 }[e.key];
+  if (d) { e.preventDefault(); var t = sel ? sel + d : 1; if (t >= 1 && t <= N) { sel = t; draw(); } }
+});
+reset();
+
+window.selfTest = function () {                        // compare the hallway with a count of divisors done separately
+  var bad = [];
+  ['all', 'odd', 'even'].forEach(function (w) {
+    $('who').value = w; $('who').onchange();
+    var last = 0, steps = 0;
+    while (!$('next').disabled) {
+      last = +$('next').textContent.slice(13); $('next').click(); steps++;
+      if (steps % 9 && last < 97) continue;
+      var many = 0;
+      for (var k = 1; k <= N; k++) {
+        var c = 0; for (var a = 1; a <= last; a++) for (var b = 1; a * b <= k; b++) if (a * b === k && (w === 'all' || (w === 'odd') === (a % 2 === 1))) c++;
+        var g = document.querySelector('#hall g[data-k="' + k + '"]');
+        if (g.classList.contains('open') !== (c % 2 === 1)) bad.push(w + ', student ' + last + ', locker ' + k);
+        if (!!g.querySelector('.hot') !== (k % last === 0)) bad.push('outline on ' + k);
+        many += c % 2;
+      }
+      if ($('state').textContent.indexOf('. ' + many + ' locker') < 0) bad.push(w + ': open count ' + $('state').textContent);
+    }
+    if (steps !== (w === 'all' ? 100 : 50)) bad.push(w + ': ' + steps + ' students');
+    var one = open.join(); $('over').click(); if (open.some(Boolean) || sent) bad.push('Start over'); $('ten').click(); if (sent !== 10) bad.push('skip'); $('all').click(); if (open.join() !== one) bad.push(w + ': finishing differs from one at a time');
+  });
+  $('who').value = 'all'; reset(); $('all').click();
+  document.querySelector('#hall g[data-k="36"] rect').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  if ($('info').textContent !== 'Locker 36 is open. Touched so far by 1, 2, 3, 4, 6, 9, 12, 18, 36.') bad.push($('info').textContent);
+  $('hall').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' })); if (sel !== 46) bad.push('arrow keys');
+  sel = 0; reset();
+  return bad;
+};
+</script>
+</body>
+</html>

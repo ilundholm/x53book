@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack the Coupons</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;flex:1 1 0;min-width:0;max-width:16rem}
+#guess,#tray{display:flex;flex-wrap:wrap;gap:6px;margin:.3rem 0}#guess span,#tray span{flex-basis:100%}#guess button,#tray button{padding:.3rem .65rem}
+#guess button[aria-pressed=true]{background:#F6DFA6;box-shadow:inset 0 0 0 2px #8F3A09}
+#tray button{border-style:dashed;background:#fff}#tray button:disabled{opacity:.35}
+#pic{width:100%;max-width:500px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#msg{min-height:5em}#msg p{margin:.25rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="lev">Puzzle</label><select id="lev"></select></div>
+  <p id="goal"></p>
+  <div id="guess"></div>
+  <svg id="pic" role="img"></svg>
+  <div id="tray"></div>
+  <div class="row"><button id="again">Take them all off</button></div>
+  <div id="msg" aria-live="polite"></div>
+</main>
+<script>
+// Stack coupons on a price in any order. Each step draws the price before it, cut into ten equal parts, so a percent is always a percent of
+// the bar in that row. Percent coupons multiply, and dollar coupons subtract. MIT License.
+var $ = function (i) { return document.getElementById(i); };
+function pct(p) { return { word: Math.abs(p) + '% ' + (p < 0 ? 'off' : 'more'), pct: p }; } function usd(d) { return { word: '$' + -d + ' off', add: d }; }
+var LEV = [
+  { name: 'A sale on a sale', price: 80, tray: [pct(-30), pct(-20)], use: 2, goal: 'An $80 jacket is 30% off, with an extra 20% off at checkout. What percent off is that altogether?', guess: ['40%', '44%', '50%', '56%'], right: '44%' },
+  { name: 'Ten dollars off', price: 80, tray: [pct(-25), usd(-10)], use: 2, goal: 'You have two coupons for the $80 jacket. Which one should the cashier scan first?', guess: ['25% off', '$10 off', 'No difference'], right: '25% off' },
+  { name: 'Up, then down', price: 80, tray: [pct(25), pct(-25)], use: 2, goal: 'A store raises the $80 price by 25%, and then takes 25% off. Where does it end up?', guess: ['Below $80', 'At $80', 'Above $80'], right: 'Below $80' },
+  { name: 'Get it back', price: 80, first: pct(-20), tray: [pct(15), pct(20), pct(25), pct(30)], use: 1, goal: 'The $80 price was cut by 20%. Which raise will bring it back to exactly $80?', guess: null },
+  { name: 'Free play', price: 100, tray: [pct(-10), pct(-20), pct(-30), pct(-50), pct(25), usd(-10)], use: 4, goal: 'Start with $100, and stack up to four. How close can you get to $50 without using the 50% coupon?', guess: null }];
+var lev = 0, S, used, guess, log;
+function money(v) { return '$' + (Math.round(v * 100 + 1e-6) / 100).toFixed(2); }
+function step(v, c) { return Math.max(0, c.pct ? v * (100 + c.pct) / 100 : v + c.add); }
+function num(v) { return String(+v.toFixed(2)); }
+function start() { S = LEV[lev]; used = []; guess = null; log = []; draw(); }
+function chain() { return (S.first ? [S.first] : []).concat(used.map(function (i) { return S.tray[i]; })); }
+function draw() {
+  var s = Kit.clear($('pic')), C = chain(), v = [S.price], rows = S.use + (S.first ? 2 : 1), i, k;
+  C.forEach(function (c) { v.push(step(v[v.length - 1], c)); });
+  var top = Math.max.apply(null, v.concat(S.price * 1.25)), W = 236, h = 47, sc = W / top;
+  s.setAttribute('viewBox', '0 0 320 ' + (rows * h + 6));
+  function t(x, y, w, a) { return Kit.svg('text', Object.assign({ x: x, y: y, 'font-size': 14.5, fill: '#23262B' }, a || {}), s, w); }
+  function rect(x, y, w, o) { return Kit.svg('rect', Object.assign({ x: x, y: y, width: Math.max(0, w), height: 22 }, o), s); }
+  for (i = 0; i < rows; i++) {
+    var y = 22 + i * h, x0 = 8;
+    if (i >= v.length) { rect(x0, y, W, { fill: 'none', stroke: '#D9DBDE', 'stroke-dasharray': '4 4' }); continue; }
+    t(x0, y - 5, i ? C[i - 1].word : 'starting price', { fill: '#5B5F66', 'font-weight': i ? 700 : 400 });
+    var a = i ? v[i - 1] * sc : v[0] * sc, b = v[i] * sc;
+    rect(x0, y, Math.min(a, b), { 'class': 'left', fill: '#F8C9A8', stroke: 'none' });
+    if (b < a) { rect(x0 + b, y, a - b, { fill: '#fff', stroke: 'none' }); for (k = x0 + b + 6; k < x0 + a + 16; k += 7) { var k1 = Math.min(k, x0 + a), k0 = Math.max(k - 16, x0 + b); if (k1 > k0) Kit.svg('line', { x1: k1, y1: y + 22 * (k - k1) / 16, x2: k0, y2: y + 22 * (k - k0) / 16, stroke: '#B9BDC3', 'stroke-width': 1.2 }, s); } }
+    if (b > a) rect(x0 + a, y, b - a, { fill: '#BFDDE0', stroke: '#1F6670', 'stroke-width': 1.3 });
+    if (i && C[i - 1].pct) for (k = 1; k < 10; k++) Kit.svg('line', { x1: x0 + a * k / 10, x2: x0 + a * k / 10, y1: y, y2: y + 6, stroke: '#8F3A09', 'stroke-width': 1.1 }, s);
+    rect(x0, y, a, { 'class': 'whole', fill: 'none', stroke: '#8F3A09', 'stroke-width': 1.4 }); Kit.svg('line', { x1: x0 + b, x2: x0 + b, y1: y, y2: y + 22, stroke: '#23262B', 'stroke-width': 2.4 }, s);
+    t(x0 + Math.max(a, b) + 5, y + 16, money(v[i]), { 'font-weight': 700 });
+    if (i && v[i] !== v[i - 1]) t(x0 + Math.max(110, W), y - 5, (b < a ? '\u2212' : '+') + money(Math.abs(v[i] - v[i - 1])), { 'text-anchor': 'end', fill: '#5B5F66' });
+  }
+  var end = v[v.length - 1], done = used.length === S.use || (S.name === 'Free play' && used.length > 0), M = Kit.clear($('msg'));
+  function say(w, dim) { Kit.html('p', { 'class': dim ? 'dim' : null }, M, w); }
+  if (done) {
+    var p = 100 * end / S.price, line = C.map(function (c) { return c.word; }).join(', then ');
+    say(line + ': ' + money(end) + '. That\u2019s ' + num(p) + '% of where it started' + (Math.abs(p - 100) < 1e-9 ? '.' : ', or ' + num(Math.abs(100 - p)) + '% ' + (p < 100 ? 'less.' : 'more.')));
+    if (log.indexOf(line + ': ' + money(end)) < 0 && S.name !== 'Free play') log.push(line + ': ' + money(end));
+    if (S.guess && guess) say(guess === S.right ? 'You called it.' : 'That isn\u2019t what you guessed. What happened?');
+    if (S.guess && log.length < 2) say('Now take them off, and try the other order.', true);
+  } else if (S.guess && guess === null) say('Guess, and then tap a coupon.', true);
+  else if (!S.guess && !used.length) say('Tap a tag to put it on the price.', true);
+  else if (used.length) say('The next one works on ' + money(end) + '.', true);
+  if (log.length > (done ? 1 : 0)) say('So far: ' + log.join('; ') + '.', true);
+  var g = Kit.clear($('guess')); if (S.guess) { Kit.html('span', { 'class': 'dim' }, g, 'Your guess'); S.guess.forEach(function (w) { Kit.html('button', { 'aria-pressed': guess === w, onclick: function () { guess = w; draw(); } }, g, w); }); }
+  var r = Kit.clear($('tray')); Kit.html('span', { 'class': 'dim' }, r, 'Tap to stack'); S.tray.forEach(function (c, n) { Kit.html('button', { disabled: used.indexOf(n) >= 0 || used.length >= S.use, onclick: function () { used.push(n); draw(); } }, r, c.word); });
+  $('goal').textContent = S.goal; $('again').disabled = !used.length; $('lev').value = lev;
+  s.setAttribute('aria-label', 'Price bars. ' + v.map(function (x, n) { return (n ? C[n - 1].word + ', ' : 'Start, ') + money(x); }).join('. '));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+LEV.forEach(function (l, i) { Kit.html('option', { value: i }, $('lev'), l.name); });
+$('lev').onchange = function () { lev = +this.value; start(); }; $('again').onclick = function () { used = []; draw(); };
+start();
+window.selfTest = function () {
+  var bad = [], keep = lev, orders = function (n, k) { if (!k) return [[]]; var o = []; orders(n, k - 1).forEach(function (l) { for (var i = 0; i < n; i++) if (l.indexOf(i) < 0) o.push(l.concat(i)); }); return o; };
+  for (var L = 0; L < LEV.length; L++) {
+    lev = L; start(); var ends = {};
+    orders(S.tray.length, S.use).forEach(function (o) {
+      $('again').onclick(); var cents = S.price * 100 * (S.first ? .8 : 1);
+      o.forEach(function (n) {
+        var b = $('tray').querySelectorAll('button')[n], w = b.textContent, x = parseFloat(w.replace('$', '')); b.click();
+        cents = /^\$/.test(w) ? cents - 100 * x : /off/.test(w) ? cents - cents * x / 100 : cents + cents * x / 100;              // worked out from the words on the button
+      });
+      ends[o.join()] = cents; var said = /\$([\d.]+)\. That/.exec($('msg').textContent);
+      if (!said || Math.abs(+said[1] * 100 - cents) > .51) bad.push(LEV[L].name + ' ' + o + ': says ' + (said && said[1]) + ', should be ' + cents / 100);
+      var w = document.querySelectorAll('.left'), z = document.querySelectorAll('.whole'), first = +z[0].getAttribute('width'), last = +w[w.length - 1].getAttribute('width');
+      if (/off$/.test(S.tray[o[o.length - 1]].word) && Math.abs(last / first - cents / S.price / 100) > 1e-6) bad.push(LEV[L].name + ' ' + o + ': the bar is the wrong length');
+      [].forEach.call(document.querySelectorAll('#pic text'), function (e) { var q = e.getBBox(); if (q.x < 0 || q.x + q.width > 320) bad.push(LEV[L].name + ' ' + o + ': text runs off, ' + e.textContent); });
+    });
+    if (L === 0 && (Math.abs(ends['0,1'] - 4480) > 1e-6 || Math.abs(ends['1,0'] - 4480) > 1e-6)) bad.push('puzzle 1');
+    if (L === 1 && !(ends['0,1'] === 5000 && ends['1,0'] === 5250)) bad.push('puzzle 2');
+    if (L === 2 && !(ends['0,1'] === 7500 && ends['1,0'] === 7500)) bad.push('puzzle 3');
+    if (L === 3 && Object.keys(ends).filter(function (k) { return Math.abs(ends[k] - 8000) < 1e-6; }).join() !== '2') bad.push('puzzle 4');
+  }
+  lev = keep; start(); return bad;
+};
+</script>
+</body>
+</html>

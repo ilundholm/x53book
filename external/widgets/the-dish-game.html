@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dish Game</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{justify-content:center;gap:8px;margin:.35rem 0}
+input[type=number]{font:inherit;min-height:44px;width:5.6em;border-radius:10px;border:1.5px solid #B9BDC3;padding:0 .5rem}
+#pic{width:100%;max-width:400px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#msg{max-width:420px;margin:.3rem auto;min-height:4.4em;text-align:center}
+.who{cursor:pointer}.who:focus-visible{outline:3px solid #1F6670}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="ppl">People</label><select id="ppl"></select></div>
+  <div class="row"><label for="len">Words in the chant</label><input type="number" id="len" min="1" max="99999" step="1" value="26" inputmode="numeric"></div>
+  <svg id="pic" viewBox="0 0 320 262" role="group" aria-label="The circle"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button id="go" class="main">Chant</button><button id="all">Skip to the end</button><button id="again">New game</button></div>
+</main>
+<script>
+// People in a circle, a chant with one word per person. Whoever gets the last word is free; the next person starts. The last one left does the dishes. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color;
+var P = 5, n = 26, ring, guess, right, rounds, busy = false, at = null, word = 0, note, frame = null, quick = false;
+for (var k = 2; k <= 8; k++) Kit.html('option', { value: k }, $('ppl'), k);
+function reset() { if (frame) cancelAnimationFrame(frame); busy = false; ring = []; for (var i = 1; i <= P; i++) ring.push(i); guess = null; right = rounds = 0; at = null; note = ''; draw(); }
+function landing() { return (n - 1) % ring.length; }       // where the last word falls, counting the starter as 0
+function free() {
+  var i = landing(), who = ring[i], hit = guess === who; if (guess !== null && hit) right++;
+  rounds++; note = 'Person ' + who + ' gets the last word and goes free. ' + (guess === null ? '' : hit ? 'You called it. ' : 'You said person ' + guess + '. ');
+  ring = ring.slice(i + 1).concat(ring.slice(0, i)); guess = null; at = null; busy = false; word = 0; draw();
+}
+function chant() {
+  if (busy || ring.length < 2 || !ok()) return;
+  if (quick) return free();
+  busy = true; var t0 = null, time = Math.min(3200, 130 * n);
+  function tick(now) {
+    if (t0 === null) t0 = now;
+    var f = Math.min(1, (now - t0) / time); word = Math.max(1, Math.ceil(f * n)); at = ring[(word - 1) % ring.length];
+    if (f < 1) { draw(); frame = requestAnimationFrame(tick); } else { draw(); frame = null; setTimeout(function () { if (busy) free(); }, 450); }
+  }
+  frame = requestAnimationFrame(tick);
+}
+function ok() { var v = Number($('len').value); return Number.isInteger(v) && v >= 1 && v <= 99999; }
+function draw() {
+  var s = $('pic'), focus = document.activeElement && document.activeElement.getAttribute('data-p'), over = ring.length === 1, here;
+  Kit.clear(s); $('ppl').value = P;
+  Kit.svg('circle', { cx: 160, cy: 132, r: 92, fill: 'none', stroke: K.light, 'stroke-width': 8 }, s);
+  for (var p = 1; p <= P; p++) {
+    var a = 2 * Math.PI * (p - 1) / P, x = 160 + 92 * Math.sin(a), y = 132 - 92 * Math.cos(a), inn = ring.indexOf(p) >= 0, last = over && inn, on = p === at;
+    var g = Kit.svg('g', { 'class': 'who', 'data-p': p, role: 'button', tabindex: inn && !over ? 0 : -1, 'aria-label': 'Person ' + p + (last ? ', does the dishes' : inn ? (p === ring[0] ? ', starts' : '') : ', free') + (p === guess ? ', your guess' : '') }, s);
+    if (p === guess) Kit.svg('circle', { cx: x, cy: y, r: 28, fill: '#fff', stroke: K.orange, 'stroke-width': 3, 'stroke-dasharray': '6 4' }, g);
+    Kit.svg('circle', { cx: x, cy: y, r: 21, fill: !inn ? '#fff' : last ? K.gold : on ? K.teal : K.peach, stroke: inn ? K.ink : K.gray, 'stroke-width': 1.5, 'stroke-dasharray': inn ? null : '4 4' }, g);
+    Kit.svg('text', { x: x, y: y + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: on ? '#fff' : inn ? K.ink : K.gray }, g, inn ? p : '\u2713');
+    if (p === ring[0] && !over && !busy) { var ux = Math.sin(a), uy = -Math.cos(a); Kit.svg('path', { d: 'M' + (x - 26 * ux) + ' ' + (y - 26 * uy) + 'l' + (-13 * ux - 7 * uy) + ' ' + (-13 * uy + 7 * ux) + 'l' + 14 * uy + ' ' + -14 * ux + 'z', fill: K.orange }, s); }
+    (function (q, can) { g.onclick = function () { if (can && !busy) { guess = q; note = ''; draw(); } }; g.onkeydown = function (e) { if ((e.key === 'Enter' || e.key === ' ') && can && !busy) { e.preventDefault(); guess = q; note = ''; draw(); } }; })(p, inn && !over);
+    if (String(p) === focus) here = g;
+  }
+  var mid = function (y, t, size, col) { Kit.svg('text', { x: 160, y: y, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 700, fill: col }, s, t); };
+  if (busy) { mid(128, n === 26 ? String.fromCharCode(64 + word) : word, 40, K.orange); mid(152, n === 26 ? '' : 'of ' + n, 16, K.gray); }
+  else if (over) { for (var i = 0; i < 4; i++) Kit.svg('ellipse', { cx: 160, cy: 138 - 9 * i, rx: 34 - 2 * i, ry: 9, fill: i % 2 ? K.mint : '#fff', stroke: K.ink, 'stroke-width': 1.4 }, s); mid(172, 'person ' + ring[0], 17, K.orange); }
+  else { mid(128, 'round ' + (rounds + 1), 18, K.gray); mid(152, ring.length + ' people', 16, K.gray); }
+  $('go').disabled = $('all').disabled = busy || over || !ok(); $('ppl').disabled = $('len').disabled = busy;
+  $('msg').textContent = !ok() ? 'Type a whole number from 1 to 99,999.' : busy ? '' : over ? note + 'Person ' + ring[0] + ' does the dishes.' + (right ? ' You called ' + right + ' of ' + rounds + ' rounds.' : '')
+    : note + 'Person ' + ring[0] + ' gets the first word' + (rounds ? ' now.' : '. Whoever gets the last word goes free.') + (guess === null ? ' Who will it be? Tap your guess.' : ' You say person ' + guess + '.');
+  if (here) here.focus();
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('ppl').onchange = function () { P = +this.value; reset(); };
+$('len').oninput = function () { if (ok()) { n = +this.value; reset(); } else draw(); };
+$('go').onclick = chant; $('again').onclick = reset;
+$('all').onclick = function () { if (busy || !ok()) return; guess = null; while (ring.length > 1) free(); };
+reset();
+window.selfTest = function () {                            // play the slow way, one word at a time, with people walking off
+  var bad = []; quick = true;
+  for (var p = 2; p <= 8; p++) for (var m = 1; m <= 130; m += (p === 5 || m < 30 ? 1 : 7)) {
+    $('ppl').value = p; $('ppl').onchange(); $('len').value = m; $('len').oninput();
+    var inn = [], pos = 1, i; for (i = 1; i <= p; i++) inn[i] = true;
+    for (var left = p; left > 1; left--) {
+      for (var w = 1; ; ) { if (inn[pos]) { if (w === m) break; w++; } pos = pos % p + 1; }
+      inn[pos] = false; document.querySelector('.who[data-p="' + pos + '"]').onclick();
+      if (left % 2) $('go').click(); else chant();
+      if (right !== p - left + 1) { bad.push(p + ' people, ' + m + ' words, ' + left + ' left: expected ' + pos + '; ' + $('msg').textContent); break; }
+      while (!inn[pos]) pos = pos % p + 1;
+    }
+    var end = ring[0]; $('again').click(); $('all').click(); if (ring[0] !== end || !inn[end]) bad.push(p + '/' + m + ' ended differently');
+  }
+  quick = false; P = 5; n = 26; $('len').value = 26; reset();
+  return bad;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeeze In</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{display:block;width:100%;max-width:480px;height:auto;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.4rem 0}
+.in{font:inherit;font-weight:700;width:3.6em;min-height:44px;text-align:center;border-radius:10px;border:1.5px solid #B9BDC3}
+.fr{display:inline-flex;flex-direction:column;gap:3px;border:0;padding:0;margin:0}.fr .in:first-child{border-bottom:4px solid #23262B}
+.score{display:flex;gap:8px;margin:.2rem 0}.score div{flex:1;max-width:210px;border:1.5px solid #D9DBDE;border-radius:10px;padding:.2rem .6rem;background:#fff}
+.score div.up{border-color:#B34A0E;border-width:3px}.score b{font-size:1.3rem;margin-left:.3rem}
+#msg{min-height:3em;font-weight:600}#msg:empty{min-height:0}[hidden]{display:none!important}
+#side button{flex:1 1 200px;max-width:300px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="setup">
+    <p>Three turns each. Land a fraction inside the gap, and you pay its denominator in points. <strong>Low score wins.</strong> After you land, you choose which side of your fraction the other player has to squeeze into.</p>
+    <div class="row"><label for="mode">Play against</label><select id="mode"><option value="page">the page</option><option value="friend">a friend</option></select></div>
+    <div class="row"><span style="flex-basis:100%">The first gap is between</span><span class="fr"><input class="in" id="a" inputmode="numeric" maxlength="2" value="1" aria-label="left fraction, numerator"><input class="in" id="b" inputmode="numeric" maxlength="2" value="3" aria-label="left fraction, denominator"></span>
+      <span>and</span><span class="fr"><input class="in" id="c" inputmode="numeric" maxlength="2" value="1" aria-label="right fraction, numerator"><input class="in" id="d" inputmode="numeric" maxlength="2" value="2" aria-label="right fraction, denominator"></span></div>
+    <div class="row"><button class="main" id="start">Start</button></div>
+  </div>
+  <div id="game" hidden>
+    <div class="score"><div id="s0"></div><div id="s1"></div></div>
+    <svg id="pic" role="img"></svg>
+  </div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row" id="land" hidden><span id="whose"></span><span class="fr"><input class="in" id="n" inputmode="numeric" maxlength="4" aria-label="your numerator"><input class="in" id="m" inputmode="numeric" maxlength="4" aria-label="your denominator"></span><button class="main" id="go">Land it</button></div>
+  <div class="row" id="side" hidden><button id="left"></button><button id="right"></button></div>
+  <div class="row" id="end" hidden><button class="main" id="again">New game</button></div>
+</main>
+<script>
+// Take turns landing a fraction between two others. You pay the denominator. Exact whole-number arithmetic. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color;
+var first, lo, hi, mid, miss, turn, count, pts, page, names, state = 'setup', anim = 0;
+function less(p, q) { return p[0] * q[1] < q[0] * p[1]; }
+function txt(p) { return p[0] + '/' + p[1]; }
+function val(p) { return p[0] / p[1]; }
+function cheapest(p, q) { for (var d = 1; ; d++) { var n = Math.floor(p[0] * d / p[1]) + 1; if (less([n, d], q)) return [n, d]; } }   // the smallest denominator in the gap
+function read(x, y) { var n = $(x).value.trim(), d = $(y).value.trim(); return /^\d+$/.test(n) && /^\d+$/.test(d) && +d > 0 ? [+n, +d] : null; }
+function frac(svg, x, y, f, size, col, bold) {
+  var w = size * .3 * String(Math.max(f[0], f[1])).length + 3;
+  [[f[0], y - size * .22], [f[1], y + size * .92]].forEach(function (t) { Kit.svg('text', { x: x, y: t[1], 'font-size': size, 'font-weight': bold ? 700 : 400, 'text-anchor': 'middle', fill: col }, svg, t[0]); });
+  Kit.svg('line', { x1: x - w, x2: x + w, y1: y, y2: y, stroke: col, 'stroke-width': 1.6 }, svg);
+}
+function picture(L, H) {                               // the line from L to H; L and H differ from the gap only while it's moving
+  var svg = Kit.clear($('pic')), X = 32, W = 236, at = function (v) { return X + W * (v - L) / (H - L); }, F0 = val(first[0]), F1 = val(first[1]), top = function (v) { return X + W * (v - F0) / (F1 - F0); };
+  svg.setAttribute('viewBox', '0 0 300 148');
+  var a = val(lo), b = val(hi);
+  Kit.svg('path', { d: 'M' + top(a) + ' 18L' + top(b) + ' 18L' + (X + W) + ' 88L' + X + ' 88Z', fill: c.peach, opacity: .4 }, svg);
+  Kit.svg('line', { x1: X, x2: X + W, y1: 18, y2: 18, stroke: c.gray, 'stroke-width': 2 }, svg);
+  Kit.svg('line', { x1: top(a), x2: Math.max(top(b), top(a) + 1.5), y1: 18, y2: 18, stroke: c.orange, 'stroke-width': 7 }, svg);
+  [X, X + W].forEach(function (x) { Kit.svg('line', { x1: x, x2: x, y1: 10, y2: 26, stroke: c.gray, 'stroke-width': 2 }, svg); });
+  Kit.svg('line', { x1: 8, x2: 292, y1: 88, y2: 88, stroke: c.ink, 'stroke-width': 2.4 }, svg);
+  [[lo, a], [hi, b]].forEach(function (p) { var x = at(p[1]); if (x < -20 || x > 320) return; Kit.svg('circle', { cx: x, cy: 88, r: 6.5, fill: c.white, stroke: c.ink, 'stroke-width': 2.4 }, svg); frac(svg, x, 118, p[0], 17, c.ink); });
+  if (mid) { var x = at(val(mid)); Kit.svg('circle', { class: 'mid', cx: x, cy: 88, r: 7.5, fill: c.bright, stroke: c.ink, 'stroke-width': 2 }, svg); frac(svg, x, Math.abs(x - X) < 24 || Math.abs(x - X - W) < 24 ? 57 : 118, mid, 17, c.orange, true); }
+  if (miss) {
+    var v = val(miss), r = v >= b, on = v === a || v === b, ex = on ? (r ? X + W : X) : r ? 290 : 10;
+    frac(svg, on ? ex : r ? 282 : 18, 52, miss, 17, c.teal, true);
+    Kit.svg('path', { class: 'miss', d: on ? 'M' + ex + ' 72V80' : r ? 'M280 80H296M290 75L296 80L290 85' : 'M20 80H4M10 75L4 80L10 85', fill: 'none', stroke: c.teal, 'stroke-width': 2.4 }, svg);
+  }
+  svg.setAttribute('aria-label', 'A number line zoomed in on the gap from ' + txt(lo) + ' to ' + txt(hi) + (mid ? ', with ' + txt(mid) + ' between them' : '') + '. A small line above shows where the gap is in the first one.');
+}
+function draw(from) {
+  var on = state !== 'setup'; $('setup').hidden = on; $('game').hidden = !on; $('land').hidden = state !== 'land'; $('side').hidden = state !== 'side'; $('end').hidden = state !== 'end';
+  if (on) {
+    [0, 1].forEach(function (i) { $('s' + i).innerHTML = names[i] + ' <b>' + pts[i] + '</b>'; $('s' + i).className = state !== 'end' && turn === i ? 'up' : ''; });
+    $('whose').textContent = page ? 'Your fraction' : names[turn];
+    if (state === 'side') { $('left').textContent = 'Send them between ' + txt(lo) + ' and ' + txt(mid); $('right').textContent = 'Send them between ' + txt(mid) + ' and ' + txt(hi); }
+    cancelAnimationFrame(anim); picture(val(lo), val(hi));
+    if (from) {                                         // the zoom: 500 ms from the old gap to the new one
+      var t0 = null, L = val(lo), H = val(hi);
+      var step = function (t) { if (t0 === null) t0 = t; var s = Math.min(1, (t - t0) / 500), e = s * s * (3 - 2 * s); picture(from[0] + (L - from[0]) * e, from[1] + (H - from[1]) * e); if (s < 1) anim = requestAnimationFrame(step); };
+      anim = requestAnimationFrame(step);
+    }
+  }
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function start() {
+  var p = read('a', 'b'), q = read('c', 'd');
+  if (!p || !q) { $('msg').textContent = 'Type a whole number in each box. The bottoms can\u2019t be 0.'; return; }
+  if (!less(p, q)) { $('msg').textContent = less(q, p) ? txt(p) + ' is bigger than ' + txt(q) + '. Put the smaller one on the left.' : txt(p) + ' and ' + txt(q) + ' are the same number, so there\u2019s no gap.'; return; }
+  first = [p, q]; lo = p; hi = q; mid = miss = null; turn = 0; count = 0; pts = [0, 0]; page = $('mode').value === 'page'; names = page ? ['You', 'The page'] : ['Player 1', 'Player 2'];
+  state = 'land'; $('msg').textContent = 'Name a fraction between ' + txt(lo) + ' and ' + txt(hi) + '.'; clear(); draw();
+}
+function clear() { $('n').value = $('m').value = ''; }
+function land() {
+  var p = read('n', 'm');
+  if (!p) { $('msg').textContent = 'Type a whole number on the top and the bottom. The bottom can\u2019t be 0.'; return; }
+  if (!less(lo, p) || !less(p, hi)) {
+    miss = p; $('msg').textContent = txt(p) + (!less(lo, p) && !less(p, lo) ? ' is the same number as ' + txt(lo) : !less(hi, p) && !less(p, hi) ? ' is the same number as ' + txt(hi) : less(p, lo) ? ' is less than ' + txt(lo) : ' is more than ' + txt(hi)) + '. It\u2019s not in the gap. Try again.'; draw(); return;
+  }
+  miss = null; mid = p; pts[turn] += p[1]; count++; clear();
+  var best = cheapest(lo, hi)[1];
+  $('msg').textContent = txt(p) + ' fits, for ' + p[1] + ' points. ' + (best === p[1] ? 'Nothing cheaper would fit.' : 'Something cheaper would have fit.');
+  if (count === 6) { finish(); return; }
+  state = 'side'; draw();
+}
+function send(right) {
+  var from = [val(lo), val(hi)]; if (right) lo = mid; else hi = mid;
+  mid = null; turn = 1 - turn; state = 'land'; $('msg').textContent = '';
+  if (page && turn === 1) {                            // the page lands as cheaply as it can, and picks the more expensive side
+    var g = txt(lo) + ' to ' + txt(hi), p = cheapest(lo, hi); pts[1] += p[1]; count++;
+    if (count === 6) { mid = p; $('msg').textContent = 'From ' + g + ', the page landed on ' + txt(p) + '. '; finish(from); return; }
+    if (cheapest(lo, p)[1] >= cheapest(p, hi)[1]) hi = p; else lo = p;
+    turn = 0; $('msg').textContent = 'From ' + g + ', the page landed on ' + txt(p) + ' for ' + p[1] + ' points. Now you have to fit between ' + txt(lo) + ' and ' + txt(hi) + '.';
+  } else $('msg').textContent = names[turn] + ', fit between ' + txt(lo) + ' and ' + txt(hi) + '.';
+  draw(from);
+}
+function finish(from) {
+  state = 'end'; var w = pts[0] === pts[1] ? 'It\u2019s a tie.' : (pts[0] < pts[1] ? (page ? 'You win' : 'Player 1 wins') : (page ? 'The page wins' : 'Player 2 wins')) + ', ' + Math.min(pts[0], pts[1]) + ' to ' + Math.max(pts[0], pts[1]) + '.';
+  $('msg').textContent += ' ' + w + ' Is there room for a seventh?'; draw(from);
+}
+$('start').onclick = start; $('go').onclick = land; $('left').onclick = function () { send(false); }; $('right').onclick = function () { send(true); };
+$('again').onclick = function () { state = 'setup'; $('msg').textContent = ''; draw(); };
+['n', 'm'].forEach(function (i) { $(i).onkeydown = function (e) { if (e.key === 'Enter') land(); }; });
+draw();
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(12), g, i; function put(o) { for (var k in o) $(k).value = o[k]; }
+  function brute(p, q) { for (var d = 1; d <= 60; d++) for (var n = 0; n <= 20 * d; n++) if (n / d > p[0] / p[1] + 1e-12 && n / d < q[0] / q[1] - 1e-12) return d; return 99; }
+  for (g = 0; g < 120 && bad.length < 5; g++) {
+    if (state !== 'setup') $('again').click();
+    var p = [r.int(0, 9), r.int(1, 9)], q = [r.int(0, 20), r.int(1, 9)], x = p[0] / p[1], y = q[0] / q[1];
+    if (g === 0) { p = [1, 3]; q = [1, 2]; x = 1 / 3; y = 1 / 2; }
+    put({ a: p[0], b: p[1], c: q[0], d: q[1], mode: g % 2 ? 'friend' : 'page' }); $('start').click();
+    if ((state === 'land') !== (y - x > 1e-9)) { bad.push('start ' + p + ' ' + q); continue; }
+    if (state !== 'land') continue;
+    var sum = [0, 0], guard = 0;
+    while (state !== 'end' && guard++ < 20) {
+      var L = lo.slice(), H = hi.slice(), who = turn;
+      put({ n: H[0], m: H[1] }); $('go').click(); if (state !== 'land' || !/same number/.test($('msg').textContent)) bad.push('accepted an endpoint');
+      put({ n: H[0] + 1, m: H[1] }); $('go').click(); if (state !== 'land' || !/more than/.test($('msg').textContent)) bad.push('accepted something too big');
+      var f = r.int(0, 1) ? [L[0] + H[0], L[1] + H[1]] : [L[0] * H[1] + H[0] * L[1], 2 * L[1] * H[1]]; if (f[1] > 9999) f = [L[0] + H[0], L[1] + H[1]];
+      put({ n: f[0], m: f[1] }); $('go').click(); sum[who] += f[1];
+      if (state === 'land') { bad.push('refused ' + f + ' in ' + L + ' ' + H); break; }
+      if (brute(L, H) < 99 && /Nothing cheaper/.test($('msg').textContent) !== (brute(L, H) === f[1]) && state !== 'end') bad.push('cheapest is wrong in ' + L + ' ' + H);
+      if (state === 'side') { var bf = pts[1]; $(r.int(0, 1) ? 'left' : 'right').click(); if (page) sum[1] += pts[1] - bf; if (val(lo) >= val(hi)) bad.push('gap turned inside out'); if (page && pts[1] <= bf) bad.push('the page skipped its turn'); }
+    }
+    if (count !== 6 || pts[0] !== sum[0] || pts[1] !== sum[1]) bad.push('score ' + pts + ' should be ' + sum);
+  }
+  cancelAnimationFrame(anim); state = 'setup'; $('msg').textContent = ''; put({ a: 1, b: 3, c: 1, d: 2, mode: 'page', n: '', m: '' }); draw(); return bad;
+};
+</script>
+</body>
+</html>

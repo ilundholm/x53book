@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd Friends</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:440px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.5rem auto}
+#pic g[role=button]{cursor:pointer}#pic g[role=button]:focus{outline:none}#pic g[role=button]:focus-visible .halo{stroke:#1F6670;stroke-dasharray:4 3}
+#msg{min-height:3rem;text-align:center}.row{justify-content:center}
+.big2{font-size:1.5rem;font-weight:800;color:#B34A0E}
+#seen{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:.4rem 0}
+#seen span{border:1.5px solid #B9BDC3;border-radius:8px;min-width:30px;text-align:center;padding:2px 4px;background:#fff;color:#5B5F66}
+#seen span.on{background:#1F6670;border-color:#1F6670;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><button id="fewer" aria-label="One person fewer">&minus;1</button><span><strong id="size"></strong> people</span><button id="more" aria-label="One person more">+1</button></div>
+  <svg id="pic" viewBox="0 0 320 300" role="group" aria-label="The group chat"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <p style="text-align:center">People with an odd number of friends: <span class="big2" id="odd"></span></p>
+  <p class="dim" style="text-align:center">Totals you've made with this many people:</p>
+  <div id="seen"></div>
+  <div class="row"><button id="mix" class="main">Random chat</button><button id="clear">Clear</button></div>
+</main>
+<script>
+// A group chat you can wire up yourself. Tap two people to start or end a friendship. MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), rnd = Kit.rng();
+var NAME = ['Ana', 'Ben', 'Cam', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal', 'Ivy'], n = Math.max(2, Math.min(9, +q.get('n') || 5)), links = {}, pick = -1, seen = {}, note = '', lastPair = null;
+var key = function (a, b) { return Math.min(a, b) + '-' + Math.max(a, b); };
+function count(i) { var c = 0; for (var j = 0; j < n; j++) if (j !== i && links[key(i, j)]) c++; return c; }
+function oddCount() { var c = 0; for (var i = 0; i < n; i++) if (count(i) % 2) c++; return c; }
+function spot(i) { var a = 2 * Math.PI * i / n - Math.PI / 2; if (n === 2) a += Math.PI / 2; return [160 + 118 * Math.cos(a), 144 + 110 * Math.sin(a)]; }
+function tap(i) {
+  if (pick < 0) { pick = i; lastPair = null; note = NAME[i] + ' and who else?'; }
+  else if (pick === i) { pick = -1; note = ''; }
+  else {
+    var a = pick, k = key(a, i), was = [count(a), count(i)];
+    if (links[k]) delete links[k]; else links[k] = 1;
+    pick = -1; lastPair = [a, i];
+    note = NAME[a] + ' and ' + NAME[i] + (links[k] ? ' are friends now. ' : ' aren\u2019t friends anymore. ') + NAME[a] + ': ' + was[0] + ' \u2192 ' + count(a) + '. ' + NAME[i] + ': ' + was[1] + ' \u2192 ' + count(i) + '.';
+    record();
+  }
+  draw(i);
+}
+function record() { (seen[n] = seen[n] || {})[oddCount()] = 1; }
+function draw(focus) {
+  var svg = Kit.clear($('pic'));
+  for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) if (links[key(a, b)]) {
+    var p = spot(a), r = spot(b), hot = lastPair && key(lastPair[0], lastPair[1]) === key(a, b);
+    Kit.svg('line', { 'class': 'link', x1: p[0], y1: p[1], x2: r[0], y2: r[1], stroke: hot ? Kit.color.teal : '#9AA0A8', 'stroke-width': hot ? 5 : 3 }, svg);
+  }
+  for (var i = 0; i < n; i++) (function (i) {
+    var c = spot(i), d = count(i), odd = d % 2 === 1;
+    var g = Kit.svg('g', { role: 'button', tabindex: 0, 'aria-pressed': String(pick === i), 'aria-label': NAME[i] + ', ' + d + (d === 1 ? ' friend' : ' friends') }, svg);
+    Kit.svg('circle', { 'class': 'halo', cx: c[0], cy: c[1], r: 29, fill: pick === i ? '#F6E3B5' : '#fff', stroke: pick === i ? Kit.color.gold : 'none', 'stroke-width': 4, 'fill-opacity': pick === i ? 1 : .01 }, g);
+    if (odd) Kit.svg('rect', { x: c[0] - 21, y: c[1] - 21, width: 42, height: 42, rx: 5, fill: Kit.color.orange, stroke: Kit.color.ink, 'stroke-width': 1.5 }, g);
+    else Kit.svg('circle', { cx: c[0], cy: c[1], r: 22, fill: Kit.color.mint, stroke: Kit.color.ink, 'stroke-width': 1.5 }, g);
+    Kit.svg('text', { x: c[0], y: c[1], 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: odd ? '#fff' : Kit.color.ink }, g, NAME[i]);
+    Kit.svg('text', { x: c[0], y: c[1] + 17, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: odd ? '#fff' : Kit.color.ink }, g, d);
+    g.addEventListener('click', function () { tap(i); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } });
+    if (focus === i) g.focus({ preventScroll: true });
+  })(i);
+  $('size').textContent = n; $('fewer').disabled = n <= 2; $('more').disabled = n >= 9;
+  $('msg').textContent = note || 'Tap two people to make them friends. Tap them again to undo it. An orange square means an odd number.';
+  $('odd').textContent = oddCount();
+  Kit.clear($('seen'));
+  for (var t = 0; t <= n; t++) { var on = seen[n] && seen[n][t]; Kit.html('span', { 'class': on ? 'on' : '', role: 'img', 'aria-label': t + (on ? ', made it' : ', not yet') }, $('seen'), t); }
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function resize(m) { n = m; pick = -1; lastPair = null; note = ''; for (var k in links) if (+k.split('-')[1] >= n) delete links[k]; record(); draw(); }
+$('fewer').onclick = function () { resize(n - 1); }; $('more').onclick = function () { resize(n + 1); };
+$('clear').onclick = function () { links = {}; pick = -1; lastPair = null; note = ''; record(); draw(); };
+$('mix').onclick = function () {
+  var p = .25 + .5 * rnd(); links = {}; pick = -1; lastPair = null; note = 'Same rules, new drama.';
+  for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) if (rnd() < p) links[key(a, b)] = 1;
+  record(); draw();
+};
+record(); draw();
+
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(11), M, keep = n, i, j;
+  function verify(tag) {                                // compare the picture with an adjacency matrix kept separately
+    var total = 0, odd = 0, gs = document.querySelectorAll('#pic g[role=button]'), lines = document.querySelectorAll('#pic .link').length, edges = 0;
+    if (gs.length !== n) bad.push(tag + ': ' + gs.length + ' people drawn');
+    for (i = 0; i < n; i++) {
+      var d = 0; for (j = 0; j < n; j++) d += M[i][j]; total += d; odd += d & 1;
+      if (gs[i].querySelectorAll('text')[1].textContent !== String(d)) bad.push(tag + ': wrong count for ' + NAME[i]);
+      if (!!gs[i].querySelector('rect') !== (d % 2 === 1)) bad.push(tag + ': wrong shape for ' + NAME[i]);
+    }
+    edges = total / 2;
+    if (lines !== edges) bad.push(tag + ': ' + lines + ' lines for ' + edges + ' friendships');
+    if ($('odd').textContent !== String(odd) || odd % 2) bad.push(tag + ': odd total ' + $('odd').textContent + ' vs ' + odd);
+    var chips = document.querySelectorAll('#seen span');
+    if (chips.length !== n + 1 || !chips[odd].classList.contains('on')) bad.push(tag + ': total not recorded');
+    for (i = 1; i <= n; i += 2) if (chips[i].classList.contains('on')) bad.push(tag + ': recorded an odd total');
+  }
+  function press(i) { document.querySelectorAll('#pic g[role=button]')[i].dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  while (n > 2) $('fewer').click();
+  for (; ; $('more').click()) {
+    $('clear').click(); M = NAME.map(function () { return NAME.map(function () { return 0; }); }); verify(n + ' cleared');
+    for (var t = 0; t < 60; t++) {
+      var a = r.int(0, n - 1), b = r.int(0, n - 1); press(a); press(b);
+      if (a !== b) M[a][b] = M[b][a] = 1 - M[a][b];
+      if (pick !== -1) bad.push('someone is still selected');
+      verify(n + ' people, step ' + t);
+    }
+    for (t = 0; t < 30; t++) { $('mix').click(); if (oddCount() % 2) bad.push('random chat broke the rule'); }
+    if (n === 9) break;
+  }
+  seen = {}; links = {}; note = ''; n = keep; record(); draw();
+  return bad;
+};
+</script>
+</body>
+</html>

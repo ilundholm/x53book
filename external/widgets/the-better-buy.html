@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stretchy Line</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;flex:1 1 0;min-width:0;max-width:16rem}
+#pic{width:100%;max-width:500px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#guess{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#guess span{flex-basis:100%}#guess button{padding:.3rem .7rem;min-width:52px}#guess button[aria-pressed=true]{background:#F6DFA6;box-shadow:inset 0 0 0 2px #8F3A09}
+#btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:.3rem 0}#btns button{padding:.35rem .8rem}
+#msg p{margin:.25rem 0}#msg{min-height:6.6em}#band{outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="lev">Story</label><select id="lev"></select></div>
+  <p id="goal"></p>
+  <div id="guess"></div>
+  <svg id="pic" role="img" viewBox="0 0 320 214"></svg>
+  <div id="btns"><button id="less" aria-label="Squeeze the elastic a little">&#9664; Squeeze</button><button id="more" aria-label="Stretch the elastic a little">Stretch &#9654;</button></div>
+  <div id="msg" aria-live="polite"></div>
+</main>
+<script>
+// A double number line. The top line is a ruler that stays put. The bottom line is elastic, nailed down at 0. Each item has a pole on the
+// ruler and a tag on the elastic. Stretch until a tag is at its pole, and every other pair on the two lines shares that rate. MIT License.
+var $ = function (i) { return document.getElementById(i); };
+var FIX = [
+  { name: 'Iced coffee', top: 'ounces', bot: 'dollars', T: 32, st: 4, sb: 1, lo: 3, hi: 5.9, at: 3.3, money: true,
+    items: [['S', 12, 3], ['M', 16, 3.2], ['L', 24, 5.4]], goal: 'A 12-ounce coffee is $3.00, 16 ounces is $3.20, and 24 ounces is $5.40. Drag the dollar line until a price tag is right at its pole.' },
+  { name: 'The fast lecture', top: 'your minutes', bot: 'lecture minutes', T: 60, st: 10, sb: 10, items: [['', 10, 15]], ask: 60, guess: [30, 40, 45, 50],
+    goal: 'You\u2019re playing a recorded lecture at 1.5 speed, so 10 of your minutes cover 15 minutes of lecture. How long will a 60-minute lecture take?' },
+  { name: 'The road trip', top: 'minutes', bot: 'miles', T: 90, st: 10, sb: 10, items: [['', 40, 45]], ask: 72, guess: [60, 64, 67, 81],
+    goal: 'The first 45 miles took 40 minutes. At that speed, how long will 72 miles take?' }, null], lev = 0, S, u, guess, seed;
+function gcd(a, b) { return Kit.gcd(a, b); }
+function random() {
+  var R = Kit.rng(seed), p, q, k, m, a, b, c, ans, g, T;
+  do {
+    p = R.int(2, 9); q = R.int(2, 9); k = R.int(1, 8); m = R.int(2, 12); a = p * k; b = q * k; c = q * m; ans = p * m;
+    g = [ans]; [a + c - b, Math.round(c * q / p), ans + p, ans - p, ans + 2 * p].forEach(function (v) { if (g.length < 4 && v > a && v < 1.5 * ans && v > .5 * ans && g.indexOf(v) < 0) g.push(v); });
+    T = Math.ceil(Math.max.apply(null, g) * 1.12 / 10) * 10;
+  } while (gcd(p, q) > 1 || p / q > 3 || q / p > 3 || k === m || c <= b || ans > 90 || b < 4 || a < 5 || a / T < .16 || g.length < 4 || a + c - b === ans);
+  var step = function (n) { return n <= 34 ? 5 : n <= 70 ? 10 : n <= 150 ? 20 : 50; }, w = R.pick([['pages', 'You read ' + b + ' pages in ' + a + ' minutes. At that rate, how long will ' + c + ' pages take?'],
+    ['posters', 'A printer makes ' + b + ' posters in ' + a + ' minutes. At that rate, how long will ' + c + ' posters take?']]);
+  return { top: 'minutes', bot: w[0], T: T, st: step(T), sb: step(T * q / p), items: [['', a, b]], ask: c, guess: g.sort(function (x, y) { return x - y; }), goal: w[1] };
+}
+function start() {
+  S = FIX[lev] || random(); var r = S.items[0][1] / S.items[0][2];
+  if (!S.lo) { S.lo = .55 * r; S.hi = 1.3 * r; S.at = .68 * r; }
+  u = S.at; guess = null; draw();
+}
+function X(t) { return 16 + 288 * t / S.T; }
+function lockedOn() { for (var i = 0; i < S.items.length; i++) if (Math.abs(u * S.items[i][2] - S.items[i][1]) < 1e-9) return i; return -1; }
+function set(v) {                                                         // snap when a tag comes close to its pole
+  v = Math.max(S.lo, Math.min(S.hi, v)); var best = .013 * S.T;
+  S.items.forEach(function (it) { var d = Math.abs(v * it[2] - it[1]); if (d < best) { best = d; v = it[1] / it[2]; } }); u = v; draw();
+}
+function nudge(d) {                                                       // one small step, stopping at every match on the way
+  var stops = S.items.map(function (it) { return it[1] / it[2]; }), v = u * (d > 0 ? 1.03 : 1 / 1.03);
+  stops.forEach(function (s) { if (d > 0 ? s > u + 1e-9 && s < v * 1.012 : s < u - 1e-9 && s > v / 1.012) v = s; });
+  u = Math.max(S.lo, Math.min(S.hi, v)); draw();
+}
+function num(v, d) { return String(+v.toFixed(d === undefined ? 2 : d)); }
+function tag(b) { return S.money ? '$' + b.toFixed(2) : String(b); }
+var svg = $('pic'), G = Kit.svg('g', {}, svg), band = Kit.svg('rect', { id: 'band', x: 24, y: 78, width: 288, height: 44, fill: 'transparent', role: 'slider', 'aria-label': 'The elastic line. Use the arrow keys to stretch or squeeze it.' }, svg), held;
+Kit.drag(band, { start: function (x) { held = Math.max(24, x - 16) / u; }, move: function (x) { set((x - 16) / held); }, key: function (dx) { if (dx) nudge(dx); } });
+function draw() {
+  var s = Kit.clear(G), i, on = lockedOn(), x, P = [], late = [], M = Kit.clear($('msg')), low = S.money ? 210 : 187, skip = 1;
+  var halo = { fill: '#5B5F66', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+  svg.setAttribute('viewBox', '0 0 320 ' + (low + 5));
+  function t(x, y, w, a) { return Kit.svg('text', Object.assign({ x: x, y: y, 'font-size': 14.5, fill: '#23262B', 'text-anchor': 'middle' }, a || {}), s, w); }
+  function line(x1, y1, x2, y2, a) { return Kit.svg('line', Object.assign({ x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#23262B', 'stroke-width': 1.6 }, a || {}), s); }
+  t(318, 15, S.top, { 'text-anchor': 'end', fill: '#5B5F66' });
+  line(X(0), 66, X(S.T), 66); for (i = 0; i <= S.T + 1e-9; i += S.st) { line(X(i), 61, X(i), 71); if (i + S.st <= S.T + 1e-9 || i === S.T) late.push([X(i), 56, i]); }
+  // elastic
+  var end = Math.min(312, X(S.T)); Kit.svg('rect', { x: 16, y: 84, width: end - 16, height: 14, fill: '#F8C9A8', stroke: '#8F3A09', 'stroke-width': 1.3 }, s);
+  Kit.svg('circle', { cx: 16, cy: 91, r: 4.5, fill: '#23262B' }, s);
+  while ((X(S.sb * u) - 16) * skip < (S.money ? 26 : S.T / u > 100 ? 33 : 27)) skip++;
+  for (i = 0; X(i * u) <= 308; i += S.sb) { x = X(i * u); line(x, 84, x, 98, { stroke: '#8F3A09', 'class': 'tick', 'data-v': i }); if (Math.round(i / S.sb) % skip === 0) late.push([x, 114, (S.money ? '$' : '') + i]); }
+  t(318, low, S.bot, { 'text-anchor': 'end', fill: '#5B5F66' });
+  Kit.svg('path', { d: 'M288 91h20m-6 -5l6 5l-6 5m-8 -10l-6 5l6 5', fill: 'none', stroke: '#8F3A09', 'stroke-width': 2 }, s);
+  // poles and tags
+  S.items.forEach(function (it, n) { P.push([it[0] || String(it[1]), it[1], it[2], n, on === n ? '#1F6670' : '#23262B']); });
+  if (S.ask) P.push(['?', guess, S.ask, 1, '#8F3A09']);
+  function each(f) { P.forEach(function (p) {
+    var y = 138 + 23 * p[3], tx = X(p[2] * u), hit = p[1] !== null && Math.abs(p[1] - p[2] * u) < 1e-6, word = (S.money ? p[0] + ' ' : '') + tag(p[2]) + (hit ? ' \u2713' : ''), w = 8.4 * word.length + 10;
+    if (f === 1) {
+    if (p[1] !== null) { line(X(p[1]), 36, X(p[1]), y - 14, { 'class': 'pole', stroke: p[4], 'stroke-width': hit ? 3 : 2, 'stroke-dasharray': hit ? null : '5 3' });
+      if (!S.money) Kit.svg('rect', { x: X(p[1]) - 14, y: 19, width: 28, height: 18, rx: 4, fill: '#fff', stroke: p[4], 'stroke-width': 1.4 }, s); t(X(p[1]), S.money ? 33 : 33, S.money ? p[0] : p[1], { 'font-weight': 700, fill: p[4] }); }
+    if (tx < 316) { line(tx, 91, tx, y - 14, { stroke: p[4], 'stroke-width': 1.6 }); Kit.svg('circle', { 'class': 'dot', cx: tx, cy: 91, r: 4.5, fill: p[4] }, s); }
+    return; }
+    x = Math.min(318 - w / 2, Math.max(2 + w / 2, tx)); Kit.svg('rect', { x: x - w / 2, y: y - 14, width: w, height: 19, rx: 5, fill: hit ? '#BFDDE0' : '#fff', stroke: p[4], 'stroke-width': 1.5 }, s); t(x, y, word + (tx >= 316 ? '\u2192' : ''), { 'font-weight': 700, fill: p[4] });
+  }); }
+  each(1); late.forEach(function (l) { t(l[0], l[1], l[2], halo); }); each(2);
+  // words
+  function say(w, dim) { Kit.html('p', { 'class': dim ? 'dim' : null }, M, w); }
+  if (on < 0) say(S.money ? 'No price tag is at its pole yet.' : 'The ' + S.items[0][2] + ' isn\u2019t across from the ' + S.items[0][1] + ' yet. Keep stretching.', true);
+  else {
+    if (S.money) say(S.items[on][0] + ' fits. At this rate, 1 dollar buys ' + num(u) + ' ounces, and 1 ounce costs ' + num(100 / u, 1) + ' cents.');
+    else say('It fits. At this rate, ' + (S.top === 'minutes' ? '1 minute' : '1 of your minutes') + ' goes with ' + num(1 / u) + ' ' + S.bot + '.');
+    if (S.money) S.items.forEach(function (it, n) { if (n !== on) { var d = it[2] * u - it[1]; say(it[0] + '\u2019s price tag is ' + num(Math.abs(d), 1) + ' ounces ' + (d > 0 ? 'past' : 'short of') + ' its pole.', true); } });
+    else if (guess === null) say('Did you make a guess? The tag for ' + S.ask + ' has landed somewhere.', true);
+    else { var d = S.ask * u - guess; say(Math.abs(d) < 1e-6 ? 'Your guess is right across from ' + S.ask + '.' : 'Your guess is ' + (d > 0 ? 'too short' : 'too long') + '. Where did the ' + S.ask + ' land?'); }
+  }
+  var g = Kit.clear($('guess'));
+  if (S.ask) { Kit.html('span', { 'class': 'dim' }, g, 'Guess first:'); S.guess.forEach(function (v) { Kit.html('button', { 'aria-pressed': guess === v, onclick: function () { guess = v; draw(); } }, g, v); }); }
+  $('goal').textContent = S.goal; $('less').disabled = u <= S.lo + 1e-9; $('more').disabled = u >= S.hi - 1e-9; $('lev').value = lev;
+  band.setAttribute('aria-valuenow', num(u)); band.setAttribute('aria-valuetext', M.textContent);
+  svg.setAttribute('aria-label', 'Two number lines with the same zero, ' + S.top + ' above and ' + S.bot + ' below. ' + M.textContent);
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+FIX.forEach(function (f, i) { Kit.html('option', { value: i }, $('lev'), f ? f.name : 'Surprise me'); });
+$('lev').onchange = function () { lev = +this.value; seed = undefined; start(); };
+$('less').onclick = function () { nudge(-1); }; $('more').onclick = function () { nudge(1); };
+start();
+window.selfTest = function () {
+  var bad = [], keep = lev, px = function (e, a) { return +e.getAttribute(a); };
+  for (var s = 0; s < 260; s++) {
+    lev = s < 3 ? s : 3; seed = s * 104729 + 11; start(); var tg = 'story ' + lev + ' seed ' + s + ': ', found = [], n = 0, i;
+    if (S.ask) { var right = S.items[0][1] * S.ask / S.items[0][2], ok = S.guess.filter(function (v) { return v === right; }).length; if (ok !== 1 || S.guess.length !== 4) bad.push(tg + 'guesses ' + S.guess); if (Math.max.apply(null, S.guess) > S.T) bad.push(tg + 'a guess is off the line'); }
+    while (!$('more').disabled && n++ < 60) {
+      $('more').click();
+      if (/fits/.test($('msg').textContent)) {
+        found.push(+(1 / u).toFixed(6));
+        var tk = [].filter.call(document.querySelectorAll('.tick'), function (e) { return +e.getAttribute('data-v') > 0; });     // evenly spaced ticks: position is proportional to value
+        tk.forEach(function (e) { if (Math.abs((px(e, 'x1') - 16) / +e.getAttribute('data-v') - (px(tk[0], 'x1') - 16) / +tk[0].getAttribute('data-v')) > 1e-6) bad.push(tg + 'ticks'); });
+        if (!S.ask) continue;
+        for (i = 0; i < 4; i++) { $('guess').querySelectorAll('button')[i].click(); if (/right across/.test($('msg').textContent) !== (S.guess[i] === right)) bad.push(tg + 'judged ' + S.guess[i] + ' wrongly'); }
+        var dots = document.querySelectorAll('.dot'); if (Math.abs((px(dots[1], 'cx') - 16) / 288 * S.T - right) > 1e-6) bad.push(tg + 'the tag landed in the wrong place');
+      }
+    }
+    if (found.length !== S.items.length) bad.push(tg + 'found ' + found.length + ' matches');
+    S.items.forEach(function (it) { if (!found.some(function (f) { return Math.abs(f - it[2] / it[1]) < 1e-5; })) bad.push(tg + 'missed ' + it); });
+    n = 0; var back = 0; while (!$('less').disabled && n++ < 90) { $('less').click(); if (/fits/.test($('msg').textContent)) back++; } if (back !== S.items.length) bad.push(tg + 'going back found ' + back);
+    set(S.items[0][1] / S.items[0][2] * 1.004); if (lockedOn() !== 0) bad.push(tg + 'does not snap');
+  }
+  lev = keep; seed = undefined; start(); return bad;
+};
+</script>
+</body>
+</html>

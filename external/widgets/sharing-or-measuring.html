@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing Night</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:440px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{justify-content:center;gap:8px;margin:.4rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:440px;margin:.4rem auto}
+.two button,#says button{padding:.3rem .4rem;font-size:.97rem;line-height:1.2}
+#says{display:grid;gap:7px;max-width:440px;margin:.4rem auto}
+button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+button.right{background:#BFDDE0;border-color:#1F6670;color:#23262B;opacity:1!important}
+.wing{transition:transform .35s ease}
+#now{text-align:center;margin:.3rem auto;max-width:440px;min-height:3em}
+#log{margin:.3rem auto;max-width:440px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="two"><button id="mServe">Serve</button><button id="mDet">Detective</button></div>
+  <div id="serveTop"><div class="row"><label for="prob">Problem</label><select id="prob"></select></div>
+    <div class="two"><button id="share"></button><button id="meas"></button></div></div>
+  <svg id="pic" viewBox="0 0 320 262" role="img"></svg>
+  <p id="now" aria-live="polite"></p>
+  <div id="serveBottom">
+    <div class="row"><button id="go" class="main">Next move</button><button id="all">Finish</button><button id="back">Start over</button></div>
+    <div class="row"><label class="chk"><input type="checkbox" id="num"> Number each wing by the round it left in</label></div>
+    <p id="log" class="dim"></p>
+  </div>
+  <div id="says"><button data-a="share"></button><button data-a="measure"></button><button data-a="both">Could be either one</button><button id="next" class="main">Next case</button></div>
+</main>
+<script>
+// n wings and one number d. Deal them one at a time to d plates, or fill plates with d each. Then: a half-finished picture, and you say which it was. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color;
+var PROBS = [[12, 3], [15, 5], [10, 2], [18, 3], [20, 4], [24, 4], [24, 3]];
+var mode = 'serve', way = 'share', n = 12, d = 3, moves = 0, wings = [], base, layer, seen = {};
+var rnd = Kit.rng(), cases = [], at = 0, score = 0, said = null;
+var SPOT = [[-19, -19], [19, 19], [19, -19], [-19, 19], [0, 0], [0, -21], [0, 21], [-22, 0]];
+PROBS.forEach(function (p, i) { Kit.html('option', { value: i }, $('prob'), p[0] + ' wings \u00f7 ' + p[1]); });
+function plural(k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); }
+function lastMove() { return way === 'share' ? n : n / d; }
+function counts(w, m) {                                   // what's on each plate after m moves
+  var out = [], i;
+  if (w === 'share') for (i = 0; i < d; i++) out.push(Math.floor(m / d) + (i < m % d ? 1 : 0));
+  else for (i = 0; i < m; i++) out.push(d);
+  return out;
+}
+function plateAt(i, k) {                                  // four plates to a line
+  var line = Math.floor(i / 4), inLine = Math.min(4, k - 4 * line);
+  return [160 + 78 * (i % 4 - (inLine - 1) / 2), k > 4 ? 139 + 78 * line : 178];
+}
+function build() {
+  Kit.clear($('pic')); base = Kit.svg('g', {}, $('pic')); layer = Kit.svg('g', {}, $('pic')); wings = [];
+  for (var i = 0; i < n; i++) {
+    var g = Kit.svg('g', { 'class': 'wing' }, layer);
+    [[K.ink, 5.4, 3.4], [K.white, 3, 2.2]].forEach(function (c) {                                          // the bone, then the meat
+      Kit.svg('path', { d: 'M5 5L11 11M12 9.6h.01M9.6 12h.01', stroke: c[0], 'stroke-width': c[1], 'stroke-linecap': 'round' }, g);
+    });
+    Kit.svg('circle', { r: 9.2, fill: '#EDB27F', stroke: K.ink, 'stroke-width': 1.2 }, g);
+    var t = Kit.svg('text', { y: 4.8, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: K.ink }, g, '');
+    wings.push({ node: g, text: t });
+  }
+}
+function paint(plates, numbered) {                        // plates: how many wings on each one; the rest wait on the platter
+  Kit.clear(base);
+  Kit.svg('rect', { x: 8, y: 26, width: 304, height: 66, rx: 26, fill: '#EDEEF0', stroke: K.gray, 'stroke-width': 1.5 }, base);
+  var used = plates.reduce(function (a, b) { return a + b; }, 0), left = n - used, k = 0, where = [];
+  Kit.svg('text', { x: 160, y: 18, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: K.gray }, base, 'Platter: ' + left + ' left');
+  plates.forEach(function (c, i) {
+    var p = plateAt(i, plates.length);
+    Kit.svg('circle', { cx: p[0], cy: p[1], r: 37, fill: '#EFF6F7', stroke: K.teal, 'stroke-width': 2, 'class': 'plate' }, base);
+    for (var j = 0; j < c; j++) where.push([p[0] + SPOT[j][0], p[1] + SPOT[j][1], (mode === 'serve' && way === 'measure') ? i + 1 : j + 1]);
+  });
+  wings.forEach(function (w, i) {
+    var x, y, out = i < used;
+    if (out) { x = where[i][0]; y = where[i][1]; } else { k = i - used; var per = left > 12 ? 12 : left, line = Math.floor(k / 12), inl = line ? left - 12 : per; x = 160 + 23.5 * (k % 12 - (inl - 1) / 2); y = left > 12 ? 45 + 27 * line : 58; }
+    w.x = x; w.y = y; w.round = out ? where[i][2] : 0; w.plated = out;
+    w.node.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)';
+    w.text.textContent = numbered && out ? w.round : '';
+  });
+}
+function draw() {
+  var det = mode === 'detective', c = det ? cases[at] : null, plates;
+  $('mServe').setAttribute('aria-pressed', !det); $('mDet').setAttribute('aria-pressed', det);
+  $('serveTop').hidden = $('serveBottom').hidden = det; $('says').hidden = !det;
+  if (det) { plates = c.plates; paint(plates, false); }
+  else { plates = counts(way, moves); paint(plates, $('num').checked); }
+  $('share').textContent = plural(d, 'person').replace('persons', 'people') + ' share them'; $('meas').textContent = d + ' for each person';
+  $('share').setAttribute('aria-pressed', way === 'share'); $('meas').setAttribute('aria-pressed', way === 'measure');
+  var left = n - plates.reduce(function (a, b) { return a + b; }, 0), say;
+  if (det) {
+    var B = document.querySelectorAll('#says button[data-a]'), truth = truths(c);
+    B[0].textContent = d + ' people are sharing them'; B[1].textContent = 'Each person gets ' + d;
+    [].forEach.call(B, function (b) { b.disabled = said !== null; b.className = said !== null && b.dataset.a === truth ? 'right' : ''; });
+    $('next').hidden = said === null; $('next').textContent = at === cases.length - 1 ? 'New set of cases' : 'Next case';
+    say = 'Case ' + (at + 1) + ' of ' + cases.length + '. The platter held ' + n + ' wings. Somebody stopped partway. What were they doing?';
+    if (said !== null) say = (said === truth ? 'Yes. ' : 'Look again. ') + why(c, truth) + ' Score: ' + score + ' of ' + (at + 1) + '.';
+  } else {
+    var fin = moves === lastMove(), key = n + '/' + d;
+    $('go').disabled = $('all').disabled = fin; $('back').disabled = moves === 0;
+    $('go').textContent = way === 'share' ? 'Deal 1 wing' : 'Fill a plate';
+    if (fin) { seen[key] = seen[key] || {}; seen[key][way] = true; }
+    say = moves === 0 ? (way === 'share' ? d + ' people split ' + n + ' wings. Deal them one at a time, around and around.' : 'Everybody gets ' + d + '. Fill one plate at a time, until the wings run out.')
+      : fin ? 'All gone in ' + plural(moves, 'move') + '. ' + plural(plates.length, 'plate') + ', with ' + plates[0] + ' on each.'
+      : plural(moves, 'move') + ' so far, and ' + left + ' left on the platter.';
+    var s = seen[key] || {};
+    $('log').textContent = s.share && s.measure ? n + ' \u00f7 ' + d + ' both ways: ' + d + ' plates with ' + n / d + ' on each, and ' + n / d + ' plates with ' + d + ' on each.' : '';
+  }
+  $('now').textContent = say;
+  $('pic').setAttribute('aria-label', left + ' wings on the platter. ' + (plates.length ? 'On the plates: ' + plates.join(', ') + '.' : 'No plates yet.'));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function truths(c) {
+  var most = Math.max.apply(0, c.plates), least = Math.min.apply(0, c.plates);
+  var share = c.plates.length === c.d && most - least <= 1, meas = most === c.d && least === c.d;
+  return share && meas ? 'both' : share ? 'share' : 'measure';
+}
+function why(c, t) {
+  var P = c.plates, m = P.length;
+  if (t === 'both') return 'There are ' + d + ' plates with ' + d + ' on each. Both stories go through this picture.';
+  if (t === 'measure') return 'Every plate has exactly ' + d + ', and there ' + (m === 1 ? 'is only 1 plate' : 'are ' + m + ' plates') + '. With ' + d + ' people sharing, there would be ' + d + ' plates out.';
+  return P[0] !== P[m - 1] ? 'The plates are uneven, so somebody is dealing one at a time.' : 'There are ' + d + ' plates, but they don\u2019t have ' + d + ' on each.';
+}
+function newCases() {
+  cases = rnd.shuffle(['share', 'share', 'measure', 'measure', 'both', 'both']).map(function (t) {
+    for (;;) {
+      var e = rnd.int(2, 5), q = rnd.int(3, 8), N = e * q; if (N > 24) continue;
+      var c = { n: N, d: e }, m, save = d; d = e;
+      if (t === 'share') { m = rnd.int(e, N - 1); c.plates = counts('share', m); }
+      else if (t === 'measure') { m = rnd.int(1, q - 1); c.plates = counts('measure', m); }
+      else c.plates = counts('measure', e < q ? e : 0);
+      d = save;
+      if (c.plates.length && truths(c) === t) return c;
+    }
+  });
+  at = 0; score = 0;
+}
+function load() { said = null; n = cases[at].n; d = cases[at].d; build(); draw(); }
+$('mServe').onclick = function () { mode = 'serve'; $('prob').onchange(); };
+$('mDet').onclick = function () { mode = 'detective'; newCases(); load(); };
+$('prob').onchange = function () { var p = PROBS[+$('prob').value]; n = p[0]; d = p[1]; moves = 0; build(); draw(); };
+$('share').onclick = function () { way = 'share'; moves = 0; draw(); }; $('meas').onclick = function () { way = 'measure'; moves = 0; draw(); };
+$('go').onclick = function () { if (moves < lastMove()) moves++; draw(); };
+$('all').onclick = function () { moves = lastMove(); draw(); }; $('back').onclick = function () { moves = 0; draw(); };
+$('num').onchange = draw;
+[].forEach.call(document.querySelectorAll('#says button[data-a]'), function (b) { b.onclick = function () { if (said !== null) return; said = b.dataset.a; if (said === truths(cases[at])) score++; draw(); }; });
+$('next').onclick = function () { if (at < cases.length - 1) at++; else newCases(); load(); };
+$('prob').onchange();
+window.selfTest = function () {
+  var bad = [], onPlate = function () { return [].map.call(document.querySelectorAll('circle.plate'), function (p) { return wings.filter(function (w) { return Math.hypot(w.x - p.getAttribute('cx'), w.y - p.getAttribute('cy')) < 37; }); }); };
+  function apart(name) { wings.forEach(function (w, i) { if (w.x < 10 || w.x > 310 || w.y > 252) bad.push(name + ': wing outside'); for (var j = 0; j < i; j++) if (Math.hypot(w.x - wings[j].x, w.y - wings[j].y) < 18.4) bad.push(name + ': wings overlap'); }); }
+  $('mServe').click(); $('num').checked = true;
+  PROBS.forEach(function (p, i) {
+    ['share', 'meas'].forEach(function (b) {
+      $('prob').value = i; $('prob').onchange(); $(b).click();
+      var steps = 0, name = p + ' ' + b; apart(name);
+      while (!$('go').disabled && steps < 99) {
+        $('go').click(); steps++; apart(name + steps);
+        var P = onPlate(), tot = P.reduce(function (a, l) { return a + l.length; }, 0);
+        if (tot !== (b === 'share' ? steps : steps * p[1])) bad.push(name + ': ' + tot + ' wings on plates after ' + steps);
+      }
+      var P2 = onPlate(), want = b === 'share' ? p[1] : p[0] / p[1];
+      if (P2.length !== want || P2.some(function (l) { return l.length !== p[0] / want; })) bad.push(name + ': ended wrong');
+      for (var r = 1; r <= p[0] / p[1]; r++) if (wings.filter(function (w) { return +w.text.textContent === r; }).length !== p[1]) bad.push(name + ': round ' + r + ' is not ' + p[1] + ' wings');
+      if (steps !== (b === 'share' ? p[0] : p[0] / p[1])) bad.push(name + ': wrong number of moves');
+    });
+    if (!/both ways/.test($('log').textContent)) bad.push('no comparison for ' + p);
+  });
+  for (var s = 0; s < 60; s++) {                          // every detective case against all pictures each story can pass through
+    $('mDet').click();
+    for (var k = 0; k < 6; k++) {
+      var c = cases[at], me = c.plates.join(), sh = false, ms = false, q = [], i;
+      for (i = 0; i < c.d; i++) q.push(0);
+      for (i = 0; i < c.n; i++) { q[i % c.d]++; if (q.join() === me) sh = true; }
+      for (q = [], i = c.d; i <= c.n; i += c.d) { q.push(c.d); if (q.join() === me) ms = true; }
+      var t = sh && ms ? 'both' : sh ? 'share' : ms ? 'measure' : 'none', was = score;
+      apart('case ' + c.n + '/' + c.d); if (onPlate().map(function (l) { return l.length; }).join() !== me) bad.push('case picture wrong');
+      document.querySelector('#says button[data-a=' + (s % 2 ? t : 'both') + ']').click();
+      if ((score > was) !== (t === (s % 2 ? t : 'both'))) bad.push('case ' + me + ' of ' + c.n + '/' + c.d + ' should be ' + t);
+      $('next').click();
+    }
+  }
+  seen = {}; $('num').checked = false; way = 'share'; $('prob').value = 0; $('mServe').click();
+  return bad;
+};
+</script>
+</body>
+</html>

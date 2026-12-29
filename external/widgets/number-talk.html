@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Line Golf</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.4rem 0;gap:8px}select{max-width:100%;font-weight:600}
+#way button{flex:1 1 105px;padding:.3rem .4rem;font-size:.95rem}#way button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+#goal{font-weight:600;min-height:2.9em;margin:.3rem 0}
+#pic{width:100%;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#clubs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:.5rem 0;max-width:420px}#clubs button{padding:.3rem 0}
+#eqs{margin:.3rem 0;padding:0;list-style:none;font-weight:700;color:#8F3A09;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:0 22px}
+#msg{min-height:2.7em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="hole">Hole</label><select id="hole"></select></div>
+  <div class="row" id="way"><button id="take">Take it away</button><button id="gap">Find the gap</button></div>
+  <p id="goal"></p>
+  <svg id="pic" role="img"></svg>
+  <div id="clubs"></div>
+  <div class="row"><button id="undo">Undo</button><button id="again">Start over</button><strong id="count"></strong></div>
+  <ol id="eqs" aria-label="Your jumps as equations"></ol>
+  <p id="msg" class="dim" aria-live="polite"></p>
+</main>
+<script>
+// Golf on an empty number line. Every jump is 1, 10 or 100, forward or back; use as few as you can. MIT License.
+var $ = function (i) { return document.getElementById(i); }, MINUS = '\u2212';
+var HOLES = [['+', 47, 38], ['+', 36, 29], ['-', 63, 28], ['-', 402, 398], ['+', 85, 197], ['-', 500, 198, 1]];   // last entry 1: cents
+var rnd = Kit.rng(), h = 0, own = null, gap = false, jumps = [];
+function hole() { return h < HOLES.length ? HOLES[h] : own; }
+function show(v) { return hole()[3] ? '$' + (v / 100).toFixed(2) : String(v); }
+function title(q) { var m = q[3]; function f(v) { return m ? '$' + (v / 100).toFixed(2) : v; } return f(q[1]) + (q[0] === '+' ? ' + ' : ' ' + MINUS + ' ') + f(q[2]); }
+function fewest(n) {                                                  // fewest jumps of 1, 10 and 100 that make n
+  function f(m, p) { if (p === 2) return m; var r = m % 10, q = (m - r) / 10; return Math.min(r + f(q, p + 1), 10 - r + f(q + 1, p + 1)); }
+  return f(Math.abs(n), 0);
+}
+function setup() { var q = hole(), sub = q[0] === '-', g = sub && gap; return { from: g ? q[2] : q[1], need: q[0] === '+' ? q[2] : g ? q[1] - q[2] : -q[2], par: sub ? Math.min(fewest(q[2]), fewest(q[1] - q[2])) : fewest(q[2]) }; }
+function sum() { return jumps.reduce(function (a, b) { return a + b; }, 0); }
+function runs() { var r = [], at = setup().from; jumps.forEach(function (j) { var l = r[r.length - 1]; if (l && l.club === j) { l.by += j; l.to += j; } else r.push({ club: j, by: j, from: at, to: at + j }); at += j; }); return r; }
+function signed(v) { return (v < 0 ? MINUS : '+') + show(Math.abs(v)); }
+function done() { return sum() === setup().need; }
+function draw() {
+  var q = hole(), s = setup(), r = runs(), svg = Kit.clear($('pic')), W = 330, H = 144, y = 100, end = s.from + s.need;
+  var pts = [s.from, end].concat(r.map(function (a) { return a.to; })), lo = Math.min.apply(0, pts), hi = Math.max.apply(0, pts), pad = Math.max(1.5, (hi - lo) * .06);
+  var X = function (v) { return 24 + (v - lo + pad) / (hi - lo + 2 * pad) * (W - 48); };
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  Kit.svg('path', { d: 'M8 ' + y + 'H322m-6 -4l6 4l-6 4M14 ' + (y - 4) + 'l-6 4l6 4', fill: 'none', stroke: '#23262B', 'stroke-width': 1.8 }, svg);
+  var labs = [], T = { 'text-anchor': 'middle', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4 };
+  function text(x, yy, t, size, fill) { Kit.svg('text', Object.assign({ x: Math.max(18, Math.min(W - 18, x)), y: yy, 'font-size': size, 'font-weight': 700, fill: fill }, T), svg, t); }
+  function point(v, big) {
+    if (labs.some(function (l) { return l.v === v; })) return;
+    var x = X(v), wide = hole()[3] ? 52 : 34, row = labs.some(function (l) { return !l.row && Math.abs(l.x - x) < wide; }) ? 1 : 0;
+    labs.push({ v: v, x: x, row: row });
+    Kit.svg('line', { x1: x, x2: x, y1: y - 6, y2: y + 6, stroke: '#23262B', 'stroke-width': 1.8 }, svg);
+    if (big) Kit.svg('circle', { cx: x, cy: y, r: 5, fill: '#23262B' }, svg);
+    text(x, y + 20 + 16 * row, show(v), 15, '#23262B');
+  }
+  if (gap && q[0] === '-') { var fx = X(end); Kit.svg('path', { d: 'M' + fx + ' ' + y + 'V20l' + (fx > 60 ? -22 : 22) + ' 8L' + fx + ' 37', fill: '#E0A526', stroke: '#23262B', 'stroke-width': 1.6 }, svg); }
+  point(s.from, 1);
+  if (gap && q[0] === '-') point(end);
+  var marks = [];
+  r.forEach(function (a) {
+    var x1 = X(a.from), x2 = X(a.to), w = Math.abs(x2 - x1), ht = Math.max(9, Math.min(62, w * .42)), col = a.by > 0 ? '#B34A0E' : '#1F6670', d = x2 > x1 ? 1 : -1;
+    Kit.svg('path', { d: 'M' + x1 + ' ' + (y - 2) + 'Q' + (x1 + x2) / 2 + ' ' + (y - 2 - 2 * ht) + ' ' + x2 + ' ' + (y - 2), fill: 'none', stroke: col, 'stroke-width': 2.4 }, svg);
+    if (w > 8) { var an = Math.atan2(2 * ht, d * w / 2), p = [.4, -.4].map(function (t) { return (x2 - 9 * Math.cos(an + t)) + ' ' + (y - 2 - 9 * Math.sin(an + t)); }); Kit.svg('path', { d: 'M' + x2 + ' ' + (y - 2) + 'L' + p[0] + 'L' + p[1] + 'z', fill: col }, svg); }
+    marks.push([(x1 + x2) / 2 + (w < 40 ? d * 13 : 0), y - ht - (w < 40 ? 13 : 8), signed(a.by), col]);
+  });
+  r.forEach(function (a, i) { point(a.to, i === r.length - 1); });
+  marks.forEach(function (m) { text(m[0], m[1], m[2], 15.5, m[3]); });
+  svg.setAttribute('aria-label', 'Number line. Start at ' + show(s.from) + '. ' + r.map(function (a) { return 'Jump ' + signed(a.by) + ' to ' + show(a.to); }).join('. '));
+  $('way').hidden = q[0] === '+'; $('take').setAttribute('aria-pressed', !gap); $('gap').setAttribute('aria-pressed', gap);
+  var now = sum(), g = gap && q[0] === '-';
+  $('goal').textContent = g ? 'Start at ' + show(s.from) + ' and walk to the flag at ' + show(end) + '. How far is it?' : 'Start at ' + show(s.from) + '. Your jumps have to add up to ' + signed(s.need) + '.';
+  var o = Kit.clear($('eqs')); r.forEach(function (a) { Kit.html('li', {}, o, show(a.from) + ' ' + (a.by < 0 ? MINUS : '+') + ' ' + show(Math.abs(a.by)) + ' = ' + show(a.to)); });
+  $('count').textContent = 'Jumps: ' + jumps.length; $('undo').disabled = !jumps.length;
+  [].forEach.call($('clubs').children, function (b) { var j = +b.dataset.j, m = q[3]; b.textContent = (j < 0 ? MINUS : '+') + (m ? { 1: '1\u00a2', 10: '10\u00a2', 100: '$1' }[Math.abs(j)] : Math.abs(j)); var t = s.from + now + j; b.disabled = done() || t < 0 || t > 999 || jumps.length > 39; });
+  var n = jumps.length;
+  $('msg').textContent = !n ? 'Par is ' + s.par + ' jumps' + (q[0] === '-' ? ', if you choose the better way.' : '.') + ' You\u2019re allowed to go too far and come back.'
+    : !done() ? 'So far: ' + signed(now) + '.' + (Math.abs(now) > Math.abs(s.need) && now * s.need > 0 ? ' You\u2019ve gone past it.' : '')
+    : title(q) + ' = ' + show(q[0] === '+' ? q[1] + q[2] : q[1] - q[2]) + '. You took ' + n + ' jump' + (n > 1 ? 's' : '') + '. ' + (n === s.par ? 'That\u2019s par, and nobody can do better.' : 'Par is ' + s.par + '. What could you change?');
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function start(k) { h = k; jumps = []; if (h >= HOLES.length) { own = rnd() < .5 ? ['+', rnd.int(15, 89), rnd.int(16, 99)] : ['-', rnd.int(110, 300), rnd.int(16, 109)]; } opts(); gap = false; draw(); }
+function jump(j) { if (!done()) jumps.push(j); draw(); }
+function opts() { var s = Kit.clear($('hole')); HOLES.concat([own]).forEach(function (q, i) { Kit.html('option', { value: i }, s, i < HOLES.length ? i + 1 + ':  ' + title(q) : q ? 'Surprise:  ' + title(q) : 'Surprise me'); }); if (own) Kit.html('option', { value: HOLES.length + 1 }, s, 'Another surprise'); s.value = Math.min(h, HOLES.length); }
+[1, 10, 100, -1, -10, -100].forEach(function (j) { Kit.html('button', { 'data-j': j, onclick: function () { jump(j); } }, $('clubs')); });
+$('hole').onchange = function () { start(Math.min(+this.value, HOLES.length)); };
+$('take').onclick = function () { gap = false; jumps = []; draw(); }; $('gap').onclick = function () { gap = true; jumps = []; draw(); };
+$('undo').onclick = function () { jumps.pop(); draw(); }; $('again').onclick = function () { jumps = []; draw(); };
+opts(); draw();
+window.selfTest = function () {
+  var bad = [], save = [h, own, gap, jumps], dist = { 0: 0 }, q = [0];            // breadth-first search from 0, straying as far as 1400 either way
+  while (q.length) { var v = q.shift(); [1, 10, 100, -1, -10, -100].forEach(function (j) { var w = v + j; if (Math.abs(w) <= 1400 && dist[w] === undefined) { dist[w] = dist[v] + 1; q.push(w); } }); }
+  for (var n = 1; n <= 900; n++) if (fewest(n) !== dist[n]) bad.push('fewest(' + n + ') is ' + fewest(n) + ', not ' + dist[n]);
+  for (var i = 0; i < HOLES.length + 60; i++) {
+    if (i < HOLES.length) start(i); else { h = HOLES.length; own = i % 2 ? ['+', rnd.int(15, 89), rnd.int(16, 99)] : ['-', rnd.int(110, 300), rnd.int(16, 109)]; jumps = []; }
+    [false, true].forEach(function (g) {
+      gap = g; jumps = []; draw(); var s = setup(), p = hole(), ans = p[0] === '+' ? p[1] + p[2] : p[1] - p[2], left = s.need, c = 0;
+      if (p[0] === '+' && g) return;
+      while (!done() && c++ < 40) {                                              // walk home along the search
+        var best = [100, 10, 1, -1, -10, -100].filter(function (j) { return dist[Math.abs(left - j)] < dist[Math.abs(left)] && !document.querySelector('[data-j="' + j + '"]').disabled; })[0];
+        if (best === undefined) { bad.push('stuck on ' + title(p)); break; }
+        document.querySelector('[data-j="' + best + '"]').click(); left -= best;
+      }
+      if (done() && $('msg').textContent.indexOf('= ' + show(ans) + '. ') < 0) bad.push('wrong answer for ' + title(p) + ': ' + $('msg').textContent);
+      if (jumps.length < s.par) bad.push('beat par on ' + title(p));
+      if (s.par !== (p[0] === '+' ? dist[p[2]] : Math.min(dist[p[2]], dist[p[1] - p[2]]))) bad.push('par is wrong on ' + title(p));
+    });
+  }
+  h = save[0]; own = save[1]; gap = save[2]; jumps = save[3]; opts(); draw();
+  return bad;
+};
+</script>
+</body>
+</html>

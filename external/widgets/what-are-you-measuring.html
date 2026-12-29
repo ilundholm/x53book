@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ruined Ruler</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{gap:8px;margin:.45rem 0}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#tabs button{padding:.25rem .2rem;line-height:1.2;font-size:.97rem}#tabs button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+#pic{width:100%;max-width:520px;height:auto;display:block;margin:.3rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#sticks button,#marks button{flex:1 1 0;padding:0;min-width:0}#sticks{gap:6px;flex-wrap:nowrap}#marks{gap:3px;flex-wrap:nowrap}
+#sticks button[aria-pressed=true]{background:#F8C9A8}#marks button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+#val{min-width:2.1em;text-align:center;font-weight:800;font-size:1.35rem;color:#8F3A09}
+#say{min-height:3em;margin:.3rem 0;font-weight:600}
+.step{min-width:48px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="tabs" role="group" aria-label="Choose a ruler"></div>
+  <p id="intro" class="dim"></p>
+  <svg id="pic" role="group"></svg>
+  <div id="measure">
+    <div class="row" id="sticks" role="group" aria-label="Choose a stick"></div>
+    <div class="row"><button class="step" id="down" aria-label="Smaller answer">&minus;</button><span id="val" aria-live="polite"></span><button class="step" id="up" aria-label="Larger answer">+</button><button class="main" id="check">Check</button></div>
+  </div>
+  <div id="design">
+    <div class="row" id="marks" role="group" aria-label="Marks to keep"></div>
+  </div>
+  <p id="say" aria-live="polite"></p>
+</main>
+<script>
+// Measure sticks with a ruler that has lost its zero, then with one that has lost most of its marks, then choose the marks yourself. MIT License.
+// Positions are in half units, so everything is a whole number.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, SVG = $('pic');
+var U = 26, SX = 30, LET = 'ABCDEF';                                   // pixels in a unit, left end of every stick
+var TABS = [
+  { name: 'Broken', marks: [3, 4, 5, 6, 7, 8, 9, 10, 11], half: true, sticks: [5, 3.5, 8, 6.5], step: .5, start: 4,
+    intro: 'Somebody sat on this ruler. Drag it under a stick. How long is the stick, in units?' },
+  { name: 'Four marks', marks: [1, 2, 5, 7], half: false, sticks: [4, 1, 6, 3, 5, 2], step: 1, start: 1,
+    intro: 'All but four of the marks have worn off. Line up a mark with each end of the stick. Can you still measure all six sticks?' },
+  { name: 'Your marks', intro: 'This ruler is 9 units long, and it keeps its two ends. Choose the other marks. A solid bar is a length you can measure.' }
+];
+var at = 0, st = 0, pos = 0, guess = 0, done = [{}, {}], keep = {}, ruler;     // pos: where the ruler's first mark sits, in pixels
+function num(v) { return Math.floor(v) === v ? String(v) : (Math.floor(v) || '') + '\u00bd'; }
+function T() { return TABS[at]; }
+function len() { return T().sticks[st]; }
+function clampPos(p) { return Math.max(18, Math.min(302 - (T().marks[T().marks.length - 1] - T().marks[0]) * U, p)); }
+function lined() {                                                     // the marks under the two ends, or null
+  var m = T().marks, first = m[0] + (SX - pos) / U, last = first + len(), has = function (v) { var h = T().half ? Math.round(v * 2) / 2 : Math.round(v); return Math.abs(v - h) < .02 && h >= m[0] && h <= m[m.length - 1] && (T().half || m.indexOf(h) >= 0) ? h : null; };
+  var a = has(first), b = has(last); return a === null || b === null ? null : [a, b];
+}
+function snap() {                                                      // settle when a mark is close to the left end
+  var m = T().marks, best = pos, d = .3 * U, s = T().half ? .5 : 1;
+  for (var v = m[0]; v <= m[m.length - 1]; v += s) { if (!T().half && m.indexOf(v) < 0) continue; var p = SX - (v - m[0]) * U; if (Math.abs(p - pos) < d && p >= 18 - .01 - U * 9) { d = Math.abs(p - pos); best = p; } }
+  pos = best;
+}
+function place() { ruler.setAttribute('transform', 'translate(' + pos + ' 0)'); ruler.setAttribute('aria-label', 'Ruler. ' + (lined() ? 'The stick goes from ' + num(lined()[0]) + ' to ' + num(lined()[1]) + '.' : 'Use the arrow keys to slide it.')); }
+function drawMeasure() {
+  var g = Kit.clear(SVG), m = T().marks, w = (m[m.length - 1] - m[0]) * U, x, v, L = len() * U;
+  SVG.setAttribute('viewBox', '0 0 320 150');
+  Kit.svg('rect', { x: SX, y: 26, width: L, height: 26, fill: c.peach, stroke: c.orange, 'stroke-width': 1.6 }, g);
+  Kit.svg('text', { x: SX + L / 2, y: 45, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: c.ink }, g, LET[st]);
+  [SX, SX + L].forEach(function (e) { Kit.svg('line', { x1: e, x2: e, y1: 52, y2: 72, stroke: c.orange, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }, g); });
+  ruler = Kit.svg('g', { role: 'slider', 'aria-valuenow': 0 }, g);
+  Kit.svg('path', { d: 'M-12 72H' + (w + 12) + (T().half ? 'l-4 12l6 11l-7 12l5 13l-3 10' : 'v58') + 'H' + (T().half ? '-9l-5 -13l7 -12l-6 -11l5 -12' : '-12') + 'Z', fill: '#F3D690', stroke: c.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, ruler);
+  m.forEach(function (v) {
+    x = (v - m[0]) * U; Kit.svg('line', { x1: x, x2: x, y1: 72, y2: 92, stroke: c.ink, 'stroke-width': 1.8 }, ruler);
+    Kit.svg('text', { x: x, y: 111, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: c.ink }, ruler, v);
+    if (T().half && x < w) Kit.svg('line', { x1: x + U / 2, x2: x + U / 2, y1: 72, y2: 83, stroke: c.ink, 'stroke-width': 1.2 }, ruler);
+  });
+  Kit.svg('path', { d: 'M' + (w / 2 - 14) + ' 121h28m-5 -4l5 4l-5 4m-18 -8l-5 4l5 4', fill: 'none', stroke: c.gray, 'stroke-width': 1.6 }, ruler);
+  Kit.drag(ruler, {
+    move: function (px, py, dx) { pos = Math.max(-U * 8, Math.min(290, pos + dx)); place(); },
+    end: function () { snap(); place(); },
+    key: function (dx) { if (dx) { pos = SX - Math.round((SX - pos - dx * U / 2) / (U / 2)) * U / 2; pos = Math.max(-U * 8, Math.min(290, pos)); place(); } }
+  });
+  place();
+}
+function pairs() { var m = [0, 9], k, out = {}; for (k in keep) if (keep[k]) m.push(+k); m.sort(function (a, b) { return a - b; }); m.forEach(function (a) { m.forEach(function (b) { if (b > a && !out[b - a]) out[b - a] = [a, b]; }); }); return { marks: m, can: out }; }
+function drawDesign() {
+  var g = Kit.clear(SVG), p = pairs(), V = 31, X = function (v) { return 24 + V * v; }, k, y;
+  SVG.setAttribute('viewBox', '0 0 320 252');
+  Kit.svg('rect', { x: 12, y: 8, width: 303, height: 46, fill: '#F3D690', stroke: c.ink, 'stroke-width': 1.5 }, g);
+  p.marks.forEach(function (v) { Kit.svg('line', { x1: X(v), x2: X(v), y1: 54, y2: 36, stroke: c.ink, 'stroke-width': 2 }, g); Kit.svg('text', { x: X(v), y: 30, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: c.ink }, g, v); });
+  for (k = 1; k <= 9; k++) {
+    y = 64 + 20.5 * (k - 1); var q = p.can[k];
+    Kit.svg('rect', { x: X(q ? q[0] : 0), y: y, width: k * V, height: 15, fill: q ? c.teal : 'none', stroke: q ? c.teal : c.gray, 'stroke-width': 1.2, 'stroke-dasharray': q ? null : '4 4' }, g);
+    Kit.svg('text', { x: X(q ? q[0] : 0) + k * V / 2, y: y + 13, 'text-anchor': 'middle', 'font-size': 14.5, 'font-weight': 700, fill: q ? c.white : c.gray }, g, q ? k : k + '?');
+  }
+  var n = Object.keys(p.can).length, no = []; for (k = 1; k <= 9; k++) if (!p.can[k]) no.push(k);
+  SVG.setAttribute('aria-label', 'Ruler with marks at ' + p.marks.join(', ') + '. Lengths it can measure: ' + Object.keys(p.can).join(', ') + '.');
+  $('say').textContent = p.marks.length + ' marks measure ' + n + ' of the 9 lengths.' + (no.length ? ' Missing: ' + no.join(', ') + '.' : ' Nothing is missing.') + (!no.length && p.marks.length > 5 ? ' Can you do it with fewer marks?' : '');
+}
+function buttons() {
+  Kit.clear($('sticks')); if (at < 2) T().sticks.forEach(function (s, i) { Kit.html('button', { 'aria-pressed': String(i === st), 'aria-label': 'Stick ' + LET[i] + (done[at][i] ? ', measured: ' + num(s) : ''), onclick: function () { pick(i); } }, $('sticks'), done[at][i] ? '\u2713' + num(s) : LET[i]); });
+  Kit.clear($('marks')); if (at === 2) for (var k = 1; k <= 8; k++) (function (k) { Kit.html('button', { 'aria-pressed': String(!!keep[k]), 'aria-label': 'Mark at ' + k, onclick: function () { keep[k] = !keep[k]; this.setAttribute('aria-pressed', keep[k]); drawDesign(); } }, $('marks'), k); })(k);
+}
+function show() { $('val').textContent = num(guess); $('down').disabled = guess <= T().step; $('up').disabled = guess >= 12; }
+function pick(i) { st = i; guess = T().start; pos = 92; drawMeasure(); buttons(); show(); $('say').textContent = ''; }
+function check() {
+  var L = len(), e = lined(), t;
+  if (guess === L && e) { done[at][st] = true; buttons(); t = 'Yes. From ' + num(e[0]) + ' to ' + num(e[1]) + ' is ' + num(L) + (L === 1 ? ' unit.' : ' units.'); if (Object.keys(done[at]).length === T().sticks.length) t += at ? ' All six, with four marks!' : ' That\u2019s every stick.'; }
+  else if (guess === L) t = 'Maybe, but prove it. Slide the ruler until a mark sits under each end of the stick.';
+  else if (e && guess === e[1]) t = num(guess) + ' is the number at the right end. What number is at the left end?';
+  else if (e && guess === L + 1) t = 'Did you count the marks, or the spaces between them?';
+  else if (!e) t = 'Slide the ruler until a mark sits under each end of the stick. Then read both ends.';
+  else t = 'Not yet. How many units fit between ' + num(e[0]) + ' and ' + num(e[1]) + '?';
+  $('say').textContent = t; if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function load(i) {
+  at = i; Kit.clear($('tabs')); TABS.forEach(function (t, j) { Kit.html('button', { 'aria-pressed': String(j === at), onclick: function () { load(j); } }, $('tabs'), t.name); });
+  $('intro').textContent = T().intro; $('measure').style.display = at < 2 ? '' : 'none'; $('design').style.display = at < 2 ? 'none' : '';
+  if (at < 2) pick(0); else { buttons(); drawDesign(); }
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('down').onclick = function () { guess -= T().step; show(); }; $('up').onclick = function () { guess += T().step; show(); }; $('check').onclick = check;
+load(0);
+
+window.selfTest = function () {
+  var bad = [], i, s, v;
+  for (i = 0; i < 2; i++) {
+    load(i); var n = TABS[i].sticks.length;
+    for (s = 0; s < n; s++) {
+      load(i); $('sticks').children[s].click(); var L = TABS[i].sticks[s], ways = 0, wpx = +SVG.querySelector('rect').getAttribute('width');
+      if (Math.abs(wpx / U - L) > 1e-9) bad.push('stick drawn wrong');
+      for (v = 1; v <= 11; v += .5) {                                  // put every spot of the ruler under the left end and see what the page says
+        pos = SX - (v - TABS[i].marks[0]) * U; place(); guess = L; done[i] = {}; check();
+        var isMark = function (z) { return TABS[i].half ? z >= 3 && z <= 11 : [1, 2, 5, 7].indexOf(z) >= 0; }, ok = isMark(v) && isMark(v + L);
+        ways += ok; if (/^Yes/.test($('say').textContent) !== ok) bad.push(['check', i, s, v, $('say').textContent]);
+        if (ok) { guess = v + L; check(); if (!/right end/.test($('say').textContent) && v) bad.push('right-end message'); }
+      }
+      if (!ways) bad.push('stick ' + s + ' can\u2019t be measured on tab ' + i);
+    }
+  }
+  load(0); pos = SX - U + 5; snap(); if (Math.abs(pos - (SX - U)) > 1e-9) bad.push('snap');
+  load(2); var five = 0, four = 0;                                     // all 256 choices of marks, against a direct count
+  for (var b = 0; b < 256; b++) {
+    var m = [0, 9], set = {}; for (i = 0; i < 8; i++) { if (!!keep[i + 1] !== !!(b >> i & 1)) $('marks').children[i].click(); if (b >> i & 1) m.push(i + 1); }
+    m.forEach(function (x) { m.forEach(function (y) { if (y > x) set[y - x] = 1; }); }); var k = Object.keys(set).length;
+    if ($('say').textContent.indexOf(m.length + ' marks measure ' + k + ' of') !== 0) bad.push(['design', b, $('say').textContent]);
+    if (SVG.querySelectorAll('rect[fill="' + c.teal + '"]').length !== k) bad.push(['bars', b]);
+    if (k === 9 && m.length === 5) five++; if (k === 9 && m.length < 5) four++;
+  }
+  if (!five || four) bad.push('five marks should be the fewest'); window.fiveWays = five;
+  keep = {}; done = [{}, {}]; load(0); return bad;
+};
+</script>
+</body>
+</html>

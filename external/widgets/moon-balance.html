@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weigh the Moons</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:440px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.3rem auto}
+.row{justify-content:center;margin:.4rem 0;gap:7px}p{text-align:center;margin:.3rem 0}
+#bets button{padding:.4rem .7rem}button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+#msg{min-height:1.5rem;font-weight:600}table{margin:.3rem auto}td,th{padding:.12rem .7rem}
+.knob{outline:none}.knob:focus-visible circle{stroke:#1F6670;stroke-width:5}
+</style>
+</head>
+<body>
+<main class="card">
+  <p>Which is heavier?</p>
+  <div class="row" id="bets"></div>
+  <svg id="pic" viewBox="0 0 340 322" role="group"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <table id="out"></table>
+</main>
+<script>
+// A right triangle on the straight edge of a half circle with radius 5, and a half circle on each of its legs. The moons are what the
+// two smaller half circles have outside the big one. Drag the corner; the scale compares the moons with the triangle. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, svg = $('pic'), D = Math.PI / 180, R = 5, U = 24, CX = 170, CY = 172;
+var th = 74, bet = -1, tilt = 0, timer = null, BETS = ['The moons', 'The triangle', 'It\u2019s a tie'];
+function parts() {                                                                      // the areas, each worked out from its own pieces
+  var p = 2 * R * Math.cos(th / 2 * D), q = 2 * R * Math.sin(th / 2 * D);               // legs: p from the left end, q from the right end
+  var seg = function (g) { return R * R / 2 * (g * D - Math.sin(g * D)); };             // slice of the big half circle beyond a leg, g degrees wide
+  return { p: p, q: q, tri: p * q / 2, a: Math.PI * p * p / 8 - seg(180 - th), b: Math.PI * q * q / 8 - seg(th) };
+}
+function pt(x, y) { return (CX + U * x).toFixed(2) + ' ' + (CY - U * y).toFixed(2); }
+function shapes() {                                                                     // th is measured at the center, from the right end up to the corner
+  var c = [R * Math.cos(th * D), R * Math.sin(th * D)], P = parts();
+  return { c: c, tri: 'M' + pt(-R, 0) + 'L' + pt(R, 0) + 'L' + pt(c[0], c[1]) + 'Z',
+    a: 'M' + pt(-R, 0) + 'A' + U * P.p / 2 + ' ' + U * P.p / 2 + ' 0 0 1 ' + pt(c[0], c[1]) + 'A' + U * R + ' ' + U * R + ' 0 0 0 ' + pt(-R, 0) + 'Z',
+    b: 'M' + pt(c[0], c[1]) + 'A' + U * P.q / 2 + ' ' + U * P.q / 2 + ' 0 0 1 ' + pt(R, 0) + 'A' + U * R + ' ' + U * R + ' 0 0 0 ' + pt(c[0], c[1]) + 'Z' };
+}
+var el = {};
+function build() {
+  Kit.svg('path', { d: 'M' + pt(-R, 0) + 'A' + U * R + ' ' + U * R + ' 0 0 1 ' + pt(R, 0) + 'Z', fill: '#fff', stroke: K.gray, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, svg);
+  var st = { stroke: K.ink, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, mk = function (fill, par, w) { return Kit.svg('path', { fill: fill, stroke: st.stroke, 'stroke-width': w || 2.4, 'stroke-linejoin': 'round' }, par || svg); };
+  el.a = mk(K.gold); el.b = mk(K.gold); el.t = mk(K.mint); el.sq = Kit.svg('path', { fill: 'none', stroke: K.ink, 'stroke-width': 1.6 }, svg);
+  el.k = Kit.svg('g', { 'class': 'knob', role: 'slider', 'aria-label': 'Corner of the triangle', 'aria-valuemin': 24, 'aria-valuemax': 156 }, svg);
+  Kit.svg('circle', { r: 22, fill: 'transparent' }, el.k); Kit.svg('circle', { r: 9, fill: K.bright, stroke: K.ink, 'stroke-width': 2 }, el.k);
+  Kit.drag(el.k, { move: function (x, y) { set(Math.atan2(Math.max(CY - y, 1), x - CX) / D); }, key: function (dx, dy) { set(th - 2 * (dx || -dy)); } });
+  // the scale: post, beam and two pans that hold small copies
+  Kit.svg('path', { d: 'M170 222V306M138 308H202', stroke: K.ink, 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }, svg);
+  el.beam = Kit.svg('g', {}, svg); Kit.svg('line', { x1: 76, y1: 222, x2: 264, y2: 222, stroke: K.ink, 'stroke-width': 5, 'stroke-linecap': 'round' }, el.beam); Kit.svg('circle', { cx: 170, cy: 222, r: 6, fill: K.orange, stroke: K.ink, 'stroke-width': 2 }, svg);
+  el.pans = [76, 264].map(function (x) { var g = Kit.svg('g', {}, svg); Kit.svg('path', { d: 'M' + (x - 56) + ' 288L' + x + ' 222L' + (x + 56) + ' 288', fill: 'none', stroke: K.gray, 'stroke-width': 1.8 }, g); Kit.svg('path', { d: 'M' + (x - 60) + ' 288H' + (x + 60) + 'Q' + (x + 40) + ' 302 ' + x + ' 302Q' + (x - 40) + ' 302 ' + (x - 60) + ' 288Z', fill: K.light, stroke: K.ink, 'stroke-width': 2 }, g); return g; });
+  el.ma = mk(K.gold, el.pans[0], 4); el.mb = mk(K.gold, el.pans[0], 4); el.mt = mk(K.mint, el.pans[1], 4);
+  BETS.forEach(function (t, i) { Kit.html('button', { onclick: function () { weigh(i); } }, $('bets'), t); });
+}
+function set(v) { th = Math.max(24, Math.min(156, Math.round(v))); draw(); }
+function draw() {
+  var s = shapes(), P = parts(), on = bet >= 0;
+  el.a.setAttribute('d', s.a); el.b.setAttribute('d', s.b); el.t.setAttribute('d', s.tri);
+  var c = s.c, u = [-R - c[0], -c[1]], v = [R - c[0], -c[1]], m = .55, un = function (w) { var l = Math.hypot(w[0], w[1]); return [m * w[0] / l, m * w[1] / l]; }; u = un(u); v = un(v);
+  el.sq.setAttribute('d', 'M' + pt(c[0] + u[0], c[1] + u[1]) + 'L' + pt(c[0] + u[0] + v[0], c[1] + u[1] + v[1]) + 'L' + pt(c[0] + v[0], c[1] + v[1]));
+  el.k.setAttribute('transform', 'translate(' + pt(c[0], c[1]) + ')'); el.k.setAttribute('aria-valuenow', th); el.k.setAttribute('aria-valuetext', 'legs ' + P.p.toFixed(1) + ' and ' + P.q.toFixed(1));
+  // heavier side goes down. The tilt comes from the two areas, so it would show any difference.
+  var sag = Math.max(-14, Math.min(14, (P.a + P.b - P.tri) * 8)) + tilt, r = Math.sin(sag * D) * 94, xs = 94 * (1 - Math.cos(sag * D));
+  if (!on) { r = 0; xs = 0; }
+  el.beam.setAttribute('transform', on ? 'rotate(' + -sag.toFixed(4) + ' 170 222)' : '');
+  el.pans[0].setAttribute('transform', 'translate(' + xs.toFixed(3) + ' ' + r.toFixed(3) + ')'); el.pans[1].setAttribute('transform', 'translate(' + -xs.toFixed(3) + ' ' + -r.toFixed(3) + ')');
+  [[el.ma, s.a, 76], [el.mb, s.b, 76], [el.mt, s.tri, 264]].forEach(function (z) { z[0].setAttribute('d', z[1]); z[0].setAttribute('transform', 'translate(' + z[2] + ' 287) scale(.36) translate(-170 -' + CY + ')'); z[0].style.display = on ? '' : 'none'; });
+  [].forEach.call($('bets').children, function (b, i) { b.setAttribute('aria-pressed', String(i === bet)); });
+  $('msg').textContent = !on ? 'Place your bet to weigh them.' : tilt ? 'Weighing\u2026' : (Math.abs(sag) < .01 ? 'The scale is level.' : 'The scale is tipping.') + ' Drag the corner. Can you tip it?';
+  var tb = Kit.clear($('out'));
+  if (on && !tilt) { var h = Kit.html('tr', {}, tb), d = Kit.html('tr', {}, tb); ['Left moon', 'Right moon', 'Triangle'].forEach(function (t) { Kit.html('th', {}, h, t); }); [P.a, P.b, P.tri].forEach(function (z) { Kit.html('td', {}, d, z.toFixed(2)); }); }
+  svg.setAttribute('aria-label', 'A right triangle with a moon outside each leg' + (on ? ', and a scale with the moons on one side and the triangle on the other' : ', above an empty scale'));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function weigh(i) {
+  if (timer) cancelAnimationFrame(timer); bet = i; var t0 = null;
+  (function step(now) { if (t0 === null && now) t0 = now; var u = now ? (now - t0) / 1800 : 0; tilt = u < 1 ? 11 * Math.sin(u * 15) * (1 - u) + .001 : 0; draw(); timer = u < 1 ? requestAnimationFrame(step) : null; })(0);
+}
+build(); draw();
+
+window.selfTest = function () {
+  var bad = []; if (el.ma.style.display !== 'none' || $('out').rows.length) bad.push('the answer shows before the bet');
+  weigh(2); if (timer) cancelAnimationFrame(timer); timer = null; tilt = 0;
+  // measure the moons and the triangle by counting points of the page's own shapes
+  var probe = function (path) { var n = 0, q = svg.createSVGPoint(), s = 2; for (var x = 1; x < 340; x += s) for (var y = 1; y < CY + 4; y += s) { q.x = x + .37; q.y = y + .41; if (path.isPointInFill(q)) n++; } return n * s * s / (U * U); };
+  for (var a = 24; a <= 156; a += 4) {
+    set(a); var c = [].map.call($('out').rows[1].cells, function (e) { return +e.textContent; }), m = [probe(el.a), probe(el.b), probe(el.t)];
+    m.forEach(function (v, i) { if (Math.abs(v - c[i]) > .35) bad.push('at ' + a + ': counted ' + v.toFixed(2) + ', page says ' + c[i]); });
+    if (Math.abs(c[0] + c[1] - c[2]) > .0151) bad.push('at ' + a + ': moons ' + (c[0] + c[1]) + ', triangle ' + c[2]);
+    var bb = [el.a.getBBox(), el.b.getBBox()]; bb.forEach(function (b) { if (b.x < 2 || b.y < 2 || b.x + b.width > 338) bad.push('at ' + a + ': a moon is off the picture'); });
+    if (!/level/.test($('msg').textContent)) bad.push('at ' + a + ': scale is not level');
+    var P = parts(); if (Math.abs(P.p * P.p + P.q * P.q - 4 * R * R) > 1e-9) bad.push('legs');
+  }
+  el.k.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); if (th !== 154) bad.push('arrow key: ' + th);
+  bet = -1; th = 74; draw(); return bad;
+};
+</script>
+</body>
+</html>

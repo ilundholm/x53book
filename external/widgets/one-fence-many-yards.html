@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Yard for Biscuit</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:460px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{justify-content:center;gap:8px;margin:.4rem 0}
+button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+#read{display:flex;justify-content:center;gap:clamp(8px,4vw,30px);text-align:center;white-space:nowrap}#read b{display:block;font-size:clamp(1.15rem,5.2vw,1.45rem);color:#B34A0E;line-height:1.25}
+#msg{text-align:center;margin:.3rem 0;min-height:1.45rem}
+#grip{outline:none}#grip:focus-visible circle.k{stroke:#1F6670;stroke-width:5}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><button id="fence" aria-pressed="true">Lock the fence</button><button id="area" aria-pressed="false">Lock the area</button></div>
+  <svg id="pic" viewBox="0 0 300 342" role="group" aria-label="A rectangular yard on a grid, with its fence unrolled underneath"></svg>
+  <div id="read" aria-live="polite"></div>
+  <p id="msg" class="dim"></p>
+  <div class="row"><button id="wipe">Clear the marks</button></div>
+</main>
+<script>
+// Drag the corner of a yard. Either the fence (40 feet) or the area (36 square feet) is locked. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, U = 13, X0 = 26, Y0 = 270, STRIP = 6.5, FENCE = 40, AREA = 36;
+var mode = 'fence', w = 14, seen = {}, svg = $('pic');
+function high(v) { return mode === 'fence' ? FENCE / 2 - v : AREA / v; }
+function limits() { return mode === 'fence' ? [.5, 19.5] : [2, 18]; }
+function nice(v) { var r = Math.round(v * 100) / 100; return (Math.abs(r - v) > 1e-9 ? 'about ' : '') + r; }
+// fixed parts
+for (var i = 0; i <= 20; i++) {
+  Kit.svg('line', { x1: X0 + i * U, x2: X0 + i * U, y1: Y0 - 20 * U, y2: Y0, stroke: i % 5 ? '#ECEDEF' : '#C9CCD1', 'stroke-width': 1 }, svg);
+  Kit.svg('line', { x1: X0, x2: X0 + 20 * U, y1: Y0 - i * U, y2: Y0 - i * U, stroke: i % 5 ? '#ECEDEF' : '#C9CCD1', 'stroke-width': 1 }, svg);
+}
+[5, 10, 15, 20].forEach(function (v) {
+  Kit.svg('text', { x: X0 + v * U, y: Y0 + 15, 'text-anchor': 'middle', 'font-size': 14, fill: K.gray }, svg, v);
+  Kit.svg('text', { x: X0 - 4, y: Y0 - v * U + 5, 'text-anchor': 'end', 'font-size': 14, fill: K.gray }, svg, v);
+});
+var yard = Kit.svg('rect', { id: 'yard', fill: K.mint, 'fill-opacity': .75, stroke: K.ink, 'stroke-width': 3 }, svg);
+var marks = Kit.svg('g', {}, svg);
+var dog = Kit.svg('g', { id: 'dog' }, svg);                  // Biscuit: about 3 feet long and 2 feet tall, standing at (0, 0)
+Kit.svg('path', { d: 'M-15 -17 L9 -17 L10 -23 L13 -26 L15 -22 L21 -20 L21 -16 L15 -14 L13 -8 L13 0 L9 0 L9 -7 L-9 -7 L-9 0 L-13 0 L-13 -10 L-19 -21 L-17 -22 Z', fill: '#C98B4E', stroke: K.ink, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, dog);
+Kit.svg('circle', { cx: 15.6, cy: -19, r: 1.3, fill: K.ink }, dog);
+Kit.svg('text', { x: X0, y: Y0 + 38, 'font-size': 14, fill: K.ink, 'font-weight': 700 }, svg, 'The fence, unrolled');
+var strip = Kit.svg('g', { id: 'strip' }, svg);
+var grip = Kit.svg('g', { id: 'grip', role: 'slider', 'aria-label': 'Corner of the yard', 'aria-valuemin': .5, 'aria-valuemax': 19.5 }, svg);
+Kit.svg('circle', { r: 24, fill: '#fff', 'fill-opacity': .01 }, grip);
+Kit.svg('circle', { 'class': 'k', r: 9, fill: K.orange, stroke: '#fff', 'stroke-width': 2.5 }, grip);
+function mark(v) {                                          // leave a mark where the corner has been: squares for the fence, circles for the area
+  var key = mode + v; if (seen[key]) return; seen[key] = 1;
+  var x = X0 + v * U, y = Y0 - high(v) * U;
+  if (mode === 'fence') Kit.svg('rect', { 'class': 'm fence', x: x - 2.6, y: y - 2.6, width: 5.2, height: 5.2, fill: K.orange }, marks);
+  else Kit.svg('circle', { 'class': 'm area', cx: x, cy: y, r: 3, fill: '#fff', stroke: K.teal, 'stroke-width': 2 }, marks);
+}
+function put(v) {
+  var l = limits(); v = Math.max(l[0], Math.min(l[1], Math.round(v * 2) / 2));
+  while (w !== v) { w += w < v ? .5 : -.5; mark(w); }        // a fast drag still leaves every mark
+  draw();
+}
+function draw() {
+  var h = high(w), per = 2 * (w + h), a = w * h;
+  yard.setAttribute('x', X0); yard.setAttribute('y', Y0 - h * U); yard.setAttribute('width', w * U); yard.setAttribute('height', h * U);
+  grip.setAttribute('transform', 'translate(' + (X0 + w * U) + ' ' + (Y0 - h * U) + ')');
+  grip.setAttribute('aria-valuenow', w); grip.setAttribute('aria-valuetext', nice(w) + ' feet by ' + nice(h) + ' feet');
+  var fits = w >= 3.6 && h >= 2.5, dx = X0 + w * U / 2, dy = Y0 - 3;
+  if (!fits) { if (w < 3.6) dx = X0 + w * U + 32; else dy = Y0 - h * U - 6; }
+  if (!fits && h < 2.5) dx = X0 + 40;
+  dog.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')'); dog.setAttribute('data-in', fits ? 1 : 0);
+  Kit.clear(strip); var x = X0;
+  [w, h, w, h].forEach(function (s, i) {
+    Kit.svg('rect', { 'class': 'seg', x: x, y: Y0 + 45, width: s * STRIP, height: 21, fill: i % 2 ? K.peach : '#fff', stroke: K.ink, 'stroke-width': 1.4 }, strip);
+    var r = Math.round(s * 10) / 10;
+    if (s * STRIP > 9 * String(r).length + 4) Kit.svg('text', { x: x + s * STRIP / 2, y: Y0 + 61, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: K.ink }, strip, r);
+    x += s * STRIP;
+  });
+  $('fence').setAttribute('aria-pressed', mode === 'fence'); $('area').setAttribute('aria-pressed', mode === 'area');
+  $('read').innerHTML = '<span>Yard<b>' + (Math.round(w * 10) / 10) + ' \u00d7 ' + Math.round(h * 100) / 100 + '</b>ft</span><span>Fence<b>' + Math.round(per * 100) / 100 + '</b>ft</span><span>Area<b>' + Math.round(a * 100) / 100 + '</b>sq ft</span>';
+  $('msg').textContent = fits ? (Math.abs(h * 100 - Math.round(h * 100)) > 1e-6 ? 'Rounded to the nearest hundredth.' : 'Drag the orange corner.') : 'Biscuit doesn\u2019t fit in this one.';
+}
+function setMode(m) { mode = m; var l = limits(); if (m === 'area') w = 9; else w = 14; w = Math.max(l[0], Math.min(l[1], w)); mark(w); draw(); }
+Kit.drag(grip, {
+  move: function (x, y) {
+    var a = Math.max(.1, (x - X0) / U), b = Math.max(.1, (Y0 - y) / U);
+    put(mode === 'fence' ? (a + 20 - b) / 2 : Math.sqrt(AREA * a / b));   // the closest yard, more or less
+  },
+  key: function (dx, dy) { put(w + .5 * (dx || dy)); }
+});
+$('fence').onclick = function () { setMode('fence'); }; $('area').onclick = function () { setMode('area'); };
+$('wipe').onclick = function () { seen = {}; Kit.clear(marks); mark(w); draw(); };
+mark(w); draw();
+
+window.selfTest = function () {
+  var bad = [], near = function (a, b, e) { return Math.abs(a - b) < (e || 1e-6); };
+  function look(tag) {
+    var g = function (k) { return +yard.getAttribute(k) / U; }, a = g('width'), b = g('height'), segs = [].map.call(document.querySelectorAll('.seg'), function (r) { return +r.getAttribute('width') / STRIP; });
+    if (!near(g('y') + b, Y0 / U)) bad.push(tag + ': yard is off the ground');
+    if (mode === 'fence' ? !near(a + b + a + b, 40) : !near(a * b, 36)) bad.push(tag + ': the lock slipped');
+    if (segs.length !== 4 || !near(segs[0] + segs[1] + segs[2] + segs[3], 2 * a + 2 * b) || !near(segs[0], a) || !near(segs[1], b)) bad.push(tag + ': strip is wrong');
+    if (X0 + (2 * a + 2 * b) * STRIP > 297) bad.push(tag + ': strip runs off');
+    var t = $('read').querySelectorAll('b'); if (!near(+t[1].textContent, 2 * a + 2 * b, .006) || !near(+t[2].textContent, a * b, .006)) bad.push(tag + ': readout');
+    if (Math.round(+t[1].textContent * 100) !== Math.round((2 * a + 2 * b) * 100)) bad.push(tag + ': rounding');
+    var m = dog.getAttribute('transform').match(/-?\d[\d.]*/g).map(Number), inn = m[0] - 19 >= X0 && m[0] + 21 <= X0 + a * U && m[1] - 26 >= Y0 - b * U && m[1] <= Y0;
+    if ((dog.getAttribute('data-in') === '1') !== inn) bad.push(tag + ': dog in the wrong place ' + [a, b, m]);
+    if (m[0] + 21 > 298 || m[1] - 26 < 0) bad.push(tag + ': dog off the page');
+    return a * b;
+  }
+  $('wipe').click(); $('fence').click(); var best = 0, at = 0;
+  for (var v = .5; v <= 19.5; v += .5) { put(v); var ar = look('fence ' + v); if (ar > best) { best = ar; at = v; } }
+  if (at !== 10 || !near(best, 100)) bad.push('best yard ' + at);
+  $('area').click(); for (v = 2; v <= 18; v += .5) { put(v); look('area ' + v); }
+  put(99); if (w !== 18) bad.push('limit'); put(-5); if (w !== 2) bad.push('limit'); put(18);
+  var f = document.querySelectorAll('.m.fence'), c = document.querySelectorAll('.m.area');
+  if (f.length !== 39 || c.length !== 33) bad.push('marks: ' + f.length + ', ' + c.length);
+  [].forEach.call(f, function (r) { if (!near((+r.getAttribute('x') + 2.6 - X0) / U + (Y0 - r.getAttribute('y') - 2.6) / U, 20)) bad.push('fence mark off the line'); });
+  seen = {}; Kit.clear(marks); mode = 'fence'; w = 14; mark(w); draw();
+  return bad;
+};
+</script>
+</body>
+</html>

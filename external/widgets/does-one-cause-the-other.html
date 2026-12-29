@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hidden Variable</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+svg.plot{display:block;background:#fff;border:1px solid #E8C9B2;border-radius:12px;width:100%;height:auto;margin:.4rem 0;user-select:none;-webkit-user-select:none}
+.row{margin:.4rem 0;gap:8px}select{flex:1 1 190px;min-width:0;max-width:100%}
+#msg{min-height:4.4em;margin:.3rem 0}[hidden]{display:none!important}
+#groups button{display:inline-flex;align-items:center;gap:7px;padding:.3rem .7rem;color:#23262B;border-color:#5B5F66}#groups button[aria-pressed=false]{opacity:.55;background:#EEE;text-decoration:line-through}
+#groups svg{width:20px;height:20px;flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:0 20px}
+svg g:focus-visible{outline:3px solid #1F6670;outline-offset:1px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="pick">Case</label><select id="pick"></select></div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row" id="guess"><button data-g="up">Up</button><button data-g="down">Down</button><button data-g="no pattern">No pattern</button></div>
+  <svg id="pic" class="plot" viewBox="0 0 320 268" role="group"></svg>
+  <div id="fit">
+    <div class="checks"><label class="chk"><input type="checkbox" id="miss"> Show my misses</label><label class="chk"><input type="checkbox" id="comp"> Computer&#8217;s line</label></div>
+    <div class="row"><button class="main" id="reveal">Bring in the hidden variable</button></div>
+  </div>
+  <div id="open"><div class="row" id="groups"></div><div class="row"><button id="hide">Hide it again</button><button class="main" id="next">Next case</button></div></div>
+</main>
+<script>
+// Three made-up scatterplots. Guess the trend, fit a line by eye, then split the dots by a third variable. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, L = 42, R = 306, T = 30, B = 218;
+var CASES = [
+  { name: 'Chargers', who: 'town', x: 'phone chargers per home', y: 'average lifespan (years)', third: 'the town\u2019s typical income', groups: ['Lower', 'Middle', 'Higher'], ax: [0, 14, 2], ay: [72, 84, 2], unit: ' years',
+    data: /*A*/[[[1,75.2],[2,74.1],[3,73.7],[3.5,74.1],[4,74.2],[5,74.1],[6,73.8],[7,75.2]],[[4.5,78.8],[5.5,78.2],[6,77.2],[6.5,77.5],[7,77.8],[8,78.3],[9,77.9],[10,78.4]],[[7.5,81.3],[8.5,82.2],[9,81.3],[9.5,81.4],[10.5,82.2],[11,82.4],[12,81.6],[13,81.1]]]/**/ },
+  { name: 'Piano recital', who: 'piano student', x: 'minutes of practice per day', y: 'wrong notes at the recital', third: 'how hard the student\u2019s piece is', groups: ['Easy', 'Medium', 'Hard'], ax: [0, 80, 20], ay: [0, 20, 5], unit: ' wrong notes',
+    data: /*B*/[[[7,8],[10,7],[14,6],[17,5],[20,5],[25,4],[30,3],[33,3]],[[27,13],[30,12],[34,10],[35,10],[39,10],[44,9],[48,8],[51,8]],[[45,17],[48,17],[51,16],[54,15],[59,15],[61,14],[66,13],[69,12]]]/**/ },
+  { name: 'Bouncing balls', who: 'dropped ball', x: 'height of the drop (cm)', y: 'height of the bounce (cm)', third: 'the color of the ball', groups: ['Red', 'Blue', 'Green'], ax: [0, 200, 50], ay: [0, 120, 20], unit: ' cm',
+    data: /*C*/[[[58,30],[93,46],[100,57],[114,63],[121,74],[156,91],[177,102],[184,105]],[[37,23],[44,26],[51,28],[65,26],[72,40],[135,75],[149,81],[191,107]],[[30,21],[79,47],[86,47],[107,69],[128,66],[142,88],[163,90],[170,97]]]/**/ }];
+var FILL = [c.peach, c.mint, c.gold], LINE = [c.orange, c.teal, '#6B4E00'], DASH = ['', '9 5', '2 5'];
+var now = 0, stage = 0, guess = '', ends = [], shown = [true, true, true];
+CASES.forEach(function (k, i) { Kit.html('option', { value: String(i) }, $('pick'), (i + 1) + '. ' + k.name); });
+function K() { return CASES[now]; }
+function X(v) { var a = K().ax; return L + (R - L) * (v - a[0]) / (a[1] - a[0]); }
+function Y(v) { var a = K().ay; return B - (B - T) * (v - a[0]) / (a[1] - a[0]); }
+function all() { return [].concat.apply([], K().data); }
+function least(p) {                                  // slope and height of the least-squares line
+  var n = p.length, mx = 0, my = 0, u = 0, d = 0; p.forEach(function (q) { mx += q[0] / n; my += q[1] / n; });
+  p.forEach(function (q) { u += (q[0] - mx) * (q[1] - my); d += (q[0] - mx) * (q[0] - mx); }); return [u / d, my - u / d * mx];
+}
+var HX = [L + 13, R - 13];                           // where the two handles live
+function mine() { var a = K().ax, vx = HX.map(function (x) { return a[0] + (x - L) / (R - L) * (a[1] - a[0]); }), m = (ends[1] - ends[0]) / (vx[1] - vx[0]); return [m, ends[0] - m * vx[0]]; }
+function miss(l) { var p = all(); return p.reduce(function (s, q) { return s + Math.abs(q[1] - l[0] * q[0] - l[1]); }, 0) / p.length; }
+function shape(k, x, y, p) {
+  var o = { fill: k < 0 ? c.light : FILL[k], stroke: c.ink, 'stroke-width': 1.3 };
+  if (k === 1) { o.x = x - 5; o.y = y - 5; o.width = o.height = 10; return Kit.svg('rect', o, p); }
+  if (k === 2) { o.d = 'M' + x + ' ' + (y - 6.5) + 'l6.2 11.2h-12.4z'; return Kit.svg('path', o, p); }
+  o.cx = x; o.cy = y; o.r = 5.4; return Kit.svg('circle', o, p);
+}
+function seg(l, x0, x1, o, p) { o['clip-path'] = 'url(#cp)'; o.x1 = X(x0); o.x2 = X(x1); o.y1 = Y(l[0] * x0 + l[1]); o.y2 = Y(l[0] * x1 + l[1]); return Kit.svg('line', o, p); }
+var svg = $('pic'), back = Kit.svg('g', {}, svg), front = Kit.svg('g', {}, svg);
+var hands = [0, 1].map(function (i) {
+  var g = Kit.svg('g', { role: 'slider', 'aria-label': (i ? 'Right' : 'Left') + ' end of your line' }, svg);
+  Kit.svg('circle', { r: 23, fill: 'transparent' }, g); Kit.svg('circle', { r: 10, fill: c.white, stroke: c.orange, 'stroke-width': 3.5 }, g);
+  Kit.svg('path', { d: 'M-3.5 -2L0 -5.5L3.5 -2M-3.5 2L0 5.5L3.5 2', fill: 'none', stroke: c.orange, 'stroke-width': 1.8 }, g);
+  Kit.drag(g, { move: function (x, y) { var a = K().ay; put(i, a[0] + (B - y) / (B - T) * (a[1] - a[0])); }, key: function (dx, dy, big) { var a = K().ay; put(i, ends[i] + (dx || -dy) * (a[1] - a[0]) * (big ? .05 : .005)); } });
+  return g;
+});
+function put(i, v) { var a = K().ay; ends[i] = Math.max(a[0], Math.min(a[1], v)); draw(); }
+function start() {
+  var a = K().ay; stage = 0; guess = ''; ends = [a[0] + .5 * (a[1] - a[0]), a[0] + .5 * (a[1] - a[0])]; shown = [true, true, true]; $('miss').checked = $('comp').checked = false;
+  Kit.clear($('groups')); K().groups.forEach(function (t, i) {
+    var b = Kit.html('button', { onclick: function () { shown[i] = !shown[i]; draw(); } }, $('groups')), s = Kit.svg('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true' }, b); shape(i, 10, 10, s); b.appendChild(document.createTextNode(t));
+  });
+  draw();
+}
+function draw() {
+  var k = K(), p = all(), a = k.ax, b = k.ay, v; Kit.clear(back); Kit.clear(front);
+  var cp = Kit.svg('clipPath', { id: 'cp' }, back); Kit.svg('rect', { x: L, y: T, width: R - L, height: B - T }, cp);
+  for (v = b[0]; v <= b[1] + 1e-9; v += b[2]) { Kit.svg('line', { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: c.light }, back); Kit.svg('text', { x: L - 6, y: Y(v) + 5, 'font-size': 14.5, 'text-anchor': 'end', fill: c.ink }, back, v); }
+  for (v = a[0]; v <= a[1] + 1e-9; v += a[2]) { Kit.svg('line', { x1: X(v), x2: X(v), y1: T, y2: B, stroke: c.light }, back); Kit.svg('text', { x: X(v), y: B + 18, 'font-size': 14.5, 'text-anchor': 'middle', fill: c.ink }, back, v); }
+  Kit.svg('path', { d: 'M' + L + ' ' + T + 'V' + B + 'H' + R, fill: 'none', stroke: c.ink, 'stroke-width': 1.5 }, back);
+  Kit.svg('text', { x: 8, y: 18, 'font-size': 15, 'font-weight': 700, fill: c.ink }, back, k.y); Kit.svg('text', { x: R, y: B + 40, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'end', fill: c.ink }, back, k.x);
+  var l = mine(), fit = least(p);
+  if (stage === 1) {
+    if ($('miss').checked) p.forEach(function (q) { Kit.svg('line', { x1: X(q[0]), x2: X(q[0]), y1: Y(q[1]), y2: Y(l[0] * q[0] + l[1]), stroke: c.gray, 'stroke-width': 1.6, class: 'gap' }, front); });
+    if ($('comp').checked) seg(fit, a[0], a[1], { stroke: c.teal, 'stroke-width': 2.6, 'stroke-dasharray': '8 5', id: 'cline' }, front);
+    seg(l, a[0], a[1], { stroke: c.orange, 'stroke-width': 3, id: 'mline' }, front);
+    p.forEach(function (q) { shape(-1, X(q[0]), Y(q[1]), front); });
+  }
+  if (stage === 2) k.data.forEach(function (g, i) {
+    if (!shown[i]) return; var xs = g.map(function (q) { return q[0]; });
+    g.forEach(function (q) { shape(i, X(q[0]), Y(q[1]), front).setAttribute('class', 'dot' + i); });
+    seg(least(g), Math.min.apply(null, xs), Math.max.apply(null, xs), { stroke: LINE[i], 'stroke-width': 3.4, 'stroke-dasharray': DASH[i] || null, class: 'gline' }, front);
+  });
+  hands.forEach(function (g, i) { g.style.display = stage === 1 ? '' : 'none'; g.setAttribute('transform', 'translate(' + HX[i] + ' ' + Y(ends[i]) + ')'); g.setAttribute('aria-valuenow', ends[i].toFixed(1)); g.setAttribute('aria-valuemin', b[0]); g.setAttribute('aria-valuemax', b[1]); });
+  [].forEach.call($('groups').children, function (e, i) { e.setAttribute('aria-pressed', shown[i]); });
+  $('guess').hidden = stage !== 0; $('fit').hidden = stage !== 1; $('open').hidden = stage !== 2;
+  var t;
+  if (stage === 0) t = 'Each dot will be one imaginary ' + k.who + '. Read the two labels. As you move to the right, where will the dots go?';
+  else if (stage === 1) {
+    t = 'You guessed: ' + guess + '. Drag the two handles until your line runs through the middle of the dots.';
+    if ($('miss').checked || $('comp').checked) t = 'Your line misses a dot by ' + miss(l).toFixed(2) + k.unit + ', on average.';
+    if ($('comp').checked) t += ' The computer\u2019s line misses by ' + miss(fit).toFixed(2) + '.';
+  } else t = 'The hidden variable is ' + k.third + '. Each group has its own line now. Tap a group to hide it or show it.';
+  $('msg').textContent = t; svg.setAttribute('aria-label', 'Scatterplot of ' + k.y + ' against ' + k.x + (stage ? ', ' + p.length + ' dots' : ', still empty'));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+document.querySelectorAll('#guess button').forEach(function (b) { b.onclick = function () { guess = b.dataset.g; stage = 1; draw(); }; });
+$('miss').onchange = $('comp').onchange = draw;
+$('reveal').onclick = function () { stage = 2; draw(); }; $('hide').onclick = function () { stage = 1; draw(); };
+$('next').onclick = function () { now = (now + 1) % 3; $('pick').value = now; start(); };
+$('pick').onchange = function () { now = +this.value; start(); };
+start();
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(8), n0 = now, val = function (id) { var e = $(id); return ['y1', 'y2'].map(function (a) { return +e.getAttribute(a); }); };
+  for (var t = 0; t < 3; t++) {
+    $('pick').value = t; $('pick').onchange(); var k = CASES[t], p = all();
+    if ($('guess').hidden || !$('fit').hidden || front.childNodes.length) bad.push('case ' + t + ' starts with something showing');
+    p.forEach(function (q) { if (q[0] < k.ax[0] || q[0] > k.ax[1] || q[1] < k.ay[0] || q[1] > k.ay[1]) bad.push('dot off the graph'); });
+    document.querySelectorAll('#guess button')[t].click(); if (!/You guessed/.test($('msg').textContent)) bad.push('guess'); $('miss').click(); $('comp').click();
+    var sq = function (m, h) { return p.reduce(function (s, q) { var e = q[1] - m * q[0] - h; return s + e * e; }, 0); }, f = least(p), best = sq(f[0], f[1]);
+    for (var j = 0; j < 200; j++) if (sq(f[0] * (1 + .1 * (r() - .5)), f[1] + .5 * (r() - .5)) < best - 1e-9) bad.push('not the least squares line');
+    var cm = +/misses by (\d+\.\d+)/.exec($('msg').textContent)[1], low = 1e9;
+    for (j = 0; j < 150; j++) {                      // move both ends with the keyboard, then check the number on the screen from the drawn line
+      hands[j % 2].dispatchEvent(new KeyboardEvent('keydown', { key: r.pick(['ArrowUp', 'ArrowDown']), shiftKey: r() < .8 }));
+      var e = val('mline'), s = 0; p.forEach(function (q) { var h = e[0] + (e[1] - e[0]) * (q[0] - k.ax[0]) / (k.ax[1] - k.ax[0]); s += Math.abs(h - Y(q[1])); });
+      s = s / p.length / (B - T) * (k.ay[1] - k.ay[0]); if (Math.abs(s - parseFloat(/dot by ([\d.]+)/.exec($('msg').textContent)[1])) > .006) bad.push('miss should be ' + s + ': ' + $('msg').textContent);
+      if (document.querySelectorAll('.gap').length !== 24) bad.push('gaps');
+    }
+    p.forEach(function (a) { p.forEach(function (b) { if (b[0] > a[0]) { var m = (b[1] - a[1]) / (b[0] - a[0]); low = Math.min(low, miss([m, a[1] - m * a[0]])); } }); });
+    if (!(low < cm - .001)) bad.push('nobody can beat the computer in case ' + t);
+    $('reveal').click(); var g = [].map.call(document.querySelectorAll('.gline'), function (e) { return (e.getAttribute('y1') - e.getAttribute('y2')) / (B - T) * (k.ay[1] - k.ay[0]) / ((e.getAttribute('x2') - e.getAttribute('x1')) / (R - L) * (k.ax[1] - k.ax[0])); });
+    if (g.length !== 3 || f[0] <= 0) bad.push('lines'); g.forEach(function (m) { if (t === 0 ? Math.abs(m) > .03 : t === 1 ? Math.abs(m + .2) > .02 : Math.abs(m - f[0]) > .05) bad.push('group slope ' + m + ' in case ' + t); });
+    $('groups').children[1].click(); if (document.querySelectorAll('.gline').length !== 2 || document.querySelectorAll('.dot1').length || document.querySelectorAll('.dot0').length !== 8) bad.push('hiding a group');
+    $('hide').click(); if ($('fit').hidden) bad.push('hide'); $('reveal').click(); $('next').click(); if (now !== (t + 1) % 3 || stage) bad.push('next case');
+  }
+  now = n0; $('pick').value = now; start(); return bad;
+};
+</script>
+</body>
+</html>

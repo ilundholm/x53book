@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: denver                         *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="exploration project-like"><h2 class="heading">
+<span class="type">Play</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.1.12</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The sieve of Eratosthenes.</span>
+</h2>
+<div class="introduction">
+<div class="para">Write the numbers 1 to 60 in rows of six, so the second row starts with 7. Cross out 1. Circle 2, then cross out all the bigger multiples of 2. Go to the next number that isn’t crossed out, circle it, and cross out its bigger multiples. Keep going.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para">When you got to 3, what was the first number you crossed out that wasn’t already gone? What about 5? And 7? Explain the pattern.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="answer solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Answer</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="answer solution-like knowl__content">
+<div class="para">9, 25 and 49.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Answer 8.1.12.a.1"><a tabindex="-1" href="#play-sieve-3-2" title="Copy heading and permalink for Answer 8.1.12.a.1" aria-label="Copy heading and permalink for Answer 8.1.12.a.1">🔗</a></div>
+</div></details>
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">They’re 9, 25 and 49: each prime times itself. Take 7. The multiples <span class="process-math">\(2\times 7\text{,}\)</span> <span class="process-math">\(3\times 7\text{,}\)</span> <span class="process-math">\(4\times 7\text{,}\)</span> <span class="process-math">\(5\times 7\)</span> and <span class="process-math">\(6\times 7\)</span> all have a factor smaller than 7, so they were crossed out earlier.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 8.1.12.a.1"><a tabindex="-1" href="#play-sieve-3-3" title="Copy heading and permalink for Solution 8.1.12.a.1" aria-label="Copy heading and permalink for Solution 8.1.12.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 8.1.12.a"><a tabindex="-1" href="#play-sieve-3" title="Copy heading and permalink for Task 8.1.12.a" aria-label="Copy heading and permalink for Task 8.1.12.a">🔗</a></div>
+</article>
+<article class="task exercise-like"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para">After 7 you can stop and circle everything that’s left. Why?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">The next prime is 11, and the first new number it could cross out is <span class="process-math">\(11\times 11=121\text{.}\)</span> That’s far past 60.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 8.1.12.b.1"><a tabindex="-1" href="#play-sieve-4-2" title="Copy heading and permalink for Solution 8.1.12.b.1" aria-label="Copy heading and permalink for Solution 8.1.12.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 8.1.12.b"><a tabindex="-1" href="#play-sieve-4" title="Copy heading and permalink for Task 8.1.12.b" aria-label="Copy heading and permalink for Task 8.1.12.b">🔗</a></div>
+</article>
+<article class="task exercise-like"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para">Look down your columns. Where do all the primes after 3 live? Why do they have to live there?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="hint solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Hint</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="hint solution-like knowl__content">
+<div class="para">What do all the numbers in the second column have in common? The third?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Hint 8.1.12.c.1"><a tabindex="-1" href="#play-sieve-5-2" title="Copy heading and permalink for Hint 8.1.12.c.1" aria-label="Copy heading and permalink for Hint 8.1.12.c.1">🔗</a></div>
+</div></details>
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">They’re all in the first and fifth columns. Going down a column adds 6 each time. The second, fourth and sixth columns hold only even numbers, and the third holds only multiples of 3. So every prime after 3 is one more or one less than a multiple of 6. (It doesn’t work backward: 25 is one more than 24, and it isn’t prime.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#play-sieve-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;"><img src="external/img/ch08-sieve.svg" class="contained" alt="The numbers 1 to 60 in rows of six, with the 17 primes circled and all other numbers crossed out"></div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 8.1.12.c.1"><a tabindex="-1" href="#play-sieve-5-3" title="Copy heading and permalink for Solution 8.1.12.c.1" aria-label="Copy heading and permalink for Solution 8.1.12.c.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 8.1.12.c"><a tabindex="-1" href="#play-sieve-5" title="Copy heading and permalink for Task 8.1.12.c" aria-label="Copy heading and permalink for Task 8.1.12.c">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Play 8.1.12: The sieve of Eratosthenes"><a tabindex="-1" href="#play-sieve" title="Copy heading and permalink for Play 8.1.12: The sieve of Eratosthenes" aria-label="Copy heading and permalink for Play 8.1.12: The sieve of Eratosthenes">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec-number-necklaces.html#play-sieve">In Context</a></span>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Shared look for the book's interactives. MIT License. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 17px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #23262B; background: transparent; padding: 4px; }
+.card { background: #FDF6F0; border: 1px solid #E8C9B2; border-radius: 14px; padding: 16px 18px; max-width: 760px; margin: 0 auto; }
+h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+p { margin: .4rem 0; }
+button { font: inherit; font-weight: 600; min-height: 44px; border-radius: 10px; border: 1.5px solid #B34A0E; background: #fff; color: #8F3A09; padding: .4rem .95rem; cursor: pointer; }
+button.main { background: #B34A0E; color: #fff; }
+button:hover { filter: brightness(.96); } button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #1F6670; outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: .6rem 0; }
+.big { font-size: 3.2rem; font-weight: 800; color: #B34A0E; line-height: 1; }
+.dim { color: #5B5F66; font-size: .93rem; }
+table { border-collapse: collapse; margin: .5rem 0; } th, td { padding: .25rem .8rem; border-bottom: 1px solid #E8C9B2; text-align: center; }
+select { font: inherit; min-height: 44px; border-radius: 10px; border: 1.5px solid #B9BDC3; background: #fff; padding: 0 .5rem; }
+input[type=range] { flex: 1 1 180px; min-height: 44px; accent-color: #B34A0E; }
+label.chk { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; } label.chk input { width: 20px; height: 20px; accent-color: #1F6670; }

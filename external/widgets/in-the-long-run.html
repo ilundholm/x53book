@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open the Boxes</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:.4rem}.tabs button{flex:1;padding:.3rem}
+.tabs button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+.row{margin:.4rem 0}svg{display:block;background:#fff;border:1px solid #E8C9B2;border-radius:12px;width:100%;height:auto}
+#grid{max-width:300px;cursor:pointer}.two{display:flex;flex-wrap:wrap;gap:8px 14px}.two>div{flex:1 1 235px;max-width:360px}
+#msg{min-height:1.5em;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(2,auto);gap:0 18px;justify-content:start}.nums b{color:#B34A0E}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tabs"><button id="tabA">100 boxes</button><button id="tabB">A million boxes</button></div>
+  <section id="A">
+    <p class="dim">Every box has a 1 in 100 chance of holding the rare item.</p>
+    <div class="two"><div><svg id="grid" viewBox="0 0 300 300" role="img"></svg></div>
+    <div><p id="msg" aria-live="polite"></p>
+      <div class="row"><button class="main" id="one">Open one</button><button id="rest">Open the rest</button></div>
+      <div class="row"><button id="next">New player</button><button id="many">100 more players</button></div>
+      <svg id="hist" viewBox="0 0 300 150" role="img"></svg><p id="tally" class="dim" aria-live="polite"></p></div></div>
+  </section>
+  <section id="B" hidden>
+    <div class="row"><label for="p">Chance each time</label><select id="p"><option value="100">1 in 100</option><option value="6">1 in 6</option><option value="2">1 in 2</option></select></div>
+    <svg id="plot" viewBox="0 0 320 230" role="img"></svg>
+    <div class="row"><button class="go" data-n="100">Open 100</button><button class="go" data-n="10000">10,000</button><button class="go main" data-n="1000000">1,000,000</button><button id="fresh">New run</button></div>
+    <div class="nums" aria-live="polite"><span>Opened: <b id="opened"></b></span><span>Rare: <b id="rare"></b></span><span>Percent rare: <b id="pct"></b></span><span id="offs">Off by: <b id="off"></b></span></div>
+    <p class="dim" id="explain"></p>
+  </section>
+</main>
+<script>
+// Many tries of the same chance: 100 boxes for each of many players, or one run of a million boxes. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, rnd = Kit.rng();
+var boxes, open, players, com = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+function deal() { var b = []; for (var i = 0; i < 100; i++) b.push(rnd() < .01); return b; }
+function count(b) { return b.filter(Boolean).length; }
+var cells = [];
+(function () {
+  for (var i = 0; i < 100; i++) {
+    var x = 4 + 29.2 * (i % 10), y = 4 + 29.2 * Math.floor(i / 10);
+    cells.push([Kit.svg('rect', { x: x, y: y, width: 27, height: 27, rx: 5, 'stroke-width': 1.3 }, $('grid')), Kit.svg('text', { x: x + 13.5, y: y + 20.5, 'font-size': 20, 'text-anchor': 'middle', fill: c.ink, 'pointer-events': 'none' }, $('grid'))]);
+    cells[i][0].addEventListener('click', openBox.bind(null, i));
+  }
+})();
+function opened() { return open.filter(Boolean).length; }
+function got() { return boxes.filter(function (b, i) { return b && open[i]; }).length; }
+function openBox(i) {
+  if (open[i]) return;
+  open[i] = true; var k = opened();
+  $('msg').textContent = boxes[i] ? 'Rare item, on try number ' + k + '!' : k + ' opened. Rare items: ' + got() + '.';
+  if (k === 100) finish(); drawA();
+}
+function finish() { var g = count(boxes); players.push(g); $('msg').textContent = 'All 100 opened. Rare items: ' + g + '.'; }
+function fresh() { boxes = deal(); open = boxes.map(function () { return false; }); $('msg').textContent = 'Tap a box, or use the buttons.'; }
+function drawA() {
+  cells.forEach(function (e, i) {
+    var o = open[i], w = o && boxes[i];
+    e[0].setAttribute('fill', w ? c.gold : o ? c.white : c.peach); e[0].setAttribute('stroke', w ? c.ink : o ? c.light : c.orange); e[1].textContent = w ? '\u2605' : '';
+  });
+  $('grid').setAttribute('aria-label', opened() + ' of 100 boxes opened, ' + got() + ' rare');
+  $('one').disabled = $('rest').disabled = opened() === 100;
+  var h = [0, 0, 0, 0, 0, 0], svg = Kit.clear($('hist')); players.forEach(function (g) { h[Math.min(5, g)]++; });
+  var top = Math.max.apply(null, h.concat(4));
+  Kit.svg('text', { x: 150, y: 146, 'font-size': 13.5, 'text-anchor': 'middle', fill: c.ink }, svg, 'rare items in 100 boxes');
+  h.forEach(function (v, k) {
+    var x = 14 + 46 * k, y = 82 * v / top;
+    Kit.svg('rect', { x: x, y: 108 - y, width: 40, height: y, fill: k ? c.peach : c.mint, stroke: c.ink, 'stroke-width': v ? 1 : 0 }, svg);
+    Kit.svg('text', { x: x + 20, y: 103 - y, 'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink, class: 'bar' }, svg, v || '');
+    Kit.svg('text', { x: x + 20, y: 126, 'font-size': 14, 'text-anchor': 'middle', fill: c.ink }, svg, k === 5 ? '5+' : k);
+  });
+  Kit.svg('line', { x1: 8, x2: 292, y1: 108, y2: 108, stroke: c.ink }, svg);
+  svg.setAttribute('aria-label', 'Players with 0, 1, 2, 3, 4, and 5 or more rare items: ' + h.join(', '));
+  var n = players.length, some = n - h[0];
+  $('tally').textContent = n ? 'Players: ' + n + '. Got at least one: ' + some + ' (' + Math.round(100 * some / n) + '%).' : 'Each bar will count the players.';
+}
+$('one').onclick = function () { openBox(open.indexOf(false)); };
+$('rest').onclick = function () { if (opened() === 100) return; open = open.map(function () { return true; }); finish(); drawA(); };
+$('next').onclick = function () { fresh(); drawA(); };
+$('many').onclick = function () { for (var i = 0; i < 100; i++) { boxes = deal(); finish(); } open = boxes.map(function () { return true; }); $('msg').textContent = 'Done. The last player got ' + count(boxes) + '.'; drawA(); };
+
+var den = 100, run, old = [], MARK = [];                                    // MARK: where the graph gets a point
+for (var e = 0; e <= 240; e++) { var m = Math.round(Math.pow(10, e / 40)); if (m !== MARK[MARK.length - 1]) MARK.push(m); }
+function begin() { run = { n: 0, k: 0, pts: [], at: 0 }; }
+function go(more) {
+  var to = Math.min(1000000, run.n + more), p = 1 / den;
+  while (run.n < to) { run.n++; if (rnd() < p) run.k++; if (run.n === MARK[run.at]) { run.pts.push([run.n, run.k / run.n]); run.at++; } }
+  drawB();
+}
+function X(n) { return 42 + 266 * Math.log10(n) / 6; }
+function drawB() {
+  var svg = Kit.clear($('plot')), hi = den === 100 ? .04 : den === 6 ? .5 : 1, Y = function (v) { return 188 - 172 * v / hi; };
+  var cp = Kit.svg('clipPath', { id: 'cp' }, svg); Kit.svg('rect', { x: 42, y: 12, width: 270, height: 178 }, cp);
+  for (var i = 0; i <= 4; i++) {
+    var v = hi * i / 4;
+    Kit.svg('line', { x1: 42, x2: 308, y1: Y(v), y2: Y(v), stroke: c.light }, svg);
+    Kit.svg('text', { x: 37, y: Y(v) + 5, 'font-size': 13.5, 'text-anchor': 'end', fill: c.ink }, svg, +(100 * v).toFixed(1) + '%');
+  }
+  [[1, '1'], [100, '100'], [10000, '10,000'], [1000000, '1 million']].forEach(function (t) {
+    Kit.svg('line', { x1: X(t[0]), x2: X(t[0]), y1: 16, y2: 193, stroke: c.light }, svg);
+    Kit.svg('text', { x: X(t[0]), y: 207, 'font-size': 13.5, 'text-anchor': t[0] > 9e5 ? 'end' : 'middle', fill: c.ink }, svg, t[1]);
+  });
+  Kit.svg('text', { x: 175, y: 225, 'font-size': 13.5, 'text-anchor': 'middle', fill: c.ink }, svg, 'tries so far');
+  Kit.svg('line', { x1: 42, x2: 308, y1: Y(1 / den), y2: Y(1 / den), stroke: c.teal, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, svg);
+  old.concat([run]).forEach(function (r, i) {
+    var now = r === run; if (!r.pts.length) return;
+    Kit.svg('polyline', { points: r.pts.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' '), fill: 'none', stroke: now ? c.orange : '#A9ADB3', 'stroke-width': now ? 2.6 : 1.4, 'clip-path': 'url(#cp)', 'stroke-linejoin': 'round' }, svg);
+  });
+  var pc = run.n ? 100 * run.k / run.n : 0, want = run.n / den;
+  $('opened').textContent = com(run.n); $('rare').textContent = com(run.k); $('pct').textContent = run.n ? pc.toFixed(3) + '%' : '';
+  $('off').textContent = run.n ? com(+Math.abs(run.k - want).toFixed(1)) : '';
+  $('explain').textContent = run.n ? 'Off by: how far the count is from exactly 1 in ' + den + ', which would be ' + com(+want.toFixed(1)) + '.' : 'The dashed line is exactly 1 in ' + den + '. Each step to the right on the graph means many more boxes than the last.';
+  svg.setAttribute('aria-label', 'Running percent after ' + com(run.n) + ' tries: ' + pc.toFixed(3) + '%');
+  document.querySelectorAll('.go').forEach(function (b) { b.disabled = run.n >= 1000000; });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+document.querySelectorAll('.go').forEach(function (b) { b.onclick = function () { go(+b.dataset.n); }; });
+$('fresh').onclick = function () { if (run.n) old = old.concat([run]).slice(-5); begin(); drawB(); };
+$('p').onchange = function () { den = +this.value; old = []; begin(); drawB(); };
+function tab(b) { $('A').hidden = b; $('B').hidden = !b; $('tabA').setAttribute('aria-pressed', !b); $('tabB').setAttribute('aria-pressed', b); if (window.fitFrame) requestAnimationFrame(fitFrame); }
+$('tabA').onclick = function () { tab(false); }; $('tabB').onclick = function () { tab(true); };
+players = []; fresh(); drawA(); begin(); drawB(); tab(false);
+window.selfTest = function () {
+  var bad = [], keep = rnd; rnd = Kit.rng(2024); players = [];
+  for (var t = 0; t < 30; t++) {                                          // one box at a time, in any order
+    $('next').click(); var order = rnd.shuffle(cells.map(function (_, i) { return i; }));
+    order.slice(0, 40).forEach(function (i) { cells[i][0].dispatchEvent(new Event('click')); });
+    if (opened() !== 40) bad.push('opened ' + opened()); while (t % 2 && !$('one').disabled) $('one').click(); if (!(t % 2)) $('rest').click();
+    var stars = cells.filter(function (e) { return e[1].textContent; }).length;
+    if (players.length !== t + 1 || players[t] !== stars) bad.push('player ' + t + ' has ' + stars + ' stars, recorded ' + players[t]);
+  }
+  for (t = 0; t < 60; t++) $('many').click();
+  var n = players.length, none = players.filter(function (g) { return !g; }).length / n, mean = players.reduce(function (a, b) { return a + b; }, 0) / n;
+  if (n !== 6030 || Math.abs(none - .36603) > .02 || Math.abs(mean - 1) > .04) bad.push('players ' + n + ', none ' + none + ', mean ' + mean);
+  var bars = [].reduce.call(document.querySelectorAll('.bar'), function (a, b) { return a + +b.textContent; }, 0); if (bars !== n) bad.push('bars add to ' + bars);
+  $('tabB').click(); if ($('B').hidden || !$('A').hidden) bad.push('tabs');
+  [100, 6, 2].forEach(function (d) {
+    $('p').value = d; $('p').onchange();
+    for (var k = 0; k < 3; k++) {
+      $('fresh').click(); document.querySelectorAll('.go').forEach(function (b) { b.click(); });
+      var sd = Math.sqrt(run.n * (1 / d) * (1 - 1 / d));
+      if (run.n !== 1000000 || Math.abs(run.k - run.n / d) > 5 * sd) bad.push('1 in ' + d + ': ' + run.k + ' of ' + run.n);
+      if (run.pts.length !== MARK.length || run.pts[run.pts.length - 1][0] !== 1000000 || Math.abs(run.pts[run.pts.length - 1][1] - run.k / 1e6) > 1e-12) bad.push('graph points');
+      if (Math.abs(parseFloat($('pct').textContent) - run.k / 1e4) > .0006) bad.push('percent shown');
+    }
+  });
+  players = []; old = []; rnd = keep; $('p').value = 100; $('p').onchange(); $('tabA').click(); fresh(); drawA(); return bad;
+};
+</script>
+</body>
+</html>

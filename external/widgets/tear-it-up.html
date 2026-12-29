@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tear It Up</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;flex:1 1 0;min-width:0;max-width:17rem}
+#pic{width:100%;max-width:320px;display:block;margin:.4rem auto;touch-action:manipulation}
+#strip{width:100%;max-width:430px;display:block;margin:.2rem auto}
+#btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:.4rem 0}#btns button{padding:.4rem .7rem}
+#tab{margin:.3rem auto;font-size:.95rem}#tab td,#tab th{padding:.15rem .55rem}#tab th{font-weight:400;text-align:right}#tab td{min-width:8.4rem;text-align:left;font-weight:700;color:#8F3A09}
+#msg{min-height:3em;max-width:430px;margin:.3rem auto}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="who">Who</label><select id="who"></select></div>
+  <svg id="pic" role="img" viewBox="0 0 304 304"></svg>
+  <div id="btns"><button id="tear" class="main">Tear and share</button><button id="zoom">Look closer</button><button id="again">Start over</button></div>
+  <svg id="strip" role="img" viewBox="0 0 300 82"></svg>
+  <table id="tab"><tr><th scope="row">Rounds so far</th><td id="r"></td></tr><tr><th scope="row">A just took</th><td id="piece"></td></tr><tr><th scope="row">A&rsquo;s whole pile</th><td id="pile"></td></tr></table>
+  <p id="msg" class="dim" aria-live="polite"></p>
+</main>
+<script>
+// n - 1 friends tear a sheet in n equal pieces, take one each, and tear the leftover again. MIT License.
+var $ = function (i) { return document.getElementById(i); }, S = 300, MAX = 8;
+var SET = [[4, '3 friends, tear in 4'], [3, '2 friends, tear in 3'], [10, '9 friends, tear in 10'], [2, 'Just you, tear in 2']];
+var n = 4, k = 0, z = 0, guess = .5, view = [0, 0, 1, 1], timer = null;
+function rounds(m) {                                                  // the leftover rectangle before round 1, 2, ... and the pieces torn from it
+  var box = [0, 0, 1, 1], out = [];
+  for (var i = 0; i < m; i++) {
+    var ps = [], x = box[0], y = box[1], w = box[2], h = box[3], j;
+    if (n === 4) ps = [[x, y, w / 2, h / 2], [x + w / 2, y, w / 2, h / 2], [x, y + h / 2, w / 2, h / 2], [x + w / 2, y + h / 2, w / 2, h / 2]];
+    else for (j = 0; j < n; j++) ps.push(i % 2 ? [x, y + h * j / n, w, h / n] : [x + w * j / n, y, w / n, h]);
+    out.push(ps); box = ps[n - 1];
+  }
+  return { torn: out, left: box };
+}
+function per() { return n === 4 ? 1 : 2; }                             // rounds until the leftover has the shape of the sheet again
+function boxAfter(m) { return rounds(m).left; }
+var COL = ['#F8C9A8', '#BFDDE0', '#FFFFFF'];
+function paint() {
+  var s = Kit.clear($('pic')), R = rounds(k), X = function (v) { return 2 + (v - view[0]) / view[2] * S; }, Y = function (v) { return 2 + (v - view[1]) / view[3] * S; };
+  var d = Kit.svg('defs', {}, s), c = Kit.svg('clipPath', { id: 'c' }, d); Kit.svg('rect', { x: 1, y: 1, width: 302, height: 302 }, c);
+  var g = Kit.svg('g', { 'clip-path': 'url(#c)' }, s);
+  function piece(p, fill, name, leftover) {
+    var x = X(p[0]), y = Y(p[1]), w = p[2] / view[2] * S, h = p[3] / view[3] * S;
+    if (w < .4 || h < .4 || x > 303 || y > 303 || x + w < 1 || y + h < 1) return;
+    Kit.svg('rect', { x: x, y: y, width: w, height: h, fill: fill, stroke: '#23262B', 'stroke-width': Math.min(1.6, Math.max(.3, Math.min(w, h) / 12)), 'stroke-dasharray': leftover ? '5 4' : null, 'data-n': name || 'left' }, g);
+    var f = Math.min(30, .62 * Math.min(w, h * 1.3)); if (name && f > 8 && w < 330) Kit.svg('text', { x: x + w / 2, y: y + h / 2 + f * .36, 'font-size': f, 'font-weight': name === 'A' ? 800 : 500, 'text-anchor': 'middle', fill: '#23262B' }, g, name);
+    if (leftover && w > 90 && h > 40) Kit.svg('text', { x: x + w / 2, y: y + h / 2 + 6, 'font-size': 17, 'text-anchor': 'middle', fill: '#5B5F66' }, g, k ? 'leftover' : 'the whole sheet');
+  }
+  R.torn.forEach(function (ps) { ps.slice(0, n - 1).forEach(function (p, j) { piece(p, j ? COL[1 + (j + 1) % 2] : COL[0], 'ABCDEFGHI'[j]); }); });
+  piece(R.left, '#FDF6F0', null, true);
+  Kit.svg('rect', { x: 1.5, y: 1.5, width: 301, height: 301, fill: 'none', stroke: z ? '#1F6670' : '#23262B', 'stroke-width': z ? 3 : 2 }, s);
+}
+function pileOf(m) { var a = 0, b = Math.pow(n, m); for (var i = 0; i < m; i++) a = a * n + 1; return [a, b]; }     // a/b = 1/n + ... + 1/n^m
+function big(v) { return String(v).replace(/\B(?=(\d{3})+$)/g, v > 9999 ? ',' : ''); }
+function ftxt(a, b) { return n === 10 && b > 1 ? '0.' + String(b + a).slice(1) : b === 1 ? '0' : big(a) + '/' + big(b); }
+function draw() {
+  paint();
+  var p = pileOf(k), v = p[0] / p[1], s = $('strip');
+  $('bar').setAttribute('width', 280 * v); $('ptr').setAttribute('transform', 'translate(' + (10 + 280 * guess) + ' 0)');
+  $('ptr').setAttribute('aria-valuenow', Math.round(100 * guess)); $('ptr').setAttribute('aria-valuetext', Math.round(100 * guess) + ' hundredths of the sheet');
+  s.setAttribute('aria-label', 'A strip as long as the whole sheet. Pile A covers ' + v.toFixed(4) + ' of it.');
+  $('pic').setAttribute('aria-label', k ? 'The sheet after ' + k + ' rounds' + (z ? ', zoomed in on the leftover from round ' + z : '') : 'A whole sheet of paper');
+  $('r').textContent = k; $('piece').textContent = k ? ftxt(1, p[1]) : '\u2013'; $('pile').textContent = k ? ftxt(p[0], p[1]) : '0';
+  $('tear').disabled = k >= MAX; $('zoom').disabled = z + per() >= k;
+  $('zoom').textContent = 'Look closer'; $('who').value = n;
+  $('msg').textContent = !k ? 'First, drag the flag to where you think A\u2019s pile will end up if this goes on forever.'
+    : z ? 'You\u2019re looking at a piece that\u2019s only ' + ftxt(1, Math.pow(n, z)) + ' of the sheet. Have you seen this picture before?'
+    : k >= MAX ? 'The leftover is now ' + ftxt(1, p[1]) + ' of the sheet, and your fingers have given up. Imagine the rest.'
+    : k > 2 ? 'Will the pile reach your flag, pass it, or never get there?' : 'Everybody took one piece. Now tear the leftover.';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function setView(target, slow) {
+  if (timer) cancelAnimationFrame(timer); timer = null;
+  if (!slow) { view = target; paint(); return; }
+  var from = view, t0 = null;
+  (function tick(t) {
+    if (t0 === null && t !== undefined) t0 = t; var u = t === undefined ? 0 : Math.min(1, (t - t0) / 700), e = u * u * (3 - 2 * u);
+    var w = from[2] * Math.pow(target[2] / from[2], e), q = Math.abs(from[2] - target[2]) < 1e-12 ? e : (from[2] - w) / (from[2] - target[2]);
+    view = u === 1 ? target : [from[0] + (target[0] - from[0]) * q, from[1] + (target[1] - from[1]) * q, w, w]; paint();
+    timer = u < 1 ? requestAnimationFrame(tick) : null;
+  })();
+}
+function reset() { k = 0; z = 0; setView([0, 0, 1, 1]); draw(); }
+$('tear').onclick = function () { if (k >= MAX) return; k++; if (z) { z = 0; setView([0, 0, 1, 1]); } draw(); };
+$('zoom').onclick = function () { if (z + per() >= k) return; z += per(); draw(); setView(boxAfter(z), true); };
+$('again').onclick = reset;
+SET.forEach(function (o) { Kit.html('option', { value: o[0] }, $('who'), o[1]); });
+$('who').onchange = function () { n = +this.value; reset(); };
+(function () {                                                       // the strip: one whole sheet long, with a flag for the guess
+  var s = $('strip');
+  Kit.svg('rect', { x: 10, y: 34, width: 280, height: 24, fill: '#fff', stroke: '#23262B', 'stroke-width': 1.5 }, s);
+  Kit.svg('rect', { id: 'bar', x: 10, y: 34, width: 0, height: 24, fill: '#F8C9A8', stroke: '#23262B', 'stroke-width': 1.5 }, s);
+  [[10, 'start', '0'], [290, 'end', 'the whole sheet']].forEach(function (t) { Kit.svg('text', { x: t[0], y: 77, 'text-anchor': t[1], 'font-size': 15, fill: '#23262B' }, s, t[2]); });
+  Kit.svg('text', { x: 100, y: 77, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#8F3A09' }, s, 'A\u2019s pile');
+  var g = Kit.svg('g', { id: 'ptr', role: 'slider', 'aria-label': 'Your guess', 'aria-valuemin': 0, 'aria-valuemax': 100 }, s);
+  Kit.svg('rect', { x: -26, y: 0, width: 52, height: 62, fill: 'transparent' }, g);
+  Kit.svg('path', { d: 'M0 60V6H28V24H0', fill: '#1F6670', stroke: '#1F6670', 'stroke-width': 2.4 }, g);
+  var lab = Kit.svg('text', { x: 14, y: 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#fff' }, g, '?');
+  function set(v) { guess = Math.max(0, Math.min(1, v)); draw(); }
+  Kit.drag(g, { move: function (x) { set((x - 10) / 280); }, key: function (dx, dy) { set(guess + (dx - dy) / 100); } });
+})();
+reset();
+window.selfTest = function () {
+  var bad = [], keep = [n, guess];
+  function spots() { return [].filter.call(document.querySelectorAll('#pic [data-n=A]'), function (c) { return +c.getAttribute('x') > 1.9 && +c.getAttribute('y') > 1.9; }).slice(0, 3).map(function (c) { return (+c.getAttribute('x')).toFixed(3); }).join(); }
+  SET.forEach(function (o) {
+    $('who').value = o[0]; $('who').onchange.call($('who'));
+    for (var i = 1; i <= MAX; i++) {
+      $('tear').click();
+      var area = {}, R = rounds(k), cells = document.querySelectorAll('#pic [data-n]'), pile = n === 10 ? [Math.round(+$('pile').textContent * Math.pow(10, i)), Math.pow(10, i)] : $('pile').textContent.replace(/,/g, '').split('/');
+      R.torn.forEach(function (ps) { ps.slice(0, n - 1).forEach(function (p, j) { area[j] = (area[j] || 0) + p[2] * p[3]; }); });
+      var tot = R.left[2] * R.left[3], a0 = area[0]; for (var j in area) { tot += area[j]; if (Math.abs(area[j] - a0) > 1e-12) bad.push('piles differ, ' + n + ' round ' + k); }
+      if (Math.abs(tot - 1) > 1e-9) bad.push('paper went missing: ' + tot);
+      if (Math.abs(pile[0] / pile[1] - a0) > 1e-12) bad.push('pile says ' + pile.join('/') + ' but the pieces make ' + a0);
+      if ((n - 1) * pile[0] + 1 !== +pile[1]) bad.push('piles and leftover do not make 1');
+      if (Math.abs(+$('bar').getAttribute('width') / 280 - a0) > 1e-9) bad.push('bar');
+      if (i === 1) { var sum = 0; cells.forEach(function (c) { sum += c.getAttribute('width') * c.getAttribute('height'); }); if (cells.length !== n || Math.abs(sum - S * S) > 1e-6) bad.push('drew ' + cells.length + ' pieces'); }
+    }
+    if (!$('tear').disabled) bad.push('kept tearing');
+    var was = spots();
+    z = per(); setView(boxAfter(z)); var now = spots();
+    if (was !== now) bad.push('zooming in on ' + n + ' does not show the same picture: ' + was + ' / ' + now);
+  });
+  n = keep[0]; guess = keep[1]; reset();
+  return bad;
+};
+</script>
+</body>
+</html>

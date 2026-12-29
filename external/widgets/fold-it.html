@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Crease, New Name</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{display:block;width:100%;max-width:460px;height:auto;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.4rem 0}
+.new{animation:drop .35s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.tools{display:grid;grid-template-columns:auto repeat(4,46px);gap:6px;align-items:center;justify-content:start}.tools button{padding:0;font-size:1.1rem}
+#trail{min-height:1.5em;font-weight:600;color:#1F6670;overflow-wrap:anywhere}#msg{min-height:3em;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <p id="lead" class="dim"></p>
+  <svg id="pic" role="img"></svg>
+  <p id="trail" aria-label="Names so far"></p>
+  <div class="tools" id="tools"></div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button id="undo">Undo</button><button id="never">It can&rsquo;t be done</button><button class="main" id="next">Next puzzle</button></div>
+</main>
+<script>
+// Rename a fraction by splitting every piece or grouping the pieces. The amount never changes. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, r = Kit.rng(), MAX = 60;
+var SET = [[[1, 2], [4, 8]], [[2, 3], [8, 12]], [[12, 20], [3, 5]], [[6, 8], [9, 12]], [[3, 4], [5, 6]], [[4, 10], [6, 15]], [[8, 12], [10, 15]], [[5, 10], [7, 12]], [[9, 12], [15, 20]], [[10, 16], [15, 24]]];
+var level = 0, from, goal, path, over, k;
+function now() { return path[path.length - 1]; }
+function same(p, q) { return p[0] * q[1] === p[1] * q[0]; }
+function moves(p) {                                                   // every name one move away
+  var o = []; [2, 3, 4, 5].forEach(function (m) { if (p[1] * m <= MAX) o.push([p[0] * m, p[1] * m]); if (p[0] % m === 0 && p[1] % m === 0) o.push([p[0] / m, p[1] / m]); }); return o;
+}
+function fewest(a, b) {                                               // breadth-first search; -1 if it can't be done
+  var seen = {}, line = [[a, 0]]; seen[a[1]] = 1;
+  while (line.length) { var x = line.shift(); if (x[0][0] === b[0] && x[0][1] === b[1]) return x[1]; moves(x[0]).forEach(function (y) { if (!seen[y[1]]) { seen[y[1]] = 1; line.push([y, x[1] + 1]); } }); }
+  return -1;
+}
+function make() {
+  if (level < SET.length) return SET[level];
+  for (;;) {
+    var d = r.int(2, 8), n = r.int(1, d - 1), P = [1, 2, 3, 4, 5, 6], u = r.pick(P), v = r.pick(P);
+    if (Kit.gcd(n, d) > 1 || u === v || u * d > 30 || v * d > 30) continue;
+    var a = [n * u, d * u], b = [n * v, d * v];
+    if (r.int(1, 3) === 1) { var s = r.int(1, 4); b = [a[0] + s, a[1] + s]; if (b[1] > 30) continue; }
+    return [a, b];
+  }
+}
+function load() { var p = make(); from = p[0]; goal = p[1]; path = [from.slice()]; over = false; k = 0; $('msg').textContent = 'Split every piece, or group the pieces, until the strip has the name you want.'; draw(); }
+function frac(svg, x, y, f, size, col) {
+  var w = size * .33 * String(Math.max(f[0], f[1])).length + 4;
+  Kit.svg('text', { x: x, y: y - size * .24, 'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', fill: col }, svg, f[0]);
+  Kit.svg('line', { x1: x - w, x2: x + w, y1: y, y2: y, stroke: col, 'stroke-width': 2 }, svg);
+  Kit.svg('text', { x: x, y: y + size * .92, 'font-size': size, 'font-weight': 700, 'text-anchor': 'middle', fill: col }, svg, f[1]);
+}
+function strip(svg, y, h, f, fill, old, cls) {
+  var X = 12, W = 276, i;
+  for (i = 0; i < f[1]; i++) Kit.svg('rect', { class: cls + (i < f[0] ? ' on' : ''), x: X + W * i / f[1], y: y, width: W / f[1], height: h, fill: i < f[0] ? fill : c.white }, svg);
+  for (i = 1; i < f[1]; i++) Kit.svg('line', { class: old && (i * old) % f[1] ? 'new' : '', x1: X + W * i / f[1], x2: X + W * i / f[1], y1: y, y2: y + h, stroke: c.ink, 'stroke-width': f[1] > 30 ? .8 : 1.3 }, svg);
+  Kit.svg('rect', { x: X, y: y, width: W, height: h, fill: 'none', stroke: c.ink, 'stroke-width': 2 }, svg);
+}
+function draw() {
+  var svg = Kit.clear($('pic')), f = now(), prev = path.length > 1 ? path[path.length - 2][1] : 0, x = 12 + 276 * f[0] / f[1];
+  svg.setAttribute('viewBox', '0 0 300 ' + (over ? 226 : 172));
+  Kit.svg('text', { x: 62, y: 20, 'font-size': 14.5, 'text-anchor': 'middle', fill: c.gray }, svg, 'Name now'); frac(svg, 62, 52, f, 25, c.orange);
+  Kit.svg('text', { x: 238, y: 20, 'font-size': 14.5, 'text-anchor': 'middle', fill: c.gray }, svg, 'Name you want'); frac(svg, 238, 52, goal, 25, c.teal);
+  Kit.svg('path', { d: 'M122 52H172M164 45L173 52L164 59', fill: 'none', stroke: c.gray, 'stroke-width': 2.2 }, svg);
+  strip(svg, 98, 56, f, c.peach, prev, 'piece');
+  if (over) {
+    strip(svg, 170, 44, goal, c.mint, 0, 'aim');
+    Kit.svg('line', { x1: x, x2: x, y1: 88, y2: 220, stroke: c.orange, 'stroke-width': 3, 'stroke-dasharray': '7 5' }, svg);
+  }
+  svg.setAttribute('aria-label', 'A strip cut into ' + f[1] + ' equal pieces with ' + f[0] + ' shaded. The name you want is ' + goal[0] + ' over ' + goal[1] + '.' + (over ? ' A second strip shows ' + goal[0] + ' of ' + goal[1] + ' pieces, and the shaded parts ' + (same(f, goal) ? 'end at the same place.' : 'end at different places.') : ''));
+  $('lead').innerHTML = 'Puzzle ' + (level + 1) + '. The shaded part stays put. Only its name can change.';
+  $('trail').textContent = path.map(function (p) { return p[0] + '/' + p[1]; }).join(' = ');
+  document.querySelectorAll('#tools button').forEach(function (b) { b.disabled = over; });
+  $('undo').disabled = over || path.length < 2; $('never').hidden = over; $('next').textContent = over ? 'Next puzzle' : 'Skip this one';
+  $('next').className = over ? 'main' : '';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function go(kind, m) {
+  if (over) return; var f = now();
+  if (kind === 'split') {
+    if (f[1] * m > MAX) { $('msg').textContent = 'That would make ' + f[1] * m + ' pieces, and nobody can fold paper that small. Try grouping first.'; return; }
+    path.push([f[0] * m, f[1] * m]); $('msg').textContent = 'You split every piece into ' + m + '. Now there are ' + f[0] * m + ' shaded pieces out of ' + f[1] * m + '.';
+  } else {
+    if (f[1] % m || f[0] % m) {
+      $('msg').textContent = 'Groups of ' + m + ' don\u2019t work here. ' + (f[1] % m ? 'The whole strip has ' + f[1] + ' pieces, and some would be left over.' : 'The shaded part has ' + f[0] + ' pieces, so one group would be only partly shaded.'); return;
+    }
+    path.push([f[0] / m, f[1] / m]); $('msg').textContent = 'You put the pieces in groups of ' + m + '. Now there ' + (f[0] / m === 1 ? 'is 1 shaded piece' : 'are ' + f[0] / m + ' shaded pieces') + ' out of ' + f[1] / m + '.';
+  }
+  if (now()[0] === goal[0] && now()[1] === goal[1]) {
+    over = true; var n = path.length - 1, best = fewest(from, goal);
+    $('msg').textContent = 'Got it in ' + n + (n === 1 ? ' move' : ' moves') + (n === best ? ', and nobody can do it in fewer.' : '. It can be done in ' + best + '.');
+  }
+  draw();
+}
+['split', 'group'].forEach(function (kind) {
+  Kit.html('span', {}, $('tools'), kind === 'split' ? 'Split by' : 'Group by');
+  [2, 3, 4, 5].forEach(function (m) { Kit.html('button', { 'data-k': kind + m, 'aria-label': kind === 'split' ? 'Split every piece into ' + m : 'Put the pieces in groups of ' + m, onclick: function () { go(kind, m); } }, $('tools'), m); });
+});
+$('undo').onclick = function () { if (path.length > 1) { path.pop(); $('msg').textContent = 'Back to ' + now()[0] + '/' + now()[1] + '.'; draw(); } };
+$('never').onclick = function () {
+  if (same(from, goal)) { $('msg').textContent = 'It can be done. If you\u2019re stuck, try making the pieces as big as you can first.'; return; }
+  over = true; $('msg').textContent = 'You\u2019re right. Look where the two shaded parts end. No amount of splitting or grouping can move that spot.'; draw();
+};
+$('next').onclick = function () { level++; load(); };
+load();
+window.selfTest = function () {
+  var bad = [], t, i; r = Kit.rng(3); level = 0; load();
+  for (t = 0; t < 300 && bad.length < 5; t++) {
+    var v0 = from[0] / from[1], can = Math.abs(v0 - goal[0] / goal[1]) < 1e-9;
+    if (from[1] === goal[1]) bad.push('start and goal match');
+    if ((fewest(from, goal) >= 0) !== can) bad.push('search and value disagree: ' + from + ' to ' + goal);
+    $('never').click(); if (over === can) bad.push('wrong verdict on ' + from + ' to ' + goal);
+    for (i = 0; i < 12 && !over; i++) {                              // random real clicks: the amount must not move
+      var b = document.querySelectorAll('#tools button')[r.int(0, 7)], n = path.length; b.click(); var f = now();
+      if (Math.abs(f[0] / f[1] - v0) > 1e-9 || f[1] > MAX || f[0] % 1 || f[1] % 1) bad.push('amount changed: ' + f);
+      if (document.querySelectorAll('.piece').length !== f[1] || document.querySelectorAll('.piece.on').length !== f[0]) bad.push('drew the wrong pieces');
+      if (path.length === n && !/don\u2019t work|nobody/.test($('msg').textContent)) bad.push('refused without a reason');
+    }
+    if (!over) {                                                     // then solve it: group all the way down, and split up again
+      for (i = 0; i < 9; i++) [2, 3, 5].forEach(function (m) { var f = now(); if (!over && f[0] % m === 0 && f[1] % m === 0) document.querySelector('[data-k=group' + m + ']').click(); });
+      for (i = 0; i < 9; i++) [2, 3, 5].forEach(function (m) { var f = now(); if (!over && goal[1] % (f[1] * m) === 0) document.querySelector('[data-k=split' + m + ']').click(); });
+      if (!over) bad.push('could not solve ' + from + ' to ' + goal);
+    }
+    $('next').click();
+  }
+  level = 0; r = Kit.rng(); load(); return bad;
+};
+</script>
+</body>
+</html>

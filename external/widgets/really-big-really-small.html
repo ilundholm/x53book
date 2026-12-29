@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Box</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{display:block;width:100%;max-width:330px;height:auto;margin:.4rem auto;border:2px solid #23262B;border-radius:4px;background:#fff}
+#task{font-weight:600;min-height:2.9em}#width{text-align:center;font-size:1.06rem;font-weight:700;margin:0}
+#long{text-align:center;overflow-wrap:anywhere;margin:0}#seen{min-height:2.9em;text-align:center}
+#zoom .step{min-width:48px;font-size:1.3rem;padding:0}[hidden]{display:none!important}
+#zoom{flex-wrap:nowrap}#zoom input{flex:1 1 90px;min-width:0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row" role="group" aria-label="Mode"><button id="mGuess">Guess</button><button id="mLook">Look around</button></div>
+  <p id="task" aria-live="polite"></p>
+  <svg id="pic" viewBox="0 0 300 300" role="img"></svg>
+  <p id="width"></p><p id="long" class="dim"></p>
+  <div class="row" id="zoom"><button class="step" id="in" aria-label="Zoom in: a box one tenth as wide">&minus;</button><input type="range" id="z" min="-10" max="21" step="1" value="1" aria-label="Exponent on 10"><button class="step" id="out" aria-label="Zoom out: a box ten times as wide">+</button></div>
+  <p id="seen" aria-live="polite"></p>
+  <div class="row" id="game"><button id="check" class="main">Check</button><button id="show">Take me there</button><button id="next">Next one</button><span id="score" class="dim"></span></div>
+</main>
+<script>
+// A box 10^z meters wide, with things drawn to scale inside it. Guess the smallest box each thing fits in. MIT License.
+var $ = function (i) { return document.getElementById(i); }, C = Kit.color, S = 300, LO = -10, HI = 21;
+var DIG = '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079';
+function sup(n) { return (n < 0 ? '\u207b' : '') + String(Math.abs(n)).split('').map(function (d) { return DIG[+d]; }).join(''); }
+function circ(g, r, fill, stroke, w) { return Kit.svg('circle', { r: r, fill: fill, stroke: stroke || 'none', 'stroke-width': w || 1.5, 'vector-effect': 'non-scaling-stroke' }, g); }
+function shape(g, d, fill, stroke, w) { return Kit.svg('path', { d: d, fill: fill || 'none', stroke: stroke || 'none', 'stroke-width': w || 1.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, g); }
+function ring(color) { return function (g) { circ(g, .5, 'none', color, 2.5); }; }
+function wave(k, flip) { var d = ''; for (var i = 0; i <= 60; i++) d += (i ? 'L' : 'M') + (flip * .5 * Math.sin(i / 60 * k * Math.PI)).toFixed(3) + ' ' + (-1.6 + 3.2 * i / 60).toFixed(3); return d; }
+function arm(t0) { var d = ''; for (var i = 0; i <= 40; i++) { var t = i / 40, a = t0 + 4.6 * t, r = .06 + .42 * t; d += (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(3) + ' ' + (r * Math.sin(a)).toFixed(3); } return d; }
+function star(x, r) { return 'M' + (x - r) + ' 0L' + (x - r / 4) + ' ' + (-r / 4) + 'L' + x + ' ' + -r + 'L' + (x + r / 4) + ' ' + (-r / 4) + 'L' + (x + r) + ' 0L' + (x + r / 4) + ' ' + r / 4 + 'L' + x + ' ' + r + 'L' + (x - r / 4) + ' ' + r / 4 + 'Z'; }
+// size in meters; draw() fills a square from -0.5 to 0.5
+var THINGS = [
+  { name: 'a hydrogen atom', m: 1, e: -10, how: 'wide', draw: function (g) { circ(g, .5, C.mint, C.teal); circ(g, .33, C.teal).setAttribute('opacity', .35); circ(g, .17, C.teal).setAttribute('opacity', .5); } },
+  { name: 'a strand of DNA', m: 2, e: -9, how: 'wide', draw: function (g) { for (var i = -7; i <= 7; i++) { var y = i * .2, w = .5 * Math.sin((y + 1.6) / 3.2 * 4 * Math.PI); shape(g, 'M' + -w + ' ' + y + 'H' + w, null, C.gold, 2); } shape(g, wave(4, 1), null, C.teal, 4); shape(g, wave(4, -1), null, C.orange, 4); } },
+  { name: 'a coronavirus', m: 1, e: -7, how: 'wide', draw: function (g) { for (var i = 0; i < 14; i++) { var a = i * Math.PI / 7; shape(g, 'M' + .38 * Math.cos(a) + ' ' + .38 * Math.sin(a) + 'L' + .48 * Math.cos(a) + ' ' + .48 * Math.sin(a), null, C.orange, 4); } circ(g, .4, C.peach, C.orange); } },
+  { name: 'a red blood cell', m: 8, e: -6, how: 'wide', draw: function (g) { circ(g, .5, '#C9483A', '#7E2018'); circ(g, .25, '#E08A7E'); } },
+  { name: 'the width of a human hair', m: 7, e: -5, how: 'across', draw: function (g) { circ(g, .5, '#8A5A3A', '#3F2513'); circ(g, .16, '#5E3A22'); } },
+  { name: 'an ant', m: 5, e: -3, how: 'long', draw: function (g) {
+    [-.12, 0, .12].forEach(function (x) { shape(g, 'M' + x + ' 0L' + (x * 1.8) + ' -.16L' + (x * 2.6) + ' -.24M' + x + ' 0L' + (x * 1.8) + ' .16L' + (x * 2.6) + ' .24', null, C.ink, 2); });
+    Kit.svg('ellipse', { cx: -.3, cy: 0, rx: .2, ry: .13, fill: C.ink }, g); Kit.svg('ellipse', { cx: 0, cy: 0, rx: .13, ry: .07, fill: C.ink }, g); Kit.svg('ellipse', { cx: .24, cy: 0, rx: .12, ry: .1, fill: C.ink }, g);
+    shape(g, 'M.33 -.05L.43 -.13L.5 -.12M.33 .05L.43 .13L.5 .12', null, C.ink, 2); } },
+  { name: 'you', m: 1.7, e: 0, how: 'tall', draw: function (g) { circ(g, .075, C.orange).setAttribute('cy', -.425); shape(g, 'M-.11 -.33H.11L.15 -.02H.1L.08 -.2V.5H.015V.12H-.015V.5H-.08V-.2L-.1 -.02H-.15Z', C.orange); } },
+  { name: 'a basketball court', m: 2.9, e: 1, how: 'long', draw: function (g) { shape(g, 'M-.5 -.266H.5V.266H-.5Z', '#EBC48F', C.ink); shape(g, 'M0 -.266V.266M-.5 -.085H-.3V.085H-.5M.5 -.085H.3V.085H.5', null, C.ink); circ(g, .064, 'none', C.ink); } },
+  { name: 'the Eiffel Tower', m: 3.3, e: 2, how: 'tall', draw: function (g) { shape(g, 'M0 -.5L.012 -.42L.035 -.1L.085 .2L.2 .5H.11Q0 .3 -.11 .5H-.2L-.085 .2L-.035 -.1L-.012 -.42Z', '#7A5A3C', C.ink); shape(g, 'M-.1 .2H.1M-.045 -.05H.045', null, C.ink, 2.5); } },
+  { name: 'Mount Everest', m: 8.8, e: 3, how: 'tall', draw: function (g) { shape(g, 'M-.95 .5L-.45 -.05L-.32 .05L0 -.5L.28 -.02L.42 -.12L1 .5Z', '#8F979E', C.ink); shape(g, 'M-.16 -.22L0 -.5L.15 -.24L.06 -.16L0 -.24L-.07 -.13Z', '#fff', C.ink); } },
+  { name: 'the Moon', m: 3.5, e: 6, how: 'wide', draw: function (g) { circ(g, .5, '#C9CBCF', C.ink); [[-.15, -.2, .11], [.2, .05, .08], [-.05, .25, .13], [.12, -.3, .05]].forEach(function (p) { Kit.svg('circle', { cx: p[0], cy: p[1], r: p[2], fill: '#A7AAB0' }, g); }); } },
+  { name: 'Earth', m: 1.3, e: 7, how: 'wide', draw: function (g) { circ(g, .5, '#3B82A8', '#BFDDE0'); shape(g, 'M-.38 -.25L-.2 -.4L-.02 -.34L-.1 -.18L-.2 -.06L-.27 -.12ZM-.14 .02L.02 .1L-.03 .28L-.1 .42L-.16 .2ZM.12 -.28L.3 -.32L.42 -.12L.3 0L.22 .22L.12 .02Z', '#6FA05A'); } },
+  { name: 'the Moon\u2019s path around Earth', m: 7.7, e: 8, how: 'wide', draw: ring('#C9CBCF') },
+  { name: 'the Sun', m: 1.4, e: 9, how: 'wide', draw: function (g) { circ(g, .5, '#F2B632', '#F8D98A'); } },
+  { name: 'Earth\u2019s path around the Sun', m: 3, e: 11, how: 'wide', draw: ring('#7FC3DD') },
+  { name: 'Neptune\u2019s path around the Sun', m: 9, e: 12, how: 'wide', draw: ring('#F8C9A8') },
+  { name: 'the trip to the next star', m: 4, e: 16, how: 'long', draw: function (g) { shape(g, 'M-.42 0H.42', null, '#BFDDE0', 2).setAttribute('stroke-dasharray', '5 6'); shape(g, star(-.46, .06), '#F2B632'); shape(g, star(.46, .06), '#F6A27C'); } },
+  { name: 'our galaxy, the Milky Way', m: 9.5, e: 20, how: 'wide', draw: function (g) { circ(g, .5, '#2E4A66').setAttribute('opacity', .55); [0, 1.57, 3.14, 4.71].forEach(function (a, i) { shape(g, arm(a), null, i % 2 ? '#BFDDE0' : '#F8D9B0', 7).setAttribute('opacity', .8); }); circ(g, .11, '#F8E3B0'); } }];
+THINGS.forEach(function (t) { t.size = t.m * Math.pow(10, t.e); t.log = Math.log(t.size) / Math.LN10; t.fits = Math.ceil(t.log - 1e-9); });
+var QUEST = ['Earth', 'the width of a human hair', 'the Moon\u2019s path around Earth', 'a red blood cell', 'Mount Everest', 'the trip to the next star', 'a coronavirus', 'our galaxy, the Milky Way'];
+var UNIT = ['one', 'ten', 'one hundred', 'one thousand', 'ten thousand', 'one hundred thousand', 'one million', 'ten million', 'one hundred million', 'one billion', 'ten billion', 'one hundred billion', 'one trillion', 'ten trillion', 'one hundred trillion', 'one quadrillion', 'ten quadrillion', 'one hundred quadrillion', 'one quintillion', 'ten quintillion', 'one hundred quintillion', 'one sextillion'];
+var SMALL = ['', 'one tenth', 'one hundredth', 'one thousandth', 'one ten-thousandth', 'one hundred-thousandth', 'one millionth', 'one ten-millionth', 'one hundred-millionth', 'one billionth', 'one ten-billionth'];
+var z = 1, goal = 1, mode = 'guess', turn = 0, checked = false, exact = 0, near = 0, tick = 0;
+
+var svg = $('pic'), sky = Kit.svg('rect', { width: S, height: S, fill: '#101C2B' }, svg), boxes = [];
+for (var i = LO - 2; i <= HI + 1; i++) boxes.push({ e: i, r: Kit.svg('rect', { fill: 'none', stroke: '#8E949C', 'stroke-width': 1.5, 'stroke-dasharray': '4 5' }, svg) });
+var layer = Kit.svg('g', {}, svg);
+THINGS.slice().reverse().forEach(function (t) { t.g = Kit.svg('g', {}, layer); t.draw(t.g); });          // large things behind small ones
+var mark = Kit.svg('text', { x: 150, y: 182, 'text-anchor': 'middle', 'font-size': 92, 'font-weight': 700 }, svg, '?');
+
+function plain(e) { return e >= 0 ? group('1' + '0'.repeat(e)) : '0.' + '0'.repeat(-e - 1) + '1'; }
+function group(s) { return s.replace(/\B(?=(\d{3})+$)/g, ','); }
+function ratio(t) { return Math.pow(10, t.log - z); }                  // how much of the box it takes up
+function alpha(r, slow) { return r > 1.02 ? Math.max(0, Math.min(1, slow ? (2.6 - r) / 1.5 : (1.4 - r) / .35)) : r < .006 ? 0 : 1; }   // things too big for the box fade away
+function paint() {                                                        // everything that depends on the zoom z (may be between whole numbers)
+  sky.setAttribute('opacity', Math.max(0, Math.min(1, (z - 6.4) / 1.2)));
+  mark.setAttribute('fill', z > 7 ? '#fff' : C.gray);
+  boxes.forEach(function (b) {
+    var w = S * Math.pow(10, b.e - z), on = w > 8 && w < S - 1;
+    b.r.setAttribute('visibility', on ? 'visible' : 'hidden');
+    if (on) { b.r.setAttribute('x', 150 - w / 2); b.r.setAttribute('y', 150 - w / 2); b.r.setAttribute('width', w); b.r.setAttribute('height', w); }
+  });
+  var hide = mode === 'guess' && !checked;
+  layer.setAttribute('visibility', hide ? 'hidden' : 'visible'); mark.setAttribute('visibility', hide ? 'visible' : 'hidden');
+  THINGS.forEach(function (t) {
+    var r = ratio(t), a = alpha(r, t.how === 'tall' || t.e === -9);
+    t.g.setAttribute('opacity', a); t.g.setAttribute('visibility', a > 0 && !hide ? 'inherit' : 'hidden');
+    if (a > 0) t.g.setAttribute('transform', 'translate(150 150) scale(' + S * r + ')');
+  });
+}
+function sizeText(t) { return 'about ' + t.m + (t.e === 0 ? '' : ' \u00d7 10' + sup(t.e)) + ' meters ' + t.how; }
+function big(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function words() {
+  $('width').textContent = 'This box is 10' + sup(goal) + (goal === 0 ? ' meter' : ' meters') + ' wide.';
+  $('long').textContent = plain(goal) + (goal < 0 ? ' m, or ' + SMALL[-goal] + ' of a meter' : ' m, or ' + UNIT[goal] + (goal ? ' meters' : ' meter'));
+  $('z').value = goal; $('z').setAttribute('aria-valuetext', '10 to the ' + goal + ' meters'); $('in').disabled = goal <= LO; $('out').disabled = goal >= HI;
+  var see = THINGS.filter(function (t) { var r = Math.pow(10, t.log - goal); return r <= 1 + 1e-6 && r > .04; });
+  $('seen').textContent = mode === 'guess' && !checked ? '' : see.length ? see.map(function (t) { return big(t.name) + ': ' + sizeText(t); }).join('. ') + '.' : 'Nothing on our list is close to this size.';
+  svg.setAttribute('aria-label', 'A box ' + $('long').textContent + ' wide. ' + $('seen').textContent);
+}
+function go(k, now) {                                                     // slide to a box 10^k meters wide
+  goal = Math.max(LO, Math.min(HI, k)); words();
+  var from = z, t0 = null, id = ++tick, ms = Math.min(2400, 380 + 160 * Math.abs(goal - from));
+  if (now) { z = goal; paint(); return; }
+  requestAnimationFrame(function step(t) {
+    if (id !== tick) return;
+    if (t0 === null) t0 = t;
+    var p = Math.min(1, (t - t0) / ms); z = from + (goal - from) * p * (2 - p); if (p === 1) z = goal; paint();
+    if (p < 1) requestAnimationFrame(step);
+  });
+}
+function target() { return THINGS.filter(function (t) { return t.name === QUEST[turn % QUEST.length]; })[0]; }
+function buttons() {
+  $('mGuess').className = mode === 'guess' ? 'main' : ''; $('mLook').className = mode === 'look' ? 'main' : '';
+  $('mGuess').setAttribute('aria-pressed', mode === 'guess'); $('mLook').setAttribute('aria-pressed', mode === 'look');
+  $('game').hidden = mode !== 'guess'; $('check').hidden = checked; $('show').hidden = $('next').hidden = !checked;
+  $('show').disabled = goal === target().fits;
+  $('score').textContent = exact + near ? 'Exact: ' + exact + '. One step off: ' + near + '.' : '';
+}
+function ask() { checked = false; $('task').textContent = 'What\u2019s the smallest box that ' + target().name + ' would fit in?'; buttons(); words(); paint(); }
+function check() {
+  var t = target(), d = goal - t.fits, by = group('1' + '0'.repeat(Math.abs(d)));
+  checked = true; if (!d) exact++; else if (Math.abs(d) === 1) near++;
+  $('task').textContent = !d ? 'Exactly right. ' + big(t.name) + ' just fits.' :
+    d < 0 ? 'It won\u2019t fit. You need a box ' + by + ' times as wide.' : 'It fits, with room to spare. Your box is ' + by + ' times as wide as it needs to be.';
+  buttons(); words(); paint();
+}
+function setMode(m) { mode = m; if (m === 'guess') ask(); else { $('task').textContent = 'Each dashed box is one tenth as wide as the one around it. Everything is drawn to scale, except for stars.'; buttons(); words(); paint(); } }
+$('z').oninput = function () { go(+this.value); buttons(); }; $('in').onclick = function () { go(goal - 1); buttons(); }; $('out').onclick = function () { go(goal + 1); buttons(); };
+$('check').onclick = check; $('next').onclick = function () { turn++; ask(); }; $('show').onclick = function () { go(target().fits); buttons(); };
+$('mGuess').onclick = function () { setMode('guess'); }; $('mLook').onclick = function () { setMode('look'); };
+var q0 = new URLSearchParams(location.search); if (q0.has('z')) { z = goal = +q0.get('z'); }
+setMode(q0.get('look') === '1' ? 'look' : 'guess');
+
+window.selfTest = function () {
+  var bad = [], keep = [goal, mode, turn, exact, near], big0 = function (e) { return e >= 0 ? BigInt(10) ** BigInt(e) : null; };
+  setMode('look');
+  for (var e = LO; e <= HI; e++) {
+    go(e, true);
+    var s = $('long').textContent.split(' m,')[0];
+    if (e >= 0 ? BigInt(s.replace(/,/g, '')) !== big0(e) : (s.length !== 2 - e || Math.abs(+s * Math.pow(10, -e) - 1) > 1e-9)) bad.push('10^' + e + ' is written ' + s);
+    THINGS.forEach(function (t) {                                         // drawn width, read back from the picture, against the size in meters
+      if (t.g.getAttribute('visibility') === 'hidden') return;
+      var w = +t.g.getAttribute('transform').match(/scale\((.*)\)/)[1], real = +(t.m + 'e' + (t.e - e)) * 300;
+      if (Math.abs(w / real - 1) > 1e-6) bad.push(t.name + ' is drawn at the wrong size at ' + e);
+    });
+  }
+  THINGS.forEach(function (t, i) {
+    if (!(t.size <= Math.pow(10, t.fits) * (1 + 1e-9) && t.size > Math.pow(10, t.fits - 1) * (1 + 1e-9))) bad.push(t.name + ' has the wrong box');
+    if (i && t.size <= THINGS[i - 1].size) bad.push('out of order: ' + t.name);
+    go(t.fits, true); if ($('seen').textContent.toLowerCase().indexOf(t.name.toLowerCase()) < 0) bad.push(t.name + ' is missing from its own box');
+  });
+  setMode('guess'); exact = near = 0; turn = 0;
+  QUEST.forEach(function (nm) {
+    if (target().name !== nm) bad.push('quest order');
+    for (var e = LO; e <= HI; e++) {
+      ask(); go(e, true); var x = exact, y = near; $('check').click();
+      var t = target(), fits = t.size <= Math.pow(10, e) * (1 + 1e-9), tight = fits && t.size > Math.pow(10, e - 1) * (1 + 1e-9), txt = $('task').textContent;
+      if (tight !== (exact === x + 1) || fits !== !/won\u2019t/.test(txt)) bad.push(nm + ' at ' + e + ': ' + txt);
+      if (!tight) { $('show').click(); if (goal !== t.fits) bad.push('Take me there: ' + nm); }
+    }
+    $('next').click();
+  });
+  turn = keep[2]; exact = keep[3]; near = keep[4]; go(keep[0], true); setMode(keep[1]);
+  return bad;
+};
+</script>
+</body>
+</html>

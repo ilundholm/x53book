@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bathtub Film</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.3rem 0;gap:7px;justify-content:center}.row button{padding:.3rem .6rem;min-height:42px}
+#tabs button[aria-pressed=true]{background:#F6DFA6;box-shadow:inset 0 0 0 2px #8F3A09}
+#tub,#map{width:100%;max-width:400px;display:block;margin:.35rem auto}#tub{background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+.sl{display:grid;grid-template-columns:3.1em 1fr;align-items:center;max-width:400px;margin:0 auto}.sl input{width:100%;min-width:0;min-height:36px}
+#eq{text-align:center;font-size:1.35rem;font-weight:800;color:#8F3A09;margin:.15rem 0}
+#msg{text-align:center;min-height:2.9em;margin:.1rem auto;max-width:430px}
+#four{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:400px;margin:.4rem auto}#four button{padding:.3rem .2rem}#four button[aria-pressed=true]{background:#F6DFA6;box-shadow:inset 0 0 0 2px #8F3A09}
+#map g{cursor:pointer}#map g:focus-visible{outline:3px solid #1F6670}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row" id="tabs"><button id="tfilm">The film</button><button id="tmys">Mystery clips</button></div>
+  <svg id="tub" role="img" viewBox="0 0 320 178"></svg>
+  <div id="film">
+    <div class="sl"><label for="rate">Water</label><input type="range" id="rate" min="-3" max="3" step="1"></div>
+    <div class="sl"><label for="time">Time</label><input type="range" id="time" min="-3" max="3" step="1"></div>
+    <div class="row"><button id="rew">&#9664;&#9664; Rewind</button><button id="now">Now</button><button id="play">Play &#9654;</button></div>
+  </div>
+  <div id="eq"></div>
+  <p id="msg" class="dim" aria-live="polite"></p>
+  <svg id="map" role="group" aria-label="A table of moments. Columns are minutes and rows are liters per minute." viewBox="0 0 320 272"></svg>
+  <div id="quiz">
+    <div class="row"><button id="watch" class="main">Watch the clip</button><button id="next">Next clip</button></div>
+    <div id="four"></div>
+    <p id="score" class="dim" style="text-align:center"></p>
+  </div>
+</main>
+<script>
+// A tub fills or drains at a steady rate, and the film can run either way. Level = minutes from now times liters per minute. MIT License.
+var $ = function (i) { return document.getElementById(i); }, M = '\u2212', instant = false;
+var mode = 'film', r = -2, t = 0, seen = {}, job = 0;
+var clip = null, rng = Kit.rng(), said = 0, hit = 0;
+var KIND = [['Faucet, forward', 1, 1], ['Drain, forward', -1, 1], ['Faucet, backward', 1, -1], ['Drain, backward', -1, -1]];
+function num(v) { return v < 0 ? M + -v : String(v); }
+function par(v) { return v < 0 ? '(' + num(v) + ')' : String(v); }
+function level() { return mode === 'film' ? r * t : clip.lv; }
+var MARK = 88, PER = 7, L = 66, R = 262, FLOOR = 158;                    // 0 is at y = 88, and a liter is 7 units tall
+function tub() {
+  var s = Kit.clear($('tub')), lv = level(), y = MARK - PER * lv, i, hide = mode !== 'film' && !clip.done, rate = mode === 'film' ? r : KIND[clip.k][1] * 2, phase = mode === 'film' ? t : clip.at;
+  function T(x, y0, w, o) { return Kit.svg('text', Object.assign({ x: x, y: y0, 'font-size': 15, fill: '#23262B', 'text-anchor': 'middle' }, o || {}), s, w); }
+  Kit.svg('rect', { x: L, y: y, width: R - L, height: FLOOR - y, fill: '#BFDDE0' }, s);
+  if (rate > 0 && !hide) Kit.svg('path', { 'class': 'flow', d: 'M236 17V' + y, stroke: '#1F6670', 'stroke-width': 3 + 2.2 * rate, 'stroke-dasharray': '9 5', 'stroke-dashoffset': -phase * 42, fill: 'none' }, s);
+  Kit.svg('path', { d: 'M' + L + ' 14V' + FLOOR + 'H100M116 ' + FLOOR + 'H' + R + 'V14', stroke: '#23262B', 'stroke-width': 3.5, fill: 'none', 'stroke-linejoin': 'round' }, s);
+  Kit.svg('path', { d: 'M290 14H236V20', stroke: '#5B5F66', 'stroke-width': 9, fill: 'none', 'stroke-linejoin': 'round' }, s);
+  Kit.svg('path', { d: 'M100 ' + FLOOR + 'V166M116 ' + FLOOR + 'V166', stroke: '#23262B', 'stroke-width': 3 }, s);
+  if (rate < 0 && !hide) Kit.svg('path', { 'class': 'flow', d: 'M108 ' + (FLOOR - 4) + 'V178', stroke: '#1F6670', 'stroke-width': 3 + 2.2 * -rate, 'stroke-dasharray': '7 4', 'stroke-dashoffset': -phase * 42, fill: 'none' }, s);
+  else if (!hide) Kit.svg('rect', { x: 99, y: FLOOR - 3, width: 18, height: 7, rx: 2, fill: '#5B5F66' }, s);
+  for (i = -9; i <= 9; i += 3) { Kit.svg('line', { x1: L - 8, x2: L, y1: MARK - PER * i, y2: MARK - PER * i, stroke: '#23262B', 'stroke-width': 1.4 }, s); if (i) T(L - 12, MARK - PER * i + 5, num(i), { 'text-anchor': 'end' }); }
+  Kit.svg('line', { x1: L - 8, x2: R + 6, y1: MARK, y2: MARK, stroke: '#B34A0E', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, s);
+  T(L - 12, MARK + 5, '0', { 'text-anchor': 'end', 'font-weight': 700, fill: '#B34A0E' }); T(R + 10, MARK + 5, 'now', { 'text-anchor': 'start', fill: '#B34A0E', 'font-weight': 700 });
+  if (hide) [[222, 2, 80, 30], [84, 150, 48, 26]].forEach(function (b) { Kit.svg('rect', { 'class': 'cover', x: b[0], y: b[1], width: b[2], height: b[3], rx: 5, fill: '#5B5F66' }, s); T(b[0] + b[2] / 2, b[1] + b[3] / 2 + 6, '?', { fill: '#fff', 'font-weight': 700, 'font-size': 18 }); });
+  var d = Kit.svg('g', { id: 'duck', 'data-y': y, transform: 'translate(172 ' + y + ')' }, s);
+  Kit.svg('path', { d: 'M-19 -7Q-16 6 0 6Q17 6 17 -6Q8 -10 2 -6Q-9 -4 -19 -7Z', fill: '#E0A526', stroke: '#23262B', 'stroke-width': 1.5 }, d);
+  Kit.svg('circle', { cx: 11, cy: -14, r: 8, fill: '#E0A526', stroke: '#23262B', 'stroke-width': 1.5 }, d);
+  Kit.svg('path', { d: 'M18 -15L27 -12L18 -10Z', fill: '#B34A0E', stroke: '#23262B', 'stroke-width': 1 }, d); Kit.svg('circle', { cx: 13, cy: -16, r: 1.6, fill: '#23262B' }, d);
+  s.setAttribute('aria-label', 'A bathtub with a duck floating ' + (Math.abs(lv) < .05 ? 'at the mark for now' : num(Math.round(Math.abs(lv))) + ' liters ' + (lv > 0 ? 'above' : 'below') + ' the mark for now') + (hide ? '. The faucet and the drain are covered.' : ''));
+}
+function words() {
+  var a = Math.abs(t), lv = r * t, when = t === 0 ? 'Now' : a + (a === 1 ? ' minute ' : ' minutes ') + (t < 0 ? 'ago' : 'from now');
+  var how = r === 0 ? 'No water is moving. ' : (r > 0 ? 'The faucet adds ' : 'The drain takes out ') + Math.abs(r) + (Math.abs(r) === 1 ? ' liter' : ' liters') + ' a minute. ';
+  return how + when + ', the water ' + (t < 0 ? 'was ' : t ? 'will be ' : 'is ') + (lv === 0 ? 'right at the mark.' : Math.abs(lv) + (Math.abs(lv) === 1 ? ' liter ' : ' liters ') + (lv > 0 ? 'above' : 'below') + ' the mark.');
+}
+function map() {
+  var s = $('map'), keep = document.activeElement && document.activeElement.getAttribute('data-k'), i, j; Kit.clear(s);
+  function T(x, y, w, o, p) { return Kit.svg('text', Object.assign({ x: x, y: y, 'font-size': 15, fill: '#23262B', 'text-anchor': 'middle' }, o || {}), p || s, w); }
+  var X0 = 48, Y0 = 38, w = 38, h = 32;
+  T(X0 + 1.5 * w, 14, 'minutes ago', { fill: '#5B5F66' }); T(X0 + 5.5 * w, 14, 'from now', { fill: '#5B5F66' });
+  for (i = -3; i <= 3; i++) { T(X0 + (i + 3.5) * w, 33, num(i), { 'font-weight': 700 }); T(X0 - 8, Y0 + (3.5 - i) * h + 5, num(i), { 'font-weight': 700, 'text-anchor': 'end' }); }
+  T(9, Y0 + 1.5 * h, 'faucet', { fill: '#5B5F66', transform: 'rotate(-90 9 ' + (Y0 + 1.5 * h) + ')', dy: 4 }); T(9, Y0 + 5.5 * h, 'drain', { fill: '#5B5F66', transform: 'rotate(-90 9 ' + (Y0 + 5.5 * h) + ')', dy: 4 });
+  for (j = 3; j >= -3; j--) for (i = -3; i <= 3; i++) (function (tt, rr) {
+    var k = tt + ',' + rr, on = seen[k], v = tt * rr, here = tt === t && rr === r;
+    var g = Kit.svg('g', { 'data-k': k, tabindex: here ? 0 : -1, role: 'button', 'aria-label': 'time ' + num(tt) + ', rate ' + num(rr) + (on ? ', level ' + num(v) : ', not seen yet') }, s), x = X0 + (tt + 3) * w, y = Y0 + (3 - rr) * h;
+    Kit.svg('rect', { x: x, y: y, width: w, height: h, fill: !on ? '#fff' : v > 0 ? '#F8C9A8' : v < 0 ? '#BFDDE0' : '#EFEFEF', stroke: '#B9BDC3', 'stroke-width': 1 }, g);
+    if (on) T(x + w / 2, y + 21.5, num(v), { 'font-size': 16.5, 'font-weight': 600 }, g);
+    if (here) Kit.svg('rect', { x: x + 1.5, y: y + 1.5, width: w - 3, height: h - 3, fill: 'none', stroke: '#8F3A09', 'stroke-width': 3 }, g);
+    g.onclick = function () { go(tt, rr); };
+    g.onkeydown = function (e) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); go(Math.max(-3, Math.min(3, tt + d[0])), Math.max(-3, Math.min(3, rr + d[1]))); s.querySelector('[data-k="' + t + ',' + r + '"]').focus(); } };
+  })(i, j);
+  Kit.svg('path', { d: 'M' + (X0 + 3 * w) + ' ' + Y0 + 'v' + 7 * h + 'M' + (X0 + 4 * w) + ' ' + Y0 + 'v' + 7 * h + 'M' + X0 + ' ' + (Y0 + 3 * h) + 'h' + 7 * w + 'M' + X0 + ' ' + (Y0 + 4 * h) + 'h' + 7 * w, stroke: '#5B5F66', 'stroke-width': 1.6, 'pointer-events': 'none' }, s);
+  if (keep) { var f = s.querySelector('[data-k="' + keep + '"]'); if (f) f.focus(); }
+}
+function go(tt, rr) { job++; t = tt; r = rr; seen[t + ',' + r] = 1; draw(); }
+function draw() {
+  var film = mode === 'film';
+  $('tfilm').setAttribute('aria-pressed', film); $('tmys').setAttribute('aria-pressed', !film);
+  $('film').hidden = !film; $('eq').hidden = !film; $('quiz').hidden = film; $('map').toggleAttribute('hidden', !film);
+  tub();
+  if (film) {
+    $('rate').value = r; $('time').value = t; $('rate').setAttribute('aria-valuetext', num(r) + ' liters a minute'); $('time').setAttribute('aria-valuetext', num(t) + ' minutes from now');
+    $('eq').textContent = par(t) + ' \u00d7 ' + par(r) + ' = ' + num(r * t); $('msg').textContent = words(); map();
+  } else quiz();
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function run(from, to, step, done) {                                      // move a number smoothly; the last frame lands exactly
+  var me = ++job, t0 = null, ms = 650 * Math.abs(to - from);
+  if (instant || from === to) { step(to); done(); return; }
+  requestAnimationFrame(function tick(now) {
+    if (me !== job) return; if (t0 === null) t0 = now;
+    var p = Math.min(1, (now - t0) / ms); step(from + (to - from) * p);
+    if (p < 1) requestAnimationFrame(tick); else done();
+  });
+}
+function roll(end) {
+  var a = Math.round(t); if (a === end) a = 0;
+  $('eq').textContent = '\u2026'; $('msg').textContent = (end < a ? 'Rewinding.' : 'Playing.');
+  run(a, end, function (v) { t = v; $('time').value = v; tub(); }, function () { for (var k = a; k !== end; k += Math.sign(end - a)) seen[k + ',' + r] = 1; go(end, r); });
+}
+// mystery clips: the faucet and drain are covered, and either one may be shown forward or backward
+function fresh() { clip = { k: rng.int(0, 3), lv: 0, at: 0, watched: false, done: false, pick: null, note: '' }; }
+function show() {
+  var c = KIND[clip.k], way = c[2];
+  clip.watched = true; run(0, 3, function (v) { clip.at = v * way; clip.lv = 2 * c[1] * clip.at; tub(); }, draw); quiz();
+}
+function guess(k) {
+  var c = KIND[clip.k], g = KIND[k]; job++; clip.at = 3 * c[2]; clip.lv = 2 * c[1] * clip.at; clip.pick = k;
+  if (g[1] * g[2] !== c[1] * c[2]) clip.note = 'That one would make the water go ' + (g[1] * g[2] > 0 ? 'up' : 'down') + '. Look again.';
+  else { clip.done = true; said++; if (k === clip.k) { hit++; clip.note = 'Yes! It was the ' + KIND[clip.k][0].toLowerCase().replace(',', ', played') + '.'; } else clip.note = 'The water moved the right way, but it was the ' + KIND[clip.k][0].toLowerCase().replace(',', ', played') + '.'; }
+  draw();
+}
+function quiz() {
+  var box = Kit.clear($('four')), ready = clip.watched && !clip.done;
+  KIND.forEach(function (k, i) { Kit.html('button', { disabled: !ready, 'aria-pressed': clip.pick === i, onclick: function () { guess(i); } }, box, k[0]); });
+  $('watch').textContent = clip.watched ? 'Watch again' : 'Watch the clip'; $('next').disabled = !clip.done;
+  $('msg').textContent = clip.note || (clip.watched ? 'What was filmed, and which way did the film run?' : 'The faucet and the drain are covered. One of them is running, and the film might be playing backward.');
+  $('score').textContent = said ? 'You\u2019ve named ' + hit + ' of ' + said + (said === 1 ? ' clip.' : ' clips.') : '';
+}
+$('tfilm').onclick = function () { job++; mode = 'film'; t = Math.round(t); draw(); };
+$('tmys').onclick = function () { job++; t = Math.round(t); mode = 'mystery'; if (!clip) fresh(); draw(); };
+$('rate').oninput = function () { go(Math.round(t), +this.value); }; $('time').oninput = function () { go(+this.value, r); };
+$('rew').onclick = function () { roll(-3); }; $('play').onclick = function () { roll(3); }; $('now').onclick = function () { go(0, r); };
+$('watch').onclick = show; $('next').onclick = function () { job++; fresh(); draw(); };
+go(0, -2);
+window.selfTest = function () {
+  var bad = [], keep = [mode, r, t, seen, clip, said, hit, rng], i, j, k; instant = true;
+  function duck() { return (MARK - +$('duck').getAttribute('data-y')) / PER; }
+  function filled(v, x) { var a = 0; for (var q = 0; q < Math.abs(x); q++) a += (x > 0) === (v > 0) ? Math.abs(v) : -Math.abs(v); return v ? a : 0; }   // step along, a minute at a time
+  $('tfilm').click(); seen = {};
+  for (i = -3; i <= 3; i++) for (j = -3; j <= 3; j++) {
+    if ((i + j) % 2) { $('rate').value = j; $('rate').oninput.call($('rate')); $('time').value = i; $('time').oninput.call($('time')); } else $('map').querySelector('[data-k="' + i + ',' + j + '"]').dispatchEvent(new MouseEvent('click'));
+    var want = filled(j, i), cell = $('map').querySelector('[data-k="' + i + ',' + j + '"] text'), eq = $('eq').textContent.replace(/\u2212/g, '-'), m = /= (-?\d+)$/.exec(eq);
+    if (Math.abs(duck() - want) > 1e-9) bad.push('duck at ' + duck() + ' for ' + i + ', ' + j);
+    if (!m || +m[1] !== want || !cell || +cell.textContent.replace('\u2212', '-') !== want) bad.push('numbers wrong for ' + i + ', ' + j + ': ' + eq);
+    if (want && (/above/.test($('msg').textContent) !== want > 0 || $('msg').textContent.indexOf(Math.abs(want) + ' liter') < 0)) bad.push('words wrong: ' + $('msg').textContent);
+    if ((j > 0) !== (document.querySelectorAll('.flow').length === 1 && +/M(\d+)/.exec(document.querySelector('.flow').getAttribute('d'))[1] > 200)) bad.push('wrong stream for rate ' + j);
+  }
+  for (j = -3; j <= 3; j++) { go(0, j); $('rew').click(); if (t !== -3 || duck() !== -3 * j) bad.push('rewind'); $('play').click(); if (t !== 3 || Math.abs(duck() - 3 * j) > 1e-9) bad.push('play'); }
+  $('tmys').click(); var count = [0, 0, 0, 0];
+  for (var s = 1; s <= 200; s++) {
+    rng = Kit.rng(s); fresh(); draw(); if (document.querySelectorAll('.cover').length !== 2 || document.querySelector('.flow')) bad.push('seed ' + s + ' gives it away');
+    if (!$('four').children[0].disabled) bad.push('can guess before watching');
+    $('watch').click(); var up = duck() > 0, first = -1; count[clip.k]++;
+    if (up !== (clip.k === 0 || clip.k === 3) || Math.abs(duck()) !== 6) bad.push('seed ' + s + ' moves the wrong way');
+    k = s % 4; var h0 = hit; $('four').children[k].click();
+    var fits = up === (k === 0 || k === 3); if (clip.done !== fits) bad.push('seed ' + s + ' handles guess ' + k + ' badly');
+    if (!clip.done) { k = up ? 0 : 1; $('four').children[k].click(); }
+    if (!clip.done || hit - h0 !== (k === clip.k ? 1 : 0) || document.querySelectorAll('.flow').length !== 1) bad.push('seed ' + s + ' scores wrong');
+    if ($('next').disabled) bad.push('stuck'); 
+  }
+  if (Math.min.apply(null, count) < 25) bad.push('clips are uneven: ' + count);
+  instant = false; mode = keep[0]; r = keep[1]; t = keep[2]; seen = keep[3]; clip = keep[4]; said = keep[5]; hit = keep[6]; rng = keep[7]; draw();
+  return bad.slice(0, 12);
+};
+</script>
+</body>
+</html>

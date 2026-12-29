@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unrolling a Circle</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:460px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.3rem auto}
+.row{margin:.2rem 0;gap:4px 10px;justify-content:center}.row label{flex:1 1 170px;max-width:215px}.row input[type=range]{flex:1 1 200px}
+p{text-align:center}#msg{min-height:1.5rem;font-weight:600}
+table{margin:.3rem auto;font-size:.95rem}td,th{padding:.08rem .7rem}tr.now td{font-weight:700;color:#B34A0E}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="cuts">Wedges: <strong id="nw"></strong></label><input type="range" id="cuts" min="0" max="7" step="1" value="0"></div>
+  <div class="row"><label for="guess">My guess for the width: <strong id="ng"></strong></label><input type="range" id="guess" min="1" max="4" step="0.1" value="1.5"></div>
+  <svg id="pic" viewBox="0 0 340 294" role="img"></svg>
+  <div class="row"><label for="roll">Roll it by hand</label><input type="range" id="roll" min="0" max="100" value="0"></div>
+  <div class="row"><button class="main" id="go"></button></div>
+  <p id="msg" aria-live="polite"></p>
+  <table id="log"></table>
+</main>
+<script>
+// A circle cut into n wedges. The crust of each half is straightened out, and then the two halves slide together.
+// Lengths on the page are measured in radii. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, svg = $('pic');
+var CUTS = [4, 6, 8, 12, 16, 24, 48, 96], R = 80, X0 = 10, BASE = 222, n, t = 0, seen = {}, timer = null;
+var ease = function (v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+// Each wedge as [tip, first crust corner, second crust corner], in screen units, at stage t from 0 (circle) to 1 (row)
+function wedges(n, t) {
+  var a = 2 * Math.PI / n, c = 2 * R * Math.sin(a / 2), h = R * Math.cos(a / 2), m = n / 2, out = [];
+  var open = ease(t / .62), join = ease((t - .62) / .38), apart = 14 * ease(t / .15) + 54 * Math.sin(Math.PI * open);
+  // the bottom half: a chain of chords. Each chord's heading goes from its place on the circle to level.
+  var chain = [[0, 0]], head = [], i;
+  for (i = 0; i < m; i++) { head[i] = (1 - open) * (Math.PI / 2 - a * (i + .5)); var p = chain[i]; chain.push([p[0] + c * Math.cos(head[i]), p[1] + c * Math.sin(head[i])]); }
+  var w = chain[m][0], low = Math.max.apply(null, chain.map(function (p) { return p[1]; }));
+  // where the chain sits: at the start the circle is centered; at the end its left end is at the ruler's 0
+  var cx0 = 170 - R, left = cx0 + (X0 - cx0) * open;
+  var rowY = BASE, startLow = 122 + low + 8;
+  var yb = (1 - open) * (startLow + apart / 2) + open * (rowY);                      // y of the lowest corner of the bottom half
+  for (i = 0; i < m; i++) {
+    var A = [left + chain[i][0], yb - low + chain[i][1]], B = [left + chain[i + 1][0], yb - low + chain[i + 1][1]];
+    var M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+    out.push({ half: 0, tip: [M[0] + h * Math.sin(head[i]), M[1] - h * Math.cos(head[i])], a: A, b: B });
+  }
+  // the top half is the same chain upside down; when it joins, it moves over by half a chord and down until the crusts and tips meet
+  var gap = (1 - open) * apart + open * 16, tipLine = yb - low;                        // the level where the bottom half's tips would be if it were still a circle
+  var topEnd = rowY - h, topOpen = (1 - open) * (tipLine - apart) + open * (rowY - 2 * h - gap);
+  var yt = topOpen + (topEnd - topOpen) * join, dx = join * c / 2;
+  for (i = 0; i < m; i++) {
+    var A2 = [left + dx + chain[i][0], yt - chain[i][1]], B2 = [left + dx + chain[i + 1][0], yt - chain[i + 1][1]];
+    var M2 = [(A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2];
+    out.push({ half: 1, tip: [M2[0] + h * Math.sin(head[i]), M2[1] + h * Math.cos(head[i])], a: A2, b: B2 });
+  }
+  return out;
+}
+function width(n) { return n * Math.sin(Math.PI / n); }                               // straight width of the finished row, in radii
+function bump(n) { return 1 - Math.cos(Math.PI / n); }
+function f2(p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }
+function draw() {
+  Kit.clear(svg); n = CUTS[+$('cuts').value];
+  var g = +$('guess').value, done = t >= 1;
+  $('nw').textContent = n; $('ng').textContent = g.toFixed(1); $('roll').value = Math.round(100 * t); $('go').textContent = done ? 'Roll it back up' : 'Unroll it';
+  wedges(n, t).forEach(function (w) {
+    Kit.svg('path', { 'class': 'w', d: 'M' + f2(w.tip) + 'L' + f2(w.a) + 'A' + R + ' ' + R + ' 0 0 ' + (w.half ? 1 : 0) + ' ' + f2(w.b) + 'Z', fill: w.half ? K.mint : K.peach, stroke: K.ink, 'stroke-width': n > 40 ? .35 : n > 20 ? .7 : 1.1, 'stroke-linejoin': 'round' }, svg);
+  });
+  // the ruler, marked in radii
+  var y = 254;
+  Kit.svg('line', { x1: X0, y1: y, x2: X0 + 4 * R, y2: y, stroke: K.ink, 'stroke-width': 2 }, svg);
+  for (var i = 0; i <= 40; i++) Kit.svg('line', { x1: X0 + i * R / 10, y1: y, x2: X0 + i * R / 10, y2: y + (i % 10 ? 5 : 11), stroke: K.ink, 'stroke-width': i % 10 ? 1 : 2 }, svg);
+  for (i = 0; i <= 4; i++) Kit.svg('text', { x: X0 + i * R + (i === 0 ? -5 : i === 4 ? 5 : 0), y: y + 27, 'font-size': 16, 'text-anchor': i === 0 ? 'start' : i === 4 ? 'end' : 'middle', fill: K.ink }, svg, i);
+  Kit.svg('text', { x: X0 + 1.5 * R, y: y + 36, 'font-size': 15, 'text-anchor': 'middle', fill: K.gray }, svg, 'radii');
+  var gx = X0 + g * R;                                                                  // the guess, a flag on the ruler
+  Kit.svg('path', { id: 'flag', d: 'M' + gx + ' ' + y + 'V' + (y - 20) + 'l-15 5.5l15 5.5', fill: K.teal, stroke: K.teal, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, svg);
+  if (done) { var x = X0 + width(n) * R; Kit.svg('line', { id: 'mark', x1: x, y1: BASE, x2: x, y2: y + 13, stroke: K.orange, 'stroke-width': 2.6, 'stroke-dasharray': '4 3' }, svg); }
+  svg.setAttribute('aria-label', done ? n + ' wedges in a row, tips up and tips down in turn, ' + width(n).toFixed(3) + ' radii wide' : 'A circle cut into ' + n + ' wedges' + (t > 0 ? ', partly unrolled' : ''));
+  if (done) { seen[n] = true; $('msg').textContent = Math.abs(g - width(n)) < .051 ? 'Your flag is right on it.' : 'The row is ' + (width(n) > g ? 'wider' : 'narrower') + ' than your guess.'; }
+  else $('msg').textContent = Object.keys(seen).length ? 'What will ' + n + ' wedges do to the width?' : 'Set your guess. Then unroll the circle.';
+  var tb = Kit.clear($('log')), l = CUTS.filter(function (k) { return seen[k]; });
+  if (l.length) { var r = Kit.html('tr', {}, tb); ['Wedges', 'Width', 'Bumps'].forEach(function (s) { Kit.html('th', {}, r, s); }); }
+  l.forEach(function (k) { var r = Kit.html('tr', { 'class': k === n && done ? 'now' : null }, tb); [k, width(k).toFixed(3), bump(k).toFixed(4)].forEach(function (s) { Kit.html('td', {}, r, s); }); });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function stop() { if (timer) cancelAnimationFrame(timer); timer = null; }
+function run(to) {
+  stop(); var from = t, t0 = null;
+  (function step(now) { if (t0 === null && now) t0 = now; var u = now ? Math.min(1, (now - t0) / 1900) : 0; t = from + (to - from) * u; draw(); timer = u < 1 ? requestAnimationFrame(step) : null; })(0);
+}
+$('go').onclick = function () { run(t >= 1 ? 0 : 1); };
+$('roll').oninput = function () { stop(); t = +this.value / 100; draw(); };
+$('cuts').oninput = function () { stop(); if (t < 1) t = 0; draw(); };
+$('guess').oninput = function () { draw(); };
+draw();
+
+window.selfTest = function () {
+  var bad = [], d = function (p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]); }, near = function (a, b, e) { return Math.abs(a - b) < (e || .06); };
+  stop();
+  CUTS.forEach(function (m, k) {
+    $('cuts').value = k; $('cuts').oninput();
+    for (var s = 0; s <= 100; s += 5) {                                                 // the wedges on the page never change shape on the way
+      $('roll').value = s; $('roll').oninput.call($('roll'));
+      var ws = [].map.call(svg.querySelectorAll('.w'), function (e) { var v = e.getAttribute('d').match(/-?[\d.]+/g).map(Number); return [[v[0], v[1]], [v[2], v[3]], [v[9], v[10]]]; });
+      if (ws.length !== m) bad.push(m + ' wedges: drew ' + ws.length);
+      ws.forEach(function (w) {
+        if (!near(d(w[0], w[1]), R) || !near(d(w[0], w[2]), R)) bad.push(m + ' at ' + s + ': a side is not a radius');
+        var g = Math.acos(((w[1][0] - w[0][0]) * (w[2][0] - w[0][0]) + (w[1][1] - w[0][1]) * (w[2][1] - w[0][1])) / (R * R)); if (!near(g, 2 * Math.PI / m, .008)) bad.push(m + " at " + s + ": wrong angle");
+        w.forEach(function (p) { if (p[0] < 0 || p[0] > 340 || p[1] < 0 || p[1] > 250) bad.push(m + ' at ' + s + ': off the picture at ' + p); });
+      });
+      if (s === 0) ws.forEach(function (w) { if (d(w[0], ws[0][0]) > .06) bad.push(m + ': tips not together'); });
+      if (s === 100) {                                                                  // neighbors share a whole side: tip to corner
+        var lo = ws.slice(0, m / 2), hi = ws.slice(m / 2);
+        lo.forEach(function (w, i) { if (d(w[0], hi[i][1]) > .06 || d(w[2], hi[i][0]) > .06) bad.push(m + ': gap in the row at ' + i); if (i && d(lo[i][1], lo[i - 1][2]) > .06) bad.push(m + ': crusts apart'); });
+        var row = $('log').querySelector('.now'), wide = (lo[m / 2 - 1][2][0] - lo[0][1][0]) / R;
+        if (!row || !near(+row.cells[1].textContent, wide, .002)) bad.push(m + ': table width is wrong');
+        var tall = (lo[0][1][1] - lo[0][0][1]) / R; if (!near(1 - tall, +row.cells[2].textContent, .002)) bad.push(m + ': bump is wrong');
+        if (!near(+$('mark').getAttribute('x1'), lo[m / 2 - 1][2][0], .1)) bad.push(m + ': mark is off');
+      }
+    }
+  });
+  var last = 0; [].slice.call($('log').rows, 1).forEach(function (r) { var v = +r.cells[1].textContent; if (v < last || v > Math.PI) bad.push('widths should climb and stay under pi'); last = v; });
+  if ($('log').rows.length !== 9) bad.push('table should have 8 rows');
+  $('guess').value = 3.1; $('guess').oninput(); if (!/right on/.test($('msg').textContent)) bad.push('good guess not noticed');
+  seen = {}; t = 0; $('cuts').value = 0; $('guess').value = 1.5; draw(); return bad;
+};
+</script>
+</body>
+</html>

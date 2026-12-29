@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twist and Turn</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;flex:1 1 0;min-width:0;max-width:11rem}#again{padding:.4rem .6rem}
+#pic{width:100%;max-width:430px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.who{transition:transform .35s ease}
+#deck{display:grid;grid-template-columns:5.4rem 1fr 1fr;gap:8px;max-width:430px;margin:.4rem auto;align-items:center}
+#deck button{min-height:58px;padding:.2rem;line-height:1.15}#deck small{font-weight:400;display:block;font-size:.8rem}
+#num{height:74px;display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:800;color:#B34A0E;background:#fff;border:1px solid #E8C9B2;border-radius:10px;gap:.2rem}
+#num .f{display:inline-flex;flex-direction:column;align-items:center;font-size:1.4rem;line-height:1.15}#num .f span:first-child{border-bottom:2.5px solid #B34A0E;padding:0 .2rem}
+#trail{min-height:3em;line-height:1.55;max-width:430px;margin:.3rem auto}#trail b{color:#1F6670}
+#msg{min-height:1.5em;font-weight:600;max-width:430px;margin:.3rem auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="lev">Start</label><select id="lev"></select><button id="again">Start over</button></div>
+  <svg id="pic" role="img" viewBox="0 0 300 190"></svg>
+  <div id="deck"><div id="num" role="status"></div>
+    <button id="T" class="main">Twist<small>right side trades</small></button><button id="R" class="main">Turn<small>all move clockwise</small></button></div>
+  <label class="chk"><input type="checkbox" id="show" checked> Show the number</label>
+  <p id="msg" aria-live="polite"></p>
+  <p id="trail" class="dim"></p>
+</main>
+<script>
+// John Conway's rope trick. A twist adds 1, and a turn sends x to -1/x. The picture is the tangle for the number, drawn with as few
+// crossings as possible, and selfTest() reads the number back off the drawn curves. MIT License.
+var $ = function (i) { return document.getElementById(i); }, M = '\u2212', CAP = 11;
+var L = 48, T0 = 34, W = 204, H = 122, SPOT = [[20, 19], [280, 19], [280, 171], [20, 171]];         // corners, clockwise from the top left
+var LEV = [['Straight', ''], ['Tangle 1', 'TTRTTRTT'], ['Tangle 2', 'TTTRTT'], ['Tangle 3', 'TTTTRTT'], ['Tangle 4', 'TTTRTTRTTT'], ['Surprise me', null]];
+var lev = 0, word, base, x, at, busy = false, tokens;                      // x = [p, q] with q >= 0; [1, 0] is no number; at[corner] = person
+
+function step(v, m) { var r = m === 'T' ? [v[0] + v[1], v[1]] : [-v[1], v[0]]; if (r[1] < 0 || (r[1] === 0 && r[0] < 0)) r = [-r[0], -r[1]]; return r; }
+function crossings(v) { var p = Math.abs(v[0]), q = v[1], n = 0; while (p && q) { if (p >= q) { n += Math.floor(p / q); p %= q; } else { n += Math.floor(q / p); q %= p; } } return n; }
+function people(a, m) { return m === 'T' ? [a[0], a[2], a[1], a[3]] : [a[3], a[0], a[1], a[2]]; }
+function run(w) { var v = [0, 1], a = [0, 1, 2, 3]; w.split('').forEach(function (m) { v = step(v, m); a = people(a, m); }); return { x: v, at: a }; }
+function txt(v) { return v[1] === 0 ? 'no number' : (v[0] < 0 ? M : '') + Math.abs(v[0]) + (v[1] === 1 ? '' : '/' + v[1]); }
+
+// ---- the picture: cells with one crossing each, added on the right (one more) or underneath (one more in the reciprocal)
+function shape(v) {
+  var p = Math.abs(v[0]), q = v[1], up = v[0] > 0, ops = [], cells = [], w = 0, h = 0, G = .45, last = '';
+  if (!p || !q) { var c = [[L, T0], [L + W, T0], [L + W, T0 + H], [L, T0 + H]]; return { strands: p ? [[c[0], c[3]], [c[1], c[2]]] : [[c[0], c[1]], [c[3], c[2]]], ends: p ? [[0, 3], [1, 2]] : [[0, 1], [3, 2]], over: [] }; }
+  while (p !== q) { if (p > q) { ops.push('H'); p -= q; } else { ops.push('V'); q -= p; } }
+  ops.push('X'); ops.reverse().forEach(function (o, i) {
+    var g = i && o !== last && last !== 'X' ? G : 0;
+    if (o === 'X') { cells.push([0, 0, 1, 1]); w = h = 1; } else if (o === 'H') { cells.push([w + g, 0, 1, h, w]); w += g + 1; } else { cells.push([0, h + g, w, 1, h]); h += g + 1; }
+    cells[i].op = o; last = o;
+  });
+  var sx = W / w, sy = H / h, links = {}, key = function (a, b) { return a.toFixed(3) + ',' + b.toFixed(3); };
+  function link(a, b, cell, over) { [[a, b], [b, a]].forEach(function (e) { var k = key(e[0][0], e[0][1]); (links[k] = links[k] || []).push({ to: e[1], cell: cell, over: over }); }); }
+  cells.forEach(function (c, i) {
+    var a = [c[0], c[1]], b = [c[0] + c[2], c[1]], d = [c[0] + c[2], c[1] + c[3]], e = [c[0], c[1] + c[3]];
+    link(a, d, i, up); link(b, e, i, !up);                                 // the falling diagonal goes over when the number is positive
+    if (c.op === 'H' && c[4] !== c[0]) { link([c[4], c[1]], a, -1); link([c[4], c[1] + c[3]], e, -1); }
+    if (c.op === 'V' && c[4] !== c[1]) { link([c[0], c[4]], a, -1); link([c[0] + c[2], c[4]], b, -1); }
+  });
+  var out = [[0, 0], [w, 0], [w, h], [0, h]], used = [], strands = [], ends = [], over = [];
+  out.forEach(function (s, i) {
+    if (used[i]) return; used[i] = 1;
+    var pts = [s], here = s, from = null, n = 0;
+    while (n++ < 200) {
+      var opt = links[key(here[0], here[1])].filter(function (e) { return e !== from; }), e = opt[0]; if (!e) break;
+      if (e.cell >= 0) { if (e.over) over.push([strands.length, pts.length]); pts.push([(here[0] + e.to[0]) / 2, (here[1] + e.to[1]) / 2]); }
+      var back = here; here = e.to; pts.push(here);
+      from = links[key(here[0], here[1])].filter(function (g) { return key(g.to[0], g.to[1]) === key(back[0], back[1]) && g.cell === e.cell; })[0];
+    }
+    for (var j = 0; j < 4; j++) if (key(out[j][0], out[j][1]) === key(here[0], here[1])) { used[j] = 1; ends.push([i, j]); }
+    strands.push(pts.map(function (r) { return [L + r[0] * sx, T0 + r[1] * sy]; }));
+  });
+  return { strands: strands, ends: ends, over: over };
+}
+var N = 14;
+function curve(P) {                                                         // a smooth curve through the points, N samples for each stretch
+  var o = [], n = P.length;
+  function lerp(a, b, ta, tb, t) { var k = (t - ta) / (tb - ta); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
+  function gap(a, b) { return Math.max(.01, Math.sqrt(Math.hypot(a[0] - b[0], a[1] - b[1]))); }
+  for (var i = 0; i < n - 1; i++) {
+    var b = P[i], c = P[i + 1], a = P[i - 1] || [2 * b[0] - c[0], 2 * b[1] - c[1]], d = P[i + 2] || [2 * c[0] - b[0], 2 * c[1] - b[1]];
+    var t1 = gap(a, b), t2 = t1 + gap(b, c), t3 = t2 + gap(c, d);
+    for (var k = 0; k < N; k++) {
+      var t = t1 + (t2 - t1) * k / N, A = lerp(a, b, 0, t1, t), B = lerp(b, c, t1, t2, t), C = lerp(c, d, t2, t3, t);
+      o.push(lerp(lerp(A, B, 0, t2, t), lerp(B, C, t1, t3, t), t1, t2, t));
+    }
+  }
+  o.push(P[n - 1]); return o;
+}
+function d(pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join('L'); }
+function lay(pts, kind, s, cap) {                                             // kind 0: orange. kind 1: teal with light stripes
+  Kit.svg('path', { d: d(pts), fill: 'none', stroke: kind ? '#1F6670' : '#D9641F', 'stroke-width': 6.4, 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, s);
+  if (kind) Kit.svg('path', { d: d(pts), fill: 'none', stroke: '#fff', 'stroke-width': 1.8, 'stroke-dasharray': '5 5' }, s);
+}
+var drawn;
+function draw() {
+  var s = $('pic'), g = Kit.clear($('ropes')), z = shape(x), full = z.strands.map(function (p, i) {
+    var a = SPOT[z.ends[i][0]], b = SPOT[z.ends[i][1]]; return curve([a].concat(p, [b])); });
+  var kind = z.ends.map(function (e) { return at[e[0]] < 2 ? 0 : 1; });
+  full.forEach(function (c, i) { lay(c, kind[i], g, 'round'); });
+  z.over.forEach(function (o) {                                              // lay the upper rope again across its crossing, with a white edge
+    var c = full[o[0]], m = (o[1] + 1) * N, a = m, b = m, len = 0;
+    while (b - a < 24 && len < 15) { var l0 = Math.hypot(c[a][0] - c[a - 1][0], c[a][1] - c[a - 1][1]), l1 = Math.hypot(c[b][0] - c[b + 1][0], c[b][1] - c[b + 1][1]); len += l0 + l1; a--; b++; }
+    var part = c.slice(a, b + 1);
+    Kit.svg('path', { d: d(part), fill: 'none', stroke: '#fff', 'stroke-width': 11 }, g); lay(part, kind[o[0]], g, 'butt');
+  });
+  drawn = { full: full, ends: z.ends, over: z.over };
+  at.forEach(function (who, c) { tokens[who].style.transform = 'translate(' + SPOT[c][0] + 'px,' + SPOT[c][1] + 'px)'; });
+  var seen = $('show').checked, n = Kit.clear($('num'));
+  s.setAttribute('aria-label', 'Two ropes held by four people, with ' + crossings(x) + ' crossings');
+  if (!seen) n.textContent = '?';
+  else if (!x[1]) { n.textContent = 'none'; n.style.fontSize = '1.2rem'; }
+  else if (x[1] === 1) n.textContent = txt(x);
+  else { if (x[0] < 0) Kit.html('span', {}, n, M); var f = Kit.html('span', { 'class': 'f', 'aria-label': txt(x) }, n); Kit.html('span', {}, f, Math.abs(x[0])); Kit.html('span', {}, f, x[1]); }
+  if (x[1] || !seen) n.style.fontSize = '';
+  ['T', 'R'].forEach(function (m) { $(m).disabled = crossings(step(x, m)) > CAP; });
+  $('msg').textContent = !x[1] && seen ? 'The ropes run up and down. That one has no number.' : x[0] === 0 && word.length ? 'Untangled! That took ' + word.length + (word.length === 1 ? ' move.' : ' moves.')
+    : $('T').disabled ? 'That\u2019s all the twisting these ropes can take.' : !word.length && lev ? 'Get the ropes straight again. There\u2019s no undo button.' : '';
+  var t = Kit.clear($('trail')), v = base.x, list = [[null, v]];
+  word.split('').forEach(function (m) { v = step(v, m); list.push([m, v]); });
+  var cut = Math.max(0, list.length - 12); if (cut) t.appendChild(document.createTextNode('\u2026 '));
+  list.slice(cut).forEach(function (e, i) {
+    if (e[0]) { t.appendChild(document.createTextNode(' ')); Kit.html('b', {}, t, e[0] === 'T' ? 'twist' : 'turn'); t.appendChild(document.createTextNode(' ')); }
+    if (seen) Kit.html('span', { style: 'white-space:nowrap' }, t, txt(e[1])); else if (!i && !e[0]) t.appendChild(document.createTextNode('start'));
+  });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function move(m) { if ($(m).disabled) return; x = step(x, m); at = people(at, m); word += m; draw(); }
+function secret(r) { for (;;) { var w = '', n = r.int(7, 11), s; while (w.length < n) w += w.slice(-1) !== 'R' && w.length && r() < .4 ? 'R' : 'T'; s = run(w); if (s.x[1] > 1 && crossings(s.x) > 3 && crossings(s.x) < 9) return w; } }
+function start() { var w = LEV[lev][1]; if (w === null) w = start.again || (start.again = secret(Kit.rng())); base = run(w); x = base.x; at = base.at.slice(); word = ''; draw(); }
+
+Kit.svg('g', { id: 'ropes' }, $('pic'));
+tokens = ['M', 'R', 'T', 'A'].map(function (c, i) {                          // Milo, Rosa, Theo and Ada
+  var g = Kit.svg('g', { 'class': 'who' }, $('pic'));
+  Kit.svg('circle', { r: 15, fill: i < 2 ? '#F8C9A8' : '#BFDDE0', stroke: '#23262B', 'stroke-width': 1.5 }, g);
+  Kit.svg('text', { y: 5.5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#23262B' }, g, c); return g;
+});
+LEV.forEach(function (l, i) { Kit.html('option', { value: i }, $('lev'), l[0]); });
+$('lev').onchange = function () { lev = +this.value; start.again = null; start(); };
+$('again').onclick = start; $('show').onchange = draw;
+$('T').onclick = function () { move('T'); }; $('R').onclick = function () { move('R'); };
+start();
+
+// ---- tests: find every crossing of the curves on the screen, and get the number back from them by coloring the ropes
+function readBack() {
+  var S = drawn.full, X = [], bad = null;
+  function hit(a, b, c, e) { var r = [b[0] - a[0], b[1] - a[1]], s = [e[0] - c[0], e[1] - c[1]], k = r[0] * s[1] - r[1] * s[0]; if (Math.abs(k) < 1e-12) return null;
+    var t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / k, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / k; return t >= 0 && t < 1 && u >= 0 && u < 1 ? [t, u] : null; }
+  var flat = []; S.forEach(function (c, i) { for (var j = 0; j < c.length - 1; j++) flat.push([i, j]); });
+  for (var a = 0; a < flat.length; a++) for (var b = a + 1; b < flat.length; b++) {
+    var A = flat[a], B = flat[b]; if (A[0] === B[0] && B[1] - A[1] < 2) continue;
+    var h = hit(S[A[0]][A[1]], S[A[0]][A[1] + 1], S[B[0]][B[1]], S[B[0]][B[1] + 1]); if (!h) continue;
+    var c1 = [[A[0], A[1] + h[0]], [B[0], B[1] + h[1]]];                       // two curves can meet right at the end of a short segment; count that once
+    if (!X.some(function (o) { return o[0][0] === c1[0][0] && o[1][0] === c1[1][0] && Math.abs(o[0][1] - c1[0][1]) < .02 && Math.abs(o[1][1] - c1[1][1]) < .02; })) X.push(c1);
+  }
+  var isOver = function (p) { return drawn.over.some(function (o) { return o[0] === p[0] && Math.abs((o[1] + 1) * N - p[1]) < 1.01; }); };
+  var cuts = S.map(function () { return []; }), eq = [];
+  X.forEach(function (c) { var o0 = isOver(c[0]), o1 = isOver(c[1]); if (o0 === o1) bad = 'a crossing without one rope on top'; c.over = o0 ? c[0] : c[1]; c.under = o0 ? c[1] : c[0]; cuts[c.under[0]].push(c.under[1]); });
+  if (bad) return { bad: bad, n: X.length };
+  var off = [], n = 0; cuts.forEach(function (c) { c.sort(function (p, q) { return p - q; }); off.push(n); n += c.length + 1; });
+  function arc(i, t) { var k = 0; while (k < cuts[i].length && cuts[i][k] < t) k++; return off[i] + k; }
+  X.forEach(function (c) { var r = Array(n + 1).fill(0); r[arc(c.over[0], c.over[1])] += 2; r[arc(c.under[0], c.under[1] - 1e-6)] -= 1; r[arc(c.under[0], c.under[1] + 1e-6)] -= 1; eq.push(r); });
+  var end = []; drawn.ends.forEach(function (e, i) { end[e[0]] = arc(i, -1); end[e[1]] = arc(i, 1e9); });
+  // all colorings: two free choices. Set the top left to 0 and scan for a second free arc to set to 1
+  for (var f = 0; f < n; f++) {
+    var A2 = eq.map(function (r) { return r.slice(); }), r1 = Array(n + 1).fill(0), r2 = Array(n + 1).fill(0); r1[end[0]] = 1; r2[f] = 1; r2[n] = 1; if (f === end[0]) continue; A2.push(r1, r2);
+    var piv = [], row = 0;
+    for (var c = 0; c < n && row < A2.length; c++) { var best = row; for (var i = row; i < A2.length; i++) if (Math.abs(A2[i][c]) > Math.abs(A2[best][c])) best = i; if (Math.abs(A2[best][c]) < 1e-8) continue;
+      var tmp = A2[best]; A2[best] = A2[row]; A2[row] = tmp; for (i = 0; i < A2.length; i++) if (i !== row) { var k = A2[i][c] / A2[row][c]; if (k) for (var j = c; j <= n; j++) A2[i][j] -= k * A2[row][j]; } piv[c] = row++; }
+    var ok = piv.filter(function (z) { return z !== undefined; }).length === n && A2.slice(row).every(function (r) { return Math.abs(r[n]) < 1e-7; }); if (!ok) continue;
+    var col = function (q) { return A2[piv[q]][n] / A2[piv[q]][q]; }, nw = col(end[0]), ne = col(end[1]), se = col(end[2]);
+    return { n: X.length, num: ne - nw, den: ne - se };
+  }
+  return { bad: 'no coloring', n: X.length };
+}
+window.selfTest = function () {
+  var bad = [], keep = lev, r = Kit.rng(4), seen = {};
+  function look(tag) {
+    var z = readBack(), g = drawn.ends.map(function (e) { return e.map(function (c) { return at[c] < 2 ? 0 : 1; }); });
+    if (z.bad) { bad.push(tag + ' ' + txt(x) + ': ' + z.bad); return; }
+    if (z.n !== crossings(x)) bad.push(tag + ' ' + txt(x) + ' drew ' + z.n + ' crossings, not ' + crossings(x));
+    if (Math.abs(z.num * x[1] - z.den * x[0]) > 1e-5 * (1 + Math.abs(z.num) + Math.abs(z.den))) bad.push(tag + ': the picture for ' + txt(x) + ' reads ' + z.num + '/' + z.den);
+    g.forEach(function (e) { if (e[0] !== e[1]) bad.push(tag + ' ' + txt(x) + ': a rope joins the wrong people'); });
+  }
+  $('show').checked = true;
+  for (var i = 0; i < LEV.length + 14; i++) {
+    $('lev').value = lev = i < LEV.length ? i : 5; $('lev').onchange.call($('lev')); look('level ' + i);
+    var robot = 0; while (x[0] !== 0 && robot++ < 80) { $(x[1] === 0 || x[0] > 0 ? 'R' : 'T').click(); if (!seen[txt(x)]) { seen[txt(x)] = 1; look('robot'); } }
+    if (x[0] !== 0) bad.push('level ' + i + ' did not come undone');
+    if (!/Untangled/.test($('msg').textContent) && word.length) bad.push('no message at 0');
+  }
+  lev = 0; start(); var m = [[1, 0], [0, 1]];                                  // the moves as matrices, kept separately
+  for (i = 0; i < 400; i++) {
+    var k = r() < .6 ? 'T' : 'R'; if ($(k).disabled) k = 'R'; $(k).click();
+    m = k === 'T' ? [[m[0][0] + m[1][0], m[0][1] + m[1][1]], m[1]] : [[-m[1][0], -m[1][1]], m[0]];
+    if (m[0][1] * x[1] !== m[1][1] * x[0]) { bad.push('number ' + txt(x)); break; }
+    if (!seen[txt(x)]) { seen[txt(x)] = 1; look('dance'); }
+  }
+  $('lev').value = lev = keep; start();
+  return bad;
+};
+</script>
+</body>
+</html>

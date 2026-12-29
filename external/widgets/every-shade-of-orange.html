@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the Hoodie</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;flex:1 1 0;min-width:0;max-width:15rem}
+#stage{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;margin:.4rem 0}
+#hood{width:150px;flex:0 0 auto;display:block}#map{width:100%;max-width:272px;flex:0 1 272px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:.3rem 0}#btns button{padding:.35rem .7rem}
+#goal{min-height:3em}#say{font-weight:600;min-height:3em;margin:.3rem 0}#more{min-height:2.8em}@media(min-width:480px){#goal,#say,#more{min-height:1.5em}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="lev">Hoodie</label><select id="lev"></select></div>
+  <p id="goal"></p>
+  <div id="stage">
+    <svg id="hood" viewBox="0 0 166 168" role="img"></svg>
+    <svg id="map" viewBox="0 0 312 312" role="img"></svg>
+  </div>
+  <div id="btns"><button id="addR" class="main">+1 red</button><button id="addY" class="main">+1 yellow</button><button id="dbl">Double it</button><button id="dump">Start over</button></div>
+  <p id="say" aria-live="polite"></p>
+  <p id="more" class="dim"></p>
+  <label class="chk"><input type="checkbox" id="all" disabled> Color in the whole map</label>
+</main>
+<script>
+// Add drops of red and yellow dye until your half of the hoodie matches the target half. The displayed color depends only on the
+// fraction of the drops that are red. Every cup you try is a dot on a map (red across, yellow up). MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), MAX = 12;
+var LEV = [[1, 2, 0, 0], [3, 2, 0, 0], [2, 3, 4, 3], [3, 4, 4, 4], null];                 // target red, target yellow, drops already in the cup
+var lev = +q.get('level') || 0, seed, tR, tY, r0, y0, r, y, trail, matched, met = q.get('map') === '1';
+var YEL = [255, 217, 20], RED = [206, 26, 38];
+function shade(a, b) { var f = a / (a + b); return 'rgb(' + YEL.map(function (v, i) { return Math.round(v + (RED[i] - v) * f); }).join(',') + ')'; }
+function same(a, b, c, d) { return a + b > 0 && c + d > 0 && a * d === b * c; }
+function fewest(a, b, c, d) { for (var k = 1; k * a <= MAX && k * b <= MAX; k++) if (k * a >= c && k * b >= d) return k * (a + b); return 0; }
+function start(fresh) {
+  var l = LEV[lev], R, a, b, c, d;
+  if (l) { tR = l[0]; tY = l[1]; r0 = l[2]; y0 = l[3]; }
+  else if (fresh) {
+    R = Kit.rng(seed);
+    do { a = R.int(1, 6); b = R.int(1, 6); c = R.int(0, 6); d = R.int(0, 6); }
+    while (Kit.gcd(a, b) > 1 || a === b || a + b < 4 || !fewest(a, b, c, d) || same(a, b, c, d));
+    tR = a; tY = b; r0 = c; y0 = d;
+  }
+  r = r0; y = y0; trail = [[r, y]]; matched = false; draw();
+}
+function go(a, b) { if (a > MAX || b > MAX) return; r = a; y = b; trail.push([r, y]); if (same(r, y, tR, tY)) { matched = true; met = true; } draw(); }
+function X(v) { return 42 + v * 21.4; } function Y(v) { return 270 - v * 21.4; }
+function draw() {
+  var h = Kit.clear($('hood')), m = Kit.clear($('map')), i, j, now = r + y ? shade(r, y) : '#FFFFFF', hit = same(r, y, tR, tY);
+  // hoodie: left half is the target, right half is yours
+  var half = 'M83 14C98 8 113 16 116 34L137 43L158 100L139 107L126 78L126 140L83 140Z';
+  Kit.svg('path', { id: 'theirs', d: half, fill: shade(tR, tY), transform: 'translate(166 0) scale(-1 1)' }, h);
+  Kit.svg('path', { id: 'mine', d: half, fill: now }, h);
+  Kit.svg('path', { d: 'M83 14C98 8 113 16 116 34L137 43L158 100L139 107L126 78L126 140L40 140L40 78L27 107L8 100L29 43L50 34C53 16 68 8 83 14Z', fill: 'none', stroke: '#23262B', 'stroke-width': 2, 'stroke-linejoin': 'round' }, h);
+  Kit.svg('path', { d: 'M62 42C62 22 104 22 104 42C98 54 68 54 62 42Z', fill: '#5B5F66', stroke: '#23262B', 'stroke-width': 1.6 }, h);
+  Kit.svg('path', { d: 'M56 128L62 104H104L110 128Z', fill: 'none', stroke: '#23262B', 'stroke-width': 1.6 }, h);
+  Kit.svg('text', { x: 46, y: 160, 'font-size': 15, 'text-anchor': 'middle', fill: '#23262B' }, h, 'target');
+  Kit.svg('text', { x: 118, y: 160, 'font-size': 15, 'text-anchor': 'middle', fill: '#23262B' }, h, 'yours');
+  // map
+  for (i = 0; i <= MAX; i++) {
+    Kit.svg('line', { x1: X(i), x2: X(i), y1: Y(0), y2: Y(MAX), stroke: '#E9E4DF', 'stroke-width': 1 }, m); Kit.svg('line', { x1: X(0), x2: X(MAX), y1: Y(i), y2: Y(i), stroke: '#E9E4DF', 'stroke-width': 1 }, m);
+    if (i % 2 === 0) { Kit.svg('text', { x: X(i), y: 291, 'font-size': 14.5, 'text-anchor': 'middle', fill: '#5B5F66' }, m, i); if (i) Kit.svg('text', { x: 30, y: Y(i) + 5, 'font-size': 14.5, 'text-anchor': 'end', fill: '#5B5F66' }, m, i); }
+  }
+  Kit.svg('text', { x: 170, y: 307, 'font-size': 15, 'text-anchor': 'middle', fill: '#23262B', 'font-weight': 700 }, m, 'drops of red');
+  Kit.svg('text', { x: 0, y: 0, 'font-size': 15, 'text-anchor': 'middle', fill: '#23262B', 'font-weight': 700, transform: 'translate(12 142) rotate(-90)' }, m, 'drops of yellow');
+  if ($('all').checked) for (i = 0; i <= MAX; i++) for (j = 0; j <= MAX; j++) if (i + j) Kit.svg('circle', { 'class': 'cell', cx: X(i), cy: Y(j), r: 9.2, fill: shade(i, j) }, m);
+  if (matched) {
+    var k = Math.min(MAX / tR, MAX / tY);
+    Kit.svg('line', { id: 'ray', x1: X(0), y1: Y(0), x2: X(k * tR), y2: Y(k * tY), stroke: '#23262B', 'stroke-width': 2 }, m);
+    for (i = 1; i * tR <= MAX && i * tY <= MAX; i++) Kit.svg('circle', { 'class': 'twin', cx: X(i * tR), cy: Y(i * tY), r: 8, fill: shade(tR, tY), stroke: '#23262B', 'stroke-width': 2 }, m);
+  }
+  trail.forEach(function (p, n) {
+    if (p[0] + p[1] && !(matched && same(p[0], p[1], tR, tY))) Kit.svg('circle', { 'class': 'try', cx: X(p[0]), cy: Y(p[1]), r: 7, fill: shade(p[0], p[1]), stroke: '#5B5F66', 'stroke-width': 1.3 }, m);
+  });
+  Kit.svg('circle', { id: 'here', cx: X(r), cy: Y(y), r: 11.5, fill: 'none', stroke: '#1F6670', 'stroke-width': 3.4 }, m);
+  // words
+  var drops = function (a, b) { return a + ' red and ' + b + ' yellow'; };
+  $('goal').textContent = r0 + y0 ? 'Your roommate already put ' + drops(r0, y0) + ' in the cup, and dye doesn\u2019t come back out. Match the target anyway.' : 'The cup is empty. Add drops until the two halves match.';
+  $('say').textContent = !(r + y) ? 'No drops yet.' : 'Your cup: ' + drops(r, y) + '. ' + (hit ? 'It\u2019s a match!' : r * tY > y * tR ? 'It\u2019s too red.' : 'It\u2019s too yellow.');
+  var best = fewest(tR, tY, r0, y0);
+  $('more').textContent = hit ? 'That took ' + (r + y) + ' drops in all. ' + (r + y === best ? 'No cup with fewer drops works from that start.' : 'A smaller cup would work, too.') : (r === MAX || y === MAX) ? 'The cup is nearly full: it holds 12 drops of each color.' : matched ? 'You left the matching shade. Can you find it again without starting over?' : '';
+  $('addR').disabled = r >= MAX; $('addY').disabled = y >= MAX; $('dbl').disabled = !(r + y) || 2 * r > MAX || 2 * y > MAX;
+  $('all').disabled = !met; $('lev').value = lev;
+  h.setAttribute('aria-label', 'A hoodie. ' + $('say').textContent); m.setAttribute('aria-label', 'A map of the cups you have tried, with red across and yellow up. You are at ' + r + ' red, ' + y + ' yellow.' + (matched ? ' A line from the corner passes through every matching cup.' : ''));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+LEV.forEach(function (l, i) { Kit.html('option', { value: i }, $('lev'), l ? i + 1 + ' of ' + (LEV.length - 1) : 'Surprise me'); });
+$('lev').onchange = function () { lev = +this.value; seed = undefined; start(true); };
+$('addR').onclick = function () { go(r + 1, y); }; $('addY').onclick = function () { go(r, y + 1); }; $('dbl').onclick = function () { go(2 * r, 2 * y); };
+$('dump').onclick = function () { start(false); }; $('all').onchange = draw;
+if (met) $('all').checked = true;
+start(true);
+window.selfTest = function () {
+  var bad = [], keep = [lev, met, $('all').checked], rgb = function (id) { return $(id).getAttribute('fill'); }, f = function (a, b) { return a / (a + b); };
+  for (var s = 0; s < 304; s++) {
+    lev = s < 4 ? s : 4; seed = s * 7919 + 3; start(true);
+    var tag = 'level ' + lev + ' seed ' + s + ' (' + [tR, tY, r0, y0] + '): ', best = 0, n = 0, a, b;
+    for (a = r0; a <= MAX; a++) for (b = y0; b <= MAX; b++) if (a + b && Math.abs(f(a, b) - f(tR, tY)) < 1e-9 && (!best || a + b < best)) best = a + b;      // brute force
+    if (!best) { bad.push(tag + 'cannot be matched'); continue; }
+    if (/match!/.test($('say').textContent)) bad.push(tag + 'starts out matched');
+    while (!/match!/.test($('say').textContent) && n++ < 30) {                              // always do what the words suggest
+      var red = /too red/.test($('say').textContent), yel = /too yellow/.test($('say').textContent);
+      if (r + y && red !== f(r, y) > f(tR, tY)) bad.push(tag + 'wrong hint at ' + r + ',' + y);
+      if (red) { if ($('addY').disabled) break; $('addY').click(); } else { if ($('addR').disabled) break; $('addR').click(); }
+    }
+    if (!/match!/.test($('say').textContent)) { $('dump').click(); while (r < MAX && (r + y < 1 || r * tY < best * tR * tY / (tR + tY) - 1e-9)) $('addR').click(); while (y < best * tY / (tR + tY) - 1e-9) $('addY').click(); }
+    if (!/match!/.test($('say').textContent)) { bad.push(tag + 'could not reach the match'); continue; }
+    if (rgb('mine') !== rgb('theirs')) bad.push(tag + 'matched but the colors differ');
+    if (/No cup with fewer/.test($('more').textContent) !== (r + y === best)) bad.push(tag + 'fewest is wrong: ' + (r + y) + ' ' + best);
+    [].forEach.call(document.querySelectorAll('.twin'), function (c) { if (c.getAttribute('fill') !== rgb('theirs')) bad.push(tag + 'a twin has another color'); });
+    if (!$('dbl').disabled) { $('dbl').click(); if (rgb('mine') !== rgb('theirs') || !/match!/.test($('say').textContent)) bad.push(tag + 'doubling changed the shade'); }
+  }
+  for (a = 0; a <= 12; a++) for (b = 0; b <= 12; b++) for (var c = 0; c <= 12; c++) for (var d = 0; d <= 12; d++)                                         // same fraction, same color
+    if (a + b && c + d && a * d === b * c && shade(a, b) !== shade(c, d)) bad.push('shades differ: ' + [a, b, c, d]);
+  $('all').checked = true; draw(); if (document.querySelectorAll('.cell').length !== 168) bad.push('the map has the wrong number of dots');
+  lev = keep[0]; met = keep[1]; $('all').checked = keep[2]; seed = undefined; start(true);
+  return bad;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Lights</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.card{text-align:center}.row{justify-content:center}
+.pick{display:flex;align-items:center;gap:6px;justify-content:center;margin:.3rem 0}.pick button{width:44px;padding:0;font-size:1.2rem}
+.pick output{font-size:1.5rem;font-weight:800;min-width:2.2rem}.pick span{min-width:7.6rem;text-align:right}
+#show{width:100%;max-width:560px;height:auto;display:block;margin:.4rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#guess{font:inherit;width:5.2rem;min-height:44px;border-radius:10px;border:1.5px solid #B9BDC3;text-align:center}
+#out{min-height:3rem;margin:.3rem 0}
+#log{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#log span{background:#fff;border:1px solid #E8C9B2;border-radius:8px;padding:.1rem .5rem;font-size:.92rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="pick"><span>Light A, every</span><button id="a-" aria-label="Light A: fewer beats">&minus;</button><output id="a"></output><button id="a+" aria-label="Light A: more beats">+</button></div>
+  <div class="pick"><span>Light B, every</span><button id="b-" aria-label="Light B: fewer beats">&minus;</button><output id="b"></output><button id="b+" aria-label="Light B: more beats">+</button></div>
+  <div class="row"><label for="guess">Together again at beat</label><input id="guess" type="number" inputmode="numeric" min="1" max="999" placeholder="guess"></div>
+  <svg id="show" viewBox="0 0 320 172" role="img"></svg>
+  <div class="row"><button id="go" class="main">Start</button><button id="skip">Skip to the end</button></div>
+  <label class="chk"><input type="checkbox" id="sound"> Sound</label>
+  <div id="out" aria-live="polite"></div>
+  <div id="log" aria-label="Your results"></div>
+</main>
+<script>
+// Two lights start together and blink on different beats. Stops the next time they blink together. MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search);
+var every = { a: +q.get('a') || 4, b: +q.get('b') || 6 }, MAX = 16, beat = 0, timer = null, results = [], audio = null;
+function together() { return beat > 0 && beat % every.a === 0 && beat % every.b === 0; }
+function draw() {
+  var s = Kit.clear($('show')), X = 14, W = 292, span = together() ? beat : Math.max(24, beat + 2), u = W / span;
+  $('a').textContent = every.a; $('b').textContent = every.b;
+  [['a', 'A', Kit.color.bright, [Kit.color.peach, '#FDEBDD'], 86], ['b', 'B', '#3E98A5', [Kit.color.mint, '#E9F4F5'], 126]].forEach(function (r, k) {
+    var n = every[r[0]], on = beat % n === 0, cx = k ? 215 : 105, full = Math.floor(beat / n);
+    if (on) for (var t = 0; t < 12; t++) { var g = t * Math.PI / 6; Kit.svg('line', { x1: cx + 25 * Math.cos(g), y1: 38 + 25 * Math.sin(g), x2: cx + 32 * Math.cos(g), y2: 38 + 32 * Math.sin(g), stroke: r[2], 'stroke-width': 3, 'stroke-linecap': 'round' }, s); }
+    Kit.svg('circle', { cx: cx, cy: 38, r: 20, fill: on ? r[2] : '#fff', stroke: Kit.color.ink, 'stroke-width': 2, 'class': on ? 'lit' : 'dark' }, s);
+    Kit.svg('text', { x: cx, y: 45, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: Kit.color.ink }, s, r[1]);
+    for (var i = 0; i < full; i++) {
+      Kit.svg('rect', { 'class': 'car-' + r[0], x: X + i * n * u, y: r[4], width: n * u, height: 28, fill: r[3][i % 2], stroke: Kit.color.ink, 'stroke-width': 1.1 }, s);
+      if (n * u > 15) Kit.svg('text', { x: X + (i + .5) * n * u, y: r[4] + 19, 'text-anchor': 'middle', 'font-size': n * u > 20 ? 14 : 12, 'font-weight': 600, fill: Kit.color.ink }, s, n);
+    }
+    if (beat % n) Kit.svg('rect', { x: X + full * n * u, y: r[4], width: (beat - full * n) * u, height: 28, fill: 'none', stroke: Kit.color.gray, 'stroke-width': 1, 'stroke-dasharray': '3 2' }, s);
+  });
+  Kit.svg('path', { d: 'M' + (X + beat * u) + ' 80v80', stroke: Kit.color.ink, 'stroke-width': together() ? 3 : 1.5 }, s);
+  var tx = X + beat * u;
+  Kit.svg('text', { x: Math.max(30, Math.min(tx, 284)), y: 171, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: Kit.color.ink }, s, 'beat ' + beat);
+  s.setAttribute('aria-label', 'Beat ' + beat + '. Light A has blinked ' + Math.floor(beat / every.a) + ' times since the start and light B ' + Math.floor(beat / every.b) + ' times.');
+  $('go').textContent = timer ? 'Pause' : together() ? 'Again' : beat ? 'Go on' : 'Start';
+  $('skip').disabled = together();
+  ['a', 'b'].forEach(function (k) { $(k + '-').disabled = every[k] <= 1; $(k + '+').disabled = every[k] >= MAX; });
+}
+function blip(f, late) {
+  if (!audio) return;
+  var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + late;
+  o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .11);
+  o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .12);
+}
+function stop() { if (timer) clearInterval(timer); timer = null; }
+function finish() {
+  stop();
+  var g = parseInt($('guess').value, 10), x = Math.floor(beat / every.a), y = Math.floor(beat / every.b), t = function (n) { return n + (n === 1 ? ' time' : ' times'); };
+  $('out').textContent = 'Together again at beat ' + beat + (g > 0 ? g === beat ? ', just as you said' : '. You guessed ' + g : '') + '. Since the start, A blinked ' + t(x) + ' and B blinked ' + t(y) + '.';
+  results = results.filter(function (r) { return r.a !== every.a || r.b !== every.b; }); results.push({ a: every.a, b: every.b, at: beat }); results = results.slice(-8);
+  Kit.clear($('log')); results.forEach(function (r) { Kit.html('span', {}, $('log'), r.a + ' and ' + r.b + ': beat ' + r.at); });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function tick() {
+  beat++;
+  if ($('sound').checked) { if (beat % every.a === 0) blip(523, 0); if (beat % every.b === 0) blip(784, 0); }
+  if (together()) finish();
+  draw();
+}
+function reset() { stop(); beat = 0; $('out').textContent = 'They just blinked together. When will it happen again?'; draw(); }
+function go() {
+  if (timer) { stop(); draw(); return; }
+  if (together()) reset();
+  if ($('sound').checked && !audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; } }
+  timer = setInterval(tick, every.a * every.b > 60 ? 70 : 170); draw();
+}
+$('go').onclick = go;
+$('skip').onclick = function () { stop(); while (!together()) beat++; finish(); draw(); };
+['a', 'b'].forEach(function (k) { [['-', -1], ['+', 1]].forEach(function (d) { $(k + d[0]).onclick = function () { every[k] = Math.max(1, Math.min(MAX, every[k] + d[1])); $('guess').value = ''; reset(); }; }); });
+reset();
+
+window.selfTest = function () {                        // every pair, against a search for the first number on both lists
+  var bad = [], keep = [every.a, every.b];
+  while (!$('a-').disabled) $('a-').click();
+  for (var a = 1; a <= MAX; a++) {
+    while (!$('b-').disabled) $('b-').click();
+    for (var b = 1; b <= MAX; b++) {
+      if (+$('a').textContent !== a || +$('b').textContent !== b) bad.push('buttons at ' + a + ', ' + b);
+      var A = []; for (var i = 1; i <= b; i++) A.push(a * i);
+      var want = 0; for (i = 1; i <= a && !want; i++) if (A.indexOf(b * i) >= 0) want = b * i;
+      if ((a + b) % 4 === 0) { while (!together()) tick(); } else $('skip').click();
+      if (beat !== want) bad.push(a + ' and ' + b + ' met at ' + beat + ', not ' + want);
+      if ($('out').textContent.indexOf('beat ' + want + '. Since the start, A blinked ' + want / a + ' time') < 0) bad.push($('out').textContent);
+      if (document.querySelectorAll('.car-a').length !== want / a || document.querySelectorAll('.car-b').length !== want / b) bad.push('trains for ' + a + ', ' + b);
+      if (document.querySelectorAll('.lit').length !== 2) bad.push('lamps at the end of ' + a + ', ' + b);
+      if (b < MAX) $('b+').click();
+    }
+    if (a < MAX) $('a+').click();
+  }
+  every = { a: 4, b: 6 }; reset(); $('guess').value = '24'; tick(); if (document.querySelectorAll('.lit').length) bad.push('lit at beat 1'); tick(); tick(); tick(); if (document.querySelectorAll('.lit').length !== 1) bad.push('beat 4');
+  $('skip').click(); if ($('out').textContent.indexOf('You guessed 24') < 0) bad.push('guess');
+  $('go').click(); if (!timer || beat) bad.push('Again'); $('go').click(); if (timer) bad.push('Pause');
+  every = { a: keep[0], b: keep[1] }; results = []; Kit.clear($('log')); $('guess').value = ''; reset();
+  return bad;
+};
+</script>
+</body>
+</html>

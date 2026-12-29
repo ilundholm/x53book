@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earn Your Names</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:400px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.3rem auto}
+#names{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:.4rem 0}
+#names span{border:1.5px solid #B9BDC3;border-radius:16px;padding:2px 11px;background:#fff;color:#5B5F66}
+#names span.on{background:#1F6670;border-color:#1F6670;color:#fff;font-weight:700}
+#msg{text-align:center;min-height:3rem;margin:.3rem 0}
+#shelf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:62px}
+#shelf button{padding:2px;width:54px;min-height:58px;line-height:1.1;font-size:.85rem;border-color:#B9BDC3;color:#23262B}#shelf button.here{border:2.5px solid #1F6670}
+#shelf svg{display:block;margin:0 auto;width:40px;height:34px}
+.mid{text-align:center;margin:.3rem 0}.mid b{color:#B34A0E;font-size:1.2rem}
+.corner{cursor:grab;outline:none}.corner:focus-visible .dot{stroke:#1F6670;stroke-width:4.5}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg id="pic" viewBox="0 0 320 278" role="group" aria-label="A shape on a grid with four corners you can move"></svg>
+  <div id="names"></div>
+  <p id="msg" aria-live="polite"></p>
+  <p class="mid">Different sets of names you&rsquo;ve found: <b id="count"></b></p>
+  <div id="shelf"></div>
+</main>
+<script>
+// Drag four corners on a grid and see which names the shape earns. All tests use whole numbers, so nothing is "about" equal. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, U = 42, OX = 13, OY = 13, COLS = 8, ROWS = 7;
+var NAMES = ['kite', 'parallelogram', 'quadrilateral', 'rectangle', 'rhombus', 'square', 'trapezoid'];
+var P = [[1, 5], [6, 6], [5, 3], [2, 1]], found = [], held = -1;         // corners A, B, C, D as [column, row]
+function vec(a, b) { return [b[0] - a[0], b[1] - a[1]]; }
+function crs(u, v) { return u[0] * v[1] - u[1] * v[0]; }
+function sq(u) { return u[0] * u[0] + u[1] * u[1]; }
+function side(p, i) { return vec(p[i], p[(i + 1) % 4]); }
+function hits(a, b, c, d) {                                              // do segments ab and cd touch?
+  var s = function (p, q, r) { return Math.sign(crs(vec(p, q), vec(p, r))); }, on = function (p, q, r) { return s(p, q, r) === 0 && Math.min(p[0], q[0]) <= r[0] && r[0] <= Math.max(p[0], q[0]) && Math.min(p[1], q[1]) <= r[1] && r[1] <= Math.max(p[1], q[1]); };
+  return (s(a, b, c) * s(a, b, d) < 0 && s(c, d, a) * s(c, d, b) < 0) || on(a, b, c) || on(a, b, d) || on(c, d, a) || on(c, d, b);
+}
+function study(p) {
+  var e = [0, 1, 2, 3].map(function (i) { return side(p, i); }), L = e.map(sq), r = { names: [], why: '' };
+  if (hits(p[0], p[1], p[2], p[3]) || hits(p[1], p[2], p[3], p[0])) { r.why = 'Its sides run into each other, so it isn\u2019t a polygon.'; return r; }
+  for (var i = 0; i < 4; i++) if (!crs(e[i], e[(i + 1) % 4])) { r.why = 'Corner ' + 'ABCD'[(i + 1) % 4] + ' went flat, so this is a triangle.'; return r; }
+  var p1 = !crs(e[0], e[2]), p2 = !crs(e[1], e[3]), square4 = e.every(function (v, i) { var w = e[(i + 1) % 4]; return v[0] * w[0] + v[1] * w[1] === 0; }), same = L.every(function (x) { return x === L[0]; });
+  var has = { quadrilateral: true, trapezoid: p1 || p2, parallelogram: p1 && p2, rectangle: square4, rhombus: same, square: square4 && same, kite: (L[0] === L[3] && L[1] === L[2]) || (L[0] === L[1] && L[2] === L[3]) };
+  r.names = NAMES.filter(function (n) { return has[n]; });
+  var par = (p1 ? ['AB and CD'] : []).concat(p2 ? ['BC and DA'] : []);
+  r.why = par.length ? 'Parallel: ' + par.join(', and also ') + '.' : 'No parallel sides.';
+  return r;
+}
+NAMES.forEach(function (n) { Kit.html('span', { 'data-n': n }, $('names'), n); });
+var svg = $('pic'), X = function (p) { return OX + U * p[0]; }, Y = function (p) { return OY + U * p[1]; };
+for (var i = 0; i < COLS; i++) for (var j = 0; j < ROWS; j++) Kit.svg('circle', { cx: OX + U * i, cy: OY + U * j, r: 2.2, fill: '#A9AEB5' }, svg);
+var body = Kit.svg('polygon', { fill: K.peach, 'fill-rule': 'evenodd', 'fill-opacity': .75, stroke: K.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg), marks = Kit.svg('g', { id: 'marks' }, svg);
+var knobs = [0, 1, 2, 3].map(function (k) {
+  var g = Kit.svg('g', { 'class': 'corner', role: 'button' }, svg);
+  Kit.svg('circle', { r: 26, fill: '#fff', 'fill-opacity': .01 }, g);
+  Kit.svg('circle', { 'class': 'dot', r: 13, fill: K.mint, stroke: K.ink, 'stroke-width': 1.6 }, g);
+  Kit.svg('text', { y: 5.5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: K.ink }, g, 'ABCD'[k]);
+  Kit.drag(g, { start: function () { held = k; }, end: function () { held = -1; collect(); }, move: function (x, y) { place(k, Math.round((x - OX) / U), Math.round((y - OY) / U)); }, key: function (dx, dy) { if (place(k, P[k][0] + dx, P[k][1] + dy)) collect(); } });
+  return g;
+});
+function place(k, c, r) {
+  c = Math.max(0, Math.min(COLS - 1, c)); r = Math.max(0, Math.min(ROWS - 1, r));
+  if (P.some(function (p) { return p[0] === c && p[1] === r; })) return false;
+  P[k] = [c, r]; draw(); return true;
+}
+function collect() {                                                     // a set of names counts once you let go
+  var s = study(P), key = s.names.join(' ');
+  if (key && !found.some(function (f) { return f.key === key; })) found.push({ key: key, n: s.names.length, p: P.map(function (p) { return p.slice(); }) });
+  shelf();
+}
+function shelf() {
+  var key = study(P).names.join(' '), box = Kit.clear($('shelf'));
+  $('count').textContent = found.length;
+  found.forEach(function (f) {
+    var b = Kit.html('button', { 'class': f.key === key ? 'here' : '', 'aria-label': 'Go back to this shape. Its names: ' + f.key.split(' ').join(', '), onclick: function () { P = f.p.map(function (p) { return p.slice(); }); draw(); shelf(); } }, box);
+    var s = Kit.svg('svg', { viewBox: '-.6 -.6 8.2 7.2' }, b);
+    Kit.svg('polygon', { points: f.p.map(function (p) { return p.join(','); }).join(' '), fill: K.peach, stroke: K.ink, 'stroke-width': .35, 'stroke-linejoin': 'round' }, s);
+    Kit.html('span', {}, b, f.n + (f.n === 1 ? ' name' : ' names'));
+  });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function draw() {
+  var s = study(P); body.setAttribute('points', P.map(function (p) { return X(p) + ',' + Y(p); }).join(' '));
+  Kit.clear(marks);
+  if (s.names.length) {
+    var L = [0, 1, 2, 3].map(function (i) { return sq(side(P, i)); }), kinds = [];
+    L.forEach(function (v, i) {                                          // equal sides get the same number of ticks
+      if (L.filter(function (w) { return w === v; }).length < 2) return;
+      if (kinds.indexOf(v) < 0) kinds.push(v);
+      var k = kinds.indexOf(v) + 1, a = P[i], b = P[(i + 1) % 4], n = Math.sqrt(v), ux = (b[0] - a[0]) / n, uy = (b[1] - a[1]) / n, mx = (X(a) + X(b)) / 2, my = (Y(a) + Y(b)) / 2;
+      for (var t = 0; t < k; t++) { var o = (t - (k - 1) / 2) * 6; Kit.svg('line', { 'class': 'tick', x1: mx + ux * o - uy * 8, y1: my + uy * o + ux * 8, x2: mx + ux * o + uy * 8, y2: my + uy * o - ux * 8, stroke: K.teal, 'stroke-width': 2.5 }, marks); }
+    });
+    P.forEach(function (p, i) {                                          // square corners get a square
+      var u = vec(p, P[(i + 1) % 4]), v = vec(p, P[(i + 3) % 4]); if (u[0] * v[0] + u[1] * v[1]) return;
+      var a = Math.sqrt(sq(u)), b = Math.sqrt(sq(v)), q = 21, q0 = [X(p) + q * u[0] / a, Y(p) + q * u[1] / a], q1 = [X(p) + q * v[0] / b, Y(p) + q * v[1] / b];
+      Kit.svg('polyline', { 'class': 'square', points: [q0, [q0[0] + q1[0] - X(p), q0[1] + q1[1] - Y(p)], q1].map(function (z) { return z.join(','); }).join(' '), fill: 'none', stroke: K.ink, 'stroke-width': 1.8 }, marks);
+    });
+  }
+  knobs.forEach(function (g, k) { g.setAttribute('transform', 'translate(' + X(P[k]) + ' ' + Y(P[k]) + ')'); g.setAttribute('aria-label', 'Corner ' + 'ABCD'[k] + ', column ' + (P[k][0] + 1) + ', row ' + (P[k][1] + 1) + '. Use the arrow keys to move it.'); });
+  [].forEach.call($('names').children, function (c) { var on = s.names.indexOf(c.getAttribute('data-n')) >= 0; c.className = on ? 'on' : ''; c.textContent = (on ? '\u2713 ' : '') + c.getAttribute('data-n'); c.setAttribute('aria-label', c.getAttribute('data-n') + (on ? ', earned' : ', not earned')); });
+  $('msg').textContent = s.why + (s.names.length ? ' It has ' + s.names.length + (s.names.length === 1 ? ' name.' : ' names.') : ' No names.');
+}
+draw(); collect();
+
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(5), sets = {}, keep = P, keepF = found; found = [];
+  function truth(p) {                                                    // the same questions, answered with angles and distances
+    var q = p.map(function (z) { return [z[0], -z[1]]; }), H = [], D = [], n = [], T = 0, t = [];
+    for (var i = 0; i < 4; i++) { var v = vec(q[i], q[(i + 1) % 4]); H.push(Math.atan2(v[1], v[0]) * 180 / Math.PI); D.push(Math.hypot(v[0], v[1])); }
+    for (i = 0; i < 4; i++) { var x = H[(i + 1) % 4] - H[i]; x -= 360 * Math.round(x / 360); t.push(x); T += x; }
+    var eq = function (a, b) { return Math.abs(a - b) < 1e-7; };
+    if (!eq(Math.abs(T), 360) || t.some(function (x) { return eq(x, 0) || eq(Math.abs(x), 180); })) return null;
+    var para = function (a, b) { var x = Math.abs(H[a] - H[b]) % 180; return eq(x, 0) || eq(x, 180); }, sq4 = t.every(function (x) { return eq(Math.abs(x), 90); }), e4 = eq(D[0], D[1]) && eq(D[1], D[2]) && eq(D[2], D[3]);
+    if ((eq(D[0], D[1]) && eq(D[2], D[3])) || (eq(D[1], D[2]) && eq(D[3], D[0]))) n.push('kite');
+    if (para(0, 2) && para(1, 3)) n.push('parallelogram');
+    n.push('quadrilateral'); if (sq4) n.push('rectangle'); if (e4) n.push('rhombus'); if (sq4 && e4) n.push('square'); if (para(0, 2) || para(1, 3)) n.push('trapezoid');
+    return n.join(' ');
+  }
+  function shown() { return [].filter.call($('names').children, function (c) { return c.className === 'on'; }).map(function (c) { return c.getAttribute('data-n'); }).join(' '); }
+  var pt = function () { return [r.int(0, 7), r.int(0, 6)]; };
+  for (var t = 0; t < 6000; t++) {
+    var a = pt(), b = pt(), c = pt(), d = t % 3 ? [a[0] + c[0] - b[0], a[1] + c[1] - b[1]] : pt();   // two thirds are near-parallelograms
+    if (t % 3 === 2) { c = [b[0] + b[1] - a[1], b[1] - b[0] + a[0]]; d = [a[0] + b[1] - a[1], a[1] - b[0] + a[0]]; if (r() < .5) d = pt(); }
+    var p = [a, b, c, d], key = {}; p.forEach(function (z) { key[z] = 1; });
+    if (Object.keys(key).length < 4 || p.some(function (z) { return z[0] < 0 || z[1] < 0 || z[0] > 7 || z[1] > 6; })) continue;
+    P = p; draw(); var w = truth(p), g = shown();
+    if ((w || '') !== g) { bad.push(JSON.stringify(p) + ': shows "' + g + '", should be "' + w + '"'); if (bad.length > 5) break; }
+    if (w) { sets[w] = 1; if (w.indexOf('rectangle') >= 0 && document.querySelectorAll('.square').length !== 4) bad.push('square corners not marked'); }
+    collect();
+  }
+  [[[0, 1], [2, 0], [4, 1], [2, 5]], [[0, 2], [2, 1], [4, 2], [2, 3]]].forEach(function (p) { P = p; draw(); sets[truth(p)] = 1; collect(); });
+  if (Object.keys(sets).length !== 7 || found.length !== 7 || $('shelf').children.length !== 7) bad.push('expected 7 sets of names, found ' + Object.keys(sets).length + ' and ' + found.length);
+  $('shelf').children[0].click(); if (shown() !== found[0].key) bad.push('the shelf did not bring back a shape');
+  P = [[1, 5], [6, 6], [5, 3], [2, 1]]; draw();
+  if (place(0, 6, 6)) bad.push('two corners in one place');
+  place(2, 3, 6); if (shown() || !/run into/.test($('msg').textContent)) bad.push('a corner on a side was not caught');
+  P = keep; found = keepF; draw(); shelf(); return bad;
+};
+</script>
+</body>
+</html>

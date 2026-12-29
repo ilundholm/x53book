@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unit Ladder</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{gap:8px;margin:.4rem 0}
+#order{font-weight:700;margin:.1rem 0 .3rem;font-size:1.08rem}
+#ladder{display:flex;flex-direction:column;align-items:center;margin:.4rem 0}
+.rung{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:.2rem .8rem;border-color:#5B5F66;color:#23262B;font-weight:600;line-height:1.15}
+.rung b{color:#B34A0E;font-size:1.2rem;text-align:right}
+.rung[aria-current=true]{background:#F8C9A8;border-color:#B34A0E;border-width:2.5px}
+.rung:disabled{opacity:.62}.rung b.long{font-size:.95rem}
+.fact{font-size:.9rem;color:#5B5F66;height:21px}
+#ask{min-height:92px;background:#fff;border:1px solid #E8C9B2;border-radius:10px;padding:.4rem .7rem}
+#ask p{margin:.1rem 0 .35rem}#ask .row{margin:0}#ask button{min-width:84px}
+#pic{width:100%;max-width:520px;height:auto;display:block;margin:.4rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#say{min-height:3em;font-weight:600;margin:.3rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <p id="order"></p>
+  <div id="ladder" role="group" aria-label="Units, largest at the top"></div>
+  <div id="ask" aria-live="polite"></div>
+  <svg id="pic" viewBox="0 0 320 112" role="img"></svg>
+  <p id="say" aria-live="polite"></p>
+  <div class="row"><button id="undo">Undo</button><button id="again">Restart</button><button class="main" id="next">Next</button></div>
+</main>
+<script>
+// Climb a ladder of units one rung at a time, deciding whether the number is multiplied or divided. The picture shows the amount you'd really have. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, SVG = $('pic');
+var FAM = {                                                            // largest first; k[i] of unit i+1 make one of unit i
+  len: { u: [['miles', 'mi'], ['yards', 'yd'], ['feet', 'ft'], ['inches', 'in']], k: [1760, 3, 12], big: 'long' },
+  met: { u: [['kilometers', 'km'], ['meters', 'm'], ['centimeters', 'cm'], ['millimeters', 'mm']], k: [1000, 100, 10], big: 'long' },
+  cap: { u: [['gallons', 'gal'], ['quarts', 'qt'], ['pints', 'pt'], ['cups', 'c'], ['fluid ounces', 'fl oz']], k: [4, 2, 2, 8], big: 'much' },
+  tim: { u: [['days', 'd'], ['hours', 'h'], ['minutes', 'min'], ['seconds', 's']], k: [24, 60, 60], big: 'long' },
+  wt: { u: [['tons', 'T'], ['pounds', 'lb'], ['ounces', 'oz']], k: [2000, 16], big: 'much' }
+};
+var ORDERS = [                                                         // family, amount [n, d], from, to, story
+  ['len', [5, 1], 1, 3, '5 yards of streamers'], ['cap', [3, 1], 0, 3, '3 gallons of punch'], ['wt', [352, 1], 2, 1, 'a 352-ounce backpack'],
+  ['tim', [2, 1], 0, 2, '2 days until the concert'], ['met', [21, 5], 0, 2, 'a 4.2-kilometer trail'], ['tim', [7200, 1], 3, 1, 'a 7200-second movie'], ['len', [31680, 1], 2, 0, 'a 31,680-foot hike']
+];
+var at = 0, path, pick;                                                // path: [{unit, val:[n,d], ratio:[n,d]}], ratio = amount now / amount ordered
+function F() { return FAM[ORDERS[at][0]]; }
+function cur() { return path[path.length - 1]; }
+function mul(a, b) { return Kit.frac(a[0] * b[0], a[1] * b[1]); }
+function num(f) {
+  var v = f[0] / f[1]; if (f[1] === 1) return v.toLocaleString('en-US');
+  var s = v >= 1000 ? Math.round(v).toLocaleString('en-US') : String(+v.toPrecision(3)), t = Math.abs(+s.replace(/,/g, '') - v) < 1e-12;
+  if (/e/.test(s)) s = v.toFixed(9).replace(/0+$/, '');
+  return (t ? '' : '\u2248\u00a0') + s;
+}
+function draw() {
+  var o = ORDERS[at], f = F(), w = cur(), n = f.u.length, g, i;
+  $('order').textContent = 'Order: ' + o[4] + ', in ' + f.u[o[3]][0] + ' (\u2691).';
+  Kit.clear($('ladder'));
+  f.u.forEach(function (u, i) {
+    var seen = null; path.forEach(function (p) { if (p.unit === i) seen = p; });
+    var b = Kit.html('button', { 'class': 'rung', 'aria-current': i === w.unit ? 'true' : null, style: 'width:' + (100 - 9 * i) + '%', onclick: function () { ask(i); } }, $('ladder'));
+    Kit.html('span', {}, b, (i === o[3] ? '\u2691 ' : '') + u[0]); var s = seen ? num(seen.val) : ''; Kit.html('b', { 'class': s.length > 6 ? 'long' : null }, b, s);
+    b.disabled = i !== w.unit && Math.abs(i - w.unit) !== 1;
+    if (i < n - 1) Kit.html('span', { 'class': 'fact' }, $('ladder'), '1 ' + u[1] + ' = ' + f.k[i].toLocaleString('en-US') + ' ' + f.u[i + 1][1]);
+  });
+  Kit.clear($('ask'));
+  if (pick === null) Kit.html('p', { 'class': 'dim' }, $('ask'), w.unit === o[3] ? 'You\u2019re at the flag. Look at the picture before you ship it.' : 'You\u2019re on ' + f.u[w.unit][0] + '. Tap the next rung, up or down.');
+  else {
+    var k = f.k[Math.min(pick, w.unit)]; Kit.html('p', {}, $('ask'), 'From ' + f.u[w.unit][0] + ' to ' + f.u[pick][0] + '. What happens to the number ' + num(w.val) + '?');
+    var r = Kit.html('div', { 'class': 'row' }, $('ask'));
+    Kit.html('button', { onclick: function () { step([k, 1]); } }, r, '\u00d7 ' + k.toLocaleString('en-US')); Kit.html('button', { onclick: function () { step([1, k]); } }, r, '\u00f7 ' + k.toLocaleString('en-US'));
+  }
+  g = Kit.clear(SVG); var q = w.ratio[0] / w.ratio[1], W = 96 * q, big = W > 296, pieces = w.val[0] / w.val[1];
+  Kit.svg('text', { x: 10, y: 18, 'font-size': 15, fill: c.gray }, g, 'ordered'); Kit.svg('rect', { x: 10, y: 24, width: 96, height: 20, fill: c.mint, stroke: c.teal, 'stroke-width': 1.5 }, g);
+  Kit.svg('text', { x: 10, y: 68, 'font-size': 15, fill: c.gray }, g, 'what you have now');
+  Kit.svg('path', { id: 'now', 'data-w': W, d: big ? 'M10 74H306l-7 5l7 5l-7 5l7 5H10Z' : 'M10 74h' + Math.max(W, 1.2) + 'v20h-' + Math.max(W, 1.2) + 'Z', fill: c.peach, stroke: c.orange, 'stroke-width': W < 3 ? .6 : 1.5 }, g);
+  if (!big && pieces <= 60 && W / pieces > 2.5) for (i = 1; i < pieces; i++) Kit.svg('line', { x1: 10 + W * i / pieces, x2: 10 + W * i / pieces, y1: 74, y2: 94, stroke: c.orange, 'stroke-width': .8 }, g);
+  if (big) Kit.svg('path', { d: 'M292 56h18m-6 -5l6 5l-6 5', fill: 'none', stroke: c.orange, 'stroke-width': 2.2 }, g);
+  $('undo').disabled = path.length < 2; $('say').textContent = verdict();
+  SVG.setAttribute('aria-label', 'Two bars. ' + (path.length > 1 ? verdict() : 'They match.'));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function verdict() {
+  var w = cur(), f = F(), o = ORDERS[at], r = w.ratio, name = f.u[w.unit][0];
+  if (path.length < 2) return '';
+  if (r[0] === r[1]) return w.unit === o[3] ? 'Order filled: ' + num(path[0].val) + ' ' + f.u[path[0].unit][0] + ' = ' + num(w.val) + ' ' + name + '.' : 'Same amount, new name. Keep going.';
+  return num(w.val) + ' ' + name + (r[0] > r[1] ? ' is ' + num(r) + ' times as ' + f.big + ' as you ordered.' : ' is only 1/' + num([r[1], r[0]]) + ' of what you ordered.');
+}
+function ask(i) { if (Math.abs(i - cur().unit) === 1) { pick = i; draw(); } }
+function step(m) {
+  var w = cur(), k = F().k[Math.min(pick, w.unit)], size = pick > w.unit ? [1, k] : [k, 1];      // how the size of the unit changed
+  path.push({ unit: pick, val: mul(w.val, m), ratio: mul(w.ratio, mul(m, size)) }); pick = null; draw();
+}
+function load(i) { at = i; path = [{ unit: ORDERS[i][2], val: ORDERS[i][1], ratio: [1, 1] }]; pick = null; draw(); }
+$('undo').onclick = function () { path.pop(); pick = null; draw(); }; $('again').onclick = function () { load(at); }; $('next').onclick = function () { load((at + 1) % ORDERS.length); };
+load(0);
+
+window.selfTest = function () {
+  var bad = [], SIZE = { miles: 63360, yards: 36, feet: 12, inches: 1, kilometers: 1e6, meters: 1000, centimeters: 10, millimeters: 1, gallons: 128, quarts: 32, pints: 16, cups: 8, 'fluid ounces': 1,
+    days: 86400, hours: 3600, minutes: 60, seconds: 1, tons: 32000, pounds: 16, ounces: 1 };
+  ORDERS.forEach(function (o, j) {
+    var f = FAM[o[0]], d = o[3] > o[2] ? 1 : -1, n = Math.abs(o[3] - o[2]), first = f.u[o[2]][0], v0 = o[1][0] / o[1][1];
+    for (var b = 0; b < 1 << n; b++) {                                 // every way of choosing x or / on the way to the flag
+      load(j); var v = v0;
+      for (var s = 0; s < n; s++) {
+        var from = o[2] + d * s, k = d > 0 ? SIZE[f.u[from][0]] / SIZE[f.u[from + 1][0]] : SIZE[f.u[from - 1][0]] / SIZE[f.u[from][0]], times = !!(b >> s & 1);
+        $('ladder').querySelectorAll('button')[from + d].click(); $('ask').querySelectorAll('button')[times ? 0 : 1].click(); v = times ? v * k : v / k;
+      }
+      var w = cur(), real = v * SIZE[f.u[o[3]][0]] / (v0 * SIZE[first]), t = $('say').textContent;
+      if (Math.abs(w.val[0] / w.val[1] / v - 1) > 1e-9) bad.push(['value', j, b, w.val, v]);
+      if (Math.abs(w.ratio[0] / w.ratio[1] / real - 1) > 1e-9) bad.push(['ratio', j, b, w.ratio, real]);
+      if (/^Order filled/.test(t) !== Math.abs(real - 1) < 1e-9) bad.push(['verdict', j, b, t]);
+      if (real > 1.001 && !/times as/.test(t) || real < .999 && !/only 1\//.test(t)) bad.push(['size words', j, b, t]);
+      if (/NaN|undefined|e[-+]?\d/.test(document.body.textContent.split('// Climb')[0].slice(0, 900))) bad.push(['odd number', j, b]);
+      if (Math.abs(+document.getElementById('now').getAttribute('data-w') / 96 / real - 1) > 1e-9) bad.push(['bar', j, b]);
+      while (path.length > 1) $('undo').click(); if (cur().val !== o[1]) bad.push('undo');
+    }
+  });
+  load(0); return bad;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Necklaces</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:430px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.5rem auto}
+.row{justify-content:center}#guess{font:inherit;font-weight:700;width:5rem;min-height:44px;border-radius:10px;border:1.5px solid #B9BDC3;text-align:center}
+#msg{min-height:1.6rem;text-align:center;font-weight:600}
+#chart{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:430px;margin:.5rem auto}
+#chart span{border:1px solid #B9BDC3;border-radius:6px;text-align:center;font-size:.85rem;padding:2px 0;background:#fff;color:#5B5F66}
+#chart span.on{background:#1F6670;color:#fff;font-weight:700;border-color:#1F6670}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg id="pic" viewBox="-110 -110 220 220" role="img"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div id="flip">
+    <div class="row"><button id="back">Back</button><button id="next" class="main">Next picture</button><button id="jump">Surprise me</button></div>
+    <div class="row"><label for="guess">How many dots?</label><input id="guess" type="number" inputmode="numeric" min="1" max="60"><button id="check">Check</button></div>
+    <div class="row"><button id="turn">Rearrange</button><label class="chk"><input type="checkbox" id="show"> Show the number</label></div>
+  </div>
+  <div id="build" class="hide">
+    <div class="row" id="adds" role="group" aria-label="Wrap copies of the picture into a ring"></div>
+    <div class="row"><button id="undo">Undo</button><button id="over">Start over</button></div>
+    <p class="dim" style="text-align:center">Numbers you've built so far:</p>
+    <div id="chart"></div>
+  </div>
+</main>
+<script>
+// Dot pictures built only from a number's prime factors. Fresh code; the idea of factorization diagrams is Brent Yorgey's and Stephen Von Worley's. MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), MAX = 60;
+var building = q.get('mode') === 'build', n = +q.get('n') || 1, turn = 0, rings = [], built = {}, raf = 0, shown = [], rnd = Kit.rng();
+var INK = [Kit.color.orange, Kit.color.teal, Kit.color.gold, Kit.color.ink, Kit.color.bright, '#6F9FA6'];
+
+function primes(m) { var f = []; for (var p = 2; m > 1; p++) while (m % p === 0) { f.push(p); m /= p; } return f; }
+function orders(f) {                                   // every different order of the list, biggest ring outside first
+  if (!f.length) return [[]];
+  var out = [], used = {};
+  f.slice().sort(function (a, b) { return b - a; }).forEach(function (p) {
+    if (used[p]) return; used[p] = 1;
+    var rest = f.slice(); rest.splice(rest.indexOf(p), 1);
+    orders(rest).forEach(function (o) { out.push([p].concat(o)); });
+  });
+  return out;
+}
+var GAP = [2.3, 3.5, 5.2, 7.4, 10, 13];
+function spin(p, a) { return [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)]; }
+function layout(list) {                                // list: ring sizes from the outside in. Returns dots of radius 1 and the strings they hang on
+  var dots = [[0, 0]], strings = [], group = [0];
+  for (var lev = 0; lev < list.length; lev++) {
+    var p = list[list.length - 1 - lev], g = GAP[lev], ang = [], i;
+    for (i = 0; i < p; i++) ang.push(2 * Math.PI * i / p + (p === 2 ? Math.PI / 2 : 0));
+    var copies = ang.map(function (a) { return dots.map(function (d) { return spin(d, a); }); });
+    var far = Math.max.apply(null, dots.map(function (d) { return Math.hypot(d[0], d[1]); }));
+    var fits = function (R) {                          // is copy 0 far enough from every other copy?
+      for (var k = 1; k < p; k++) {
+        var dx = R * (Math.sin(ang[k]) - Math.sin(ang[0])), dy = -R * (Math.cos(ang[k]) - Math.cos(ang[0]));
+        for (var a = 0; a < dots.length; a++) for (var b = 0; b < dots.length; b++)
+          if (Math.hypot(copies[k][b][0] + dx - copies[0][a][0], copies[k][b][1] + dy - copies[0][a][1]) < g) return false;
+      }
+      return true;
+    };
+    var hi = (far + g) / Math.sin(Math.PI / p), lo = 0;
+    for (var R = hi; R > 0 && fits(R); R -= hi / 60) hi = Math.min(hi, R);
+    lo = Math.max(0, hi - (far + g) / Math.sin(Math.PI / p) / 60);
+    for (i = 0; i < 12; i++) { R = (lo + hi) / 2; if (fits(R)) hi = R; else lo = R; }
+    R = hi;
+    var nd = [], ns = [], ng = [];
+    for (i = 0; i < p; i++) {
+      var cx = R * Math.sin(ang[i]), cy = -R * Math.cos(ang[i]);
+      copies[i].forEach(function (d) { nd.push([d[0] + cx, d[1] + cy]); ng.push(i); });
+      strings.forEach(function (s) { var c = spin(s, ang[i]); ns.push([c[0] + cx, c[1] + cy, s[2], s[3], s[4] + ang[i]]); });
+    }
+    ns.push([0, 0, R, p, 0]);
+    dots = nd; strings = ns; group = ng;
+  }
+  // center the picture in its box
+  var xs = dots.map(function (d) { return d[0]; }), ys = dots.map(function (d) { return d[1]; });
+  var mx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, my = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+  var half = Math.max(6, Math.max.apply(null, xs) - mx + 1, Math.max.apply(null, ys) - my + 1), s = 100 / half;
+  return {
+    dots: dots.map(function (d, i) { return [(d[0] - mx) * s, (d[1] - my) * s, group[i]]; }), r: s,
+    strings: strings.map(function (t) { return [(t[0] - mx) * s, (t[1] - my) * s, t[2] * s, t[3], t[4]]; })
+  };
+}
+function hue(i, k, depth) { return depth < 2 ? INK[0] : INK[i === k - 1 && i % 6 === 0 && i ? 3 : i % 6]; }
+function paint(dots, r, strings, k, depth) {
+  var svg = Kit.clear($('pic'));
+  (strings || []).forEach(function (t) {
+    if (t[3] > 2) Kit.svg('circle', { cx: t[0], cy: t[1], r: t[2], fill: 'none', stroke: Kit.color.light, 'stroke-width': 1.2 }, svg);
+    else Kit.svg('line', { x1: t[0] - t[2] * Math.cos(t[4]), y1: t[1] - t[2] * Math.sin(t[4]), x2: t[0] + t[2] * Math.cos(t[4]), y2: t[1] + t[2] * Math.sin(t[4]), stroke: Kit.color.light, 'stroke-width': 1.2 }, svg);
+  });
+  dots.forEach(function (d) { Kit.svg('circle', { 'class': 'dot', cx: d[0].toFixed(2), cy: d[1].toFixed(2), r: (r * .97).toFixed(2), fill: hue(d[2], k, depth) }, svg); });
+}
+function current() { return building ? rings.slice().reverse() : orders(primes(n))[turn]; }
+function total() { return building ? rings.reduce(function (a, b) { return a * b; }, 1) : n; }
+function draw(move) {
+  var list = current(), L = layout(list), k = list[0] || 1, old = shown;
+  cancelAnimationFrame(raf);
+  $('pic').setAttribute('aria-label', list.length ? 'Dots arranged as ' + list.map(function (p, i) { return (i ? 'each holding ' : 'a ring of ') + p; }).join(', ') : 'One dot');
+  if (move && old.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var byAngle = function (a, b) { return Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]); };
+    var to = L.dots.slice().sort(byAngle), from = old.dots.slice().sort(byAngle), t0 = performance.now();
+    var start = to.map(function (d, i) { return from[Math.floor(i * from.length / to.length)]; });
+    var tick = function (now) {
+      var t = Math.min(1, (now - t0) / 450), e = t * t * (3 - 2 * t);
+      if (t >= 1) return paint(L.dots, L.r, L.strings, k, list.length);
+      paint(to.map(function (d, i) { return [start[i][0] + (d[0] - start[i][0]) * e, start[i][1] + (d[1] - start[i][1]) * e, d[2]]; }), old.r + (L.r - old.r) * e, null, k, list.length);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  } else paint(L.dots, L.r, L.strings, k, list.length);
+  shown = { dots: L.dots, r: L.r, length: 1, strings: L.strings };
+  if (building) {
+    built[total()] = 1;
+    $('msg').textContent = total() + (total() === 1 ? ' dot' : ' dots') + (rings.length ? '. Rings used: ' + rings.join(', ') : '. Wrap it in a ring.');
+    document.querySelectorAll('#adds button').forEach(function (b) { b.disabled = total() * b.value > 100; });
+    $('undo').disabled = $('over').disabled = !rings.length;
+    document.querySelectorAll('#chart span').forEach(function (c, i) { c.className = built[i + 1] ? 'on' : ''; c.setAttribute('aria-label', (i + 1) + (built[i + 1] ? ', built' : ', not yet')); });
+  } else {
+    $('back').disabled = n <= 1; $('next').disabled = n >= MAX;
+    var ways = orders(primes(n)).length; $('turn').disabled = ways < 2;
+    $('msg').textContent = $('show').checked ? n + (n === 1 ? ' dot' : ' dots') + (ways > 1 ? ' (arrangement ' + (turn + 1) + ' of ' + ways + ')' : '') : turn ? 'Same dots, new arrangement.' : '\u00a0';
+  }
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function go(m) { n = Math.max(1, Math.min(MAX, m)); turn = 0; $('guess').value = ''; draw(true); }
+$('next').onclick = function () { go(n + 1); };
+$('back').onclick = function () { go(n - 1); };
+$('jump').onclick = function () { var m = n; while (m === n) m = rnd.int(12, MAX); $('show').checked = false; go(m); $('msg').textContent = 'Don\u2019t count one by one.'; };
+$('turn').onclick = function () { turn = (turn + 1) % orders(primes(n)).length; draw(true); };
+$('show').onchange = function () { draw(); };
+function check() {
+  var v = $('guess').value.trim(), g = +v;
+  $('msg').textContent = v === '' ? 'Type a number first.' : g === n ? 'Yes, ' + n + '.' : 'Not ' + g + '. How many are in one small cluster? How many clusters?';
+}
+$('check').onclick = check; $('guess').onkeydown = function (e) { if (e.key === 'Enter') check(); };
+[2, 3, 5, 7].forEach(function (p) {
+  Kit.html('button', { value: p, 'aria-label': 'Make a ring of ' + p + ' copies', onclick: function () { rings.push(p); draw(true); } }, $('adds'), 'Ring of ' + p);
+});
+for (var i = 1; i <= 30; i++) Kit.html('span', { role: 'img' }, $('chart'), i);
+$('undo').onclick = function () { rings.pop(); draw(true); }; $('over').onclick = function () { rings = []; draw(true); };
+function setup() { $('flip').className = building ? 'hide' : ''; $('build').className = building ? '' : 'hide'; draw(); }
+setup();
+
+window.selfTest = function () {
+  var bad = [], keep = building, m, isPrime = function (p) { if (p < 2) return false; for (var d = 2; d < p; d++) if (p % d === 0) return false; return true; };
+  function dotsOK(tag, want) {                         // the right number of dots, inside the frame, none overlapping
+    var c = shown.dots, r = shown.r;
+    if (c.length !== want) bad.push(tag + ': drew ' + c.length + ' dots');
+    for (var a = 0; a < c.length; a++) {
+      if (Math.abs(c[a][0]) + r > 100.6 || Math.abs(c[a][1]) + r > 100.6) { bad.push(tag + ': a dot leaves the frame'); return; }
+      for (var b = 0; b < a; b++) if (Math.hypot(c[a][0] - c[b][0], c[a][1] - c[b][1]) < 2 * r) { bad.push(tag + ': dots overlap'); return; }
+    }
+  }
+  var fact = function (k) { return k < 2 ? 1 : k * fact(k - 1); };
+  building = false; setup(); go(1);
+  for (m = 1; m <= MAX; m++) {
+    if (n !== m) bad.push('Next went to ' + n + ' instead of ' + m);
+    var list = orders(primes(m)), seen = {}, count = {}, ways;
+    primes(m).forEach(function (p) { count[p] = (count[p] || 0) + 1; });
+    ways = fact(primes(m).length); for (var p in count) ways /= fact(count[p]);
+    if (list.length !== ways) bad.push(m + ': ' + list.length + ' arrangements, expected ' + ways);
+    for (var t = 0; t < list.length; t++) {
+      var L = current();
+      if (seen[L]) bad.push(m + ': repeated arrangement'); seen[L] = 1;
+      if (L.reduce(function (a, b) { return a * b; }, 1) !== m || !L.every(isPrime)) bad.push(m + ': rings ' + L);
+      if (t < 6) { draw(); dotsOK(m + ' as ' + L, m); if (document.querySelectorAll('#pic .dot').length !== m) bad.push(m + ': wrong number painted'); }
+      if (shown.strings.filter(function (s) { return s[3] === L[0]; }).length < (L.length ? 1 : 0)) bad.push(m + ': no outside ring');
+      if (list.length > 1) { turn = (turn + 1) % list.length; }
+    }
+    $('guess').value = m; $('check').click(); if ($('msg').textContent !== 'Yes, ' + m + '.') bad.push('rejected ' + m);
+    $('guess').value = m + 1; $('check').click(); if (/^Yes/.test($('msg').textContent)) bad.push('accepted ' + (m + 1));
+    if (m < MAX) $('next').click();
+  }
+  if (!$('next').disabled) bad.push('Next should stop at ' + MAX);
+  for (m = 0; m < 200; m++) { var was = n; $('jump').click(); if (n === was || n < 12 || n > MAX) bad.push('Surprise me gave ' + n); }
+  building = true; built = {}; rings = []; setup();
+  var bs = [].slice.call(document.querySelectorAll('#adds button')), rr = Kit.rng(7);
+  for (m = 0; m < 400; m++) {                          // random building; the chart must light up exactly the numbers made of 2, 3, 5 and 7
+    var open = bs.filter(function (b) { return !b.disabled; });
+    if (!open.length || rr() < .15) $('over').click(); else { var b = rr.pick(open), before = total(); b.click(); if (total() !== before * +b.textContent.slice(8)) bad.push('ring button'); }
+    if (m % 5 === 0) dotsOK('built ' + rings, total());
+    if (total() > 100) bad.push('too many dots');
+  }
+  for (m = 1; m <= 30; m++) if (built[m] && (m % 11 === 0 || m % 13 === 0 || [17, 19, 23, 29].indexOf(m) >= 0)) bad.push('chart lit ' + m);
+  if (document.querySelectorAll('#chart .on').length !== Object.keys(built).filter(function (k) { return k <= 30; }).length) bad.push('chart does not match');
+  building = keep; built = {}; rings = []; n = +q.get('n') || 1; turn = 0; $('show').checked = false; setup();
+  return bad;
+};
+</script>
+</body>
+</html>

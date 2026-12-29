@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Subtracting Machine</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{justify-content:center;gap:8px;margin:.3rem 0}
+.win{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:440px;margin:.4rem auto;background:#3A3F47;border-radius:12px;padding:8px}
+.win div{background:#F4F6EE;border-radius:7px;text-align:center;padding:3px 2px;font-weight:700}
+.win span{display:block;font-size:.82rem;color:#4A4E55;font-weight:600}.win b{font-size:min(1.45rem,6.6vw);font-variant-numeric:tabular-nums;line-height:1.25}
+#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:440px;margin:.4rem auto}#keys button{padding:.2rem 0;white-space:nowrap;font-size:.95rem}
+#msg{max-width:440px;margin:.3rem auto;min-height:4.4em;text-align:center}
+#pic{width:100%;max-width:440px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="start">Start with</label><select id="start"><option>12</option><option>24</option><option>0</option></select><button id="wipe">Clear graph</button></div>
+  <div class="win"><div><span>LEFT</span><b id="left"></b></div><div><span>SUBTRACT</span><b id="sub"></b></div><div><span>COUNT</span><b id="count"></b></div></div>
+  <div id="keys" role="group" aria-label="Divide by"></div>
+  <div class="row"><button id="stop" class="main" hidden>Pull the plug</button><button id="more" class="main" hidden>Subtract 0 once more</button></div>
+  <p id="msg" aria-live="polite"></p>
+  <svg id="pic" viewBox="0 0 320 200" role="img"></svg>
+</main>
+<script>
+// A machine that divides by subtracting the same number again and again, and counting. It stops when nothing is left. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, DIV = [600, 400, 300, 200, 100, 50, 25, 10, 1, 0];     // in hundredths
+var start = 1200, by = null, count = 0, left = 1200, running = false, instant = false, dots = [], triedZero = false, clock = 0, frame = null;
+var fmt = function (n) { return n.toLocaleString('en-US'); }, num = function (h) { return String(h / 100); };
+DIV.forEach(function (d) { Kit.html('button', { 'data-d': d, 'aria-label': 'Divide by ' + num(d), onclick: function () { run(d); } }, $('keys'), '\u00f7 ' + num(d)); });
+function step(k) { while (k-- > 0 && !(by > 0 && left < by)) { left -= by; count++; } }
+function done() { return left === 0; }
+function tick(now) {
+  if (!running) return;
+  if (!clock) clock = now;
+  var t = (now - clock) / 1000;
+  if (by) { step(Math.max(0, Math.ceil(start / by * Math.min(1, t / 1.5)) - count)); if (done()) { settle(); return; } }
+  else { step(t < 2 ? 1 : t < 5 ? 17 : 97); if (t > 25 || count > 90000) { stop(true); return; } }
+  show(); frame = requestAnimationFrame(tick);
+}
+function run(d) {
+  if (frame) cancelAnimationFrame(frame);
+  by = d; count = 0; left = start; clock = 0; running = true; $('msg').textContent = '';
+  if (done()) return settle();                            // starting from 0, it's finished before it begins
+  if (instant && by) { step(Infinity); return settle(); }
+  draw();
+  if (!instant) frame = requestAnimationFrame(tick);
+}
+function settle() {
+  running = false;
+  if (by) { dots = dots.filter(function (p) { return p[0] !== by; }); dots.push([by, count]); }
+  $('msg').textContent = !by ? 'Nothing is left, so the machine says it\u2019s finished. Its answer is ' + count + '.' + (count ? ' But it said that last time, too.' : '')
+    : start ? 'Nothing is left. It subtracted ' + num(by) + ' exactly ' + fmt(count) + (count === 1 ? ' time' : ' times') + ', so ' + num(start) + ' \u00f7 ' + num(by) + ' = ' + fmt(count) + '.'
+    : 'There was nothing to subtract, so it stopped right away. 0 \u00f7 ' + num(by) + ' = 0.';
+  draw();
+}
+function stop(self) {
+  running = false; if (frame) cancelAnimationFrame(frame); triedZero = true;
+  $('msg').textContent = (self === true ? 'The page pulled the plug for you. ' : 'You pulled the plug. ') + 'After ' + fmt(count) + ' subtractions, there ' + 'was still ' + num(left) + ' left.'; draw();
+}
+function show() { $('left').textContent = num(left); $('sub').textContent = by === null ? '' : num(by); $('count').textContent = fmt(count); }
+function draw() {
+  show();
+  [].forEach.call($('keys').children, function (b) { b.setAttribute('aria-pressed', by !== null && +b.dataset.d === by); });
+  $('stop').hidden = !(running && by === 0); $('more').hidden = !(by === 0 && start === 0);
+  if (by === null) $('msg').textContent = start ? 'Choose a number to divide by. The machine will subtract it from ' + num(start) + ' over and over, and count.' : 'The machine is starting with 0 this time. Choose a number to divide by.';
+  if (running && by === 0) $('msg').textContent = 'Subtracting 0, again and again. Stop it whenever you like.';
+  var s = Kit.clear($('pic')), top = Math.max.apply(0, [start ? 12 : 2].concat(dots.map(function (p) { return p[1]; }))), X = function (d) { return 58 + d / 600 * 240; }, Y = function (c) { return 158 - c / top * 122; };
+  function text(x, y, t, size, bold, col, anchor) { Kit.svg('text', { x: x, y: y, 'font-size': size, 'font-weight': bold ? 700 : 400, fill: col || K.ink, 'text-anchor': anchor || 'middle' }, s, t); }
+  [0, .5, 1].forEach(function (f) { Kit.svg('line', { x1: 58, x2: 304, y1: Y(top * f), y2: Y(top * f), stroke: K.light, 'stroke-width': 1 }, s); text(52, Y(top * f) + 5, fmt(top * f), 15, false, K.gray, 'end'); });
+  Kit.svg('path', { d: 'M58 24V158H306', fill: 'none', stroke: K.ink, 'stroke-width': 2 }, s);
+  for (var i = 0; i <= 6; i++) { Kit.svg('line', { x1: X(i * 100), x2: X(i * 100), y1: 158, y2: 163, stroke: K.ink, 'stroke-width': 1.5 }, s); text(X(i * 100), 177, i, 15); }
+  text(182, 195, 'divide by', 15, true); text(8, 16, 'count', 15, true, null, 'start');
+  if (triedZero && start) { Kit.svg('path', { d: 'M58 156V24', stroke: K.bright, 'stroke-width': 4, 'stroke-dasharray': '7 6', fill: 'none' }, s); text(68, 16, 'no dot for 0', 15, true, K.orange, 'start'); }
+  dots.forEach(function (p) { var on = p[0] === by; Kit.svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: on ? 7 : 5, fill: on ? K.bright : K.teal, stroke: K.ink, 'stroke-width': 1.2, 'class': 'dot' }, s); if (on) text(X(p[0]) + (p[0] > 500 ? -12 : 12), Y(p[1]) + (Y(p[1]) < 40 ? 6 : -7), fmt(p[1]), 16, true, K.orange, p[0] > 500 ? 'end' : 'start'); });
+  s.setAttribute('aria-label', 'Graph of the count against the number divided by. ' + dots.map(function (p) { return num(p[0]) + ': ' + p[1]; }).join(', '));
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function fresh() { if (frame) cancelAnimationFrame(frame); running = false; dots = []; triedZero = false; by = null; count = 0; left = start; draw(); }
+$('start').onchange = function () { start = 100 * +this.value; fresh(); };
+$('wipe').onclick = fresh; $('stop').onclick = function () { stop(false); };
+$('more').onclick = function () { count++; settle(); };
+fresh();
+window.selfTest = function () {
+  var bad = [], key = function (d) { return [].filter.call($('keys').children, function (b) { return +b.dataset.d === d; })[0]; }; instant = true;
+  ['12', '24', '0'].forEach(function (v) {
+    $('start').value = v; $('start').onchange();
+    DIV.forEach(function (d) {
+      key(d).click(); var name = v + '/' + d / 100, c = +$('count').textContent.replace(/,/g, '');
+      if (d) { if (Math.abs(c * d / 100 - +v) > 1e-9 || $('left').textContent !== '0') bad.push(name + ' gave ' + c); }
+      else if (v === '0') { for (var i = 0; i < 4; i++) { if (+$('count').textContent !== i || $('left').textContent !== '0') bad.push(name + ' at ' + i); $('more').click(); } }
+      else { step(5000); show(); if ($('left').textContent !== v || $('stop').hidden) bad.push(name + ' got somewhere'); $('stop').click(); if (running || !$('stop').hidden) bad.push('did not stop'); }
+    });
+    if (document.querySelectorAll('.dot').length !== 9) bad.push(v + ': ' + document.querySelectorAll('.dot').length + ' dots');
+  });
+  instant = false; start = 1200; $('start').value = '12'; fresh();
+  return new Promise(function (ok) {                        // and once with the clock running
+    key(50).click(); setTimeout(function () { if ($('count').textContent !== '24' || running) bad.push('the timed run ended at ' + $('count').textContent); fresh(); ok(bad); }, 2200);
+  });
+};
+</script>
+</body>
+</html>

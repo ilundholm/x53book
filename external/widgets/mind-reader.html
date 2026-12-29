@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mind Reader</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script>
+<style>.pad{display:grid;grid-template-columns:repeat(5,minmax(46px,64px));gap:8px;margin:.6rem 0}.pad button{padding:0;font-size:1.25rem}
+.heard{min-height:2.2rem;font-size:1.5rem;font-weight:700;letter-spacing:.35em;color:#1F6670}</style>
+</head>
+<body>
+<main class="card">
+  <p class="dim" id="count"></p>
+  <div id="stage" aria-live="polite"></div>
+  <div id="nb"></div>
+</main>
+<script>
+// The page never sees the reader's number. It only hears the digits they did not circle. MIT License.
+var steps = [
+  ['Write down any four-digit number.', 'Use paper, and don\u2019t show me. The digits can\u2019t all be the same.'],
+  ['Scramble it.', 'Put the same digits in a different order to make a second number.'],
+  ['Subtract.', 'Take the smaller number away from the larger one.'],
+  ['Circle one digit of your answer.', 'Any digit except 0. Think about it really hard.']
+];
+var at = 0, heard = [], rounds = [], stage = document.getElementById('stage');
+function mindRead(ds) { var s = ds.reduce(function (a, b) { return a + b; }, 0); return 9 - s % 9; }
+function el(html) { stage.innerHTML = html; if (window.fitFrame) requestAnimationFrame(fitFrame); }
+function show() {
+  document.getElementById('count').textContent = at < 4 ? 'Step ' + (at + 1) + ' of 5' : at === 4 ? 'Step 5 of 5' : 'Round ' + rounds.length;
+  if (at < 4) {
+    el('<h2>' + steps[at][0] + '</h2><p>' + steps[at][1] + '</p><div class="row"><button class="main" id="next">Done</button>' + (at ? '<button id="back">Back</button>' : '') + '</div>');
+    document.getElementById('next').onclick = function () { at++; show(); };
+    if (at) document.getElementById('back').onclick = function () { at--; show(); };
+  } else if (at === 4) {
+    el('<h2>Tell me the digits you did not circle.</h2><p>Tap them in any order.</p><div class="heard" id="heard"></div><div class="pad" id="pad"></div>' +
+       '<div class="row"><button class="main" id="go">Read my mind</button><button id="undo">Undo</button></div>');
+    var pad = document.getElementById('pad');
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function (d) {
+      var b = document.createElement('button'); b.textContent = d; b.onclick = function () { if (heard.length < 3) { heard.push(d); draw(); } }; pad.appendChild(b);
+    });
+    document.getElementById('undo').onclick = function () { heard.pop(); draw(); };
+    document.getElementById('go').onclick = function () { rounds.push([heard.slice(), mindRead(heard)]); at = 5; show(); };
+    draw();
+  } else {
+    var r = rounds[rounds.length - 1];
+    el('<h2>You circled\u2026</h2><p class="big" id="answer">' + r[1] + '</p><p>Not your digit? Check your subtraction, and make sure you didn\u2019t circle a 0.</p>' +
+       '<div class="row"><button class="main" id="again">Do it again</button><button id="nbb">' + 'Show my notebook</button></div>');
+    document.getElementById('again').onclick = function () { heard = []; at = 0; document.getElementById('nb').innerHTML = ''; show(); };
+    document.getElementById('nbb').onclick = notebook;
+  }
+}
+function draw() {
+  document.getElementById('heard').textContent = heard.join('') || '\u00a0';
+  document.getElementById('undo').disabled = !heard.length; document.getElementById('go').disabled = !heard.length;
+  document.querySelectorAll('#pad button').forEach(function (b) { b.disabled = heard.length > 2; });
+}
+function notebook() {
+  document.getElementById('nb').innerHTML = '<table><thead><tr><th>Round</th><th>Digits you told me</th><th>Digit I named</th></tr></thead><tbody>' +
+    rounds.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td><td>' + r[0].join(', ') + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table><p class="dim">Play a few rounds. What do you notice?</p>';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+show();
+window.selfTest = function () {                      // play every kind of round through the buttons
+  var bad = [], $ = function (s) { return document.querySelector(s); };
+  for (var k = 0; k < 200; k++) {
+    var a, b; do { a = String(1000 + Math.floor(Math.random() * 9000)); b = a.split('').sort(function () { return Math.random() - .5; }).join(''); } while (+a === +b);
+    var d = String(Math.abs(a - b)).split('').map(Number), i = d.findIndex(function (x) { return x; }), rest = d.filter(function (_, j) { return j !== i; });
+    if (!rest.length) rest = [0];
+    for (var s = 0; s < 4; s++) $('#next').click();
+    rest.forEach(function (x) { [].find.call(document.querySelectorAll('#pad button'), function (t) { return +t.textContent === x; }).click(); });
+    $('#go').click();
+    if (+$('#answer').textContent !== d[i]) bad.push(a + ' and ' + b + ': said ' + $('#answer').textContent + ', wanted ' + d[i]);
+    $('#again').click();
+  }
+  return bad;
+};
+</script>
+</body>
+</html>

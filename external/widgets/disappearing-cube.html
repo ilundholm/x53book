@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Disappearing Cube</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:360px;aspect-ratio:1;display:block;margin:.4rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px;touch-action:none;cursor:grab}
+#pic:focus-visible{outline:3px solid #1F6670;outline-offset:2px}
+.row{gap:8px;margin:.4rem 0}
+#say{min-height:3em;font-weight:600}
+.hide{display:none!important}
+@media(max-width:430px){.card{padding:12px}button{padding:.35rem .75rem}}
+</style>
+</head>
+<body>
+<main class="card">
+  <p id="say" aria-live="polite"></p>
+  <canvas id="pic" width="480" height="480" role="img" tabindex="0"></canvas>
+  <div class="row"><button id="drill" class="main">Drill</button><button id="undo">Undo</button><button id="cut">Cut it in half</button></div>
+  <div class="row hide" id="ask" role="group" aria-label="Your prediction"></div>
+  <div class="row hide" id="slide"><label for="c">Move the cut</label><input type="range" id="c" min="0" max="100" value="50"></div>
+</main>
+<script>
+// A cube with square holes drilled through it, again and again (a Menger sponge), drawn by following one ray for each dot. MIT License.
+var $ = function (i) { return document.getElementById(i); };
+var level = 0, yaw = .62, pitch = .5, cut = 1, mode = 'solid', timer = 0, known = false;   // cut: 1 is no cut, .5 is through the middle
+var grids = [];
+function solidAt(x, y, z, L) {                                         // is this small cube still there? Look at it in thirds, one level at a time.
+  for (; L > 0; L--) { if ((x % 3 === 1) + (y % 3 === 1) + (z % 3 === 1) > 1) return 0; x = Math.floor(x / 3); y = Math.floor(y / 3); z = Math.floor(z / 3); }
+  return 1;
+}
+function grid(L) {
+  if (!grids[L]) { var N = Math.pow(3, L), g = new Uint8Array(N * N * N); for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) for (var z = 0; z < N; z++) g[(x * N + y) * N + z] = solidAt(x, y, z, L); grids[L] = g; }
+  return grids[L];
+}
+function basis() {                                                     // right, up and toward-us, as directions in the cube
+  var a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), s = Math.sin(pitch);
+  return { r: [-b, a, 0], u: [-a * s, -b * s, c], n: [a * c, b * c, s] };
+}
+// Follow a ray from p in direction d until it meets something solid. The cube is [0, N] on each side; keep only x + y + z <= C.
+// Returns [axis it came through (3 for the cut), distance, 1 if on a line between cubes], or null.
+function shoot(px, py, pz, dx, dy, dz, N, g, C) {
+  var t0 = -1e9, t1 = 1e9, ax = 0, a, b, i, P = [px, py, pz], D = [dx, dy, dz];
+  for (i = 0; i < 3; i++) { if (Math.abs(D[i]) < 1e-9) { if (P[i] <= 0 || P[i] >= N) return null; continue; } a = -P[i] / D[i]; b = (N - P[i]) / D[i]; if (a > b) { var q = a; a = b; b = q; } if (a > t0) { t0 = a; ax = i; } if (b < t1) t1 = b; }
+  var ds = dx + dy + dz, ps = px + py + pz - C;
+  if (ds < -1e-9) { a = -ps / ds; if (a > t0) { t0 = a; ax = 3; } } else if (ds > 1e-9) { b = -ps / ds; if (b < t1) t1 = b; } else if (ps > 0) return null;
+  if (t0 >= t1 - 1e-9) return null;
+  var e = t0 + 1e-7, x = Math.floor(px + e * dx), y = Math.floor(py + e * dy), z = Math.floor(pz + e * dz), t = t0;
+  x = x < 0 ? 0 : x >= N ? N - 1 : x; y = y < 0 ? 0 : y >= N ? N - 1 : y; z = z < 0 ? 0 : z >= N ? N - 1 : z;
+  var sx = dx > 0 ? 1 : -1, sy = dy > 0 ? 1 : -1, sz = dz > 0 ? 1 : -1, tx = dx ? ((dx > 0 ? x + 1 : x) - px) / dx : 1e9, ty = dy ? ((dy > 0 ? y + 1 : y) - py) / dy : 1e9, tz = dz ? ((dz > 0 ? z + 1 : z) - pz) / dz : 1e9;
+  var hx = dx ? sx / dx : 1e9, hy = dy ? sy / dy : 1e9, hz = dz ? sz / dz : 1e9;
+  for (;;) {
+    if (g[(x * N + y) * N + z]) {
+      var X = px + t * dx - x, Y = py + t * dy - y, Z = pz + t * dz - z, w = N > 9 ? 0 : N > 1 ? .022 * Math.sqrt(N) : .012, on;
+      var nx = X < w || X > 1 - w, ny = Y < w || Y > 1 - w, nz = Z < w || Z > 1 - w;
+      on = ax === 3 ? 0 : (ax !== 0 && nx) || (ax !== 1 && ny) || (ax !== 2 && nz); return [ax, t, on ? 1 : 0];
+    }
+    if (tx < ty && tx < tz) { t = tx; tx += hx; x += sx; ax = 0; if (x < 0 || x >= N) return null; } else if (ty < tz) { t = ty; ty += hy; y += sy; ax = 1; if (y < 0 || y >= N) return null; } else { t = tz; tz += hz; z += sz; ax = 2; if (z < 0 || z >= N) return null; }
+    if (t >= t1 - 1e-9) return null;
+  }
+}
+var SHADE = [[241, 177, 132], [224, 154, 102], [253, 235, 221], [31, 102, 112]];
+function draw(quick) {
+  var cv = $('pic'), R = quick ? 240 : 480; if (cv.width !== R) cv.width = cv.height = R;
+  var ctx = cv.getContext('2d'), im = ctx.createImageData(R, R), q = im.data, N = Math.pow(3, level), g = grid(level), B = basis(), C = cut >= 1 ? 1e9 : 3 * N * cut, k = 1.78 * N / R, far = 2 * N, o = 0;
+  for (var j = 0; j < R; j++) for (var i = 0; i < R; i++, o += 4) {
+    var a = (i + .5 - R / 2) * k, b = (R / 2 - j - .5) * k, m = N / 2;
+    var h = shoot(m + a * B.r[0] + b * B.u[0] + far * B.n[0], m + a * B.r[1] + b * B.u[1] + far * B.n[1], m + b * B.u[2] + far * B.n[2], -B.n[0], -B.n[1], -B.n[2], N, g, C);
+    var c = [255, 255, 255], f = 1;
+    if (h) { c = SHADE[h[0]]; f = h[0] === 3 ? 1 : 1 - .3 * Math.max(0, Math.min(1, (h[1] / N - 1.35) / 1.1)); if (h[2]) f *= .5; if (cut < 1 && h[0] !== 3) f *= .93; }
+    q[o] = c[0] * f; q[o + 1] = c[1] * f; q[o + 2] = c[2] * f; q[o + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+  cv.setAttribute('aria-label', (level ? 'A cube drilled ' + ['', 'once', 'twice', 'three times'][level] : 'A solid cube') + (cut < 1 ? ', cut straight across from corner to corner' : '') + '. Arrow keys turn it.');
+}
+function fit() { if (window.fitFrame) requestAnimationFrame(fitFrame); }
+var TEXT = ['A solid cube. Press Drill to push a square hole through the middle of each face, out the other side.', 'Drilled once. Drag it to look around.', 'Drilled again: every small cube got its own holes.', 'And again. The holes keep going, but your screen has run out of dots.'];
+function show() {
+  $('drill').disabled = level === 3; $('undo').disabled = level === 0 || mode === 'ask'; $('cut').disabled = level === 0 || mode === 'ask';
+  $('drill').textContent = level ? 'Drill again' : 'Drill'; $('cut').textContent = mode === 'cut' ? 'Put it back' : 'Cut it in half';
+  $('ask').classList.toggle('hide', mode !== 'ask'); $('slide').classList.toggle('hide', mode !== 'cut'); if (mode === 'ask') $('drill').disabled = true;
+  draw(); fit();
+}
+$('drill').onclick = function () { if (level < 3) level++; if (mode !== 'cut') $('say').textContent = TEXT[level]; show(); };
+$('undo').onclick = function () { if (level) level--; if (!level && mode === 'cut') { back(); return; } if (mode !== 'cut') $('say').textContent = TEXT[level]; show(); };
+function back() { clearInterval(timer); mode = 'solid'; cut = 1; yaw = .62; pitch = .5; $('say').textContent = TEXT[level]; show(); }
+$('cut').onclick = function () {
+  if (mode === 'cut') return back();
+  if (known) return slice('');
+  mode = 'ask'; $('say').textContent = "We'll point one corner at you and slice straight across, halfway down. What shape will the holes be on the flat cut?"; show();
+};
+['Squares', 'Triangles', 'Hexagons', 'Stars'].forEach(function (w) { Kit.html('button', { onclick: function () { known = true; slice(w === 'Stars' ? 'You called it! ' : 'Surprise. '); } }, $('ask'), w); });
+function slice(pre) {
+  clearInterval(timer); mode = 'cut'; yaw = Math.PI / 4; pitch = Math.atan(Math.SQRT1_2); cut = .5; $('c').value = 50;
+  $('say').textContent = pre + 'The dark part is the flat cut. Slide the cut toward you or away.'; show();
+  var n0 = Date.now(); timer = setInterval(function () { var s = Math.min(1, (Date.now() - n0) / 1300); cut = .98 - .48 * s; if (s >= 1) { cut = .5; clearInterval(timer); } $('c').value = 100 - 100 * cut; draw(s < 1); }, 40);
+}
+$('c').oninput = function () { clearInterval(timer); cut = Math.max(.02, Math.min(.98, 1 - this.value / 100)); draw(true); };
+$('c').onchange = function () { draw(); };
+(function () {
+  var last = null, cv = $('pic');
+  function turnBy(dx, dy, q) { yaw -= dx; pitch = Math.max(-1.5, Math.min(1.5, pitch + dy)); draw(q); }
+  cv.addEventListener('pointerdown', function (e) { last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); clearInterval(timer); });
+  cv.addEventListener('pointermove', function (e) { if (!last) return; turnBy((e.clientX - last[0]) / 110, (e.clientY - last[1]) / 110, true); last = [e.clientX, e.clientY]; });
+  ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { if (last) { last = null; draw(); } }); });
+  cv.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); clearInterval(timer); turnBy(d[0] * .15, d[1] * .15); } });
+})();
+$('say').textContent = TEXT[0]; show();
+
+window.selfTest = function () {
+  var out = [], r = Kit.rng(7);
+  // 1. count cubes and outside squares, and compare with "20 copies, less what's hidden where they touch"
+  var S = 6, V = 1, hide = 1;                                          // surface, volume of a 1 by 1 by 1 cube, and area of one drilled face
+  for (var L = 0; L <= 3; L++) {
+    var N = Math.pow(3, L), g = grid(L), n = 0, sq = 0, at = function (x, y, z) { return x < 0 || y < 0 || z < 0 || x >= N || y >= N || z >= N ? 0 : g[(x * N + y) * N + z]; };
+    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) for (var z = 0; z < N; z++) if (at(x, y, z)) { n++; sq += 6 - at(x + 1, y, z) - at(x - 1, y, z) - at(x, y + 1, z) - at(x, y - 1, z) - at(x, y, z + 1) - at(x, y, z - 1); }
+    if (Math.abs(n / (N * N * N) - V) > 1e-9) out.push('volume at level ' + L); if (Math.abs(sq / (N * N) - S) > 1e-9) out.push('surface at level ' + L + ': ' + sq / (N * N) + ' not ' + S);
+    S = (20 * S - 48 * hide) / 9; V *= 20 / 27; hide *= 8 / 9;
+  }
+  // 2. rays against slow little steps
+  function real(p, C, L) {                                             // a point, by the rule "drilled if two coordinates are in a middle third"
+    if (p.some(function (v) { return v < 0 || v > 1; }) || p[0] + p[1] + p[2] > C) return false;
+    for (var i = 0; i < L; i++) { p = p.map(function (v) { return v * 3; }); if (p.filter(function (v) { return v % 3 > 1 && v % 3 < 2; }).length > 1) return false; }
+    return true;
+  }
+  var y0 = yaw, p0 = pitch;
+  for (var t = 0; t < 250; t++) {
+    L = t % 4; N = Math.pow(3, L); yaw = 6.28 * r(); pitch = 3 * r() - 1.5; var B = basis(), C = t % 2 ? .3 + 2.4 * r() : 9, a = r() - .5, b = r() - .5;
+    var P = [0, 1, 2].map(function (i) { return .5 + a * B.r[i] + b * B.u[i] + 2 * B.n[i]; }), h = shoot(P[0] * N, P[1] * N, P[2] * N, -B.n[0], -B.n[1], -B.n[2], N, grid(L), C * N), hit = null;
+    for (var s = .9; s < 3.1; s += .0009) if (real(P.map(function (v, i) { return v - s * B.n[i]; }), C, L)) { hit = s; break; }
+    if (h && !real(P.map(function (v, i) { return v - (h[1] / N + 1e-6) * B.n[i]; }), C + 1e-5, L)) out.push('ray ' + t + ' stopped in empty space');
+    if (hit !== null && (!h || h[1] / N > hit + 1e-6)) out.push('ray ' + t + ' went through something solid');
+    if (hit === null && h && real(P.map(function (v, i) { return v - (h[1] / N + .002) * B.n[i]; }), C, L)) out.push('ray ' + t + ' hit something that is not there');
+  }
+  // 3. the middle cut: the first holes make a six-pointed star (two big triangles), inside a regular hexagon
+  yaw = Math.PI / 4; pitch = Math.atan(Math.SQRT1_2); B = basis();
+  for (t = 0; t < 2000; t++) {
+    var u = 1.6 * r() - .8, v = 1.6 * r() - .8, w = Math.hypot(u, v), th = Math.atan2(v, u), p = [0, 1, 2].map(function (i) { return .5 + u * B.r[i] + v * B.u[i]; });
+    var side = function (k, off) { return w * Math.cos(th - off - k * Math.PI / 1.5); }, in3 = Math.sqrt(1 / 6) / 2, tri = function (off) { return [0, 1, 2].every(function (k) { return side(k, off) < in3; }); };
+    var hex = [0, 1, 2, 3, 4, 5].every(function (k) { return w * Math.cos(th - Math.PI / 2 - k * Math.PI / 3) < Math.sqrt(3 / 8); });
+    var near = [Math.PI / 2, -Math.PI / 2].some(function (o) { return [0, 1, 2].some(function (k) { return Math.abs(side(k, o) - in3) < 1e-3; }); }) || w > .6 && w < .71;
+    if (!near && real(p, 3, 1) !== (hex && !(tri(Math.PI / 2) || tri(-Math.PI / 2)))) { out.push('the star at ' + u.toFixed(3) + ', ' + v.toFixed(3)); break; }
+  }
+  yaw = y0; pitch = p0;
+  // 4. the buttons
+  level = 0; known = false; mode = 'solid'; cut = 1; show(); if (!$('cut').disabled) out.push('nothing to cut yet');
+  $('drill').click(); $('drill').click(); $('drill').click(); if (level !== 3 || !$('drill').disabled) out.push('drill'); $('undo').click(); if (level !== 2) out.push('undo');
+  $('cut').click(); if ($('ask').classList.contains('hide')) out.push('no question'); $('ask').children[0].click(); clearInterval(timer); cut = .5; draw();
+  if (!/Surprise/.test($('say').textContent) || $('slide').classList.contains('hide')) out.push('cut');
+  var im = $('pic').getContext('2d').getImageData(0, 0, 480, 480).data, dark = 0; for (t = 0; t < im.length; t += 4) if (im[t] === 31) dark++;
+  // area of the middle cut at level 2: a hexagon, less one star and six small ones. In dots, one unit is 480 / 1.78 wide.
+  var hexA = 3 * Math.sqrt(3) / 4, star = Math.sqrt(3) / 6, want = (hexA - star * (1 + 6 / 9)) * Math.pow(480 / 1.78, 2);
+  if (Math.abs(dark / want - 1) > .02) out.push('dark area ' + dark + ' not ' + Math.round(want));
+  $('cut').click(); if (mode !== 'solid' || cut !== 1) out.push('put it back');
+  level = 0; known = false; $('say').textContent = TEXT[0]; show();
+  return out;
+};
+</script>
+</body>
+</html>
