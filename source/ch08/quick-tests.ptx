@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-quick-tests">
+  <title>Quick Tests</title>
+
+  <introduction>
+    <p>Type a card number into a website with one digit wrong, and the page complains before you've even pressed Buy. It hasn't called your bank. It doesn't know who you are. It just did a little arithmetic on the digits, and the arithmetic came out wrong.</p>
+    <p>Let's see if you can outsmart a machine like that.</p>
+  </introduction>
+
+  <subsection xml:id="quick-tests-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-gates" label="play-gates">
+      <title>Get past the gate</title>
+      <introduction>
+        <p>Two gates scan five-digit tickets. Each gate has a secret rule that all of its real tickets obey. Your job is to type a ticket number <em>wrong</em> and get in anyway.</p>
+        <figure xml:id="fig-gates">
+          <caption>Get Past the Gate</caption>
+          <interactive xml:id="int-gates" label="int-gates" iframe="widgets/quick-tests.html?gates=AB" width="100%" aspect="4:5">
+            <shortdescription>Shows a five-digit ticket, lets you change or swap its digits, and says whether the gate notices the mistake</shortdescription>
+            <static>
+              <p>These tickets are real at Gate A: 47,106 and 82,350 and 90,639. These are real at Gate B: 81,928 and 30,547 and 62,095. At both gates, the real tickets are all the multiples of one secret number. Find the two numbers. Then make a small typing mistake in a ticket, and divide to see whether the gate would catch it.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>At Gate A, change just one digit and scan it. Try several. Some mistakes do get in. What do those have in common?</p></statement>
+        <hint><p>If you're stuck, press <q>Try every single mistake</q> and look at which rows have a way in.</p></hint>
+        <answer><p>The only one-digit mistakes that get past Gate A are typing a 9 for a 0, or a 0 for a 9.</p></answer>
+      </task>
+      <task>
+        <statement><p>Stay at Gate A. Undo your change, and swap two neighboring digits instead. How often does the gate catch you?</p></statement>
+        <answer><p>Never. Every swap gets in.</p></answer>
+      </task>
+      <task>
+        <statement><p>Collect three or four real Gate A tickets. What's the secret rule? How does it explain what you just saw?</p></statement>
+        <hint><p>You've met this kind of number before. Try adding the digits.</p></hint>
+        <solution><p>Every real ticket is a multiple of 9, so its digits add up to a multiple of 9. Swapping digits doesn't change their sum, so the gate can't tell. Changing one digit does change the sum, by 9 at the most. The sum lands on another multiple of 9 only if it changes by exactly 9, and that takes a 0 and a 9.</p></solution>
+      </task>
+      <task>
+        <statement><p>Now try Gate B. Make one wrong digit, or one swap. Can you get in? When you give up, find the number that every Gate B ticket is a multiple of.</p></statement>
+        <hint><p>It's not much bigger than 9.</p></hint>
+        <answer><p>No single mistake gets past Gate B. Its tickets are all multiples of 11.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Gate A is sloppy, and Gate B is excellent. The only difference is 9 or 11. To see why it matters, we need to know what digits can tell you about dividing.</p>
+  </subsection>
+
+  <subsection xml:id="quick-tests-ends">
+    <title>Why does the last digit settle some questions and not others?</title>
+
+    <p>The 6 at the end of 7,316 tells you that the number is even, and that it isn't a multiple of 5. But it can't tell you about 4. (16 is a multiple of 4, and 26 isn't.) Why does the last digit know so much about 2 and 5, and so little about 4?</p>
+
+    <p>Picture 7,316 sticks tied into bundles of ten, a hundred and a thousand, with 6 left loose, as in <xref ref="sec-mind-reader" text="title"/>. A bundle of ten can be split into twos, or into fives, with nothing left over. Bigger bundles are made of tens, so they can be too. Only the loose sticks are in doubt, and the last digit counts them.</p>
+
+    <p>Now try fours. Can you split a ten into fours? Can you split a hundred?</p>
+
+    <figure xml:id="fig-fours">
+      <caption>A hundred splits into fours. A ten doesn't.</caption>
+      <image source="img/ch08b-fours.svg" width="95%">
+        <shortdescription>A 10 by 10 square cut into 25 blocks of four, and a strip of ten cut into 2 fours with 2 squares left</shortdescription>
+      </image>
+    </figure>
+
+    <p>The ten has 2 left over, so the tens digit matters. But a hundred is exactly 25 fours, and bigger bundles are made of hundreds. So the last <em>two</em> digits settle it. Since 16 is a multiple of 4, so is 7,316.</p>
+
+    <p>How many digits would you need for 8? Decide before you read on.</p>
+
+    <theorem xml:id="thm-last-digits">
+      <title>Tests that look at the end</title>
+      <statement>
+        <p><idx><h>divisibility test</h><h>for 2, 5 and 10</h></idx><idx><h>divisibility test</h><h>for 4 and 8</h></idx>A whole number is</p>
+        <p><ul>
+          <li><p>a multiple of 2, 5 or 10 exactly when its <em>last digit</em> is;</p></li>
+          <li><p>a multiple of 4 exactly when the number made by its <em>last two digits</em> is;</p></li>
+          <li><p>a multiple of 8 exactly when the number made by its <em>last three digits</em> is.</p></li>
+        </ul></p>
+      </statement>
+      <proof>
+        <p>Every ten is a multiple of 2, 5 and 10. Every hundred is a multiple of 4. Every thousand is a multiple of 8, because <m>1000=125\times 8</m>. (A hundred isn't. It leaves 4.) Those bundles have nothing left over, so anything left over comes from the digits at the end.</p>
+      </proof>
+    </theorem>
+  </subsection>
+
+  <subsection xml:id="quick-tests-sums">
+    <title>Why do we add the digits for 3 and 9, and what about 11?</title>
+
+    <p>No bundle can be split into threes or nines. Look at how each one fails, though.</p>
+
+    <exploration xml:id="play-nines" label="play-nines">
+      <title>One dark stick</title>
+      <introduction>
+        <p>Here are 125 sticks. One stick in every bundle is dark, and so are all of the loose ones.</p>
+        <figure xml:id="fig-marked">
+          <caption>A hundred, two tens and five ones</caption>
+          <image source="img/ch08b-marked.svg" width="60%"><shortdescription>One hundred square, two columns of ten and five single squares, with one dark square in each bundle</shortdescription></image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Put only the <em>light</em> sticks into groups of 9. How many are left over?</p></statement>
+        <answer><p>None. The light sticks come in a 99 and two 9s.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now count the dark sticks. Where have you seen those numbers? Is 125 a multiple of 9? Of 3?</p></statement>
+        <answer><p>There are <m>1+2+5=8</m> dark sticks, the sum of the digits. That's not enough for a group of 9, and it makes 2 groups of 3 with 2 left over. So 125 isn't a multiple of 9 or of 3.</p></answer>
+      </task>
+      <task>
+        <statement><p>What about 5,214? Decide without dividing, and without drawing it.</p></statement>
+        <answer><p>There would be <m>5+2+1+4=12</m> dark sticks. Twelve is a multiple of 3 but not of 9, and the same goes for 5,214.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="thm-three-nine">
+      <title>Tests that add the digits</title>
+      <statement><p><idx><h>divisibility test</h><h>for 3 and 9</h></idx>A whole number is a multiple of 3 exactly when the sum of its digits is a multiple of 3. It's a multiple of 9 exactly when the sum of its digits is a multiple of 9.</p></statement>
+      <proof>
+        <p>A ten is 9 and 1 more, a hundred is 99 and 1 more, and a thousand is 999 and 1 more. Take that 1 out of every bundle, and what stays behind is all nines. Nines split into threes, too. What you took out, along with the loose sticks, is the sum of the digits. So only the digit sum is left to check.</p>
+      </proof>
+    </theorem>
+
+    <p>Now for Gate B and its 11. This time the bundles miss on both sides. A ten is one <em>short</em> of a multiple of 11. A hundred is one <em>over</em>, since <m>99=9\times 11</m>. A thousand is one short again, since <m>1001=91\times 11</m>. They keep taking turns, so we add and subtract by turns.</p>
+
+    <principle xml:id="thm-eleven">
+      <title>The test that takes turns</title>
+      <statement><p><idx><h>divisibility test</h><h>for 11</h></idx>Start at the ones digit and move left, adding and subtracting the digits by turns. The number is a multiple of 11 exactly when the result is a multiple of 11. (Remember that 0 is a multiple of 11.)</p></statement>
+    </principle>
+
+    <example xml:id="ex-eleven">
+      <title>A Gate B ticket</title>
+      <statement><p>Is 81,928 a multiple of 11?</p></statement>
+      <solution><p>From the right: <m>8-2+9-1+8=22</m>, which is a multiple of 11. So yes. (It's <m>11\times 7448</m>.)</p></solution>
+    </example>
+
+    <p>That's why no single mistake gets past Gate B. One wrong digit changes the result by 1 to 9. Swapping two different neighbors changes it by twice their difference, an even number from 2 to 18. None of those is a multiple of 11.</p>
+
+    <p><idx>check digit</idx>And that's how a website catches your typo. The last digit of a card number is a <term>check digit</term>: it isn't information, it's there to make the arithmetic come out. Real payment cards use a rule from the 1950s by Hans Peter Luhn, an engineer at IBM. It's waiting for you in Practice, and it has a hole in it.</p>
+  </subsection>
+
+  <subsection xml:id="quick-tests-combine">
+    <title>Do two tests make a third?</title>
+
+    <p>There's no need for a separate test for 6. If a number is a multiple of 2 and of 3, it's a multiple of 6. So here's a tempting idea. Is a multiple of 4 and of 6 always a multiple of 24?</p>
+
+    <exploration xml:id="play-combine" label="play-combine">
+      <title>Buy two, get one free?</title>
+      <task>
+        <statement><p>Find a number that's a multiple of 4 and of 6, but not of 24. How small can you go?</p></statement>
+        <answer><p>12 is the smallest counting number that works. (36 and 60 work too.)</p></answer>
+      </task>
+      <task>
+        <statement><p>Which of these are true for every number? Hunt for counterexamples before you decide.</p><p><ul>
+          <li><p>Multiple of 3 and 4, so multiple of 12.</p></li>
+          <li><p>Multiple of 2 and 6, so multiple of 12.</p></li>
+          <li><p>Multiple of 5 and 9, so multiple of 45.</p></li>
+          <li><p>Multiple of 6 and 9, so multiple of 54.</p></li>
+        </ul></p></statement>
+        <answer><p>The first and third are always true. For the second, try 6. For the fourth, try 18.</p></answer>
+      </task>
+      <task>
+        <statement><p>What's different about the pairs that work?</p></statement>
+        <hint><p>Write out the prime factorizations of each pair.</p></hint>
+        <answer><p>The pairs that work have no factor in common except 1.</p></answer>
+      </task>
+    </exploration>
+
+    <p>A multiple of 4 needs two 2s. A multiple of 6 needs a 2 and a 3. But the 2 in the 6 could be one of the <em>same</em> 2s. So <m>12=2\times 2\times 3</m> passes both tests with only two 2s, and a multiple of 24 needs three. Passing the test for 4 and the test for 6 is like showing the same ID twice.</p>
+
+    <theorem xml:id="thm-combine">
+      <title>Combining tests</title>
+      <statement><p>Suppose <m>a</m> and <m>b</m> have no common factor except 1. Then a number is a multiple of <m>a\times b</m> exactly when it's a multiple of both <m>a</m> and <m>b</m>.</p></statement>
+      <proof>
+        <p>A multiple of <m>a\times b</m> is a multiple of each. Now suppose a number is a multiple of both. Its prime factorization includes all the primes in <m>a</m> and all the primes in <m>b</m>. They don't share any, so nothing gets counted twice, and all of <m>a\times b</m> is in there.</p>
+      </proof>
+    </theorem>
+
+    <p>So 6 is 2 and 3, 12 is 3 and 4, 15 is 3 and 5, and 18 is 2 and 9. And if a number is a multiple of both 4 and 6, what <em>can</em> you be sure of? That's a question for the next section.</p>
+  </subsection>
+
+  <subsection xml:id="quick-tests-lens">
+    <title>Teacher's Lens</title>
+    <p>These tests feel like secret powers. But a test without a reason is easy to mix up with the test next door.</p>
+
+    <activity xml:id="lens-quick-tests" label="lens-quick-tests">
+      <title>Right rule, wrong number</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q>43 is a multiple of 3, because it ends in 3. Like how 45 is a multiple of 5 because it ends in 5.</q></p></stack>
+          </sidebyside>
+          <p>Where did Milo's idea come from? What could he do with sticks to find out why it works for 5 and not for 3?</p>
+        </statement>
+        <solution><p>He's stretched a rule that works for 5, which is a sensible thing to try. Have him bundle 43 sticks into tens, and then split <em>one ten</em> into fives, and one ten into threes. The fives come out with nothing left, so only the loose sticks matter. The threes leave one stick behind for every ten, and those count too: 4 of them, and the 3 loose ones, make 7.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q>22 is a multiple of 4, because <m>2+2=4</m>.</q></p></stack>
+          </sidebyside>
+          <p>What does Rosa remember correctly? How can you respond without handing her another rule to memorize?</p>
+        </statement>
+        <solution><p>She remembers that adding digits is a real test. It's just the test for 3 and 9. Let her check by counting out 22 in fours, so that the sticks tell her and not you. Then ask, <q>When you take one stick out of a ten, what's left?</q> Nine is left, and nine splits into threes but not into fours.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada tests 76 for 4 in her own way: <q>Double the 7 and add the 6. That's 20, so yes.</q></p></stack>
+          </sidebyside>
+          <p>Try Ada's way on 92, 58 and 34. Does it always work? Look at <xref ref="fig-fours"/> and explain.</p>
+        </statement>
+        <solution><p>It always works. For 92 it gives <m>18+2=20</m>, yes. For 58 it gives <m>10+8=18</m>, no. For 34 it gives <m>6+4=10</m>, no. Each ten makes 2 fours and leaves 2 sticks. So the leftovers are 2 for every ten, plus the loose ones: double the tens and add the ones. Ada has built a test from the reason, which is worth more than remembering one.</p></solution>
+      </task>
+      <task>
+        <statement><p>A chatbot tells one of your students, <q>To check whether a number is divisible by 8, see if its last two digits are divisible by 8. For example, 1,016 works because 16 is divisible by 8.</q> Find a number that breaks the chatbot's rule. How would you show the student to check claims like this?</p></statement>
+        <solution><p>The example is true (<m>1016=8\times 127</m>) but the rule isn't. Try 116: the last two digits make 16, but <m>116=14\times 8+4</m>. A hundred isn't a multiple of 8, so the hundreds digit matters. A good habit is to test a rule on small numbers you can check yourself, and to look for one that fails, not only ones that work.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="quick-tests-check">
+    <title>Check Yourself</title>
+
+    <exercise label="qt-check-three">
+      <title>Threes, please</title>
+      <statement><p>Which of these are multiples of 3? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>413</p></statement><feedback><p>Ending in 3 doesn't help. The digits add up to 8.</p></feedback></choice>
+        <choice correct="yes"><statement><p>528</p></statement><feedback><p>528 works: <m>5+2+8=15</m>, a multiple of 3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>7,002</p></statement><feedback><p>7,002 works: the digits add up to 9.</p></feedback></choice>
+        <choice><statement><p>3,334</p></statement><feedback><p>The three 3s take care of themselves, but the 4 leaves 1 over.</p></feedback></choice>
+        <choice correct="yes"><statement><p>60,111</p></statement><feedback><p>60,111 works: the digits add up to 9.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="qt-check-smudge">
+      <title>A smudged ticket</title>
+      <statement><p>One digit of a real Gate A ticket is smudged: <m>47{,}\square 15</m>. (Gate A tickets are multiples of 9.) What's the missing digit? <fillin mode="number" answer="1" width="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The digits have to add up to 18.</p></feedback></test>
+          <test><numcmp value="17"/><feedback><p>That's the sum of the digits you can see. How much more do you need to reach a multiple of 9?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>17 is 8 more than 9. But you want to go <em>up</em> to the next multiple of 9.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That does reach 27, but it won't fit in one place. Is there a closer multiple of 9?</p></feedback></test>
+          <feedback><p>Not yet. Add up the digits you can see first.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The digits you can see add up to <m>4+7+1+5=17</m>. The next multiple of 9 is 18, so the missing digit is 1.</p></solution>
+    </exercise>
+
+    <exercise label="qt-check-twenty">
+      <title>Twice as sure?</title>
+      <statement correct="no"><p>True or false: if a number is a multiple of 2 and of 10, then it must be a multiple of 20.</p></statement>
+      <feedback><p>It's false. 10 and 30 are multiples of both 2 and 10, and neither is a multiple of 20. Every multiple of 10 is already even, so the second test tells you nothing new.</p></feedback>
+    </exercise>
+
+    <exercise label="qt-check-reasons">
+      <title>What's the reason?</title>
+      <statement><p>Match each number with the reason its test works.</p></statement>
+      <cardsort>
+        <match><premise>Test for 5</premise><response order="4">A ten is a multiple of it.</response></match>
+        <match><premise>Test for 4</premise><response order="3">A ten isn't a multiple of it, but a hundred is.</response></match>
+        <match><premise>Test for 9</premise><response order="2">Every bundle is 1 more than a multiple of it.</response></match>
+        <match><premise>Test for 11</premise><response order="1">Bundles are 1 less or 1 more than a multiple of it, by turns.</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="qt-check-slips">
+      <title>Which one gets in?</title>
+      <statement><p>The real ticket is 81,928, and Gate B accepts only multiples of 11. Which typing mistake gets past the gate?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>18,928</p></statement><feedback><p>Two neighbors traded places, and Gate B always catches that: <m>8-2+9-8+1=8</m>.</p></feedback></choice>
+        <choice><statement><p>81,923</p></statement><feedback><p>One wrong digit always gets caught: <m>3-2+9-1+8=17</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>91,828</p></statement><feedback><p>Yes. The 8 and the 9 trade places, but both of them still get <em>added</em>, so the result is still 22. Even Gate B has a blind spot.</p></feedback></choice>
+        <choice><statement><p>81,298</p></statement><feedback><p>Two neighbors traded places: <m>8-9+2-1+8=8</m>, so it's caught.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="qt-check-proof">
+      <title>Why two digits are enough</title>
+      <statement><p>These steps explain why you can test for 4 by looking at the last two digits. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="2"><p>Split the number into some hundreds and the number made by its last two digits.</p></block>
+        <block order="4"><p>Each of those hundreds is 25 fours, so all the hundreds together are a multiple of 4.</p></block>
+        <block order="1"><p>That means anything left over when you make fours has to come from the last two digits.</p></block>
+        <block order="3"><p>So the whole number is a multiple of 4 exactly when its last two digits make a multiple of 4.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="quick-tests-practice">
+    <title>Practice</title>
+
+    <exercise label="qt-run-tests">
+      <statement><p>Test each number for 2, 3, 4, 5, 6, 8, 9, 10 and 11, without dividing. List the ones that work.</p><p><ol marker="(a)">
+        <li><p>4,620</p></li>
+        <li><p>8,316</p></li>
+        <li><p>7,425</p></li>
+      </ol></p></statement>
+      <answer><p>(a) 2, 3, 4, 5, 6, 10, 11; (b) 2, 3, 4, 6, 9, 11; (c) 3, 5, 9, 11</p></answer>
+      <solution><p>(a) The digit sum is 12, so 3 works and 9 doesn't. 20 is a multiple of 4, but 620 isn't a multiple of 8. For 11, <m>0-2+6-4=0</m>.</p>
+      <p>(b) The digit sum is 18. 16 is a multiple of 4, but 316 isn't a multiple of 8. For 11, <m>6-1+3-8=0</m>.</p>
+      <p>(c) The digit sum is 18, and <m>5-2+4-7=0</m>. It's odd, so nothing even works.</p></solution>
+    </exercise>
+
+    <exercise label="qt-festival">
+      <statement><p>A student group spent $2,736 on a campus concert and wants to split the cost equally among the clubs that helped, in whole dollars. Would it come out even with 8 clubs? With 9? With 11? With 12? Decide using tests, not a calculator.</p></statement>
+      <answer><p>8, 9 and 12 work. 11 doesn't.</p></answer>
+      <solution><p>736 is a multiple of 8 (it's <m>800-64</m>), so 8 works. The digits add up to 18, so 9 works. For 11, <m>6-3+7-2=8</m>, so it doesn't. For 12, test 3 and 4: 18 is a multiple of 3 and 36 is a multiple of 4, so it works.</p></solution>
+    </exercise>
+
+    <exercise label="qt-marked-picture">
+      <statement>
+        <p>Draw 213 in base-ten blocks. Darken one stick in every bundle and all of the loose sticks, as in <xref ref="fig-marked"/>. Use your picture to explain how many sticks would be left over if you put them all into groups of 9. What about groups of 3?</p>
+      </statement>
+      <answer><p>6 are left over in groups of 9, and none in groups of 3.</p></answer>
+      <solution><p>The light sticks come in two 99s and a 9, so they make groups of 9 (or of 3) with none left. The dark ones are <m>2+1+3=6</m>. That isn't enough for a group of 9, so 6 are left over. In threes, the 6 dark sticks make 2 groups, and nothing is left. So 213 is a multiple of 3 but not of 9.</p></solution>
+    </exercise>
+
+    <exercise label="qt-blanks">
+      <statement><p>Find every digit that makes the statement true.</p><p><ol marker="(a)">
+        <li><p><m>3\square 4</m> is a multiple of 3.</p></li>
+        <li><p><m>51\square</m> is a multiple of 4.</p></li>
+        <li><p><m>2{,}\square 38</m> is a multiple of 6.</p></li>
+        <li><p><m>9\square 7</m> is a multiple of 11.</p></li>
+      </ol></p></statement>
+      <answer><p>(a) 2, 5 or 8; (b) 2 or 6; (c) 2, 5 or 8; (d) 5</p></answer>
+      <solution><p>(a) <m>3+4=7</m>, so the digit has to bring the sum to 9, 12 or 15.</p>
+      <p>(b) 12 and 16 are the multiples of 4 in the tens.</p>
+      <p>(c) It's even already, and <m>2+3+8=13</m>, so the sum has to reach 15, 18 or 21.</p>
+      <p>(d) <m>7-\square+9=16-\square</m> has to be a multiple of 11, so the digit is 5.</p></solution>
+    </exercise>
+
+    <exercise label="qt-twenty-five">
+      <statement><p>Invent a test for 25, and explain why it works. Then invent one for 16.</p></statement>
+      <hint><p>Which bundle is the first one that's a multiple of 25?</p></hint>
+      <solution><p>A hundred is 4 twenty-fives, so all the hundreds and bigger bundles take care of themselves. A number is a multiple of 25 exactly when its last two digits are 00, 25, 50 or 75. For 16, <m>16=2^4</m>, so look at the last four digits: <m>10{,}000=625\times 16</m>, but 1000 isn't a multiple of 16.</p></solution>
+    </exercise>
+
+    <exercise label="qt-fifteen-eighteen">
+      <statement><p>A classmate has four homemade tests. Two are right and two are wrong. Find a counterexample for each wrong one, and fix it.</p><p><ol marker="(a)">
+        <li><p>For 15, test 3 and 5.</p></li>
+        <li><p>For 18, test 3 and 6.</p></li>
+        <li><p>For 20, test 2 and 10.</p></li>
+        <li><p>For 36, test 4 and 9.</p></li>
+      </ol></p></statement>
+      <answer><p>(a) right; (b) wrong; (c) wrong; (d) right</p></answer>
+      <solution><p>(b) 6 is a multiple of 3 and 6, but not of 18. Test 2 and 9. (c) 10 is a multiple of 2 and 10, but not of 20. Test 4 and 5. The other two work because 3 and 5 share no factor except 1, and neither do 4 and 9.</p></solution>
+    </exercise>
+
+    <exercise label="qt-four-fingers">
+      <statement><p>On <xref ref="sec-the-planet-of-four-fingers" text="title"/>, people bundle by fours, not by tens. Their numbers are written in base four, with places worth 1, 4, 16 and 64. Which numbers could they test for by looking at only the last digit? For which could they add the digits? Explain how you know.</p></statement>
+      <hint><p>For us, the last digit works for factors of 10, and adding digits works for factors of 9.</p></hint>
+      <solution><p>The last digit works for 2 and 4, because every bundle of 4 or more can be split into twos and fours. Adding digits works for 3, because <m>4=3+1</m>, <m>16=15+1</m> and <m>64=63+1</m>, so each bundle is one more than a multiple of 3. These tests are about how we <em>write</em> numbers, so they change when the writing does.</p></solution>
+    </exercise>
+
+    <exercise label="qt-class-seven">
+      <statement><p>A fifth grader asks, <q>Why isn't there a trick for 7?</q> Find what's left over when you split 10, 100 and 1000 into groups of 7. Then use the leftovers to make a test for three-digit numbers, and try it on 574 and 365. What would you tell the fifth grader?</p></statement>
+      <hint><p>Each ten leaves 3 sticks. So the tens digit should be counted 3 times.</p></hint>
+      <solution><p>The leftovers are 3, 2 and 6. So for a three-digit number, take 2 times the hundreds digit, plus 3 times the tens digit, plus the ones digit. For 574, that's <m>10+21+4=35</m>, a multiple of 7, and <m>574=7\times 82</m>. For 365, it's <m>6+18+5=29</m>, which isn't. (That's why your birthday moves by a day each year: 365 leaves 1.) You could say, <q>There is one! But the leftovers aren't as neat as they are for 9, so it's hardly any faster than dividing.</q></p></solution>
+    </exercise>
+
+    <exercise label="qt-card-rule">
+      <title>The rule on real cards</title>
+      <introduction>
+        <p>Here's Luhn's rule for payment cards, on a made-up five-digit number, 70938.</p>
+        <p><ol>
+          <li><p>Start at the right. Double every second digit: the 3 becomes 6, and the 0 stays 0. Leave the others alone.</p></li>
+          <li><p>If doubling gives you a two-digit number, add its digits. (An 8 would become 16, and then 7.)</p></li>
+          <li><p>Add everything up: <m>7+0+9+6+8=30</m>. A real number gives a multiple of 10.</p></li>
+        </ol></p>
+        <figure xml:id="fig-card-gate">
+          <caption>A gate that uses the card rule (made-up numbers only)</caption>
+          <interactive xml:id="int-card-gate" label="int-card-gate" iframe="widgets/quick-tests.html?gates=C" width="100%" aspect="4:5">
+            <shortdescription>The same ticket gate, now using the check-digit rule found on payment cards</shortdescription>
+            <static>
+              <p>Use the rule to check 70938. Then try 71938, 70398, 70983 and 79038. Which of the four mistakes does the rule miss?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Someone typed 70398 instead of 70938. Work out by hand whether the rule catches it, then check with the gate.</p></statement>
+        <solution><p>Now the 9 gets doubled: 18, and <m>1+8=9</m>. The 3 is left alone. The total is <m>7+0+3+9+8=27</m>, which isn't a multiple of 10. Caught.</p></solution>
+      </task>
+      <task>
+        <statement><p>The card rule catches every wrong digit, but there's one kind of swap it misses. Hunt it down.</p></statement>
+        <hint><p>Deal a few new tickets, and try every single mistake on each. When a swap gets in, look at the two digits.</p></hint>
+        <answer><p>It misses a 0 and a 9 trading places, as in 70938 and 79038.</p></answer>
+      </task>
+      <task>
+        <statement><p>Why might card companies use this rule and not multiples of 11, even though 11 catches more?</p></statement>
+        <hint><p>Suppose the first four digits of your ticket are 4014, and you need one more digit to make a multiple of 11.</p></hint>
+        <solution><p>Sometimes no digit works. After 4014 you'd need a multiple of 11 from 40,140 to 40,149, but the multiples of 11 jump from 40,139 to 40,150. With the card rule, there's always exactly one check digit that works, so no number has to be thrown away.</p></solution>
+      </task>
+    </exercise>
+
+    <exercise label="qt-card-proof">
+      <title><m>\star</m> The hole in the card rule</title>
+      <statement><p>In the card rule, let's write <m>D</m> for what happens to a digit in a doubled spot: 0, 1, 2, 3, 4 become 0, 2, 4, 6, 8. Fill in what 5, 6, 7, 8 and 9 become. Use your list to explain why the rule catches every single wrong digit. Then explain why the only swap of neighbors that it misses is a 0 with a 9.</p></statement>
+      <hint><p>For a swap of <m>a</m> and <m>b</m>, compare <m>a+D(b)</m> with <m>b+D(a)</m>. It helps to list <m>D(a)-a</m> for every digit.</p></hint>
+      <solution>
+        <p>The digits 5, 6, 7, 8, 9 become 1, 3, 5, 7, 9. So the ten digits turn into ten <em>different</em> digits. A wrong digit in either kind of spot changes the total by something from 1 to 9, which can't be a multiple of 10. Caught.</p>
+        <p>For a swap, the total changes from <m>a+D(b)</m> to <m>b+D(a)</m>. The change is <m>(D(a)-a)-(D(b)-b)</m>. Here's <m>D(a)-a</m> for the digits 0 through 9: 0, 1, 2, 3, 4, <m>-4</m>, <m>-3</m>, <m>-2</m>, <m>-1</m>, 0. No two of those are 10 apart, so the swap is missed only when they're equal. The only repeat is the 0, which belongs to the digits 0 and 9.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="quick-tests-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="qt-praxis-both">
+      <statement><p>Which number is a multiple of 9 and of 4, but not of 5?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>2,916</p></statement><feedback><p>Yes. The digits add up to 18, 16 is a multiple of 4, and it doesn't end in 0 or 5.</p></feedback></choice>
+        <choice><statement><p>3,420</p></statement><feedback><p>It passes the tests for 9 and 4, but it ends in 0, so it's a multiple of 5.</p></feedback></choice>
+        <choice><statement><p>4,518</p></statement><feedback><p>It's a multiple of 9, but 18 isn't a multiple of 4.</p></feedback></choice>
+        <choice><statement><p>5,524</p></statement><feedback><p>24 is a multiple of 4, but the digits add up to 16.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="qt-praxis-student">
+      <statement><p>A student says that 7,246 is a multiple of 3 because 6 is a multiple of 3. Which number would best show the student that this way of testing doesn't work?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>36</p></statement><feedback><p>36 ends in 6 and is a multiple of 3, so it would make the student more confident.</p></feedback></choice>
+        <choice><statement><p>14</p></statement><feedback><p>14 isn't a multiple of 3, and the student's test agrees. There's nothing here to surprise anyone.</p></feedback></choice>
+        <choice correct="yes"><statement><p>16</p></statement><feedback><p>Yes. It ends in 6, so the student's test says yes, and it's small enough to count out and see that the answer is no.</p></feedback></choice>
+        <choice><statement><p>99</p></statement><feedback><p>99 ends in 9 and is a multiple of 3, so it agrees with the student.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="qt-praxis-digit">
+      <statement><p>The four-digit number <m>2{,}47\square</m> is a multiple of both 3 and 5. What digit goes in the box? <fillin mode="number" answer="5" width="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It ends in 5, and <m>2+4+7+5=18</m>.</p></feedback></test>
+          <test><numcmp value="0"/><feedback><p>That takes care of 5. Is <m>2+4+7+0</m> a multiple of 3?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>That takes care of 3. But what can a multiple of 5 end in?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That takes care of 3. But what can a multiple of 5 end in?</p></feedback></test>
+          <feedback><p>Not yet. A multiple of 5 has only two possible last digits. Test each one for 3.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The last digit has to be 0 or 5. The digit sum would be 13 or 18, and only 18 is a multiple of 3. So it's 5.</p></solution>
+    </exercise>
+
+    <exercise label="qt-praxis-must">
+      <statement><p>A whole number <m>n</m> is a multiple of both 6 and 10. Which statement must be true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>n</m> is a multiple of 60.</p></statement><feedback><p>Try 30. The same factor of 2 can serve both 6 and 10.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>n</m> is a multiple of 15.</p></statement><feedback><p>Yes. The 6 brings a 3 and the 10 brings a 5, and those share no factor except 1.</p></feedback></choice>
+        <choice><statement><p><m>n</m> is a multiple of 4.</p></statement><feedback><p>Try 30. Being even twice over isn't the same as being a multiple of 4.</p></feedback></choice>
+        <choice><statement><p><m>n</m> is a multiple of 16.</p></statement><feedback><p>Adding 6 and 10 doesn't tell you anything here. Try 30.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

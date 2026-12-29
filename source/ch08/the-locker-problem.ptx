@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-locker-problem">
+  <title>The Locker Problem</title>
+
+  <introduction>
+    <p>It's the last day of school, nobody is in charge, and there's a hallway with 100 closed lockers. One hundred students line up. Student 1 walks the hall and opens every locker. Student 2 follows and shuts every second one. It gets loud, and then it gets interesting.</p>
+  </introduction>
+
+  <subsection xml:id="locker-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-lockers" label="play-lockers">
+      <title>One hundred students, a lot of slamming</title>
+      <introduction>
+        <p>Student 3 goes to every third locker (3, 6, 9, and so on) and <em>changes</em> it: open lockers get shut, and shut ones get opened. Student 4 changes every fourth locker, student 5 every fifth, all the way to student 100, who changes locker 100 and goes home.</p>
+        <figure xml:id="fig-lockers">
+          <caption>The Hallway. Open lockers are dark. An outline marks the ones that were just touched.</caption>
+          <interactive xml:id="int-lockers" label="int-lockers" iframe="widgets/the-locker-problem.html" width="100%" aspect="4:5">
+            <shortdescription>One hundred numbered lockers that open and close as students go by, with a list of who touched any locker</shortdescription>
+            <static>
+              <p>Lay 20 playing cards face down in a row and number them 1 to 20. Turn over every card, then every second card, then every third card, and so on up to 20. Which cards are face up at the end?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you press anything, make a guess and write it down. When all 100 students have gone, how many lockers will be open?</p></statement>
+        <hint><p>There's no trick here. Just commit to a number so you can be surprised.</p></hint>
+      </task>
+      <task>
+        <statement><p>Send the first five or six students one at a time. Which lockers can you already be sure about, because nobody will ever touch them again?</p></statement>
+        <answer><p>After student 6, lockers 1 through 6 are finished.</p></answer>
+        <solution><p>Student 7 starts at locker 7, and everyone after that starts even farther down. So once student 6 has gone, lockers 1 through 6 never change again. At that point 1 and 4 are open.</p></solution>
+      </task>
+      <task>
+        <statement><p>Finish the job. How far off was your guess? Describe the open lockers in a way that would let you predict the next one if the hallway kept going.</p></statement>
+        <hint><p>How far apart are the open lockers?</p></hint>
+        <answer><p>Ten lockers are open: 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. The next one would be 121.</p></answer>
+      </task>
+      <task>
+        <statement><p>Tap a few open lockers and a few closed ones, and compare the lists of students who touched them. What do the lists for the open lockers have in common?</p></statement>
+        <answer><p>Every open locker was touched an odd number of times.</p></answer>
+        <solution><p>The first touch opens a locker, the second shuts it, the third opens it, and so on. So a locker ends up open exactly when it was touched an odd number of times. The mystery is why that happens to so few of them.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="locker-pairs">
+    <title>Why do most numbers have an even number of factors?</title>
+
+    <p>Who touches locker 24? Student 6 does, because if you count by sixes, you land on 24. Student 7 walks right past it. Locker 24 gets touched by exactly the students whose numbers are <em>factors</em> of 24.</p>
+
+    <p>So the question about lockers is really this: which numbers have an odd number of factors?</p>
+
+    <p>Factors come with partners. Since <m>3\times 8=24</m>, the numbers 3 and 8 are both factors of 24, and each one leads you to the other. We'll call two factors that multiply to <m>n</m> a <term>factor pair</term> of <m>n</m>. If you list the factors in order and join the partners, you get a rainbow.</p>
+
+    <figure xml:id="fig-rainbows">
+      <caption>The factor pairs of 24 and of 36</caption>
+      <image source="img/ch08-rainbows.svg" width="80%">
+        <shortdescription>The 8 factors of 24 joined in 4 pairs; the 9 factors of 36 joined in 4 pairs, with 6 alone in the middle</shortdescription>
+      </image>
+    </figure>
+
+    <p>In the rainbow for 24, everybody has a partner. Four pairs make 8 factors, which is even, so locker 24 ends up shut. In the rainbow for 36, somebody doesn't. The partner of 6 would have to be <m>36\div 6</m>, and that's 6 again. Student 6 is their own partner, and nobody comes back to shut the door.</p>
+
+    <definition xml:id="def-square-number">
+      <title>Square number</title>
+      <statement><p><idx>square number</idx><idx>perfect square</idx><idx>factor pair</idx>A <term>square number</term> (or perfect square) is a whole number times itself, such as <m>6\times 6=36</m>. If you have a square number of tiles, you can arrange them into a square.</p></statement>
+    </definition>
+
+    <theorem xml:id="thm-squares">
+      <title>The Locker Theorem</title>
+      <statement><p>A counting number has an odd number of factors exactly when it's a square number.</p></statement>
+      <proof>
+        <p>Match every factor <m>d</m> of <m>n</m> with its partner, <m>n\div d</m>. This sorts the factors into pairs, except for a factor that's its own partner. That happens only when <m>d\times d=n</m>.</p>
+        <p>If <m>n</m> isn't a square, there's no such factor. All of the factors are in pairs, so there's an even number of them. If <m>n</m> is a square, there's exactly one such factor, its square root. All the others are in pairs, and one more makes the number of factors odd.</p>
+      </proof>
+    </theorem>
+
+    <p>That explains the hallway, and it gives you a way to know when you've found <em>all</em> the factors of a number. Test 1, 2, 3, 4 and so on, and write down each factor along with its partner. When the partners meet in the middle, you're done.</p>
+  </subsection>
+
+  <subsection xml:id="locker-count">
+    <title>Can you count the factors without finding them?</title>
+
+    <p>Suppose the hallway had thousands of lockers. How many students would touch locker 72? You could list the factors. Or you could use the prime factorization, <m>72=2^3\times 3^2</m>, and order from a menu.</p>
+
+    <exploration xml:id="play-factor-menu" label="play-factor-menu">
+      <title>The factor menu</title>
+      <introduction>
+        <p>Every factor of 72 is built out of its primes: three 2s and two 3s are available, and you don't have to use them all. Pick how many 2s you want. Then pick how many 3s.</p>
+        <table xml:id="table-menu">
+          <title>Factors of 72, by the primes they use</title>
+          <tabular halign="center" row-headers="yes">
+            <row header="yes" bottom="medium"><cell></cell><cell>no 2s</cell><cell>one 2</cell><cell>two 2s</cell><cell>three 2s</cell></row>
+            <row><cell>no 3s</cell><cell>1</cell><cell>2</cell><cell>4</cell><cell>8</cell></row>
+            <row><cell>one 3</cell><cell>3</cell><cell>?</cell><cell>12</cell><cell>24</cell></row>
+            <row><cell>two 3s</cell><cell>9</cell><cell>18</cell><cell>?</cell><cell>?</cell></row>
+          </tabular>
+        </table>
+      </introduction>
+      <task>
+        <statement><p>Fill in the three missing factors. Where is 72 itself?</p></statement>
+        <answer><p>6, 36 and 72. 72 is in the corner where you use everything.</p></answer>
+      </task>
+      <task>
+        <statement><p>How can you be sure that the table has <em>every</em> factor of 72, and that nothing appears twice?</p></statement>
+        <solution><p>If a factor used some other prime, or a fourth 2, then 72 would have a second prime factorization, and there's only one. So every factor has a spot in the table. Two different spots have different recipes, so they can't hold the same number. (Both reasons come from the Fundamental Theorem of Arithmetic, in <xref ref="sec-number-necklaces" text="title"/>.)</p></solution>
+      </task>
+      <task>
+        <statement><p>The table has 3 rows and 4 columns, so 72 has 12 factors. Without making a table, how many factors does <m>5^4\times 7^2</m> have?</p></statement>
+        <hint><p>If four 5s are available, how many choices do you have for the number of 5s?</p></hint>
+        <answer><p><m>5\times 3=15</m></p></answer>
+        <solution><p>You can use 0, 1, 2, 3 or 4 of the 5s, which is five choices, and 0, 1 or 2 of the 7s, which is three choices. That's <m>5\times 3=15</m> factors. You just counted the factors of 30,625, and you didn't need to know that it was 30,625.</p></solution>
+      </task>
+    </exploration>
+
+    <theorem xml:id="thm-count-factors">
+      <title>Counting factors</title>
+      <statement><p><idx><h>factor</h><h>counting factors</h></idx>To count the factors of a number greater than 1, write its prime factorization with exponents, add 1 to each exponent, and multiply.</p></statement>
+      <proof>
+        <p>To build a factor, decide how many of each prime to use. If a prime has exponent 3, you can use 0, 1, 2 or 3 of them, which is four choices: one more than the exponent. The extra choice is <q>none.</q> Each choice for one prime can go with each choice for the others, so you multiply. And different choices always build different factors, because no two numbers share a prime factorization.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-360">
+      <title>Locker 360</title>
+      <statement><p>How many students would touch locker 360?</p></statement>
+      <solution><p>Since <m>360=2^3\times 3^2\times 5^1</m>, it has <m>(3+1)(2+1)(1+1)=4\times 3\times 2=24</m> factors. So 24 students touch it, and it ends up shut.</p></solution>
+    </example>
+
+    <p>Try the rule on a square, and you'll see the Locker Theorem again from another side. In a square such as <m>36=2^2\times 3^2</m>, every exponent is even. Add 1 and every exponent becomes odd. Then you multiply odd numbers, and odd times odd is odd. (That's from <xref ref="sec-odd-friends" text="title"/>.) But if any exponent is odd, adding 1 to it gives an even number, and that makes the whole product even.</p>
+  </subsection>
+
+  <subsection xml:id="locker-lens">
+    <title>Teacher's Lens</title>
+    <p>Most children can find <em>some</em> factors of a number. Finding all of them, and knowing it, is harder. It's one of the first times a child has to be organized on purpose.</p>
+
+    <activity xml:id="lens-lockers" label="lens-lockers">
+      <title>Did you get them all?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo writes <q>1 and 36, 2 and 18, 3 and 12, 4 and 9, 6 and 6. That's ten factors.</q></p></stack>
+          </sidebyside>
+          <p>What does Theo do well? What went wrong at the very end, and what could you ask?</p>
+        </statement>
+        <solution><p>Theo is organized, and he found every pair. But he counted 6 twice. Ask him to write the factors in a single list from smallest to largest, or ask, <q>How many <em>different</em> numbers are here?</q> His mistake is worth sharing with the class (if he's willing), because it's the whole secret of the locker problem.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada has tried 1, 2, 3, 4, 5 and 6 as factors of 40. She asks, <q>When do I get to stop looking?</q></p></stack>
+          </sidebyside>
+          <p>What would you say? Try to answer with a question that helps her see it for herself.</p>
+        </statement>
+        <solution><p>Ada can stop now. Ask her to write each factor with its partner: 1 and 40, 2 and 20, 4 and 10, 5 and 8. Then ask, <q>If there were another factor bigger than 6, how big could its partner be?</q> Since <m>7\times 7</m> is more than 40, a factor of 7 or more has a partner of 5 or less, and she's already tried all of those.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat explains, <q>Bigger numbers have more factors. It stands to reason!</q></p></stack>
+          </sidebyside>
+          <p>Find a counterexample. Then find something true nearby that Pat might have been thinking of.</p>
+        </statement>
+        <solution><p>12 has 6 factors, and 97 has only 2. There are primes as big as you like, and each has just 2 factors. Something true: if you multiply a number by 2 or more, the result has more factors than the number did. For example, 24 has all the factors of 12, and a couple more, including itself.</p></solution>
+      </task>
+      <task>
+        <statement><p>Your class of 20 fourth graders will act out the problem with 20 big cards on the floor. Afterward you'll have the class discuss one card carefully, to find out why it ended up the way it did. Would you choose card 7, card 12 or card 16 first? Why?</p></statement>
+        <solution><p>There's a case for each. Card 7 has the shortest story, with two visitors, and it's a good way to agree on what happened. Card 12 shows the pairs best: 1 and 12, 2 and 6, 3 and 4, open and shut each time. Card 16 is the surprise, and it makes the most sense <em>after</em> children have seen pairs. One good order is 12 and then 16. If you begin with 16, plan to give children time to wonder why it's different.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="locker-check">
+    <title>Check Yourself</title>
+
+    <exercise label="lp-check-48">
+      <title>Traffic at locker 48</title>
+      <statement><p>How many students touch locker 48? <fillin mode="number" answer="10" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>48=2^4\times 3</m>, so it has <m>5\times 2=10</m> factors.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's how many <em>pairs</em> of factors there are. How many students are in the pairs?</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>It looks as if you multiplied the exponents, 4 and 1. Don't forget the choice of using <em>none</em> of a prime.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>You're missing a pair. Did you check 1 and 48? How about 3 and 16?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>An odd number of factors would make 48 a square. Is one of your factors missing its partner?</p></feedback></test>
+          <feedback><p>Not yet. Find the factor pairs in order, starting with 1 and 48.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The pairs are 1 and 48, 2 and 24, 3 and 16, 4 and 12, 6 and 8. That's 10 factors.</p></solution>
+    </exercise>
+
+    <exercise label="lp-check-two">
+      <title>Hardly any visitors</title>
+      <statement><p>Which locker is touched by exactly two students?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1</p></statement><feedback><p>Only student 1 ever touches locker 1.</p></feedback></choice>
+        <choice><statement><p>49</p></statement><feedback><p>Students 1 and 49 touch it. Who else counts by a number that lands on 49?</p></feedback></choice>
+        <choice><statement><p>51</p></statement><feedback><p>Student 3 gets there too, since <m>3\times 17=51</m>. So does student 17.</p></feedback></choice>
+        <choice correct="yes"><statement><p>53</p></statement><feedback><p>Yes. 53 is prime, so its only visitors are students 1 and 53.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="lp-check-longer">
+      <title>A longer hallway</title>
+      <statement><p>Suppose there were 500 lockers and 500 students. Which of these lockers would be open at the end? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>144</p></statement><feedback><p>144 is <m>12\times 12</m>, so it's open.</p></feedback></choice>
+        <choice><statement><p>200</p></statement><feedback><p>200 is 2 times 100, but it isn't a whole number times itself: <m>14\times 14=196</m> and <m>15\times 15=225</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>225</p></statement><feedback><p>225 is <m>15\times 15</m>, so it's open.</p></feedback></choice>
+        <choice><statement><p>250</p></statement><feedback><p>25 is a square, but 250 isn't: <m>15\times 15=225</m> and <m>16\times 16=256</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>324</p></statement><feedback><p>324 is <m>18\times 18</m>, so it's open.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="lp-check-odd-factors">
+      <title>Careful with the word odd</title>
+      <statement correct="no"><p>True or false: if a number has an odd number of factors, then the number is odd.</p></statement>
+      <feedback><p>It's false. 4 has three factors (1, 2 and 4), and 4 is even. Having an odd number of factors makes a number a <em>square</em>, and squares can be even or odd.</p></feedback>
+    </exercise>
+
+    <exercise label="lp-check-match">
+      <title>How many factors?</title>
+      <statement><p>Match each number with the number of factors it has.</p></statement>
+      <cardsort>
+        <match><premise><m>13</m></premise><response order="3">2 factors</response></match>
+        <match><premise><m>25</m></premise><response order="4">3 factors</response></match>
+        <match><premise><m>27</m></premise><response order="2">4 factors</response></match>
+        <match><premise><m>16</m></premise><response order="1">5 factors</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="lp-check-thousand">
+      <title>The whole district</title>
+      <statement><p>With 1,000 lockers and 1,000 students, how many lockers end up open? <fillin mode="number" answer="31" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>31\times 31=961</m> fits in the hallway, and <m>32\times 32=1024</m> doesn't.</p></feedback></test>
+          <test><numcmp value="100"/><feedback><p>Ten times as many lockers doesn't give ten times as many squares, because the squares keep getting farther apart. What's the largest square up to 1,000?</p></feedback></test>
+          <test><numcmp value="32"/><feedback><p>Very close. What's <m>32\times 32</m>?</p></feedback></test>
+          <test><numcmp value="961"/><feedback><p>That's the number <em>on</em> the last open locker. How many open ones are there up to that point?</p></feedback></test>
+          <feedback><p>Not yet. The open lockers are <m>1\times 1</m>, <m>2\times 2</m>, <m>3\times 3</m>, and so on. How far can you go?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Try <m>30\times 30</m>.</p></hint>
+      <solution><p>The open lockers are <m>1^2, 2^2, 3^2,\ldots, 31^2</m>, since <m>31^2=961</m> and <m>32^2=1024</m>. There are 31.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="locker-practice">
+    <title>Practice</title>
+
+    <exercise label="lp-rainbows">
+      <statement><p>Draw factor rainbows for 40 and for 64. Which one has a number alone in the middle? What does that tell you?</p></statement>
+      <answer><p>40: 1, 2, 4, 5, 8, 10, 20, 40. 64: 1, 2, 4, 8, 16, 32, 64, with 8 alone in the middle.</p></answer>
+      <solution><p>For 40, the pairs are 1 and 40, 2 and 20, 4 and 10, 5 and 8, and nobody is alone. For 64, the pairs are 1 and 64, 2 and 32, 4 and 16, and then 8 is its own partner. That tells you 64 is a square, <m>8\times 8</m>.</p></solution>
+    </exercise>
+
+    <exercise label="lp-mystery">
+      <statement>
+        <p>Somebody erased almost all of this factor rainbow. What number was it for? Fill in the rest of the factors.</p>
+        <image source="img/ch08-mystery.svg" width="75%"><shortdescription>A factor rainbow with nine spots, all blank except for a 10 alone in the middle</shortdescription></image>
+      </statement>
+      <hint><p>What does it mean when a factor is alone in the middle?</p></hint>
+      <answer><p>100, with factors 1, 2, 4, 5, 10, 20, 25, 50 and 100.</p></answer>
+    </exercise>
+
+    <exercise label="lp-count">
+      <statement><p>Use prime factorizations to find how many factors each number has.</p><p><ol marker="(a)">
+        <li><p>45</p></li>
+        <li><p>100</p></li>
+        <li><p><m>2^5\times 7</m></p></li>
+        <li><p><m>3\times 5\times 11\times 13</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) 6; (b) 9; (c) 12; (d) 16</p></answer>
+      <solution><p>(a) <m>45=3^2\times 5</m>, so <m>3\times 2=6</m>.</p>
+      <p>(b) <m>100=2^2\times 5^2</m>, so <m>3\times 3=9</m>.</p>
+      <p>(c) <m>6\times 2=12</m>.</p>
+      <p>(d) Each exponent is 1, so <m>2\times 2\times 2\times 2=16</m>.</p></solution>
+    </exercise>
+
+    <exercise label="lp-exactly-three">
+      <statement><p>Which lockers from 1 to 100 are touched by <em>exactly three</em> students? Explain what kind of number has exactly three factors, and why.</p></statement>
+      <hint><p>Three is odd, so what kind of number is it? Then think about who the three students are.</p></hint>
+      <answer><p>4, 9, 25 and 49.</p></answer>
+      <solution><p>They're the squares of primes: 4, 9, 25 and 49. Three is odd, so the number must be a square, <m>d\times d</m>. The three factors are 1, <m>d</m> and the number itself. If <m>d</m> had a factor of its own besides 1 and <m>d</m>, that would be a fourth factor. So <m>d</m> has to be prime.</p></solution>
+    </exercise>
+
+    <exercise label="lp-second-last">
+      <statement><p>The last student to touch locker 84 is student 84. Who's the second-to-last? How about for locker 91? Explain how to find the second-to-last visitor to any locker.</p></statement>
+      <answer><p>Student 42; student 13.</p></answer>
+      <solution><p>The largest factor below the number itself is the partner of the <em>smallest</em> factor above 1. For 84, the smallest is 2, and its partner is 42. For 91, the smallest is 7, and its partner is 13. (If the number is prime, the second-to-last visitor is student 1.)</p></solution>
+    </exercise>
+
+    <exercise label="lp-photo">
+      <statement><p>A photographer wants 48 choir members standing in equal rows, with at least 3 rows and at least 3 people in each row. List all the ways. (Count 3 rows of 16 and 16 rows of 3 as different.) Then one more singer shows up. Pat says, <q>Now you'll have fewer choices.</q> The singer is a little offended. Is Pat right?</p></statement>
+      <answer><p>Six ways: 3 rows of 16, 4 of 12, 6 of 8, 8 of 6, 12 of 4 and 16 of 3. With 49, the only way is 7 rows of 7. Pat is right! One more singer cost the photographer five choices.</p></answer>
+    </exercise>
+
+    <exercise label="lp-double">
+      <statement><p>A student says, <q>12 has 6 factors, and 24 is twice as big, so 24 has 12 factors.</q> Check the claim. How many <em>new</em> factors does 24 have, and which are they? How would you respond to the student?</p></statement>
+      <solution><p>24 has 8 factors: 1, 2, 3, 4, 6, 8, 12 and 24. All 6 factors of 12 are still there, and only 8 and 24 are new. In the menu, going from <m>12=2^2\times 3</m> to <m>24=2^3\times 3</m> adds one more choice for the number of 2s, so the count goes from <m>3\times 2</m> to <m>4\times 2</m>. The student has noticed something real, since doubling a number always does add factors. You could say, <q>You think some new ones will show up. Let's list both and see which ones are new.</q></p></solution>
+    </exercise>
+
+    <exercise label="lp-hallway">
+      <statement><p>At the end of the day in some hallway, exactly 20 lockers are open. The number of students was the same as the number of lockers. How many lockers could there be? Give all the possibilities.</p></statement>
+      <answer><p>Anywhere from 400 to 440.</p></answer>
+      <solution><p>The 20th open locker is <m>20\times 20=400</m>, so there are at least 400. The next to open would be <m>21\times 21=441</m>, so there are fewer than 441.</p></solution>
+    </exercise>
+
+    <exercise label="lp-only-odd">
+      <title><m>\star</m> Half the students stayed home</title>
+      <statement><p>Use the menu at the bottom of the hallway to send only the odd-numbered students. Which lockers are open at the end? Find a rule that describes them all, and explain why it works. Then predict what happens if only the <em>even</em>-numbered students come, and check.</p></statement>
+      <hint><p>Some of the open lockers are old friends. Look at the others, and divide each one by 2.</p></hint>
+      <solution>
+        <p>The open ones are 1, 2, 4, 8, 9, 16, 18, 25, 32, 36, 49, 50, 64, 72, 81, 98 and 100. They're the squares, along with the doubles of squares.</p>
+        <p>Here's why. Only odd factors count now. Split a number into its 2s and an odd part, such as <m>72=2^3\times 9</m>. An odd factor can't use any 2s, so the odd factors of 72 are the factors of 9. A locker is open when its odd part has an odd number of factors, which means the odd part is a square. If the number of 2s is even, the whole number is a square. If the number of 2s is odd, take one 2 away and what's left is a square, so the number is twice a square.</p>
+        <p>With only even students, the open lockers are 2, 8, 18, 32, 50, 72 and 98: the doubles of squares. When all 100 students go, only the squares are open. So the even students have to undo exactly what the odd students did to the doubles of squares, and do nothing in the end to the squares.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="locker-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="lp-praxis-odd-count">
+      <statement><p>Which of these numbers has an odd number of factors?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>45</p></statement><feedback><p>45 is odd, but its factors come in three pairs: 1 and 45, 3 and 15, 5 and 9.</p></feedback></choice>
+        <choice><statement><p>50</p></statement><feedback><p>The pairs are 1 and 50, 2 and 25, 5 and 10. That's six factors.</p></feedback></choice>
+        <choice correct="yes"><statement><p>64</p></statement><feedback><p>Yes. 64 is <m>8\times 8</m>, and 8 is its own partner. There are seven factors.</p></feedback></choice>
+        <choice><statement><p>72</p></statement><feedback><p>72 is between two squares, 64 and 81. Its twelve factors make six pairs.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="lp-praxis-prompt">
+      <statement><p>Asked for all the factors of 28, a student writes 1, 2, 4, 7, 28. Which question would best help the student find the mistake and avoid others like it?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><q>What does each of your factors get multiplied by to make 28?</q></p></statement><feedback><p>Yes. Looking for the partner of 2 turns up 14, and the strategy works for any number.</p></feedback></choice>
+        <choice><statement><p><q>Did you remember that 14 is a factor?</q></p></statement><feedback><p>This fixes the list, but it does the thinking for the student, and it won't help with the next number.</p></feedback></choice>
+        <choice><statement><p><q>Is 28 even or odd?</q></p></statement><feedback><p>The student already has 2 on the list. What's missing is the partner of 2.</p></feedback></choice>
+        <choice><statement><p><q>Can you list the first five multiples of 28?</q></p></statement><feedback><p>That's a different idea. The missing number is a factor, not a multiple.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="lp-praxis-rectangles">
+      <statement><p>How many different rectangles can be made with exactly 30 square tiles, if a 5-by-6 rectangle and a 6-by-5 rectangle count as the same? <fillin mode="number" answer="4" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 1 by 30, 2 by 15, 3 by 10 and 5 by 6.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That's the number of factors. Each rectangle uses two of them.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>You're one short. Did you count the long skinny one?</p></feedback></test>
+          <feedback><p>Not yet. Each rectangle goes with a pair of factors of 30.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each rectangle is a factor pair: 1 by 30, 2 by 15, 3 by 10 and 5 by 6. There are 4.</p></solution>
+    </exercise>
+
+    <exercise label="lp-praxis-cube">
+      <statement><p>If <m>p</m> is a prime number, how many factors does <m>p\times p\times p</m> have?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2</p></statement><feedback><p>That's how many <m>p</m> itself has. Test it with <m>p=2</m>, which gives 8.</p></feedback></choice>
+        <choice><statement><p>3</p></statement><feedback><p>You can use one, two or three of the <m>p</m>s. What other choice is there?</p></feedback></choice>
+        <choice correct="yes"><statement><p>4</p></statement><feedback><p>Yes: 1, <m>p</m>, <m>p\times p</m> and <m>p\times p\times p</m>. For example, the factors of 8 are 1, 2, 4 and 8.</p></feedback></choice>
+        <choice><statement><p>It depends on which prime you choose.</p></statement><feedback><p>Try 8, 27 and 125. The factors change, but does the <em>number</em> of factors?</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

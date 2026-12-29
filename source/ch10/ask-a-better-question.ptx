@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-ask-a-better-question">
+  <title>Ask a Better Question</title>
+
+  <introduction>
+    <p>An online poll announces that 94% of people love pineapple on pizza. (We made this poll up, but you've seen its cousins.) Nobody lied, nobody miscounted, and hundreds of people answered. It's still wildly wrong. How?</p>
+  </introduction>
+
+  <subsection xml:id="ask-a-better-question-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-crowd" label="play-crowd">
+      <title>Ask the crowd</title>
+      <introduction>
+        <p>Here are 1,000 people at a street festival. Some of them like pineapple on pizza. You can't tell who until you ask, and you have three ways to choose whom to ask.</p>
+        <figure xml:id="fig-crowd">
+          <caption>A crowd of 1,000. Solid dots said yes, and rings said no.</caption>
+          <interactive xml:id="int-ask-a-better-question" label="int-ask-a-better-question" iframe="widgets/ask-a-better-question.html" width="100%" aspect="3:5">
+            <shortdescription>Poll a crowd of one thousand by online poll, by asking people nearby, or by drawing names from a hat, and graph the results</shortdescription>
+            <static>
+              <p>Put 100 slips of paper in a bowl, 43 marked <q>yes</q> and 57 marked <q>no.</q> Mix them, draw 10 without looking, write down the percent that say yes, and put them back. Do it 20 times and make a dot plot. Then do it a second way: lay the slips out face up and let a friend who loves pineapple hand you 10. Compare the two graphs.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Take one poll of 50 people each way: online, nearby, and from a hat. You now have three answers. Before you look any further, which one would you put in a headline?</p></statement>
+      </task>
+      <task>
+        <statement><p>Now press <q>Do it 20 times</q> for each way. The graph has a dot for every poll. Describe the three piles. Which pile is the most spread out?</p></statement>
+        <answer><p>The online polls pile up above 85% or so. The polls near the pizza stand pile up near 80%. The polls from a hat are the most spread out, and they're centered somewhere in the 40s.</p></answer>
+      </task>
+      <task>
+        <statement><p>Choose <q>People nearby</q> and tap the crowd to go stand in the far corner. What changes? Why?</p></statement>
+        <hint><p>Who tends to stand near a pizza stand?</p></hint>
+        <answer><p>The percent drops, maybe to 20% or lower. Fans of the pizza are standing close to it. You're finding out about your corner, not about the crowd.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try the online poll and the hat with 10 people, and then with 200. What does asking more people fix? What doesn't it fix?</p></statement>
+        <answer><p>Both piles get narrower. But the hat's pile narrows around the truth, and the online pile narrows around the wrong number.</p></answer>
+      </task>
+      <task>
+        <statement><p>Write down your best estimate for the whole crowd. Then press <q>Ask all 1,000.</q> For an extra round, press <q>New crowd</q> and see how close you can get with a single poll.</p></statement>
+        <answer><p>In the first crowd, 430 of the 1,000 people like it. That's 43%.</p></answer>
+      </task>
+    </exploration>
+
+    <p>The most tightly packed results were wrong, and the messiest results were centered on the truth. That's worth remembering the next time somebody sounds very sure.</p>
+  </subsection>
+
+  <subsection xml:id="ask-a-better-question-who">
+    <title>Who answered?</title>
+
+    <definition xml:id="def-population-sample">
+      <title>Populations and samples</title>
+      <statement>
+        <p><idx>population</idx><idx>sample</idx><idx>census</idx>The <term>population</term> is the whole group you want to know about. A <term>sample</term> is the part of the population you actually collect data from. If you manage to ask everybody, that's a <term>census</term>.</p>
+        <p><idx>bias</idx>A way of choosing a sample is <term>biased</term> if it tends to give answers that are too high, or tends to give answers that are too low.</p>
+      </statement>
+    </definition>
+
+    <p>In the first crowd, 430 people are fans and 570 aren't. The poll's link gets passed around mostly by people who care, and here's one way 200 answers could come in.</p>
+
+    <table xml:id="table-who-answered">
+      <title>Who answered an online poll</title>
+      <tabular halign="right" row-headers="yes">
+        <row header="yes" bottom="medium"><cell></cell><cell>In the crowd</cell><cell>Answered</cell></row>
+        <row><cell halign="left">Fans</cell><cell>430</cell><cell>188</cell></row>
+        <row bottom="minor"><cell halign="left">Not fans</cell><cell>570</cell><cell>12</cell></row>
+        <row><cell halign="left">Total</cell><cell>1,000</cell><cell>200</cell></row>
+      </tabular>
+    </table>
+
+    <p>Of the people who answered, <m>\tfrac{188}{200}=94\%</m> are fans. Of the whole crowd, 43% are. The arithmetic is right both times. The poll measured who <em>felt like answering</em>.</p>
+
+    <p>Two kinds of samples go wrong this way so often that they have names.</p>
+    <p><ul>
+      <li><p><idx>sample</idx>In a <term>voluntary response sample</term>, people choose themselves. Those with strong feelings show up, and everyone else keeps scrolling. Online reviews work this way.</p></li>
+      <li><p>In a <term>convenience sample</term>, you ask whoever is easy to reach: your friends, your floor, the people near the pizza stand. They tend to be like each other, and like you.</p></li>
+    </ul></p>
+
+    <p>Size won't rescue either one. In 1936, a magazine called the <em>Literary Digest</em> mailed about ten million ballots to find out who would win the race for president. More than two million came back, and the magazine predicted that Alf Landon would beat Franklin Roosevelt. Roosevelt won 46 of the 48 states. The people on the magazine's mailing lists, and the ones who bothered to answer, weren't like the rest of the voters.</p>
+  </subsection>
+
+  <subsection xml:id="ask-a-better-question-hat">
+    <title>Why does a hat know anything?</title>
+
+    <p>A hat has no opinion about pizza. It has never met these people. So why were its polls centered on the right number? Let's use a crowd so small that we can check <em>every</em> sample.</p>
+
+    <exploration xml:id="play-five" label="play-five">
+      <title>Five housemates and a cat</title>
+      <introduction><p>Five housemates are deciding whether to get a cat. Asha and Beto say yes. Cam, Dee and Eli say no. So the truth is 2 out of 5, or 40%. A visitor draws two of the five names from a hat and asks only those two.</p></introduction>
+      <task>
+        <statement><p>List every pair the visitor could draw. How many are there?</p></statement>
+        <hint><p>Start with all the pairs that include Asha.</p></hint>
+        <answer><p>There are 10 pairs: AB, AC, AD, AE, BC, BD, BE, CD, CE, DE.</p></answer>
+      </task>
+      <task>
+        <statement><p>For each pair, what percent would the visitor report? Can the visitor ever get exactly 40%?</p></statement>
+        <answer><p>One pair gives 100%, six pairs give 50%, and three pairs give 0%. No single pair ever gives 40%.</p></answer>
+      </task>
+      <task>
+        <statement><p>Add up all ten percents and divide by 10. What do you notice?</p></statement>
+        <answer><p><m>100+6\times50+3\times0=400</m>, and <m>400\div10=40</m>. The average of all the possible answers is exactly the truth.</p></answer>
+      </task>
+      <task>
+        <statement><p>How many of the ten pairs include Asha? How many include Eli? Why does that matter?</p></statement>
+        <answer><p>Four each. Everyone gets heard from equally often.</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="fig-ten-pairs">
+      <caption>All ten pairs from the five housemates. A solid circle means yes. Every housemate is in exactly four pairs.</caption>
+      <image source="img/ch10-ten-pairs.svg" width="92%">
+        <shortdescription>Ten pairs of lettered circles. One pair is marked 100 percent, six are marked 50, and three are marked 0.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Every possible pair misses the truth, and yet all ten together hit it exactly. That's what makes a hat special.</p>
+
+    <definition xml:id="def-random-sample">
+      <title>Random sample</title>
+      <statement><p><idx><h>sample</h><h>random</h></idx>In a <term>random sample</term>, chance does the choosing, and every group of that size is equally likely to be picked.</p></statement>
+    </definition>
+
+    <theorem xml:id="thm-hat">
+      <title>Random Samples Don't Lean</title>
+      <statement><p>Take every possible sample of one size from a population. The average of their percents is exactly the percent for the whole population.</p></statement>
+      <proof>
+        <p>Imagine that every possible sample gets taken, and all the answers go into one giant pile. Nobody is special to a hat, so each person's answer lands in the pile the same number of times. For the housemates, it's four times each.</p>
+        <p>So the pile is just the whole population, copied over and over. Its percent of yeses is the same as the population's. And since all the samples are the same size, averaging their percents gives the percent for the pile.</p>
+      </proof>
+    </theorem>
+
+    <p>An online poll breaks that proof at its first step. Some people land in the pile far more often than others.</p>
+
+    <p>Notice that the theorem doesn't promise that <em>your</em> sample is right. A random sample can still miss by luck. That's where size helps: bigger random samples miss by less. In our crowd, polls of 10 can land almost anywhere from 10% to 80%, but polls of 200 rarely miss by more than 7 points.</p>
+
+    <p>So there are two separate questions to ask about any poll. <em>How were they chosen?</em> That's about bias. <em>How many were there?</em> That's about luck. More people can shrink bad luck. More people can't fix bad choosing.</p>
+  </subsection>
+
+  <subsection xml:id="ask-a-better-question-statistical">
+    <title>What makes a question statistical?</title>
+
+    <p>Compare two questions. <q>What time did I go to bed last night?</q> <q>What time do students at my college go to bed?</q> The first has one answer. To answer the second, you'd need data, and you already know that the data won't all be the same.</p>
+
+    <definition xml:id="def-statistical-question">
+      <title>Statistical question</title>
+      <statement><p><idx>statistical question</idx><idx>variability</idx>A <term>statistical question</term> is one you answer by collecting data, and it expects the data to vary. That variation is called <term>variability</term>.</p></statement>
+    </definition>
+
+    <example xml:id="ex-statistical">
+      <title>Which ones expect variability?</title>
+      <statement><p>Which are statistical questions?</p>
+      <p>(a) How many steps are there in the library's front stairs?</p>
+      <p>(b) How many times a week do students here use the library?</p>
+      <p>(c) How many times did Priya use the library last week?</p></statement>
+      <solution><p>Only (b). There's one staircase, so (a) has one answer: go count. Question (c) is about one person in one week, so it has one answer too. Question (b) is about many students, and they'll give many different answers. Sorting out those answers is what statistics is for.</p></solution>
+    </example>
+
+    <p>A number in the answer doesn't make a question statistical, and neither does counting. Look for a <em>group</em> whose members will <em>differ</em>.</p>
+
+    <p><idx>categorical data</idx><idx>numerical data</idx>What you ask decides what kind of data you get. <term>Categorical data</term> are names or groups, like a favorite season or a bus route. <term>Numerical data</term> are counts or measurements, like the hours you slept. A zip code looks like a number, but it's a category. Nobody needs the average zip code.</p>
+
+    <p>Whatever you collect, write down how many answers there are, what was measured, how, and in what units. A list like 7, 6.5, 9 means nothing until you say <q>hours of sleep last night, as reported by three students.</q></p>
+
+    <p>The wording matters, too. <q>Shouldn't our school finally replace its ancient playground?</q> isn't asking. It's hinting. A fair question doesn't tell you which answer it wants.</p>
+
+    <p>Put it together, and a statistical study has four steps: <em>ask</em> a question that expects variability, <em>collect</em> the data fairly, <em>show and describe</em> what you got, and <em>answer</em> the question, saying who the answer is about. The rest of this chapter is about the third step. The first two are where most bad statistics are born.</p>
+  </subsection>
+
+  <subsection xml:id="ask-a-better-question-lens">
+    <title>Teacher's Lens</title>
+    <p>Children love to run surveys. They like the clipboard. Your job is to help them get as interested in the question and the choosing as they are in the tally marks.</p>
+
+    <activity xml:id="lens-ask" label="lens-ask">
+      <title>Clipboards out</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo surveys his class with this question: <q>Do you like recess?</q> He gets 23 yeses and 0 nos, and he's disappointed. <q>My graph is just one bar.</q></p></stack>
+          </sidebyside>
+          <p>What has Milo discovered about questions? How could you help him find a better one?</p>
+        </statement>
+        <solution><p>He has noticed that data with no variability don't say much, and that's a big idea. Don't rescue him too fast. Ask, <q>What do you wonder about recess that people would give <em>different</em> answers to?</q> He might end up with <q>What do you do most at recess?</q> or <q>How many minutes should recess last?</q> A good habit for the whole class: before you survey, predict three different answers you might hear. If you can't, change the question.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo wants to know the school's favorite recess game. He asks the 20 children who are on the soccer field at recess. Seventeen say soccer. <q>Done,</q> says Theo. <q>Soccer, by a mile.</q></p></stack>
+          </sidebyside>
+          <p>What did Theo do well? What question would help him see the trouble?</p>
+        </statement>
+        <solution><p>He asked real people, kept a count, and drew a conclusion from it. The trouble is where he stood. Ask, <q>What do you think you'd have found if you had asked at the swings?</q> Most children see it right away and find it funny. Then let them invent a fairer way, such as drawing five names from every class list.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>The class is learning about samples, and Ada asks, <q>There are only 24 of us. Why don't we just ask everybody?</q></p></stack>
+          </sidebyside>
+          <p>How would you answer?</p>
+        </statement>
+        <solution><p><q>For our class, let's!</q> She's right. If you can reach the whole population, a census beats any sample. Then ask her when that <em>wouldn't</em> work. Good answers: when there are too many people, when it takes too long, or when testing uses the thing up. (If you test every firework to see whether it works, you'll have a wonderful evening and nothing left to sell.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>My website's poll got 50,000 answers,</q> says Pat. <q>That university study asked only 900 people. Mine is more than fifty times as good.</q></p></stack>
+          </sidebyside>
+          <p>The university chose its 900 people at random. Whose results do you trust, and how would you explain it to Pat?</p>
+        </statement>
+        <solution><p>Trust the 900. Pat's 50,000 people chose themselves, and all of them were already on Pat's website. That's the online poll in the crowd: asking more people packed the results more tightly around the wrong answer. A random sample of 900 has some luck in it, but not much, and it doesn't lean. You might ask Pat to guess how many of the 50,000 can't stand Pat.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="ask-a-better-question-check">
+    <title>Check Yourself</title>
+
+    <exercise label="aabq-check-stat">
+      <title>Expect variety</title>
+      <statement><p>Which of these are statistical questions? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>How long does it take students at this school to get home?</p></statement><feedback><p>Yes. Different students will have different times.</p></feedback></choice>
+        <choice><statement><p>How many students ride Bus 12?</p></statement><feedback><p>It takes some counting, but there's just one answer. Nothing varies.</p></feedback></choice>
+        <choice><statement><p>How tall is the flagpole?</p></statement><feedback><p>One flagpole, one height. Go measure it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>How many pets do the families on my street have?</p></statement><feedback><p>Yes. The families will give different numbers, from zero up to a small zoo.</p></feedback></choice>
+        <choice correct="yes"><statement><p>What do fifth graders like to do on Saturdays?</p></statement><feedback><p>Yes. The answers are words instead of numbers, and they'll vary a lot.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="aabq-check-bigger">
+      <title>Just get more clicks</title>
+      <statement correct="no"><p>If an online poll keeps running until ten times as many people have answered, its percent will probably end up much closer to the truth about the whole population.</p></statement>
+      <feedback><p>False. The same kinds of people keep answering. More answers settle the poll down, but it settles near the percent for <em>people who answer online polls</em>.</p></feedback>
+    </exercise>
+
+    <exercise label="aabq-check-scale">
+      <title>From sample to school</title>
+      <statement><p>A school has 480 students. In a random sample of 40 students, 14 walk to school. About how many students in the whole school walk? <fillin mode="number" answer="168" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 14 out of 40 is 35%, and 35% of 480 is 168. It's an estimate, so say <q>about.</q></p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That's how many walk in the sample. The school is 12 times as big as the sample.</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>That's the percent. What's 35% of 480?</p></feedback></test>
+          <test><numcmp value="312"/><feedback><p>That's about how many <em>don't</em> walk.</p></feedback></test>
+          <test><numcmp value="454"/><feedback><p>You added the difference, 440. But the other students can't all be walkers. How many groups of 40 are in 480?</p></feedback></test>
+          <feedback><p>Not yet. What fraction of the sample walks? Take that fraction of 480.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>How many groups of 40 make 480?</p></hint>
+      <solution><p>480 is 12 groups of 40. If each group is like the sample, <m>12\times14=168</m> students walk.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-check-words">
+      <title>Name that group</title>
+      <statement><p>Someone wants to know how much sleep the 2,400 students at a college get. Match each description with its name.</p></statement>
+      <cardsort>
+        <match><premise>All 2,400 students</premise><response order="3">The population</response></match>
+        <match><premise>60 students whose ID numbers were drawn by a computer</premise><response order="4">A random sample</response></match>
+        <match><premise>The first 60 people to walk into an 8 a.m. class</premise><response order="5">A convenience sample</response></match>
+        <match><premise>60 students who clicked a link that said <q>Tired? Tell us!</q></premise><response order="1">A voluntary response sample</response></match>
+        <match><premise>Getting an answer from every single student</premise><response order="2">A census</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="aabq-check-steps">
+      <title>Run a study</title>
+      <statement><p>A class wants to learn about breakfast at their school. Put the steps in order.</p></statement>
+      <blocks>
+        <block order="4"><p>Agree on a question whose answers will vary: <q>How many days last week did you eat breakfast?</q></p></block>
+        <block order="2"><p>Decide to put all the students' names in a box, and draw 50 of them.</p></block>
+        <block order="5"><p>Ask those 50 students, and record what they say.</p></block>
+        <block order="1"><p>Make a graph of the 50 answers, and describe it.</p></block>
+        <block order="3"><p>Use the graph to answer the question, and say which school the answer is about.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="aabq-check-wording">
+      <title>Stop hinting</title>
+      <statement><p>Which question would give a school the most trustworthy answers?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Do you agree that our long, boring assemblies should be shorter?</p></statement><feedback><p>It tells people what to think before they answer. Which words would you cross out?</p></feedback></choice>
+        <choice><statement><p>Why do you think assemblies are too long?</p></statement><feedback><p>This one assumes that they're too long. What would someone who disagrees say?</p></feedback></choice>
+        <choice correct="yes"><statement><p>Should assemblies be shorter, longer, or stay the same?</p></statement><feedback><p>Yes. Every opinion has a place to go, and none of them gets a push.</p></feedback></choice>
+        <choice><statement><p>Most students want shorter assemblies. Do you?</p></statement><feedback><p>Telling people what everyone else thinks is a strong hint.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="ask-a-better-question-practice">
+    <title>Practice</title>
+
+    <exercise label="aabq-rewrite">
+      <title>Make it statistical</title>
+      <statement><p>Decide whether each question is statistical. Change each one that isn't into one that is.</p>
+      <p>(a) How many chairs are in this classroom?</p>
+      <p>(b) How far do students here live from campus?</p>
+      <p>(c) What did I spend on food yesterday?</p>
+      <p>(d) How old is the oldest tree on campus?</p></statement>
+      <answer><p>Only (b) is statistical.</p></answer>
+      <solution><p>The others each have one answer. Some possible changes: (a) How many chairs are in the classrooms on this campus? (c) How much do my friends spend on food in a day? (d) How old are the trees on campus? In each case, one thing turned into a group of things that will vary.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-kinds">
+      <title>Name or number?</title>
+      <statement><p>A camp collects this information about each camper. Which data are categorical, and which are numerical? (a) cabin number (b) age (c) favorite activity (d) minutes it took to finish the ropes course (e) jersey number</p></statement>
+      <answer><p>Categorical: a, c, e. Numerical: b, d.</p></answer>
+      <solution><p>Ages and minutes are amounts, so it makes sense to add them or compare their sizes. Cabin 6 isn't twice as much cabin as Cabin 3. Cabin and jersey numbers are names that happen to be written with digits.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-lean">
+      <title>Which way does it lean?</title>
+      <statement><p>For each plan, name the population and the sample. Then predict whether the result will probably be too high or too low, and say why.</p>
+        <p>(a) To find out what percent of students at a college want the library open later, you ask everyone who's in the library at 10 p.m.</p>
+        <p>(b) To find out how much time your classmates spend on messages, you message all 200 of them and count the first 30 replies.</p>
+        <p>(c) To find out how many minutes parents spend getting to school events, you ask the parents who came to one.</p></statement>
+      <solution><p>(a) The population is all students at the college. The sample is people who are already there late, so the percent will probably be too high.</p>
+      <p>(b) The population is all 200 classmates. The first 30 to reply are probably people who are on their phones a lot, so the times will probably be too high.</p>
+      <p>(c) The population is all parents at the school. The ones with the longest trips are the least likely to come, so the times will probably be too low.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-estimate">
+      <title>Lunch for 1,200</title>
+      <statement><p>A college has 1,200 students. In a random sample of 75 students, 27 say they usually eat lunch in the dining hall. What percent of the sample is that? Estimate how many of the 1,200 usually eat there. Would you order exactly that many lunches?</p></statement>
+      <answer><p>36%; about 432 students</p></answer>
+      <solution><p><m>\tfrac{27}{75}=\tfrac{9}{25}=36\%</m>, and 36% of 1,200 is 432. Another random sample of 75 would give a somewhat different number, so treat 432 as <q>somewhere around 400 or 450,</q> and plan for extra.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-concert">
+      <title>Too loud?</title>
+      <statement>
+        <image source="img/ch10-concert.svg" width="85%"><shortdescription>A ten by ten grid of people beside a speaker on the left. Box A holds the left two columns and Box B the bottom two rows.</shortdescription></image>
+        <p>Each circle is a person at a concert, and the solid circles think it's too loud.</p>
+        <p>(a) What percent say <q>too loud</q> in Box A? In Box B?</p>
+        <p>(b) What percent of all 100 people say so?</p>
+        <p>(c) Which box gives the better sample, and why? Is it a <em>random</em> sample?</p>
+      </statement>
+      <answer><p>(a) 85% and 35% (b) 36%</p></answer>
+      <solution><p>Box A has 17 of 20, or 85%. Box B has 7 of 20, or 35%. In all, 36 of the 100 people say it's too loud. Box A holds only people beside the speaker. Box B has people at every distance from it, so it's more like the whole crowd. But Box B isn't a random sample, since the people in the other rows had no chance of being picked. If the back rows had something in common, Box B could be badly off, too.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-four">
+      <title>Every sample there is</title>
+      <statement><p>Four friends vote on a road trip. Jo says yes. Kai, Lena and Max say no. List every sample of two friends and the percent of yeses in each. Show that the percents average out to the percent for the whole group. How many samples is each person in?</p></statement>
+      <answer><p>The six percents are 50, 50, 50, 0, 0 and 0. Their average is 25%, and 1 out of 4 is 25%. Each person is in three samples.</p></answer>
+      <solution><p>JK, JL and JM give 50%. KL, KM and LM give 0%. The total is 150, and <m>150\div6=25</m>. Each person can be paired with each of the other three, so everybody's vote gets counted three times.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-lastday">
+      <title>Explain why</title>
+      <statement><p>On the last day of a hard summer training program, everyone in the room fills out a survey. 95% say the pace was <q>about right.</q> Explain why the people who run the program shouldn't relax yet. Whom should they ask?</p></statement>
+      <solution><p>The people in the room are the ones who made it to the last day. Anyone who quit because the pace was too fast is missing from the sample. The population should be everyone who <em>started</em> the program, so they should contact the people who left, too, or take a random sample from the list of everyone who signed up.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-random">
+      <title>I just picked people at random</title>
+      <statement><p>A friend says, <q>I walked across campus and randomly asked 30 people.</q> Explain why that isn't a random sample. Then describe a way to choose 30 students that is.</p></statement>
+      <hint><p>Who has no chance of being asked? Whom would your friend rather not walk up to?</p></hint>
+      <solution><p>In everyday talk, <q>random</q> means without a plan. In statistics, it means that <em>chance</em> chose. Your friend couldn't reach anyone who was in class, at work or at home, and probably skipped people who were wearing headphones or in a hurry. For a random sample, get a list of all the students, number them, and have a computer choose 30 of the numbers. Then go find those 30, even the ones with headphones.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-class">
+      <title>A third-grade survey</title>
+      <statement><p>Two third graders plan to ask the 12 children at their own lunch table, <q>Do you like good books or silly videos?</q> They want to know what the third grade does for fun. Name something good about their plan. Then write two questions you'd ask them that would help them improve it <em>themselves</em>.</p></statement>
+      <solution><p>Answers vary. They have a real thing they want to know, a group in mind, and a plan they can carry out. You might ask, <q>What if someone's favorite thing isn't on your list?</q> and <q>Which word in your question sounds like it wants to win?</q> For the sample, try <q>Who sits at your table? How could you hear from the rest of third grade?</q> With only a few classes, they could ask everyone.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-siblings">
+      <title><m>\star</m> Where do the big families come from?</title>
+      <statement><p>A tiny town has exactly four families with children at the school. They have 1, 1, 2 and 6 children.</p>
+      <p>(a) What percent of the <em>families</em> have more than 3 children?</p>
+      <p>(b) Every child in the school is asked, <q>How many children are in your family?</q> What percent say more than 3?</p>
+      <p>(c) Nobody was left out, and nobody lied. Why are the answers so different? Which question does each percent answer?</p></statement>
+      <hint><p>How many times does each family get counted?</p></hint>
+      <answer><p>(a) 25% (b) 60%</p></answer>
+      <solution><p>One family of the four has more than 3 children: 25%. There are <m>1+1+2+6=10</m> children, and 6 of them live in the big family: 60%. Asking children counts the big family six times and each small family once or twice. It's the same trouble as in the proof of <xref ref="thm-hat"/>: the families don't land in the pile equally often. The first percent tells about <em>families</em>, and the second tells about <em>children</em>. This is why most of the children in a class can come from big families, even in a town where most families are small.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="ask-a-better-question-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="aabq-praxis-stat">
+      <statement><p>Which of the following is a statistical question?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>How many minutes are in a school day?</p></statement><feedback><p>The answer is a number, but it's just one number. No variability is expected.</p></feedback></choice>
+        <choice><statement><p>What was the high temperature in Knoxville yesterday?</p></statement><feedback><p>One city, one day, one answer. To expect variability, you'd ask about many days.</p></feedback></choice>
+        <choice><statement><p>How many players are on the school's softball team?</p></statement><feedback><p>You can answer this by counting one team. A question about the sizes of <em>many</em> teams would be statistical.</p></feedback></choice>
+        <choice correct="yes"><statement><p>How many hours do the players on the team practice each week?</p></statement><feedback><p>Yes. Different players will have different hours, so the answer takes data that vary.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="aabq-praxis-sample">
+      <statement><p>A middle school has 600 students in grades 6, 7 and 8. The principal wants to know what percent of the students would join a robotics club. Which sample is most likely to represent all of the students?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>50 students in the computer class</p></statement><feedback><p>These students probably like technology more than most, so the percent would tend to be too high.</p></feedback></choice>
+        <choice correct="yes"><statement><p>50 students chosen by drawing names from a list of all 600</p></statement><feedback><p>Yes. Every student has the same chance of being chosen, so the sample doesn't lean toward any group.</p></feedback></choice>
+        <choice><statement><p>All 200 students in grade 6</p></statement><feedback><p>It's a bigger sample, but it leaves out grades 7 and 8, who may feel differently.</p></feedback></choice>
+        <choice><statement><p>The first 100 students to answer an email about the club</p></statement><feedback><p>People who answer quickly are probably the ones who are most interested.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="aabq-praxis-estimate">
+      <statement><p>In a random sample of 60 light bulbs from a shipment of 1,500 light bulbs, 4 are broken. Based on the sample, what is the best estimate of the number of broken light bulbs in the shipment? <fillin mode="number" answer="100" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The shipment is 25 samples' worth, and <m>25\times4=100</m>.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>That's how many groups of 60 are in the shipment. How many broken bulbs would you expect in each?</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's the number in the sample. The shipment is much bigger.</p></feedback></test>
+          <test><numcmp value="1400"/><feedback><p>That's an estimate of the bulbs that <em>aren't</em> broken.</p></feedback></test>
+          <feedback><p>4 out of 60 is 1 out of 15. What's <m>\tfrac{1}{15}</m> of 1,500?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\tfrac{4}{60}=\tfrac{1}{15}</m>, and <m>1500\div15=100</m>.</p></solution>
+    </exercise>
+
+    <exercise label="aabq-praxis-class">
+      <statement><p>Students in a sixth-grade class are writing statistical questions. One student writes, <q>How many books are in our classroom library?</q> Which response by the teacher would best help the student understand what makes a question statistical?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>Try a question that doesn't have a number in the answer.</q></p></statement><feedback><p>Many statistical questions have numerical data. The number isn't the trouble.</p></feedback></choice>
+        <choice><statement><p><q>That library is too small. Ask about a bigger one.</q></p></statement><feedback><p>A bigger library would still have one count and one answer.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>If ten people answered your question correctly, would their answers be different from each other?</q></p></statement><feedback><p>Yes. It helps the student see that there's a single answer, and that a statistical question expects the data to vary. (<q>How many books did each of us read last month?</q> would do it.)</p></feedback></choice>
+        <choice><statement><p><q>Can you count the books twice to be sure?</q></p></statement><feedback><p>That checks the count, but it doesn't get at whether the question is statistical.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

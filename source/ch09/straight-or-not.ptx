@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-straight-or-not">
+  <title>Straight or Not?</title>
+
+  <introduction>
+    <p>You have three offers for a summer job. The first pays $500 just for signing up, plus $100 a day. The second pays $10 for the first day, but you get a $20 raise every single day. The third pays one penny for the first day. After that, each day pays double the day before.</p>
+    <p>Which one would you take? There's something you should ask first, and it isn't about the money.</p>
+  </introduction>
+
+  <subsection xml:id="straight-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-straight" label="play-straight">
+      <title>Take the job</title>
+      <introduction>
+        <p>The question is how long the job lasts. Choose a length, commit to an offer, and see how you did.</p>
+        <figure xml:id="fig-straight">
+          <caption>Take the Job</caption>
+          <interactive xml:id="int-straight" label="int-straight" iframe="widgets/straight-or-not.html" width="100%" aspect="4:5">
+            <shortdescription>Choose one of three pay offers for a job of a given length, then compare the totals day by day in a table and a graph</shortdescription>
+            <static>
+              <p>Make a table with a row for each day from 1 to 20. For each offer, write what it pays that day and the total so far. (A calculator helps with the pennies.) Before you begin, write down which offer you'd take for a job of 10, 15, 18, 20 and 25 days. The totals for the first 19 days are graphed in <xref ref="fig-offers"/>.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with 10 days, and pick an offer for each length in order. For every one, decide <em>before</em> you press. How often did you choose the best offer?</p></statement>
+        <answer><p>The best offers are A for 10 days, B for 15 and 18 days, and C for 20 and 25 days.</p></answer>
+      </task>
+      <task>
+        <statement><p>Use the slider to find out exactly when the lead changes hands. For what lengths is each offer the best?</p></statement>
+        <answer><p>A is best through day 13, B is best from day 14 to day 18, and C is best from day 19 on.</p></answer>
+      </task>
+      <task>
+        <statement><p>Slide to day 25 and look at the graph. What happened to offers A and B? Did they stop paying?</p></statement>
+        <hint><p>Check the numbers along the side of the graph.</p></hint>
+        <solution><p>They're still paying. After 25 days, B has reached $6,250. But C has passed $335,000, and the graph has to fit that in. So the other two are squashed flat against the bottom. The scale of a graph can hide thousands of dollars.</p></solution>
+      </task>
+      <task>
+        <statement><p>Look at offer C on any day after the first. Compare what it pays <em>that day</em> with everything it paid before then. What do you notice?</p></statement>
+        <hint><p>Try day 5. It pays 16 cents. What did days 1 through 4 pay altogether?</p></hint>
+        <answer><p>Each day pays one cent more than all of the earlier days put together.</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="fig-offers">
+      <caption>The first 19 days</caption>
+      <image source="img/ch09b-offers.svg" width="92%">
+        <shortdescription>A is a straight line. B is a curve that passes A after day 13. C stays near zero for 12 days, then shoots past both.</shortdescription>
+      </image>
+    </figure>
+  </subsection>
+
+  <subsection xml:id="straight-line">
+    <title>What makes a graph straight?</title>
+
+    <p>Only one of those graphs is a straight line, and it's the one whose pay never changes. Offer A adds exactly $100 every day, whether it's the third day or the thirtieth.</p>
+
+    <definition xml:id="def-linear">
+      <title>Linear relationships and slope</title>
+      <statement>
+        <p><idx>linear relationship</idx><idx>rate of change</idx><idx>slope</idx>A relationship is <term>linear</term> if its steps are all equal: every increase of 1 in the input changes the output by the same amount. That amount is the <term>rate of change</term>, or the <term>slope</term> of the graph.</p>
+      </statement>
+    </definition>
+
+    <p>For offer A, the slope is 100 <em>dollars per day</em>. A slope is always some amount of output <em>per</em> one of the input. But offer A has one more number, the $500 you get before you've worked at all.</p>
+
+    <definition xml:id="def-starting-value">
+      <title>Starting value</title>
+      <statement>
+        <p><idx>starting value</idx>The output when the input is 0 is the <term>starting value</term>, or <term><m>y</m>-intercept</term>. With slope <m>m</m> and starting value <m>b</m>, the rule is
+          <md>y=mx+b.</md></p>
+      </statement>
+    </definition>
+
+    <p>Offer A's total after <m>x</m> days is <m>y=100x+500</m> dollars.</p>
+
+    <p>Why should a constant rate give a straight line? Think of a staircase whose steps are all alike.</p>
+
+    <figure xml:id="fig-stairs">
+      <caption>The graph of <m>y=2x+3</m>: every step goes over 1 and up 2</caption>
+      <image source="img/ch09b-stairs.svg" width="88%">
+        <shortdescription>Three small steps, each over 1 and up 2, and then one large step that goes over 3 and up 6, all along one line</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-steady">
+      <title>The Staircase Theorem</title>
+      <statement><p>If <m>y=mx+b</m>, then between <em>any</em> two points on the graph, the change in <m>y</m> divided by the change in <m>x</m> is <m>m</m>. So the graph is a straight line.</p></statement>
+      <proof>
+        <p>Each time <m>x</m> goes up by 1, <m>y</m> changes by <m>m</m>. Three steps change it by <m>3m</m>, and half a step changes it by half of <m>m</m>. So the change in <m>y</m> is always <m>m</m> times the change in <m>x</m>. (The <m>b</m> is there at both points, so it never affects the change.)</p>
+        <p>So wherever you stand on the graph, every other point is in the same direction, just as steep. A graph that never changes direction is a straight line.</p>
+      </proof>
+    </theorem>
+
+    <p>The theorem says you can use <em>any</em> two points, so choose convenient ones:
+      <md>\text{slope}=\frac{\text{change in output}}{\text{change in input}}.</md></p>
+
+    <example xml:id="ex-caterer">
+      <title>Two clues are enough</title>
+      <statement><p>A caterer charges a fixed fee plus a price for each guest. A party for 20 guests costs $310, and a party for 50 guests costs $640. Find the rule. What do its two numbers mean?</p></statement>
+      <solution>
+        <p>From 20 guests to 50, the cost rises by $330 while the number of guests rises by 30. The slope is <m>330\div 30=11</m> dollars per guest.</p>
+        <p>To find the starting value, walk back to 0 guests. Twenty guests account for <m>20\times 11=220</m> of the $310. The other $90 is the fixed fee. So the cost for <m>g</m> guests is
+          <md>C=11g+90.</md></p>
+        <p>Check with the other clue: <m>11\times 50+90=640</m>.</p>
+      </solution>
+    </example>
+
+    <p>Here's a trap. Look at this table. The outputs go up by 6, then 9, then 12. Is it linear?</p>
+
+    <table xml:id="table-uneven">
+      <title>Straight or not?</title>
+      <tabular halign="center" row-headers="yes">
+        <row bottom="medium"><cell><m>x</m></cell><cell>0</cell><cell>2</cell><cell>5</cell><cell>9</cell></row>
+        <row><cell><m>y</m></cell><cell>4</cell><cell>10</cell><cell>19</cell><cell>31</cell></row>
+      </tabular>
+    </table>
+
+    <p>It is. The inputs aren't evenly spaced: they go up by 2, then 3, then 4. The <em>rates</em> are <m>6\div 2</m>, <m>9\div 3</m> and <m>12\div 4</m>, and every one of them is 3. The rule is <m>y=3x+4</m>. Before you compare the outputs in a table, look at what the inputs are doing.</p>
+  </subsection>
+
+  <subsection xml:id="straight-curves">
+    <title>What if the steps aren't the same?</title>
+
+    <p>Offers B and C both curve upward, but they don't curve in the same way. To see the difference, don't look at the totals. Look at the steps.</p>
+
+    <exploration xml:id="play-differences" label="play-differences">
+      <title>Watch your step</title>
+      <introduction>
+        <table xml:id="table-differences">
+          <title>What each day adds</title>
+          <tabular halign="center" row-headers="yes">
+            <row bottom="medium"><cell>Day</cell><cell>1</cell><cell>2</cell><cell>3</cell><cell>4</cell><cell>5</cell></row>
+            <row><cell>A ($)</cell><cell>100</cell><cell>100</cell><cell>100</cell><cell>100</cell><cell>100</cell></row>
+            <row><cell>B ($)</cell><cell>10</cell><cell>30</cell><cell>50</cell><cell>70</cell><cell>90</cell></row>
+            <row><cell>C (¢)</cell><cell>1</cell><cell>2</cell><cell>4</cell><cell>8</cell><cell>16</cell></row>
+          </tabular>
+        </table>
+      </introduction>
+      <task>
+        <statement><p>What does each offer add on day 6? In your own words, how do its steps change from day to day?</p></statement>
+        <answer><p>A adds $100, because its steps never change. B adds $110, because each step is $20 more than the last. C adds 32 cents, because each step is double the last.</p></answer>
+      </task>
+      <task>
+        <statement><p>Here are the totals from three other jobs. Subtract to find the steps. Which offer is each job most like?</p>
+          <p>(a) 2, 8, 18, 32, 50</p>
+          <p>(b) 4, 11, 18, 25, 32</p>
+          <p>(c) 1, 2, 4, 8, 16, 32</p></statement>
+        <solution><p>(a) The steps are 6, 10, 14 and 18. Each one is 4 more than the last, so it's like offer B.</p>
+        <p>(b) The steps are all 7, so it's like offer A.</p>
+        <p>(c) The steps are 1, 2, 4, 8 and 16. They double, so it's like offer C. The list turns up again inside its own steps!</p></solution>
+      </task>
+    </exploration>
+
+    <p><idx>first differences</idx><idx>second differences</idx>The steps have a name: they're the <term>first differences</term>. The changes from one step to the next are the <term>second differences</term>. For offer B, those are all 20. So there are three stories here:</p>
+
+    <p><ul>
+      <li><p><em>Equal steps.</em> That's linear, and it's the one to remember.</p></li>
+      <li><p><idx>quadratic relationship</idx><em>Steps that change by the same amount each time.</em> A relationship whose second differences are constant but not 0 is called <term>quadratic</term>.</p></li>
+      <li><p><idx>exponential growth</idx><em>Multiplying by the same number each time.</em> That's <term>exponential growth</term>, and it's how offer C's pay grows.</p></li>
+    </ul></p>
+
+    <p>Offer C also does something odd. Every day after the first pays one cent more than all of the earlier days put together. Here's why.</p>
+
+    <theorem xml:id="thm-penny">
+      <title>The One More Penny Theorem</title>
+      <statement><p>If you're paid 1 cent on the first day and double each day after that, then your total after <m>n</m> days is <m>2^n-1</m> cents.</p></statement>
+      <proof>
+        <p>Put one extra penny of your own on the table before the first day. On day 1 you're paid 1 cent, and the pile doubles, from 1 to 2. On day 2 you're paid 2 cents, and it doubles again, to 4. Each day's pay exactly matches the pile, so the pile doubles every day. After <m>n</m> days it holds <m>2^n</m> cents, and one of those pennies was yours.</p>
+        <p>The pile that each day matches is all of the earlier pay, plus your penny. That's where the one extra cent comes from.</p>
+      </proof>
+    </theorem>
+
+    <p>After 10 days, <m>2^{10}-1=1023</m> cents is $10.23, and the offer looks like a joke. But ten more days multiply the pile by more than a thousand. By day 20 it's $10,485.75, and by day 30 it's $10,737,418.23.</p>
+
+    <p>So <q>exponential</q> doesn't mean <q>fast.</q> For more than two weeks, the penny offer has the <em>smallest</em> total of the three. It means that the growth is proportional to what's already there. Nothing real doubles forever, because sooner or later you run out of people or pennies.</p>
+  </subsection>
+
+  <subsection xml:id="straight-lens">
+    <title>Teacher's Lens</title>
+    <p>Tables are where most children first meet these ideas. The two questions to keep asking are <q>How much for each one?</q> and <q>What about zero?</q></p>
+
+    <activity xml:id="lens-straight" label="lens-straight">
+      <title>Reading the table</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>A table pairs 1, 2, 3 with 7, 10, 13. Theo writes <m>y=3x+7</m>. <q>It starts at 7 and goes up by 3.</q></p></stack>
+          </sidebyside>
+          <p>What has Theo found correctly? What question would let him catch the mistake himself?</p>
+        </statement>
+        <solution><p>His rate is right, and so is the way he talks about it. But 7 is where the <em>table</em> starts, not where <m>x</m> is 0. Ask, <q>What does your rule give when <m>x</m> is 1?</q> He'll get 10 and see that it doesn't match. Then have him add a column on the left side of the table for <m>x=0</m>. Going back one step takes away 3, so the starting value is 4, and the rule is <m>y=3x+4</m>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa looks at a table that pairs 0, 1, 3, 6 with 5, 7, 11, 17. She says, <q>It goes up by 2, and then 4, and then 6. It isn't linear, because the differences aren't the same.</q></p></stack>
+          </sidebyside>
+          <p>Rosa is using a rule she learned. What did the rule leave out?</p>
+        </statement>
+        <solution><p>The rule <q>check whether the differences are the same</q> works only if the inputs are evenly spaced. Here the inputs go up by 1, then 2, then 3. Ask, <q>How much did <m>y</m> go up for each 1 that <m>x</m> went up?</q> It's 2 every time, so the table is linear, with the rule <m>y=2x+5</m>. Having her plot the four points is a good way to convince her. Praise her for checking the differences at all.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat announces, <q>My channel had 100 followers in January, 200 in February, 300 in March and 400 in April. It doubled in one month! That's exponential growth. I'll have a million by Christmas.</q></p></stack>
+          </sidebyside>
+          <p>What kind of growth is it? What would April have been if Pat were right?</p>
+        </statement>
+        <solution><p>It's linear. Pat gains 100 followers every month. It's true that 100 to 200 is a doubling, but 200 to 300 isn't. With real doubling, the numbers would have been 100, 200, 400 and 800. At this rate, Pat will have 1,200 in December, which is still a nice number of people. One step can never tell you what kind of growth you're looking at, because you can call it <q>plus 100</q> or <q>times 2.</q> It takes at least two steps to tell them apart.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="straight-check">
+    <title>Check Yourself</title>
+
+    <exercise label="son-check-tank">
+      <title>Fill it up</title>
+      <statement>
+        <p>How fast is this tank filling, in liters per minute? <fillin mode="number" answer="10" width="5"/></p>
+        <image source="img/ch09b-tank.svg" width="88%"><shortdescription>A straight line through 30 liters at 0 minutes, 60 liters at 3 minutes and 90 liters at 6 minutes</shortdescription></image>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It gains 60 liters in 6 minutes.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>It looks as though you found <m>90\div 6</m>. But the tank wasn't empty at the start. How many liters did it <em>gain</em>?</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>30 liters is what it starts with, and also what it gains in 3 minutes. How much does it gain in <em>one</em> minute?</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>It looks as though you found <m>60\div 3</m>. At 3 minutes there are 60 liters, but some of them were there from the start.</p></feedback></test>
+          <feedback><p>Not yet. Pick two points. Divide the change in liters by the change in minutes.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Use the points at 0 minutes and 6 minutes.</p></hint>
+      <solution><p>From 0 to 6 minutes, the water rises from 30 to 90 liters, a gain of 60. <m>60\div 6=10</m> liters per minute. The rule is <m>y=10x+30</m>.</p></solution>
+    </exercise>
+
+    <exercise label="son-check-meaning">
+      <title>What's the 12 for?</title>
+      <statement><p>The cost, in dollars, of renting a storage unit for <m>m</m> months is <m>C=12m+45</m>. What does the 12 tell you?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The unit costs 12 dollars before the first month.</p></statement><feedback><p>That's what a starting value tells you. What's <m>C</m> when <m>m</m> is 0?</p></feedback></choice>
+        <choice correct="yes"><statement><p>Each extra month adds 12 dollars.</p></statement><feedback><p>Yes. The slope is 12 dollars per month.</p></feedback></choice>
+        <choice><statement><p>You can rent it for 12 months.</p></statement><feedback><p>The number of months is <m>m</m>, and it can change. The 12 gets multiplied by it.</p></feedback></choice>
+        <choice><statement><p>The average cost is 12 dollars a month.</p></statement><feedback><p>Try 1 month. It costs 57 dollars. The 45-dollar fee makes the average more than 12.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="son-check-match">
+      <title>What kind of growth?</title>
+      <statement><p>Match each list with the way it grows. Each list continues in the same way.</p></statement>
+      <cardsort>
+        <match><premise>5, 9, 13, 17, 21</premise><response order="4">Linear, slope 4</response></match>
+        <match><premise>5, 10, 20, 40, 80</premise><response order="3">Doubling</response></match>
+        <match><premise>2, 5, 10, 17, 26</premise><response order="2">Constant second differences, not 0</response></match>
+        <match><premise>20, 17, 14, 11, 8</premise><response order="1">Linear, slope <m>-3</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="son-check-tf">
+      <title>Mind the gaps</title>
+      <statement correct="yes"><p>True or false: if the inputs 0, 3, 5, 10 have the outputs 2, 8, 12, 22, then all four points lie on one straight line.</p></statement>
+      <feedback><p>It's true. The outputs go up by 6, 4 and 10, but the inputs go up by 3, 2 and 5. The rate is 2 every time, and the rule is <m>y=2x+2</m>. If you said false, you may have looked only at the outputs.</p></feedback>
+    </exercise>
+
+    <exercise label="son-check-start">
+      <title>Back to the beginning</title>
+      <statement><p>A linear relationship gives 11 when the input is 2 and 23 when the input is 6. What does it give when the input is 0? <fillin mode="number" answer="5" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The slope is 3, and two steps back from 11 is 5.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That's the output for 1. You took one step back from 2, and you need one more.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's the slope. How far back do you have to go from the input 2 to reach 0?</p></feedback></test>
+          <test><numcmp value="-13"/><feedback><p>You may have taken steps of 12. The output goes up by 12 when the input goes up by <em>4</em>.</p></feedback></test>
+          <feedback><p>Not yet. How much does the output change for each 1 that the input goes up?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>First find the slope: 12 more for 4 steps.</p></hint>
+      <solution><p>The slope is <m>\dfrac{23-11}{6-2}=3</m>. Going back 2 steps from 11 gives <m>11-2\cdot 3=5</m>, so the rule is <m>y=3x+5</m>. Check: <m>3\cdot 6+5=23</m>.</p></solution>
+    </exercise>
+
+    <exercise label="son-check-order">
+      <title>Two clues</title>
+      <statement><p>You know two points on a line, and you want its rule. Drag these steps into an order that works.</p></statement>
+      <blocks>
+        <block order="4"><p>Find how much the output changes and how much the input changes from one point to the other.</p></block>
+        <block order="1"><p>Divide those two changes to get the slope.</p></block>
+        <block order="5"><p>Use the slope to step back from the first point to the input 0. That gives the starting value.</p></block>
+        <block order="3"><p>Write the rule, <m>y=mx+b</m>, with the numbers you found.</p></block>
+        <block order="2"><p>Test the rule on the second point.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="straight-practice">
+    <title>Practice</title>
+
+    <exercise label="son-three-rules">
+      <statement>
+        <p>Write a rule of the form <m>y=mx+b</m> for each one, and say what the two numbers mean, with units.</p>
+        <p>(a) A puppy weighs 6 pounds when it's adopted and gains 1.5 pounds a week.</p>
+        <p>(b) The inputs 1, 2, 3, 4 (hours) have the outputs 65, 130, 195, 260 (miles).</p>
+        <p>(c) This graph of a burning candle:</p>
+        <image source="img/ch09b-candle.svg" width="88%"><shortdescription>A straight line falling through 20 centimeters at 0 hours, 14 at 4 hours and 5 at 10 hours</shortdescription></image>
+      </statement>
+      <answer><p>(a) <m>y=1.5x+6</m> (b) <m>y=65x</m> (c) <m>y=-1.5x+20</m></p></answer>
+      <solution><p>(a) It gains 1.5 pounds per week, starting from 6 pounds.</p>
+        <p>(b) The slope is 65 miles per hour. Going back one step from 65 gives 0, so the trip starts at 0 miles, and <m>b=0</m>.</p>
+        <p>(c) In 4 hours, the candle goes from 20 cm to 14 cm. That's a change of <m>-6\div 4=-1.5</m> cm per hour, and it starts at 20 cm. The slope is negative because the candle is getting shorter.</p></solution>
+    </exercise>
+
+    <exercise label="son-candle-out">
+      <statement><p>When does the candle in the last problem burn out? Solve an equation. What's a sensible domain for its rule, and what goes wrong outside of it?</p></statement>
+      <answer><p>After <m>13\tfrac13</m> hours, or 13 hours and 20 minutes</p></answer>
+      <solution><p>Set the height equal to 0: <m>-1.5x+20=0</m>, so <m>1.5x=20</m> and <m>x=13\tfrac13</m>. The domain is the numbers from 0 to <m>13\tfrac13</m>. After 16 hours, the rule says the candle is <m>-4</m> cm tall, and that would be worth seeing.</p></solution>
+    </exercise>
+
+    <exercise label="son-middle">
+      <statement><p>A list starts 6, ___, 24, and the middle number got smudged. What is it if the list is linear? What is it if each number is multiplied by the same thing? What would the next number be in each case? Sketch both graphs on the same axes.</p></statement>
+      <answer><p>Linear: 15, and then 33. Multiplying: 12, and then 48.</p></answer>
+      <solution><p>If it's linear, the change from 6 to 24 is 18 in two equal steps, so each is 9: 6, 15, 24, 33. If it multiplies by the same number twice to go from 6 to 24, then the two multiplications together make 4, so each one is a doubling: 6, 12, 24, 48. The two graphs agree at the first and third points. In between, the curve is <em>below</em> the line, and afterward it's above.</p></solution>
+    </exercise>
+
+    <exercise label="son-cross">
+      <statement><p>Explain why two different straight lines can never cross more than once. Use the idea of a constant rate, and a story about two people if you like. Then show that a line and a <em>curve</em> can meet twice, by comparing offer B with a job that pays $50 a day and no bonus.</p></statement>
+      <hint><p>What are the two totals on day 0? When are they the same again?</p></hint>
+      <solution><p>Suppose two people meet, each walking at a steady speed. If their speeds are different, then from that moment on the faster one gains the same amount every second. The gap only grows, so they never meet again. If their speeds are the same, they walk together forever, and the two lines were really one line.</p>
+        <p>A curve can change its rate, so it can fall behind and then catch up. The $50 job and offer B both start at $0 on day 0. On day 2 it's $100 against $40, but by day 5 both have paid $250, and after that B is ahead.</p></solution>
+    </exercise>
+
+    <exercise label="son-triangular">
+      <statement><p>Find the first and second differences of 1, 3, 6, 10, 15. What kind of relationship is it? Use the differences to predict the next two numbers. Then draw dots in rows of 1, 2, 3, 4 and 5 to show where the list comes from.</p></statement>
+      <answer><p>First differences 2, 3, 4, 5; second differences 1, 1, 1. It's quadratic. The next two numbers are 21 and 28.</p></answer>
+      <solution><p>The second differences are all 1, so the next first differences are 6 and 7. That gives <m>15+6=21</m> and <m>21+7=28</m>. In the picture, each new row has one more dot than the row before it. That's why the first differences go up by 1.</p></solution>
+    </exercise>
+
+    <exercise label="son-layers">
+      <title>Offer B in squares</title>
+      <statement>
+        <p>Let each small square stand for $10. Offer B pays 1 square on the first day, then 3, then 5, and so on.</p>
+        <image source="img/ch09b-layers.svg" width="85%">
+          <shortdescription>A 5 by 5 square made of nested L shapes, labeled by the day each one was added</shortdescription>
+        </image>
+        <p>Use the picture to explain why each day adds two more squares than the day before. How many squares are there after <m>n</m> days? How much has offer B paid after 12 days?</p>
+      </statement>
+      <answer><p><m>n^2</m> squares; $1,440</p></answer>
+      <solution><p>Each new L-shaped layer has to reach one farther in both directions, so it has two more squares than the last one. After <m>n</m> days the layers fill an <m>n</m> by <m>n</m> square. That's <m>n^2</m> squares, or <m>10n^2</m> dollars. For 12 days, <m>10\times 144=1440</m>.</p></solution>
+    </exercise>
+
+    <exercise label="son-bean">
+      <title>In a fourth-grade classroom</title>
+      <statement><p>Students measured a bean plant every two days and recorded (invented) heights of 3.1, 5.0, 7.1, 8.9 and 11.0 centimeters. A student says, <q>It isn't linear, because the differences are 1.9, 2.1, 1.8 and 2.1.</q> How would you respond? About how fast is the plant growing? Should the class use a line to predict its height in a year?</p></statement>
+      <solution><p>The student did the subtraction correctly and used the right test. But these are measurements, and it's hard to measure a leaning plant to the nearest millimeter. The differences are all about 2, so a line is a good <em>description</em>. That's about 2 cm every two days, or 1 cm per day. A line that fits a few days can't be trusted for a year. It predicts a plant more than 3 meters tall, and the plant hasn't agreed to that. Asking <q>How long do you think this will keep up?</q> makes a fine science discussion.</p></solution>
+    </exercise>
+
+    <exercise label="son-fold">
+      <statement><p>Suppose a sheet of paper is 0.1 millimeters thick, and you could keep folding it in half as many times as you like. How thick is it after 1 fold? After 3? After 10? Pat says that after 20 folds, it would be taller than a 100-meter race is long. Is that possible? Is this linear? What stops you from doing it with real paper?</p></statement>
+      <answer><p>0.2 mm; 0.8 mm; 102.4 mm, or about 10 cm. Pat is right: 20 folds make about 105 meters.</p></answer>
+      <solution><p>Each fold doubles the number of layers, so <m>n</m> folds make <m>2^n</m> layers. That's 2, then 8, then 1,024, then <m>1{,}048{,}576</m> layers. At 0.1 mm each, 20 folds would be <m>104{,}857.6</m> mm, or about 105 meters. Pat wins the race by almost 5 meters. It isn't linear, because each fold adds as much as all the thickness so far. The length and width shrink while the thickness grows, so after a few folds you're trying to fold a brick.</p></solution>
+    </exercise>
+
+    <exercise label="son-new-b">
+      <statement><p>Change the numbers in offer B. It should still pay $10 the first day and give the same raise every day, but it has to beat offer A by the end of day 10. What's the smallest whole-dollar raise that works?</p></statement>
+      <hint><p>With a raise of <m>r</m> dollars, the days pay 10, <m>10+r</m>, <m>10+2r</m>, and so on. How many <m>r</m>'s are there in 10 days?</p></hint>
+      <answer><p>$32</p></answer>
+      <solution><p>In 10 days, you're paid ten 10s, and the raises add up to <m>0+1+2+\cdots+9=45</m> copies of <m>r</m>. So the total is <m>100+45r</m>, and it has to be more than A's $1,500. That means <m>45r\gt 1400</m>, so <m>r\gt 31.1\ldots</m> A raise of $32 gives <m>100+1440=1540</m> dollars. It's a good example of an inequality whose answer has to be rounded up.</p></solution>
+    </exercise>
+
+    <exercise label="son-triple">
+      <title><m>\star</m> The tripling offer</title>
+      <statement><p>Offer D pays 1 cent on the first day and <em>triples</em> every day.</p>
+        <p>(a) Find the totals for the first five days. Compare each total with the <em>next</em> day's pay. What do you notice?</p>
+        <p>(b) Explain why it always happens. The extra-penny trick doesn't quite work here, so look for a new one.</p>
+        <p>(c) On what day does the total first pass a million dollars?</p></statement>
+      <hint><p>For (b), let <m>T</m> be the total so far. If you triple every day's pay, what list do you get?</p></hint>
+      <solution><p>(a) The pay is 1, 3, 9, 27, 81, and the totals are 1, 4, 13, 40, 121. Double any total and add 1, and you get the next day's pay: <m>2\cdot 13+1=27</m> and <m>2\cdot 40+1=81</m>.</p>
+        <p>(b) Suppose the first four days pay <m>T=1+3+9+27</m>. Triple everything to get <m>3T=3+9+27+81</m>. That's almost the same list. It gained the next day's pay, 81, and lost the 1. So <m>3T=T+81-1</m>, and that means <m>2T=81-1</m>. The same thing works for any number of days, so the total after <m>n</m> days is <m>(3^n-1)\div 2</m>.</p>
+        <p>(c) A million dollars is 100,000,000 cents, so <m>3^n-1</m> has to be more than 200,000,000. Since <m>3^{17}=129{,}140{,}163</m> and <m>3^{18}=387{,}420{,}489</m>, it happens on day 18.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="straight-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="son-praxis-table">
+      <statement>
+        <p>Which equation represents the relationship in the table?</p>
+        <tabular halign="center" row-headers="yes">
+          <row bottom="medium"><cell><m>x</m></cell><cell>2</cell><cell>4</cell><cell>6</cell></row>
+          <row><cell><m>y</m></cell><cell>9</cell><cell>15</cell><cell>21</cell></row>
+        </tabular>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p><m>y=6x-3</m></p></statement><feedback><p>This fits the first column only. The 6 is the change in <m>y</m> when <m>x</m> goes up by <em>2</em>.</p></feedback></choice>
+        <choice><statement><p><m>y=2x+5</m></p></statement><feedback><p>This fits the first column only. The 2 is the change in <m>x</m>, not the slope.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>y=3x+3</m></p></statement><feedback><p>Yes. The slope is <m>6\div 2=3</m>, and one step of 2 back from <m>x=2</m> gives 3.</p></feedback></choice>
+        <choice><statement><p><m>y=3x+9</m></p></statement><feedback><p>The slope is right. But 9 is the output when <m>x</m> is 2, not when it's 0.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="son-praxis-slope">
+      <statement><p>What is the slope of the line through <m>(-1,7)</m> and <m>(3,-5)</m>? <fillin mode="number" answer="-3" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The line goes down 12 while <m>x</m> goes up 4.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's the right size. Going from left to right, does the line rise or fall?</p></feedback></test>
+          <test><numcmp value="-6"/><feedback><p>It looks as though you used 2 for the change in <m>x</m>. How far is it from <m>-1</m> to 3?</p></feedback></test>
+          <test><numcmp value="-0.5"/><feedback><p>It looks as though you used <m>-2</m> for the change in <m>y</m>. How far is it from 7 down to <m>-5</m>?</p></feedback></test>
+          <feedback><p>Not yet. Divide the change in <m>y</m> by the change in <m>x</m>, and keep track of the signs.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\dfrac{-5-7}{3-(-1)}=\dfrac{-12}{4}=-3</m></p></solution>
+    </exercise>
+
+    <exercise label="son-praxis-story">
+      <statement><p>Which situation could be modeled by <m>y=60-4x</m>?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>A 60-ounce jug of juice is poured into 4-ounce cups. How much is left after <m>x</m> cups?</p></statement><feedback><p>Yes. It starts at 60 ounces and loses 4 ounces per cup.</p></feedback></choice>
+        <choice><statement><p>A class of 60 students is split into 4 equal teams. How many are on each team?</p></statement><feedback><p>That's <m>60\div 4</m>. Nothing is being taken away at a steady rate.</p></feedback></choice>
+        <choice><statement><p>A plant is 4 inches tall and grows 60 inches in <m>x</m> weeks. How tall is it?</p></statement><feedback><p>In this equation, the output gets smaller as <m>x</m> goes up. A growing plant doesn't.</p></feedback></choice>
+        <choice><statement><p>A parking lot charges $60, plus $4 for each hour. What is the cost for <m>x</m> hours?</p></statement><feedback><p>That would be <m>60+4x</m>, because the cost goes up.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="son-praxis-student">
+      <statement><p>A table pairs the inputs 1, 2, 3, 4 with the outputs 2, 4, 8, 16. A student says, <q>It's linear, because the first two outputs go up by 2.</q> Which question would best help the student reconsider?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>Did you label both rows of the table?</q></p></statement><feedback><p>Labels are a good habit, but they won't show how the outputs change.</p></feedback></choice>
+        <choice><statement><p><q>What is the output when the input is 0?</q></p></statement><feedback><p>That finds a starting value. It doesn't test whether the rate is constant.</p></feedback></choice>
+        <choice><statement><p><q>Are all of the outputs even numbers?</q></p></statement><feedback><p>They are, but that doesn't decide whether the relationship is linear.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>How much do the outputs go up at each of the other steps?</q></p></statement><feedback><p>Yes. The changes are 2, 4 and 8, so the student can see that the rate isn't constant.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

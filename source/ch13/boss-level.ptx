@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-13">
+  <title>Boss Level: Dig Here</title>
+
+  <introduction>
+    <p>Fifty years ago, a school custodian named Lou buried a lunchbox full of letters from students. Tomorrow the school wants to dig it up. All that's left is a note, and Lou never used a tape measure. Lou used a pair of boots.</p>
+    <p>The principal has one request: please don't destroy the lawn. Set aside 30 to 45 minutes. You'll need every section of this chapter.</p>
+  </introduction>
+
+  <exploration xml:id="boss13-dig" label="boss13-dig">
+    <title>How small can you make the hole?</title>
+    <introduction>
+      <p>Here's the note: <q>Start at the corner of the school. 40 paces east, 24 paces north. The box is as deep as one pace is long.</q></p>
+      <figure xml:id="boss13-fig-map">
+        <caption>Lou's directions, drawn to scale</caption>
+        <image source="img/ch13-dig-map.svg" width="88%"><shortdescription>From a corner of the school, a dashed path goes 40 paces east and then 24 paces north to an X</shortdescription></image>
+      </figure>
+    </introduction>
+    <task>
+      <title>Read the boots</title>
+      <statement>
+        <p>There's one photo. It shows Lou's boot prints in wet cement, with a broken tape measure lying next to them, marked in inches. A pace goes from the back of one heel to the back of the next. How long is Lou's pace?</p>
+        <image source="img/ch13-pace.svg" width="92%"><shortdescription>A broken tape in inches with labels from 10 to 40. One heel begins 2 marks before 10, and the next begins 2 marks before 40.</shortdescription></image>
+      </statement>
+      <hint><p>The tape doesn't start at 0. What does the first heel line up with?</p></hint>
+      <solution><p>The heels line up with 8 and 38, so a pace is <m>38-8=30</m> inches. (If you said 38, you read one end of a broken ruler. See <xref ref="sec-what-are-you-measuring" text="title"/>.)</p></solution>
+    </task>
+    <task>
+      <title>Change the units</title>
+      <statement><p>How far east, and how far north, in feet? The school's measuring wheel reads in meters. What should it say for each part? Use 1 inch = 2.54 centimeters.</p></statement>
+      <solution><p>East: <m>40\times 30=1200</m> inches, and <m>1200\div 12=100</m> feet. North: <m>24\times 30=720</m> inches, or 60 feet. For the wheel, <m>1200\times 2.54=3048</m> centimeters, which is 30.48 meters, and <m>720\times 2.54=1828.8</m> centimeters, about 18.29 meters.</p></solution>
+    </task>
+    <task>
+      <title>The helpful helper</title>
+      <statement><p>A volunteer reads your numbers for feet, 100 and 60, and rolls the wheel until it says 100 and 60. About how many feet too far east does the flag end up? Too far north?</p></statement>
+      <hint><p>A foot is 30.48 centimeters. How many feet are in 100 meters?</p></hint>
+      <solution><p>100 meters is <m>10{,}000\div 30.48\approx 328</m> feet, so the flag is about 228 feet too far east. 60 meters is about 197 feet, which is 137 feet too far north. The numbers were right, and the unit was wrong. Somebody was about to dig up the soccer field.</p></solution>
+    </task>
+    <task>
+      <title>Read the promise</title>
+      <statement><p>The tape shows Lou's pace only to the nearest inch. Suppose that Lou counted perfectly and that all of Lou's paces were the same length. What's the shortest that a pace could be? The longest? Using those, find the range of distances east, and the range of distances north. How big is the rectangle that you'd have to search?</p></statement>
+      <hint><p>Half an inch isn't much. But it happens 40 times.</p></hint>
+      <solution><p>A pace is between 29.5 and 30.5 inches. East, that's from <m>40\times 29.5=1180</m> to <m>40\times 30.5=1220</m> inches. North, it's from <m>24\times 29.5=708</m> to <m>24\times 30.5=732</m> inches. So the search rectangle is 40 inches by 24 inches. That's 24 rows of 40, or 960 square inches. Since a square foot is 144 square inches, it's <m>960\div 144=6\tfrac23</m> square feet of lawn.</p></solution>
+    </task>
+    <task>
+      <title>The big hole</title>
+      <statement><p>If you dug up that whole rectangle, one pace deep (30 inches), how many cubic feet of dirt would you move? Suppose that a volunteer needs 6 minutes for each cubic foot, and 25 minutes to clean up. The ceremony is at 2:15 p.m. When does the digging have to begin? Lou's grandchild will watch the ceremony by video from Pacific time. When should they call, if the school is in Eastern time?</p></statement>
+      <hint><p>Think of the hole as 30 layers, each 1 inch thick. How many cubic inches are in one cubic foot?</p></hint>
+      <solution><p>Each 1-inch layer is 960 cubic inches, so 30 layers make <m>28{,}800</m> cubic inches. A cubic foot is <m>12\times 12\times 12=1728</m> cubic inches, and <m>28{,}800\div 1728=16\tfrac23</m>. At 6 minutes each, that's 100 minutes, or 1 hour 40 minutes. With the cleanup it's 2 hours 5 minutes, and going back from 2:15 gives 12:10 p.m. The call is at 11:15 a.m. Pacific time.</p></solution>
+    </task>
+    <task>
+      <title>Use a thin rod instead</title>
+      <statement>
+        <p>You don't have to dig to find the box. You can push a thin metal rod into the ground until it goes <em>clunk</em>. The lunchbox is 10 inches from west to east and 7 inches from south to north. Find several boxes. They're all buried by somebody whose pace is somewhere from 29.5 to 30.5 inches. What do you notice about the places where the boxes turn up?</p>
+        <figure xml:id="boss13-fig-dig">
+          <caption>Dig Here</caption>
+          <interactive xml:id="boss13-int-dig" label="boss13-int-dig" iframe="widgets/dig-here.html" width="100%" aspect="1:1">
+            <shortdescription>A map of the lawn with a dashed 40 by 24 inch rectangle. Tap to push a rod in and find a buried box. The middles of found boxes stay marked.</shortdescription>
+            <static>
+              <p>On grid paper, let the bottom go from 1180 to 1220 inches and the side from 708 to 732 inches. Choose five paces between 29.5 and 30.5 inches, such as 29.6 and 30.3. For each one, plot 40 paces east and 24 paces north. What do the points have in common?</p>
+            </static>
+          </interactive>
+        </figure>
+      </statement>
+      <hint><p>Find at least five boxes before you decide. Look at the crosses.</p></hint>
+      <solution><p>If you search the rectangle in a neat grid, 16 tries are always enough: 4 columns, 10 inches wide, and 4 rows, each less than 7 inches tall. But the boxes don't turn up all over the rectangle. The middles all lie on one slanted line, from the lower left corner to the upper right corner.</p></solution>
+    </task>
+    <task>
+      <title>Why a line?</title>
+      <statement><p>Explain why a box could never be in the upper left corner of the rectangle. Then use the line to make a plan that never needs more than 4 tries.</p></statement>
+      <hint><p>The upper left corner is the shortest distance east and the longest distance north. What would that say about Lou's boots?</p></hint>
+      <solution>
+        <p>The upper left corner would need short paces going east and long paces going north. But they were the same boots and the same stride. If a pace is a little longer than 30 inches, then the box is farther east <em>and</em> farther north. Each extra tenth of an inch adds 4 inches to the east and 2.4 inches to the north, so every possible spot is on one line.</p>
+        <p>Walk along the line, and push the rod in at 1185, 1195, 1205 and 1215 inches east (and 711, 717, 723 and 729 inches north). Each try catches any box whose middle is within 5 inches east or west, because along that stretch the line rises only 3 inches, and the box is 3.5 inches from its middle to its north or south side. Four stretches of 10 inches cover all 40.</p>
+      </solution>
+    </task>
+    <task>
+      <title><m>\star</m> One more line in the note</title>
+      <statement><p>On the back of the note, Lou wrote, <q>The front of the school is 100 of my paces.</q> The building is still there, and it's 250 feet long. Suppose that Lou counted to the nearest whole pace, so the front is really between 99.5 and 100.5 paces. How well do you know Lou's pace now? How long is the part of the line that you have to search? How many tries will you need? (To test your plan, change the menu at the top of the interactive.)</p></statement>
+      <hint><p>This is the stack trick from <xref ref="sec-how-close" text="title"/>. Divide 3000 inches by the smallest and the largest number of paces.</p></hint>
+      <solution>
+        <p>The front is <m>250\times 12=3000</m> inches. Lou's pace is between <m>3000\div 100.5\approx 29.85</m> and <m>3000\div 99.5\approx 30.15</m> inches. Now 40 paces is from about 1194 to 1206 inches, a stretch of only 12 inches, where it used to be 40. North, it's from about 716.4 to 723.6. Two tries always do it: 1197 and 1203 inches east, with 718.2 and 721.8 inches north. A single try at the very middle would usually hit it, too.</p>
+        <image source="img/ch13-dig-line.svg" width="90%"><shortdescription>Inside the dashed search rectangle, a slanted line from corner to corner, with only its short middle part highlighted</shortdescription></image>
+      </solution>
+    </task>
+    <conclusion>
+      <p>You began with 960 square inches of lawn to tear up, and you ended with two holes the width of a pencil. Nobody found a better tape measure. You read what the numbers promised, noticed that two errors were really the <em>same</em> error, and let 100 paces share one mistake. The letters, by the way, are mostly complaints about homework.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-13-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-13-teach-it" label="boss-13-teach-it">
+      <title>Ten minutes of measuring</title>
+      <introduction>
+        <p>Plan a 10-minute measuring activity for a first-grade class. First graders can lay things end to end, count them, and compare. They don't need inches yet. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Whose feet?</em> Tape a line on the floor. Measure it with paper copies of your shoe, and then with paper copies of a first grader's shoe. Before the second count, everyone predicts: more, fewer, or the same?</p></li>
+          <li><p><em>Which one holds the most?</em> Set out three containers of different shapes. Children put them in order by looking. Then they fill each one with the same small scoop of rice, and count.</p></li>
+          <li><p><em>How long is a minute?</em> Everybody sits with their eyes closed and raises a hand when they think a minute has gone by. Then count how many times you can do something in a real minute.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to measure, and 2 minutes to talk. What will children predict? What's the unit, and how will they know how to use it? What question will you end with?</p></statement>
+        <solution><p>Plans vary. A strong one has every child predict before measuring, gives each pair enough copies of the unit to cover the whole length (so nobody has to pick up and move a single one), and ends by asking <em>why</em> the counts came out as they did: <q>It's the same line. Why did we need more of the small shoes?</q> Cut out the paper shoes ahead of time, and have a few extra.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>Gaps or overlaps. Don't fix them yourself. Ask, <q>Did this part of the line get counted?</q> or <q>Did this part get counted twice?</q></p></li>
+            <li><p>A child who mixes large and small shoes in one line. Count them out loud together and ask, <q>Seven what?</q></p></li>
+            <li><p>A child who's sure that the big shoe should give the big number. Have them lay one big shoe on the floor and cover it with small ones.</p></li>
+            <li><p>A child who changes a prediction to match the count. Thank them for the count, and ask what they were thinking the first time. A good guess with a reason is worth keeping.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-13-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss13-scarf">
+      <title>Scarf on a tape</title>
+      <statement><p>A scarf lies along a tape measure from the 14-inch mark to the 71-inch mark. How long is it, in feet and inches? In yards, as a mixed number?</p></statement>
+      <answer><p>4 feet 9 inches; <m>1\tfrac7{12}</m> yards</p></answer>
+      <solution><p><m>71-14=57</m> inches. Four feet is 48 inches, which leaves 9. A yard is 36 inches, so 57 inches is 1 yard and 21 more inches, and <m>\tfrac{21}{36}=\tfrac7{12}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss13-drip">
+      <title>Drip</title>
+      <statement><p>A leaky faucet drips 1 milliliter every 4 seconds. How many liters does it waste in a day? Keep the units attached, and show what cancels.</p></statement>
+      <answer><p>21.6 liters</p></answer>
+      <solution><p>A day has <m>24\times 60\times 60=86{,}400</m> seconds. Then
+        <md>
+          <mrow>\amp 86{,}400\text{ s}\times\frac{1\text{ mL}}{4\text{ s}}=21{,}600\text{ mL},</mrow>
+          <mrow>\amp 21{,}600\text{ mL}\times\frac{1\text{ L}}{1000\text{ mL}}=21.6\text{ L}.</mrow>
+        </md>
+        Seconds cancel first, and then milliliters. For comparison, that's nearly 11 two-liter bottles.</p></solution>
+    </exercise>
+
+    <exercise label="boss13-episodes">
+      <title>One more episode</title>
+      <statement><p>A show has 8 episodes, and each one is 47 minutes long. You and your roommate start the first one at 6:30 p.m. and never stop. What time is it when the last one ends?</p></statement>
+      <answer><p>12:46 a.m.</p></answer>
+      <solution><p><m>8\times 47=376</m> minutes. Six hours is 360 minutes, so that's 6 hours 16 minutes. Six hours after 6:30 p.m. is 12:30 a.m., and 16 minutes more is 12:46 a.m. (Notice which half of the day it is now.)</p></solution>
+    </exercise>
+
+    <exercise label="boss13-machine">
+      <title>Out of quarters</title>
+      <statement><p>A snack machine gives change in quarters, dimes and nickels. You put in $2 for a snack that costs $1.15. What's the fewest coins you could get back? What's the fewest if the machine has run out of quarters?</p></statement>
+      <answer><p>4 coins; 9 coins</p></answer>
+      <solution><p>The change is 85 cents. With quarters: 3 quarters and a dime, for 4 coins. Without them: 8 dimes and a nickel, for 9.</p></solution>
+    </exercise>
+
+    <exercise label="boss13-banner">
+      <title>Banner</title>
+      <statement><p>A banner is 2 feet tall and 3 feet long. Sketch it as square feet, and find its area in square feet, square inches and square yards. Which of those numbers is the largest, and why?</p></statement>
+      <answer><p>6 square feet; 864 square inches; <m>\tfrac23</m> square yard</p></answer>
+      <solution><p>Two rows of 3 make 6 square feet. Each one is 144 square inches, for <m>6\times 144=864</m>. A square yard is 9 square feet, so the banner is <m>\tfrac69=\tfrac23</m> of one. The number of square inches is the largest because a square inch is the smallest unit.</p></solution>
+    </exercise>
+
+    <exercise label="boss13-truck">
+      <title>Is the truck safe?</title>
+      <statement><p>A small truck can carry 2 tons. Someone wants to load it with 80 bags of sand, each labeled 50 pounds, to the nearest pound. By the labels, is it within the limit? Would you sign off on it? Use what the labels promise.</p></statement>
+      <answer><p>By the labels it's exactly at the limit, and it could be 40 pounds over.</p></answer>
+      <solution><p>Two tons is 4000 pounds, and <m>80\times 50=4000</m>. But each bag could weigh nearly 50.5 pounds, and <m>80\times 50.5=4040</m>. Taking off one bag makes sure: <m>79\times 50.5=3989.5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss13-hundred">
+      <title>One hundred beats one?</title>
+      <statement><p>A third grader says, <q>100 centimeters is longer than 1 meter, because 100 is more than 1.</q> A classmate says, <q>No, 1 meter is longer, because meters are bigger.</q> What is each child paying attention to? What would you have them do?</p></statement>
+      <solution><p>The first child looks only at the numbers, and the second looks only at the units. A measurement needs both. The small unit has the big number, and the large unit has the small number, and here they balance exactly. Give them a meter stick marked in centimeters, and ask one child to show 1 meter with their hands on the stick while the other counts up to 100 centimeters. Then ask, <q>Where did you both end?</q></p></solution>
+    </exercise>
+
+    <exercise label="boss13-metric-day">
+      <title><m>\star</m> A day with ten hours</title>
+      <statement><p>Suppose we divided each day into 10 <q>long hours</q> of 100 <q>long minutes</q> each, starting at midnight.</p>
+      <p>(a) How many of our minutes are in one long hour?</p>
+      <p>(b) When a long clock says 7:50, what time is it on an ordinary clock?</p>
+      <p>(c) On a long clock, how much time passes from 2:40 to 5:15? What mistake from <xref ref="sec-clocks-and-coins" text="title"/> would now be correct?</p></statement>
+      <hint><p>Since a long hour has 100 long minutes, 7:50 is <m>7.5</m> long hours.</p></hint>
+      <solution><p>(a) A day is <m>24\times 60=1440</m> minutes, so a long hour is 144 of our minutes.</p>
+      <p>(b) 7.5 long hours out of 10 is <m>\tfrac34</m> of the day, and <m>\tfrac34</m> of 24 hours is 18 hours: 6:00 p.m.</p>
+      <p>(c) Borrow 100: <m>115-40=75</m> and <m>4-2=2</m>, for 2 long hours and 75 long minutes. The 40-minute mistake would disappear, because borrowing 100 would be right. A time unit doesn't have to be split into 60s. That was somebody's choice, long ago.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-13-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss13-praxis-ounces">
+      <statement><p>A package weighs 3 pounds 5 ounces. How many ounces is that? <fillin mode="number" answer="53" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>3\times 16+5=53</m>.</p></feedback></test>
+          <test><numcmp value="48"/><feedback><p>That's just the 3 pounds. There are 5 more ounces.</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>That would be right if there were 10 ounces in a pound. There are 16.</p></feedback></test>
+          <test><numcmp value="41"/><feedback><p>You used 12, which is the number of inches in a foot. A pound has 16 ounces.</p></feedback></test>
+          <feedback><p>Not yet. Change the pounds to ounces first. There are 16 ounces in a pound.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Three pounds is <m>3\times 16=48</m> ounces, and 5 more make 53.</p></solution>
+    </exercise>
+
+    <exercise label="boss13-praxis-speed">
+      <statement><p>A train travels at 90 kilometers per hour. What is its speed in meters per second?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1.5</p></statement><feedback><p>That's 90 divided by 60, which is kilometers per <em>minute</em>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>25</p></statement><feedback><p>Yes: <m>90{,}000</m> meters in 3600 seconds.</p></feedback></choice>
+        <choice><statement><p>324</p></statement><feedback><p>You multiplied by 3600 and divided by 1000. A second is shorter than an hour, so the train goes fewer meters in it.</p></feedback></choice>
+        <choice><statement><p>1,500</p></statement><feedback><p>That's meters per minute. There's one more step.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss13-praxis-tank">
+      <statement><p>A fish tank holds 2 cubic feet of water. How many cubic <em>inches</em> is that?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>24</p></statement><feedback><p>That's the number of inches in 2 feet of <em>length</em>.</p></feedback></choice>
+        <choice><statement><p>288</p></statement><feedback><p>That's the number of square inches in 2 square feet. A cubic foot has 12 layers of 144.</p></feedback></choice>
+        <choice correct="yes"><statement><p>3,456</p></statement><feedback><p>Yes: <m>2\times 1728</m>.</p></feedback></choice>
+        <choice><statement><p>13,824</p></statement><feedback><p>That's <m>24\times 24\times 24</m>, a cube that's 2 feet on every edge. It holds 8 cubic feet, not 2.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss13-praxis-back">
+      <statement><p>A school play starts at 1:20 p.m. The cast needs 45 minutes for costumes and 50 minutes to warm up before that. What's the latest time that the cast can arrive?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>11:25 a.m.</p></statement><feedback><p>That's 1 hour 55 minutes before the play. How much is <m>45+50</m> minutes?</p></feedback></choice>
+        <choice><statement><p>12:25 p.m.</p></statement><feedback><p>You've gone back 55 minutes. The total is 95 minutes.</p></feedback></choice>
+        <choice><statement><p>12:35 p.m.</p></statement><feedback><p>That leaves time for costumes, but not for the warm-up.</p></feedback></choice>
+        <choice correct="yes"><statement><p>11:45 a.m.</p></statement><feedback><p>Yes. The total is 95 minutes, or 1 hour 35 minutes.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss13-praxis-round">
+      <statement><p>A rope is 8.0 meters long, to the nearest tenth of a meter. Which statement about the rope must be true?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Its length is between 7.95 and 8.05 meters.</p></statement><feedback><p>Yes. It was measured to the nearest tenth, so it's within half of a tenth.</p></feedback></choice>
+        <choice><statement><p>Its length is between 7.5 and 8.5 meters, and no more can be said.</p></statement><feedback><p>That's what 8 to the nearest <em>whole</em> meter would promise. The 0 says more.</p></feedback></choice>
+        <choice><statement><p>Its length is exactly 8 meters.</p></statement><feedback><p>No measurement is exact. It could be 8.03, for example.</p></feedback></choice>
+        <choice><statement><p>Its length is between 7.9 and 8.1 meters, and it could be 8.09.</p></statement><feedback><p>A rope of 8.09 meters would be reported as 8.1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss13-praxis-class">
+      <statement><p>Two second graders measure the same bookshelf with cubes. One gets 32 and the other gets 29. Their teacher sees that the second student left spaces between some of the cubes. Which is the best next step?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Tell the class that 32 is correct and go on.</p></statement><feedback><p>The class would learn an answer, and nothing about why the counts differed.</p></feedback></choice>
+        <choice><statement><p>Have the class use the average of 29 and 32.</p></statement><feedback><p>An average helps with small, ordinary differences. This one has a cause that the students can find.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Ask both students to show how they placed the cubes, and ask the class what the spaces do to the count.</p></statement><feedback><p>Yes. The students can discover that gaps leave part of the shelf uncounted, so the number comes out too small.</p></feedback></choice>
+        <choice><statement><p>Have the students switch to rulers, which don't have this problem.</p></statement><feedback><p>A ruler hides the idea instead of teaching it. Children can leave gaps when they move a ruler, too.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

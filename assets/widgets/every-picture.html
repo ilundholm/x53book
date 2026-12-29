@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Picture There Is</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{display:block;width:100%;max-width:280px;height:auto;margin:.3rem auto;touch-action:none;cursor:pointer;border-radius:6px}
+#pic:focus-visible{outline:3px solid #1F6670;outline-offset:3px}
+#num,#when{text-align:center;margin:.2rem 0}#num b{font-size:1.25rem;color:#8F3A09}#when{font-weight:600;min-height:2.9em}
+.row{gap:8px;margin:.4rem 0}button{padding:.4rem .7rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="size">Screen</label><select id="size"></select><button id="clear">Clear</button></div>
+  <svg id="pic" tabindex="0" role="application"></svg>
+  <p id="num"></p>
+  <p id="when"></p>
+  <div class="row"><button id="next">Next picture</button><button id="flip">Flip every pixel</button></div>
+  <div class="row"><button id="play" class="main">Play</button><label for="speed">at</label><select id="speed"><option value="1">1 per second</option><option value="60">60 per second</option><option value="1000">1000 per second</option></select></div>
+  <label class="chk"><input type="checkbox" id="worth"> Show what each pixel is worth</label>
+</main>
+<script>
+// A tiny black-and-white screen and the slideshow of every picture it can show. Pixel k is worth 2^k, and a picture's number is the total. MIT License.
+var $ = function (i) { return document.getElementById(i); }, C = Kit.color, B = BigInt, SIZES = [2, 3, 4, 5, 6, 10], YEAR = 31557600;
+var side = 5, on = [], cur = -1, playing = 0, SUP = '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079';
+var HEART = ['.#.#.', '#####', '#####', '.###.', '..#..'].join('').split('').map(function (c) { return c === '#'; });
+function sup(n) { return String(n).split('').map(function (d) { return SUP[+d]; }).join(''); }
+function commas(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
+function number() { var n = B(0); for (var k = on.length - 1; k >= 0; k--) n = n * B(2) + B(on[k] ? 1 : 0); return n; }
+function setNumber(n) { for (var k = 0; k < on.length; k++) { on[k] = n % B(2) === B(1); n = n / B(2); } }
+function last() { return (B(1) << B(side * side)) - B(1); }
+function plural(n, w) { return commas(n) + ' ' + w + (String(n) === '1' ? '' : 's'); }
+function time(n) {                                    // n seconds (a BigInt) in words
+  if (n < B(60)) return plural(n, 'second');
+  var s = Number(n);
+  if (s < 3600) return plural(Math.floor(s / 60), 'minute') + (s % 60 ? ' and ' + plural(s % 60, 'second') : '');
+  if (s < 86400) return plural(Math.floor(s / 3600), 'hour') + ' and ' + plural(Math.floor(s % 3600 / 60), 'minute');
+  if (s < 2 * YEAR) return plural(Math.floor(s / 86400), 'day') + ' and ' + plural(Math.floor(s % 86400 / 3600), 'hour');
+  var y = s / YEAR;
+  if (y < 1e6) return 'about ' + commas(y < 100 ? y.toFixed(1) : Math.round(y)) + ' years';
+  var e = Math.floor(Math.log(y) / Math.LN10 + 1e-12), a = (y / Math.pow(10, e)).toFixed(1); if (a === '10.0') { a = '1.0'; e++; }
+  return 'about ' + a + ' \u00d7 10' + sup(e) + ' years';
+}
+var cells = [], labels = [];
+function build() {
+  var svg = Kit.clear($('pic')), u = 300 / side; cells = []; labels = []; cur = -1;
+  svg.setAttribute('viewBox', '-2 -2 304 304');
+  for (var k = 0; k < side * side; k++) {
+    var x = (k % side) * u, y = Math.floor(k / side) * u;
+    cells.push(Kit.svg('rect', { x: x, y: y, width: u, height: u, stroke: '#8E949C', 'stroke-width': 1.5 }, svg));
+    labels.push(Kit.svg('text', { x: x + u / 2, y: y + u * .62, 'text-anchor': 'middle', 'font-size': side > 6 ? 14 : side > 4 ? 19 : 26, 'pointer-events': 'none' }, svg, '2' + sup(k)));
+  }
+}
+function draw(quiet) {
+  var n = number(), w = $('worth').checked;
+  cells.forEach(function (c, k) { c.setAttribute('fill', on[k] ? C.ink : C.white); c.setAttribute('stroke', k === cur ? C.bright : '#8E949C'); c.setAttribute('stroke-width', k === cur ? 5 : 1.5); labels[k].setAttribute('fill', on[k] ? '#fff' : C.gray); labels[k].setAttribute('visibility', w ? 'visible' : 'hidden'); });
+  if (cur >= 0) { $('pic').appendChild(cells[cur]); $('pic').appendChild(labels[cur]); }
+  Kit.clear($('num')); Kit.html('span', {}, $('num'), 'Picture number '); Kit.html('b', {}, $('num')).innerHTML = commas(n).replace(/,/g, ',<wbr>');
+  $('when').textContent = n === B(0) ? 'The slideshow starts here, with a blank screen.' : 'At 1 per second, it comes up after ' + time(n) + '.';
+  $('next').disabled = n >= last(); $('play').disabled = n >= last() && !playing; $('play').textContent = playing ? 'Stop' : 'Play';
+  $('pic').setAttribute('aria-label', side + ' by ' + side + ' screen, picture number ' + commas(n) + '. Arrow keys move, and the space bar changes a pixel.');
+  if (!quiet && cur >= 0) Kit.say('row ' + (Math.floor(cur / side) + 1) + ', column ' + (cur % side + 1) + (on[cur] ? ', on' : ', off'));
+}
+function setSize(s) { stop(); side = s; $('size').value = s; on = []; for (var k = 0; k < s * s; k++) on.push(s === 5 && HEART[k]); build(); draw(true); }
+function stop() { if (playing) { cancelAnimationFrame(playing); playing = 0; } }
+function step(by) { var n = number() + B(by); setNumber(n > last() ? last() : n); }
+function play() {
+  if (playing) { stop(); draw(true); return; }
+  var t0 = performance.now(), start = number(), sent = 0, speed = +$('speed').value;
+  playing = requestAnimationFrame(function go(t) {
+    var want = Math.max(0, Math.floor((t - t0) / 1000 * speed)); step(want - sent); sent = want;
+    if (t - t0 > 30000 || number() >= last()) playing = 0; else playing = requestAnimationFrame(go);
+    draw(true);
+  });
+  draw(true);
+}
+var brush = null;
+function at(e) { var p = Kit.point($('pic'), e), u = 300 / side, c = Math.floor(p[0] / u), r = Math.floor(p[1] / u); return c >= 0 && r >= 0 && c < side && r < side ? r * side + c : -1; }
+$('pic').addEventListener('pointerdown', function (e) { var k = at(e); if (k < 0) return; e.preventDefault(); stop(); brush = !on[k]; on[k] = brush; cur = -1; try { $('pic').setPointerCapture(e.pointerId); } catch (x) { /* not a real pointer */ } draw(true); });
+$('pic').addEventListener('pointermove', function (e) { if (brush === null) return; var k = at(e); if (k >= 0 && on[k] !== brush) { on[k] = brush; draw(true); } });
+['pointerup', 'pointercancel'].forEach(function (t) { $('pic').addEventListener(t, function () { brush = null; }); });
+$('pic').addEventListener('keydown', function (e) {
+  var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -side, ArrowDown: side }[e.key];
+  if (d) { e.preventDefault(); if (cur < 0) cur = 0; else { var k = cur + d; if (k >= 0 && k < side * side && (Math.abs(d) === side && side > 1 || Math.floor(k / side) === Math.floor(cur / side))) cur = k; } draw(); }
+  else if ((e.key === ' ' || e.key === 'Enter') && cur >= 0) { e.preventDefault(); stop(); on[cur] = !on[cur]; draw(); }
+});
+SIZES.forEach(function (s) { Kit.html('option', { value: s }, $('size'), s + ' by ' + s); });
+$('size').onchange = function () { setSize(+this.value); };
+$('clear').onclick = function () { stop(); setNumber(B(0)); draw(true); };
+$('next').onclick = function () { stop(); step(1); draw(true); };
+$('flip').onclick = function () { stop(); on = on.map(function (v) { return !v; }); draw(true); };
+$('play').onclick = play; $('worth').onchange = function () { draw(true); };
+setSize(5);
+
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(8), keep = [side, number()];
+  var shown = function () { return B($('num').querySelector('b').textContent.replace(/,/g, '')); };
+  [2, 3].forEach(function (s) {                       // the small slideshows really show every picture, once each
+    setSize(s); $('clear').click(); var seen = {}, count = 0;
+    for (;;) { var key = cells.map(function (c) { return c.getAttribute('fill') === C.ink ? 1 : 0; }).join(''); if (seen[key]) bad.push('repeat ' + key); seen[key] = 1; count++; if ($('next').disabled) break; $('next').click(); }
+    if (count !== Math.pow(2, s * s)) bad.push(s + ' by ' + s + ' has ' + count);
+  });
+  SIZES.forEach(function (s) {
+    setSize(s);
+    for (var t = 0; t < 40; t++) {
+      on = on.map(function () { return r() < .5; }); draw(true);
+      var sum = B(0); cells.forEach(function (c, k) { if (c.getAttribute('fill') === C.ink) sum += B(2) ** B(k); });
+      var a = shown(); if (a !== sum) bad.push('number of a ' + s + ' by ' + s + ' picture');
+      $('flip').click(); if (a + shown() !== B(2) ** B(s * s) - B(1)) bad.push('a picture and its opposite');
+      setNumber(a); if (number() !== a) bad.push('there and back');
+    }
+  });
+  [[59, '59 seconds'], [61, '1 minute and 1 second'], [65535, '18 hours and 12 minutes'], [33554431, '388 days and 8 hours'], [68719476735, 'about 2,178 years']].forEach(function (p) { if (time(B(p[0])) !== p[1]) bad.push(p[0] + ' s: ' + time(B(p[0]))); });
+  if (time(B(2) ** B(100)) !== 'about 4.0 \u00d7 10\u00b2\u00b2 years') bad.push(time(B(2) ** B(100)));
+  setSize(5); $('pic').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); var b = shown(); $('pic').dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })); if (shown() - b !== B(1) && b - shown() !== B(1)) bad.push('keyboard');
+  setSize(keep[0]); setNumber(keep[1]); draw(true);
+  return bad;
+};
+</script>
+</body>
+</html>

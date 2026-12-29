@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-sharing-or-measuring">
+  <title>Sharing or Measuring?</title>
+
+  <introduction>
+    <p>Twelve wings arrive at a table with three people. One person starts dealing them out like cards. At the next table, there are also 12 wings, but a sign says <q>3 per person,</q> so the server fills one plate at a time until the wings run out.</p>
+    <p>If you had to write down what's happening at each table, you'd write <m>12\div 3</m> both times. But if you walked in halfway through, could you tell which table was which? Not always. That's the game.</p>
+  </introduction>
+
+  <subsection xml:id="som-play">
+    <title>Play</title>
+
+    <exploration xml:id="som-play-wings" label="som-play-wings">
+      <title>Wing night</title>
+      <introduction>
+        <p>Serve the wings both ways first. Then switch to Detective, where each picture was taken in the middle of the job.</p>
+        <figure xml:id="som-fig-wings">
+          <caption>Wing Night</caption>
+          <interactive xml:id="som-int-wings" label="som-int-wings" iframe="widgets/sharing-or-measuring.html" width="100%" aspect="4:5">
+            <shortdescription>Serve wings by dealing them to a number of people or by filling plates, then judge half-finished pictures</shortdescription>
+            <static>
+              <p>Use 12 small things and some paper plates. First set out 3 plates and deal the things one at a time until they're gone. Then start over and fill plates with 3 each until the things run out. Next, have a partner serve either 12, 15 or 20 things in one of those ways while your eyes are closed, and stop partway. Can you tell which way they were doing it?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Serve 12 wings to 3 people. Then serve 12 wings with 3 for each person. What is the same about the two endings? What's different?</p></statement>
+        <answer><p>Both answers are 4. The first time you get 3 plates with 4 on each. The second time you get 4 plates with 3 on each.</p></answer>
+      </task>
+      <task>
+        <statement><p>Dealing took 12 moves, and filling plates took only 4. Check the box that numbers the wings, and serve both ways again. How many wings have a 1 on them? A 2? What does one trip around the table have in common with one filled plate?</p></statement>
+        <hint><p>In dealing, a round ends when everybody has gotten one more wing.</p></hint>
+        <answer><p>Three wings have each number, both times. One trip around the table uses 3 wings, and so does one filled plate.</p></answer>
+      </task>
+      <task>
+        <statement><p>Play Detective until you get 5 out of 6 or better. What gives the dealer away? What gives the plate filler away?</p></statement>
+        <answer><p>A dealer needs a plate for every person from the start, and the plates can be uneven partway through. A plate filler never has an uneven plate, and every plate already holds the full amount.</p></answer>
+      </task>
+      <task>
+        <statement><p>Sometimes the right answer is <q>could be either one.</q> When does that happen? If the platter starts with 24 wings and the number is 4, what would the picture have to look like?</p></statement>
+        <hint><p>How many plates does the dealer always have? How many wings does the plate filler always put on one?</p></hint>
+        <answer><p>4 plates with 4 on each, and 8 wings still on the platter.</p></answer>
+        <solution><p>The dealer always has 4 plates out. The plate filler always puts 4 wings on each. A picture fits both stories only when there are 4 plates <em>and</em> 4 wings on each. In general, it takes as many plates as there are wings on a plate.</p></solution>
+      </task>
+    </exploration>
+
+    <p>The two tables ask different questions, look different halfway through, and end with different pictures. And yet nobody has ever needed two division signs.</p>
+  </subsection>
+
+  <subsection xml:id="som-meanings">
+    <title>What is the 4 counting?</title>
+
+    <p>Division starts with a total that's going to be split into equal groups. In <xref ref="sec-groups-rows-rectangles" text="title"/>, you knew how many groups and how many in each. Now you know the total and only <em>one</em> of those. That makes two kinds of story.</p>
+
+    <definition xml:id="som-def-division">
+      <title>The two meanings of division</title>
+      <statement>
+        <p><idx>division</idx><idx><h>division</h><h>how many in each group</h></idx><idx><h>division</h><h>how many groups</h></idx>To <term>divide</term> 12 by 3 is to answer one of these questions:
+          <ul>
+            <li><p><term>How many in each group?</term> 12 things are shared equally by 3 groups. (This is <em>sharing</em>.)</p></li>
+            <li><p><term>How many groups?</term> 12 things are put into groups of 3. (This is <em>measuring</em>, because you're finding how many 3s fit in 12.)</p></li>
+          </ul></p>
+        <p><idx>dividend</idx><idx>divisor</idx><idx>quotient</idx>In <m>12\div 3=4</m>, the total 12 is the <term>dividend</term>, 3 is the <term>divisor</term>, and 4 is the <term>quotient</term>.</p>
+      </statement>
+    </definition>
+
+    <p>In teachers' guides, sharing is also called <em>partitive</em> division, and measuring is called <em>measurement</em> or <em>quotative</em> division.</p>
+
+    <p>Here's a test that works on almost any story. Do the division, then ask: <em>4 of what?</em></p>
+    <p><ul>
+      <li><p>Three people split 12 wings. The answer is 4 <em>wings</em> for each person. The answer counts the same things as the total, so this is sharing.</p></li>
+      <li><p>Each person gets 3 of the 12 wings. The answer is 4 <em>people</em>. The answer counts groups, so this is measuring.</p></li>
+    </ul></p>
+
+    <p>The word <q>measuring</q> makes more sense with a rope than with wings. Both of these are <m>20\div 4</m>.</p>
+
+    <figure xml:id="som-fig-rope">
+      <caption>One rope, two questions, one division problem</caption>
+      <image source="img/ch04-rope.svg" width="90%">
+        <shortdescription>A 20-foot rope cut into 4 equal pieces of unknown length, and the same rope cut into 4-foot pieces</shortdescription>
+      </image>
+    </figure>
+
+    <p>In the lower picture, the 4-foot piece acts like a ruler. You count how many times it fits.</p>
+
+    <example xml:id="som-ex-stories">
+      <title>Two stories from one closet</title>
+      <statement><p>Write a sharing story and a measuring story for <m>30\div 5</m>, both about hanging up 30 shirts.</p></statement>
+      <solution>
+        <p><em>Sharing.</em> You hang 30 shirts on 5 racks, with the same number on each. How many shirts go on each rack? (6 shirts.)</p>
+        <p><em>Measuring.</em> You hang 30 shirts, and only 5 fit on a rack. How many racks do you need? (6 racks.)</p>
+        <p>To write your own, decide first whether the 5 is <em>how many groups</em> or <em>how many in each</em>. Then ask for the other one.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="som-why">
+    <title>Why don't we need two division signs?</title>
+
+    <p>Share 91 stickers among 7 children, and each child gets 13. Hand out 91 stickers, 7 to a child, and 13 children get some. Why should those two jobs have to end with the same number?</p>
+
+    <exploration xml:id="som-play-one-picture" label="som-play-one-picture">
+      <title>One picture, both tables</title>
+      <introduction>
+        <p>Here are 12 wings, dealt to 3 people. The number on a wing tells which trip around the table it came on.</p>
+        <figure xml:id="som-fig-rounds">
+          <caption>Twelve wings for persons A, B and C</caption>
+          <image source="img/ch04-rounds.svg" width="85%">
+            <shortdescription>Four rows of 3 wings. Columns are persons A, B and C. Rows are rounds 1 to 4, each in a dashed loop.</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Point to everything on one person's plate. Now pretend that this is the other table, where every plate gets 3 wings. Point to one full plate.</p></statement>
+        <answer><p>One person's plate is a column of 4. At the other table, each dashed loop could be one full plate.</p></answer>
+      </task>
+      <task>
+        <statement><p>The kitchen sends out 3 more wings. Predict: what happens to the answer at the sharing table? What happens at the table with 3 per person?</p></statement>
+        <answer><p>Both go from 4 to 5. The new wings make one more round. That's one more wing for each person, and one more plate of 3.</p></answer>
+      </task>
+      <task>
+        <statement><p>Could the kitchen send more wings, with none left over, so that only <em>one</em> of the answers changes?</p></statement>
+        <answer><p>No. The wings have to come in whole rounds, and every round adds 1 to both answers.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="som-thm-one-sign">
+      <title>One Sign Is Enough</title>
+      <statement><p>If some things can be shared equally by <m>d</m> people, then the number each person gets is the same as the number of groups of <m>d</m> you can make from those things.</p></statement>
+      <proof>
+        <p>Deal the things out to the <m>d</m> people. Each trip around the table gives one thing to each person, so each round <em>is</em> a group of <m>d</m>. Each person ends up with one thing for every round, and there's one group of <m>d</m> for every round. Both numbers are the number of rounds.</p>
+      </proof>
+    </theorem>
+
+    <p>That's worth saying to a child: <q>Every time you go around the table, you use up one 3.</q> A child who gets that can turn a sharing problem into <q>How many 3s are in 12?</q> and skip count.</p>
+
+    <p>Every division question is also a multiplication fact with a hole in it. Which of these is the sharing table?
+      <md>
+        <mrow>3\;\times\;\underline{\;?\;}\amp=12</mrow>
+        <mrow>\underline{\;?\;}\;\times\;3\amp=12</mrow>
+      </md>
+      It's the first one: 3 groups of something. The second says some number of 3s, and that's measuring. A 4 fills both holes.</p>
+
+    <principle xml:id="som-principle-undo">
+      <title>Multiplying and dividing undo each other</title>
+      <statement><p><idx>inverse operations</idx><idx>fact family</idx><m>12\div 3=4</m> means that <m>4\times 3=12</m>. Multiplication and division are <term>inverse operations</term>: each one undoes the other. So you can check any division by multiplying.</p></statement>
+    </principle>
+
+    <p>The wings show two more facts, <m>3\times 4=12</m> and <m>12\div 4=3</m>. Can you find them? The four together are a <term>fact family</term>. Learning one fact gets you three more.</p>
+
+    <p>One warning. You can turn a multiplication around, but you can't turn a division around. Splitting 12 wings among 3 people is a good night. Splitting 3 wings among 12 people is an argument.</p>
+  </subsection>
+
+  <subsection xml:id="som-choose">
+    <title>Which meaning should you use?</title>
+
+    <p>Whichever one is less work! Both always give the same answer, so you're free to switch, even when the story means only one of them.</p>
+
+    <example xml:id="som-ex-switch">
+      <title>Pick your picture</title>
+      <statement><p>Find <m>150\div 2</m> and <m>150\div 75</m> in your head. What did you picture for each one?</p></statement>
+      <solution><p>For <m>150\div 2</m>, most people <em>share</em>: split 150 into 2 equal parts, 75 and 75. Nobody wants to count how many 2s fit in 150. For <m>150\div 75</m>, most people <em>measure</em>: how many 75s fit in 150? Two.</p></solution>
+    </example>
+
+    <p>A child who has only ever heard <q>division means sharing</q> will try to deal out 150 things to 75 plates. And when fractions arrive, <q>six divided by one half</q> makes no sense at all as six cookies shared by half a person. It makes perfect sense as <q>How many halves are in six?</q></p>
+  </subsection>
+
+  <subsection xml:id="som-lens">
+    <title>Teacher's Lens</title>
+    <p>Two children can get the same answer to a division problem after thinking about it in opposite ways. Listen for which one you're hearing.</p>
+
+    <activity xml:id="som-lens-stories" label="som-lens-stories">
+      <title>Which question are they answering?</title>
+      <task>
+        <statement>
+          <p>The problem: <q>There are 18 crayons. Each box holds 3. How many boxes do we need?</q></p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo draws 3 boxes. He deals out 18 dots, one at a time, and says, <q>Six!</q></p></stack>
+          </sidebyside>
+          <p>Is Milo's answer right? Does his picture match the story? What would you ask him?</p>
+        </statement>
+        <solution><p>The number is right, but the picture shows 3 boxes with 6 crayons in each. In the story, those boxes would be bursting. Milo knows that <m>18\div 3</m> is about equal groups, and he knows how to deal fairly. He may have let the 3 tell him how many circles to draw without asking what it counts. Don't start with <q>That's wrong.</q> Try, <q>Show me one of the boxes from the story. How many crayons are in it?</q> After he has drawn the second picture, ask why both of them gave 6. That's a wonderful question for a third grader.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You ask a chatbot for two story problems for <m>24\div 6</m>, <q>one of each type.</q> It writes:</p>
+          <p><ul>
+            <li><p><q>A coach splits 24 players into 6 equal teams. How many players are on each team?</q></p></li>
+            <li><p><q>A baker divides 24 rolls equally among 6 baskets. How many rolls go in each basket?</q></p></li>
+          </ul></p>
+          <p>It adds, <q>These show both meanings of division!</q> Do they? Fix one of them by changing as few words as you can.</p>
+        </statement>
+        <solution><p>No. Both tell you the number of groups and ask how many are in each, so both are sharing. Changing players to rolls changes the scenery, not the question. One fix: <q>A baker puts 24 rolls into baskets, 6 in each. How many baskets does the baker fill?</q> Sharing stories tend to come to mind first, for people as well as chatbots. So if you want children to meet both meanings, you'll have to go looking for the second kind.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>The class is finding <m>60\div 20</m>.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada: <q>The problem said 60 marbles for 20 kids. But I pretended it was bags of 20, and that's 3 bags. Is that cheating?</q></p></stack>
+          </sidebyside>
+          <p>Answer Ada. What could you do with 20 counters in one color, 20 in another, and 20 in a third to show her why it works?</p>
+        </statement>
+        <solution><p>It isn't cheating. It's good mathematics, and she deserves to know why it's allowed. Give each kid (or each square on a grid of 20) one red counter. That's one trip around, and it uses the whole <q>bag</q> of 20 reds. The blue bag is a second trip, and the green bag is a third. Three bags means three trips, and three trips means 3 marbles for each kid. Ada turned <q>how many does each one get?</q> into <q>how many trips?</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="som-check">
+    <title>Check Yourself</title>
+
+    <exercise label="som-check-match">
+      <title>Find the hole</title>
+      <statement><p>Match each story with the equation that fits it best. (Remember that <m>4\times 6</m> means 4 groups of 6.)</p></statement>
+      <cardsort>
+        <match><premise>4 friends share 24 fries equally. How many does each one get?</premise><response order="3"><m>4\times\,\underline{\;?\;}=24</m></response></match>
+        <match><premise>24 fries go into cups of 4. How many cups?</premise><response order="4"><m>\underline{\;?\;}\times 4=24</m></response></match>
+        <match><premise>4 fries are in each of 24 cups. How many fries?</premise><response order="1"><m>24\times 4=\underline{\;?\;}</m></response></match>
+        <match><premise>You had 24 fries, and a gull took 4. How many are left?</premise><response order="2"><m>24-4=\underline{\;?\;}</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="som-check-of-what">
+      <title>7 of what?</title>
+      <statement><p>A choir director has 56 folders and hands them out, 8 to each row of singers. In this story, what does the 7 in <m>56\div 8=7</m> count?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Folders in each row</p></statement><feedback><p>That's the 8. The story tells you how many each row gets.</p></feedback></choice>
+        <choice><statement><p>Folders in all</p></statement><feedback><p>That's the 56.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Rows of singers</p></statement><feedback><p>Yes. The size of each group is known, and the 7 tells how many groups there are. This is measuring.</p></feedback></choice>
+        <choice><statement><p>Singers in each row</p></statement><feedback><p>The story never says how many singers there are. Look for what the folders are being put into.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="som-check-rounds">
+      <title>Around the table</title>
+      <statement><p>You deal 45 cards to 5 people, one at a time. How many times do you go around the table? <fillin mode="number" answer="9" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each trip uses 5 cards, and there are nine 5s in 45. Everybody ends up with 9 cards.</p></feedback></test>
+          <test><numcmp value="45"/><feedback><p>You deal 45 separate cards, but one trip around the table takes care of several of them. How many?</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's how many cards you deal in <em>one</em> trip.</p></feedback></test>
+          <test><numcmp value="40"/><feedback><p>That's how many cards are left after one trip. Keep going!</p></feedback></test>
+          <feedback><p>Not yet. How many cards get dealt in one trip around the table?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each trip uses 5 cards. Nine trips use all 45, because <m>9\times 5=45</m>.</p></solution>
+    </exercise>
+
+    <exercise label="som-check-measuring">
+      <title>Spot the measuring</title>
+      <statement><p>Which of these ask <q>How many groups?</q> Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>A 40-minute bus ride plays 5-minute podcasts. How many fit?</p></statement><feedback><p>Yes. Each group is 5 minutes long, and you're counting how many fit.</p></feedback></choice>
+        <choice><statement><p>Five roommates split a 40-dollar order evenly. What does each one pay?</p></statement><feedback><p>You know there are 5 groups, and you want the size of each. That's sharing.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A 40-page packet is due, and you read 5 pages a night. How many nights?</p></statement><feedback><p>Yes. A group is one night's 5 pages, and the answer counts nights.</p></feedback></choice>
+        <choice><statement><p>You run 40 miles over 5 weeks, the same amount each week. How far is that in a week?</p></statement><feedback><p>There are 5 groups, the weeks. The question asks how much is in each one, so it's sharing.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="som-check-why">
+      <title>Why one sign is enough</title>
+      <statement><p>These steps explain why sharing 28 things among 4 people gives the same number as making groups of 4. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="2"><p>Deal the 28 things to the 4 people, one at a time.</p></block>
+        <block order="4"><p>Each trip around the table hands out 4 things, which is one group of 4.</p></block>
+        <block order="1"><p>So the number of groups of 4 in 28 is the number of trips, which is 7.</p></block>
+        <block order="3"><p>Each person got one thing on each of those 7 trips, so each person has 7 as well.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="som-check-flip">
+      <title>Can you flip it?</title>
+      <statement correct="no"><p>True or false: since <m>6\times 2=2\times 6</m>, it must also be true that <m>6\div 2=2\div 6</m>.</p></statement>
+      <feedback><p>It's false. Six cookies for 2 people is 3 each. Two cookies for 6 people is a small piece each. The total has to come first.</p></feedback>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="som-practice">
+    <title>Practice</title>
+
+    <exercise label="som-prac-sort">
+      <statement><p>Decide whether each story is sharing or measuring. Then answer it, and say what your answer counts.</p><p><ol marker="(a)">
+        <li><p>72 chairs are set up in 9 equal rows. How many are in each row?</p></li>
+        <li><p>A 72-ounce jug fills 9-ounce glasses. How many glasses?</p></li>
+        <li><p>You have 72 dollars to spend on 9-dollar tickets. How many can you buy?</p></li>
+        <li><p>In 9 hours of work, you made 72 deliveries. If every hour was the same, how many did you make in an hour?</p></li>
+      </ol></p></statement>
+      <answer><p>(a) Sharing, 8 chairs. (b) Measuring, 8 glasses. (c) Measuring, 8 tickets. (d) Sharing, 8 deliveries.</p></answer>
+    </exercise>
+
+    <exercise label="som-prac-write">
+      <statement><p>Choose something you own a lot of. Write a sharing story and a measuring story about it for <m>42\div 6</m>. Then write the multiplication equation with a hole for each one.</p></statement>
+      <answer><p>One answer, with socks: 42 socks go into 6 drawers equally; how many socks in each drawer? <m>6\times\,\underline{\;?\;}=42</m>. Then: 42 socks go into drawers, 6 in each; how many drawers? <m>\underline{\;?\;}\times 6=42</m>.</p></answer>
+    </exercise>
+
+    <exercise label="som-prac-read">
+      <statement>
+        <p>Someone was putting 28 stickers on pages of a scrapbook and stopped in the middle. The top box shows the stickers that are left. Which division problem were they doing? Were they sharing or measuring? What will the finished pages look like?</p>
+        <image source="img/ch04-half-done.svg" width="85%"><shortdescription>18 stars are left in a box. Below are 4 pages holding 3, 3, 2 and 2 stars.</shortdescription></image>
+      </statement>
+      <answer><p>Sharing, <m>28\div 4</m>. There will be 7 on each page.</p></answer>
+      <solution><p>The pages are uneven, so the stickers are being dealt out one at a time, and there are 4 pages. That's 28 shared by 4. The dealer is halfway through the third trip. There will be 7 trips, so each page will end up with 7 stickers.</p></solution>
+    </exercise>
+
+    <exercise label="som-prac-why">
+      <title>Explain why</title>
+      <statement><p>A friend says, <q>If 85 people split into 5 teams, that's 17 on a team. If they split into teams of 5, that's 17 teams. That's a funny coincidence.</q> Explain to your friend why it isn't a coincidence, without using the words <q>commutative property.</q></p></statement>
+      <solution><p>Make the 5 teams by having people walk up in rows of 5, one person for each team. Every row adds one person to each team, so a team of 17 means there were 17 rows. But each row is also a group of 5. So the same 17 counts the people on each team and the number of groups of 5. It will happen with any numbers that come out even.</p></solution>
+    </exercise>
+
+    <exercise label="som-prac-array">
+      <statement><p>Draw an array with 24 dots in 4 rows. Write all four facts in its fact family. For each division fact, say what you'd cover with your hand to turn the picture into a question.</p></statement>
+      <answer><p><m>4\times 6=24</m>, <m>6\times 4=24</m>, <m>24\div 4=6</m>, <m>24\div 6=4</m></p></answer>
+      <solution><p>For <m>24\div 4</m>, leave the first column showing, so that you can see there are 4 rows, and cover the rest: 24 dots in 4 rows, so how many are in each row? For <m>24\div 6</m>, leave the top row of 6 showing and cover the rest: 24 dots in rows of 6, so how many rows are there?</p></solution>
+    </exercise>
+
+    <exercise label="som-prac-switch">
+      <title>Explain why</title>
+      <statement><p>For each one, say which meaning makes it easier to do in your head, and use it: <m>\;300\div 3</m>, <m>\;300\div 100</m>, <m>\;84\div 2</m>, <m>\;84\div 21</m>. Why are you allowed to choose?</p></statement>
+      <answer><p>Sharing for 100 and 42; measuring for 3 and 4.</p></answer>
+      <solution><p>Splitting 300 into 3 equal parts gives 100, and splitting 84 in half gives 42. For the others, count how many fit: three 100s in 300, and four 21s in 84, since <m>21+21=42</m> and <m>42+42=84</m>. You may choose because the two meanings always give the same number. Each trip around the table is one group of the divisor.</p></solution>
+    </exercise>
+
+    <exercise label="som-prac-class">
+      <title>In a third-grade classroom</title>
+      <statement><p>You're planning tomorrow's lesson. You have a bag of 35 bear counters and want to introduce both meanings of <m>35\div 5</m>. What would you ask the children to do with the bears for each meaning? How would a child's table look different <em>halfway through</em>? Which one would you do first, and why?</p></statement>
+      <solution><p>Sharing: put out 5 paper beds and deal the bears so that every bed gets the same number. Halfway through, there are 5 beds, perhaps uneven, and all of them are partly full. Measuring: 5 bears ride in each car, so make cars until the bears are gone. Halfway through, there are 3 full cars and some bears waiting. Many teachers start with sharing, because children have been splitting snacks fairly for years. Others start with measuring, because it connects to skip counting by 5s. Either is a good answer if you gave a reason and didn't stop after one.</p></solution>
+    </exercise>
+
+    <exercise label="som-prac-line">
+      <statement><p>Draw a number line from 0 to 24. Use jumps to show <m>24\div 6</m> with the <q>how many groups?</q> meaning. Then show it with the <q>how many in each group?</q> meaning. Which one did you have to figure out before you could draw it?</p></statement>
+      <answer><p>Measuring: jumps of 6, and there are 4 of them. Sharing: 6 equal jumps, each 4 long.</p></answer>
+      <solution><p>For measuring, start at 0 and take jumps of 6 until you land on 24, then count the jumps: 4. For sharing, you need 6 equal jumps that end exactly at 24, so you have to know (or experiment to find) that each jump is 4. That's why number lines go so well with measuring.</p></solution>
+    </exercise>
+
+    <exercise label="som-prac-star">
+      <title><m>\star</m> The perfect alibi</title>
+      <statement><p>You want to set up a Detective case that nobody can solve. There are 100 things on the platter, and the divisor goes evenly into 100. As in the game, a plate filler sets down one full plate at a time. For which divisors is there a moment, before the job is finished, when the picture could be either sharing or measuring? What about when the job <em>is</em> finished?</p></statement>
+      <hint><p>For divisor 5, the unsolvable picture has 5 plates with 5 on each. How many things is that? Are there enough? List the numbers that go evenly into 100.</p></hint>
+      <answer><p>1, 2, 4 and 5 before the end. For 10, the only unsolvable picture is the finished one.</p></answer>
+      <solution><p>With divisor <m>d</m>, the unsolvable picture has <m>d</m> plates with <m>d</m> things on each, which uses <m>d\times d</m> things. For that to happen before the job is done, <m>d\times d</m> must be less than 100. The divisors that go evenly into 100 are 1, 2, 4, 5, 10, 20, 25, 50 and 100, and only 1, 2, 4 and 5 are small enough. (With 1, a single plate has a single thing on it. Is that one person sharing with nobody, or a first person getting 1? You can't tell.) For 10, the picture shows up exactly at the end: 10 plates with 10 on each. For 20 or more, there's no such moment, because 20 plates of 20 would take 400 things.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="som-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="som-praxis-not">
+      <statement><p>Which problem <em>cannot</em> be solved by finding <m>48\div 6</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A florist puts 48 roses in vases, 6 to a vase. How many vases are filled?</p></statement><feedback><p>This asks how many groups of 6 are in 48, which is <m>48\div 6</m>.</p></feedback></choice>
+        <choice><statement><p>Six buses carry 48 students, the same number on each. How many are on each bus?</p></statement><feedback><p>This shares 48 among 6 buses, which is <m>48\div 6</m>.</p></feedback></choice>
+        <choice><statement><p>Dee is 48 years old, which is 6 times as old as her niece. How old is the niece?</p></statement><feedback><p>Six times the niece's age is 48, so her age is <m>48\div 6</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A theater has 48 rows with 6 seats in each row. How many seats does it have?</p></statement><feedback><p>Right. Here you know the number of groups and the size of each one, and you want the total: <m>48\times 6</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="som-praxis-model">
+      <statement><p>A student is solving this problem: <q>Ms. Ortiz has 21 pencils and gives 3 pencils to each student. How many students get pencils?</q> Which drawing matches the action in the problem?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Three circles with 7 dots in each circle</p></statement><feedback><p>This has the right total, but it shows 3 students with 7 pencils each. How many should each student get?</p></feedback></choice>
+        <choice correct="yes"><statement><p>Twenty-one dots, with a loop drawn around every 3 dots</p></statement><feedback><p>Yes. Each loop is one student's 3 pencils, and the number of loops answers the question.</p></feedback></choice>
+        <choice><statement><p>Twenty-one dots, with 3 of them crossed out</p></statement><feedback><p>This shows only the first student, or <m>21-3</m>.</p></feedback></choice>
+        <choice><statement><p>Twenty-one circles with 3 dots in each circle</p></statement><feedback><p>This shows 21 students who each have 3 pencils, or 63 pencils.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="som-praxis-missing">
+      <statement><p>What number makes the equation <m>\underline{\;?\;}\div 7=9</m> true? <fillin mode="number" answer="63" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The missing number is the total: 9 groups of 7.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>That's <m>9-7</m>. Which operation undoes division?</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>That's <m>9+7</m>. Which operation undoes division?</p></feedback></test>
+          <feedback><p>Not yet. The missing number is the total that got divided. Can you rebuild it from 7 and 9?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>If a total divided by 7 is 9, then the total is <m>9\times 7=63</m>.</p></solution>
+    </exercise>
+
+    <exercise label="som-praxis-types">
+      <statement><p>A teacher wants two word problems for <m>40\div 8</m>: first one that asks for the size of each group, and then one that asks for the number of groups. Which pair fits?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>40 beads are used to make 8 equal bracelets. How many beads are on each? Then: 40 beads are used, 8 on each bracelet. How many bracelets?</p></statement><feedback><p>Yes. In the first one, the 8 counts groups. In the second, it's the size of a group.</p></feedback></choice>
+        <choice><statement><p>40 beads are used, 8 on each bracelet. How many bracelets? Then: 40 beads are used to make 8 equal bracelets. How many beads are on each?</p></statement><feedback><p>Both types are here, but look at the order the teacher asked for.</p></feedback></choice>
+        <choice><statement><p>40 beads are used to make 8 equal bracelets. How many beads are on each? Then: 40 stamps fill 8 equal pages. How many stamps are on each?</p></statement><feedback><p>Both of these ask for the size of each group. Only the objects changed.</p></feedback></choice>
+        <choice><statement><p>40 beads are used, 8 on each bracelet. How many bracelets? Then: There are 40 bracelets with 8 beads on each. How many beads are there?</p></statement><feedback><p>The second one is <m>40\times 8</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

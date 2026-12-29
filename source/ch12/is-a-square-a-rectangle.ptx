@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-is-a-square-a-rectangle">
+  <title>Is a Square a Rectangle?</title>
+
+  <introduction>
+    <p>First, settle this: is a hot dog a sandwich? Pick a side and give your reason. Then ask someone who disagrees with you for theirs.</p>
+    <p>Listen to how the argument goes. Nobody is confused about hot dogs. You're arguing about the word <q>sandwich,</q> and you won't get anywhere until somebody says exactly what it means.</p>
+  </introduction>
+
+  <subsection xml:id="square-play">
+    <title>Play</title>
+
+    <exploration xml:id="sr-play-names" label="sr-play-names">
+      <title>How many names can one shape earn?</title>
+      <introduction>
+        <p>Drag the corners. Whenever your shape fits the definition of a name, that name lights up. Small marks show equal sides and square corners. Each time you let go with a new combination of names, it's saved on the shelf at the bottom. (The definitions come right after this. See how many you can work out from the lights.)</p>
+        <figure xml:id="sr-fig-names">
+          <caption>Earn Your Names</caption>
+          <interactive xml:id="sr-int-names" label="sr-int-names" iframe="widgets/is-a-square-a-rectangle.html" width="100%" aspect="4:5">
+            <shortdescription>A four-sided shape on a grid with corners you can drag, and seven names that light up when the shape earns them</shortdescription>
+            <static>
+              <p>On grid paper, draw as many different kinds of four-sided shapes as you can. For each one, write down every name that fits: kite, parallelogram, quadrilateral, rectangle, rhombus, square, trapezoid. (Definitions are in the next part of this section.) How many different lists of names can you get?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Make a shape with exactly one name. Then make one with as many names as you can.</p></statement>
+        <answer><p>A lopsided shape with no parallel sides and no matching neighbors earns only <q>quadrilateral.</q> A square earns all seven names.</p></answer>
+      </task>
+      <task>
+        <statement><p>Make a square with no level sides. Which names went dark when you tilted it?</p></statement>
+        <hint><p>If one side goes 3 across and 1 up, what should the next one do?</p></hint>
+        <answer><p>None. Turning a shape doesn't change its sides or its angles, so it keeps every name.</p></answer>
+      </task>
+      <task>
+        <statement><p>Here are four orders from a picky customer. Two can be filled, and two can't. Which are which?</p><p><ol marker="(i)">
+          <li><p>A rhombus that isn't a square</p></li>
+          <li><p>A rectangle that isn't a parallelogram</p></li>
+          <li><p>A trapezoid that isn't a parallelogram</p></li>
+          <li><p>A shape that's a rectangle and a kite, but not a square</p></li>
+        </ol></p></statement>
+        <answer><p>Orders (i) and (iii) can be filled. Orders (ii) and (iv) can't.</p></answer>
+      </task>
+      <task>
+        <statement><p>With seven names that are each on or off, you might expect lots of combinations. How many can you collect? When do you think you have them all?</p></statement>
+        <answer><p>There are only 7. (On and off would allow <m>2^7=128</m>.) Something is forcing the names to travel together, and that's what this section is about.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="square-definitions">
+    <title>What is a definition for?</title>
+
+    <p>Suppose you decide that a sandwich is <q>a filling between two separate pieces of bread.</q> Then a hot dog is out, since its bun is one piece. Suppose you say <q>a filling held by bread.</q> Now the hot dog is in, but you've also let in a burrito, if you count a tortilla as bread. Either choice is allowed. What isn't allowed is to pick one and then ignore what it says.</p>
+
+    <p>Mathematics works the same way. A <term>definition</term> is an agreement about exactly what a word covers. Once we've agreed, we don't ask whether a shape <em>looks like</em> a rectangle. We check the list.</p>
+
+    <definition xml:id="sr-def-quadrilaterals">
+      <title>The quadrilaterals</title>
+      <statement>
+        <p><idx>quadrilateral</idx><idx>trapezoid</idx><idx>parallelogram</idx><idx>rectangle</idx><idx>rhombus</idx><idx>square</idx><idx>kite</idx>A <term>quadrilateral</term> is a polygon with four sides. A quadrilateral is</p>
+        <p><ul>
+          <li><p>a <term>trapezoid</term> if it has at least one pair of parallel sides,</p></li>
+          <li><p>a <term>parallelogram</term> if it has two pairs of parallel sides,</p></li>
+          <li><p>a <term>kite</term> if it has two pairs of equal sides that are next to each other (and no side is in both pairs),</p></li>
+          <li><p>a <term>rectangle</term> if it has four right angles,</p></li>
+          <li><p>a <term>rhombus</term> if it has four equal sides, and</p></li>
+          <li><p>a <term>square</term> if it has four equal sides and four right angles.</p></li>
+        </ul></p>
+      </statement>
+    </definition>
+
+    <p>Now ask our question again. Is a square a rectangle? A rectangle needs four right angles. Does a square have them? Yes. So it's a rectangle. The definition doesn't say that a rectangle <em>has</em> to have two long sides and two short ones. Many of us just picture it that way.</p>
+
+    <p>One warning. Books don't agree about trapezoids. Some say <q>at least one pair of parallel sides,</q> as we do, and some say <q>exactly one pair.</q> With <q>exactly one,</q> a parallelogram isn't a trapezoid. When you teach, or take a test, find out which definition is being used.</p>
+  </subsection>
+
+  <subsection xml:id="square-family">
+    <title>How are the shapes related?</title>
+
+    <p>Some names bring others with them. If you know that a shape has two pairs of parallel sides, then you know that it has at least one pair. So every parallelogram is a trapezoid. Other connections take a little work.</p>
+
+    <theorem xml:id="sr-thm-rectangle-parallelogram">
+      <title>Rectangles are parallelograms</title>
+      <statement><p>Every rectangle has two pairs of parallel sides, so every rectangle is a parallelogram.</p></statement>
+      <proof>
+        <p>Walk along one side of the rectangle, turn left <m>90^\circ</m>, walk the next side, and turn left <m>90^\circ</m> again. You've turned <m>180^\circ</m> in all. So now you're walking in exactly the opposite direction, along the opposite side. Lines that run in opposite directions are parallel. (Think of the two sides of a street.)</p>
+        <p>You could have started on any side, so the other pair of sides is parallel, too.</p>
+      </proof>
+    </theorem>
+
+    <p>If you collect all of the facts like this one, you get a family tree. Read each arrow downward: some quadrilaterals are trapezoids, and <em>every</em> trapezoid is a quadrilateral.</p>
+
+    <figure xml:id="sr-fig-family">
+      <caption>The quadrilateral family. A shape has its own name and every name above it that you can reach by going backward along the arrows.</caption>
+      <image source="img/ch12-family.svg" width="85%">
+        <shortdescription>Quadrilateral leads to kite and trapezoid, then parallelogram, then rhombus and rectangle, and last square</shortdescription>
+      </image>
+    </figure>
+
+    <p>Put your finger on <q>square</q> and trace upward. You can reach all six other names. That's why the square lit up everything in Play. It's also why there are only seven combinations: once you know a shape's most special name, the tree tells you all the rest. (Could a shape be a kite and a trapezoid, with neither name more special? Only if it's a rhombus. The last Practice problem shows why.)</p>
+
+    <p><idx>Venn diagram</idx>A <term>Venn diagram</term> shows the same thing with overlapping regions. Rectangles have four right angles and rhombuses have four equal sides. In the overlap are the shapes that have both, and those are the squares.</p>
+
+    <figure xml:id="sr-fig-venn">
+      <caption>Squares are where the rectangles and rhombuses overlap</caption>
+      <image source="img/ch12-venn.svg" width="85%">
+        <shortdescription>Inside a box labeled parallelograms, a rectangles oval and a rhombuses oval overlap. Squares are in the overlap.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Why arrange things this way, instead of giving each shape one name of its own? Because of what it saves you. Anything you prove about <em>every</em> parallelogram is instantly true for rectangles, rhombuses and squares. You prove it once and use it four times.</p>
+
+    <exploration xml:id="sr-play-always" label="sr-play-always">
+      <title>Always, sometimes or never?</title>
+      <introduction>
+        <p>For each claim, decide whether it's always, sometimes or never true. <q>Always</q> and <q>never</q> need a reason. <q>Sometimes</q> needs two drawings: one where it's true, and one where it isn't.</p>
+      </introduction>
+      <task>
+        <statement><p>A square is a kite.</p></statement>
+        <solution><p>Always. All four sides are equal, so you can pair up neighbors any way you like.</p></solution>
+      </task>
+      <task>
+        <statement><p>A rectangle is a rhombus.</p></statement>
+        <solution><p>Sometimes. A 3 by 3 rectangle has four equal sides, so it's a rhombus (and a square). A 3 by 5 rectangle isn't.</p></solution>
+      </task>
+      <task>
+        <statement><p>A quadrilateral has exactly three right angles.</p></statement>
+        <solution><p>Never. The angles add up to <m>360^\circ</m>. Three right angles use <m>270^\circ</m>, which leaves <m>90^\circ</m>, so the fourth one is a right angle whether it wants to be or not.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="square-polygons">
+    <title>What about shapes with more sides?</title>
+
+    <p><idx>pentagon</idx><idx>hexagon</idx><idx>octagon</idx>Beyond four, polygons are named by counting sides: <term>pentagon</term> (5), <term>hexagon</term> (6), heptagon (7), <term>octagon</term> (8), nonagon (9), <term>decagon</term> (10) and dodecagon (12). The name says nothing about how the shape looks. An L-shaped room with six walls is a hexagon.</p>
+
+    <figure xml:id="sr-fig-polygons">
+      <caption>All six names are correct. The shaded polygons are regular.</caption>
+      <image source="img/ch12-polygons.svg" width="95%">
+        <shortdescription>Regular triangle, pentagon, hexagon and octagon, an L-shaped hexagon, and a pentagon with a dent</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="sr-def-regular">
+      <title>Regular polygon</title>
+      <statement><p><idx>regular polygon</idx>A polygon is <term>regular</term> if all of its sides are equal <em>and</em> all of its angles are equal.</p></statement>
+    </definition>
+
+    <p>Do we need both parts? Test each one alone. A rhombus can have four equal sides without equal angles. A rectangle has four equal angles, and its sides don't have to match. So with four sides, neither part is enough by itself. The regular quadrilateral is the one that does both, and we already have a name for it.</p>
+
+    <p>Triangles are the exception. If a triangle has three equal sides, its angles have to be equal (that was the folding argument in <xref ref="sec-will-it-close" text="title"/>). Three sides decide everything, and four don't.</p>
+
+    <example xml:id="sr-ex-regular-hexagon">
+      <title>Inside a regular hexagon</title>
+      <statement><p>How big is each angle of a regular hexagon?</p></statement>
+      <solution><p>Walk around it. Six equal turns make <m>360^\circ</m>, so each turn is <m>60^\circ</m>, and each inside angle is <m>180^\circ-60^\circ=120^\circ</m>.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="square-lens">
+    <title>Teacher's Lens</title>
+    <p>Young children recognize shapes the way they recognize faces, by the overall look. Working from a definition comes later, and it grows out of lots of sorting, building and arguing.</p>
+
+    <activity xml:id="sr-lens-square" label="sr-lens-square">
+      <title>Whose definition is it?</title>
+      <task>
+        <statement>
+          <image source="img/ch12-turned.svg" width="75%"><shortdescription>Card 1 shows a square with level sides. Card 2 shows the same square turned to stand on a corner.</shortdescription></image>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q>Card 1 is a square. Card 2 is a diamond.</q></p></stack>
+          </sidebyside>
+          <p>What could you do with the cards, without telling Milo the answer?</p>
+        </statement>
+        <solution><p>Cut out the shape on card 2, hand it to Milo, and ask him to turn it slowly until it stops being a diamond. Or let him lay it on card 1. Then ask, <q>What changed when you turned it? What stayed the same?</q> The sides and corners stayed the same. He's noticing something real (which way it points), but that isn't part of what makes a square. <q>Diamond</q> is an everyday word, not one of our mathematical names.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q>A square can't be a rectangle. My kindergarten teacher had a poster, and they were two different shapes.</q></p></stack>
+          </sidebyside>
+          <p>Rosa is being loyal to something she was taught. How could you respect that and still move her forward?</p>
+        </statement>
+        <solution><p>The poster showed one <em>example</em> for each word, and she's treating the examples as definitions. That's a sensible thing to do with a poster. Try a family she knows: <q>Is a beagle a dog? Then why do we have two words?</q> A more exact name doesn't cancel the wider one. Next, have her read the definition of a rectangle and check a square against it, one part at a time. A better poster would show several rectangles, long, short and tilted, with a square among them.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>Your third graders are choosing one of these for the class word wall. Which would you steer them toward, and why?</p>
+          <p><ul>
+            <li><p>Definition A: <q>A rectangle has 4 sides, 4 square corners, 2 long sides and 2 short sides.</q></p></li>
+            <li><p>Definition B: <q>A rectangle is a shape with 4 straight sides and 4 square corners.</q></p></li>
+          </ul></p>
+        </statement>
+        <solution><p>Definition B. It says just enough: any shape that passes is a rectangle, and any shape that fails isn't. Definition A describes the picture most children have in mind, and it shuts out squares. That would cause trouble later, when these students learn that an area formula for rectangles works for squares, too. Before you decide for them, ask the class to test both definitions on a square and say what each one tells them.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="square-check">
+    <title>Check Yourself</title>
+
+    <exercise label="sr-check-order">
+      <title>From wide to narrow</title>
+      <statement><p>Put these names in order, from the one that covers the <em>most</em> shapes to the one that covers the fewest. (Each one should include the next.)</p></statement>
+      <blocks>
+        <block order="3"><p>quadrilaterals</p></block>
+        <block order="5"><p>trapezoids</p></block>
+        <block order="1"><p>parallelograms</p></block>
+        <block order="4"><p>rectangles</p></block>
+        <block order="2"><p>squares</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="sr-check-five">
+      <title>Count its names</title>
+      <statement><p>A rhombus has angles of <m>70^\circ</m> and <m>110^\circ</m>. How many of the seven names from Play does it earn? <fillin mode="number" answer="5" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: rhombus, kite, parallelogram, trapezoid and quadrilateral.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>Rhombus is its most special name, but it keeps all the wider names, too. Trace upward in the family tree.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>Close. There are two ways up from a rhombus in the tree. Did you follow both, and count the rhombus itself?</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's a square. Does this shape have right angles?</p></feedback></test>
+          <feedback><p>Not yet. Start at <q>rhombus</q> in the family tree and count every name you can reach going up.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>It earns rhombus, kite, parallelogram, trapezoid and quadrilateral. It has no right angles, so it isn't a rectangle or a square.</p></solution>
+    </exercise>
+
+    <exercise label="sr-check-backward">
+      <title>Pat turns it around</title>
+      <statement correct="no"><p>Pundit Pat says, <q>Every square is a rectangle, so every rectangle must be a square.</q> True or false: Pat's conclusion is right.</p></statement>
+      <feedback><p>It's false. A 3 by 5 rectangle isn't a square. Turning an <q>every</q> sentence around makes a new claim, and you have to check it separately. (Every beagle is a dog.)</p></feedback>
+    </exercise>
+
+    <exercise label="sr-check-clues">
+      <title>Best name</title>
+      <statement><p>Match each clue with the most special name you can be <em>sure</em> of.</p></statement>
+      <cardsort>
+        <match><premise>four equal sides</premise><response order="5">rhombus</response></match>
+        <match><premise>four right angles</premise><response order="4">rectangle</response></match>
+        <match><premise>two pairs of parallel sides</premise><response order="1">parallelogram</response></match>
+        <match><premise>a rectangle with two neighboring sides equal</premise><response order="3">square</response></match>
+        <match><premise>one pair of parallel sides, and maybe more</premise><response order="2">trapezoid</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="sr-check-must">
+      <title>What has to be true?</title>
+      <statement><p>A shape is a parallelogram. Which of these <em>must</em> be true? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>It has a right angle.</p></statement><feedback><p>Rectangles do, but a leaning parallelogram has none.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Its angles add up to <m>360^\circ</m>.</p></statement><feedback><p>Yes. That's true for every quadrilateral, so parallelograms get it for free.</p></feedback></choice>
+        <choice><statement><p>It isn't a square.</p></statement><feedback><p>It might be. A square has two pairs of parallel sides, so it's a parallelogram.</p></feedback></choice>
+        <choice correct="yes"><statement><p>It's a trapezoid, by the definition in this book.</p></statement><feedback><p>Yes. Two pairs of parallel sides is at least one pair.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sr-check-regular">
+      <title>Regular or not?</title>
+      <statement><p>Which polygon is regular?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A rhombus with angles of <m>80^\circ</m> and <m>100^\circ</m></p></statement><feedback><p>Its sides are all equal, but its angles aren't.</p></feedback></choice>
+        <choice><statement><p>A 4 by 6 rectangle</p></statement><feedback><p>Its angles are all equal, but its sides aren't.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A triangle with three <m>60^\circ</m> angles</p></statement><feedback><p>Yes. In a triangle, equal angles force equal sides, so this one has both.</p></feedback></choice>
+        <choice><statement><p>An L shape with six right-angled corners</p></statement><feedback><p>At the inside corner of the L, the angle is <m>270^\circ</m>, not <m>90^\circ</m>. And the sides can't all match either.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="square-practice">
+    <title>Practice</title>
+
+    <exercise label="sr-grid">
+      <statement>
+        <p>Give the most special name for each shape. Then list all of its other names. Use the grid to give evidence, not just <q>it looks like one.</q></p>
+        <image source="img/ch12-grid-quads.svg" width="85%"><shortdescription>Four shapes on a grid. E is long and tilted, F is tilted with equal sides, G leans, and H has a level top and bottom.</shortdescription></image>
+      </statement>
+      <hint><p>For E, one side goes 2 across and 1 down. The next goes 2 across and 4 up. How do you turn at that corner?</p></hint>
+      <answer><p>E is a rectangle, F is a square, G is a parallelogram, and H is a trapezoid.</p></answer>
+      <solution>
+        <p>E: the sides go 2 across and 1 down, then 2 across and 4 up. Give <q>2 across and 1 down</q> a quarter turn, and you get <q>1 across and 2 up.</q> The second side goes in that direction, twice as far. So the corners are right angles, but the sides aren't all equal. It's also a parallelogram, a trapezoid and a quadrilateral.</p>
+        <p>F: every side goes 3 one way and 1 the other, and each is a quarter turn from the last. It has all seven names.</p>
+        <p>G: opposite sides make the same move (3 across and 1 down, or 1 across and 2 up), so they're parallel. The corners aren't right angles and neighbors aren't equal. It's also a trapezoid and a quadrilateral.</p>
+        <p>H: the top and bottom are level, so they're parallel. The other two sides lean toward each other. It's also a quadrilateral.</p>
+      </solution>
+    </exercise>
+
+    <exercise label="sr-asn">
+      <statement><p>Always, sometimes or never? Give a reason or two drawings.</p><p><ol marker="(a)">
+        <li><p>A rhombus is a parallelogram.</p></li>
+        <li><p>A trapezoid is a rectangle.</p></li>
+        <li><p>A kite has four equal sides.</p></li>
+        <li><p>A square is a rhombus.</p></li>
+        <li><p>A quadrilateral has four obtuse angles.</p></li>
+      </ol></p></statement>
+      <answer><p>(a) always; (b) sometimes; (c) sometimes; (d) always; (e) never</p></answer>
+      <solution><p>(a) It's in the family tree. (You'll prove it in a later problem.)</p>
+      <p>(b) True for a rectangle, which has parallel sides, and false for shape H in the first problem.</p>
+      <p>(c) True for a rhombus, false for a kite with two short sides and two long ones.</p>
+      <p>(d) A square has four equal sides, and that's all a rhombus needs.</p>
+      <p>(e) Four angles that are each more than <m>90^\circ</m> would add up to more than <m>360^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sr-six-sides">
+      <statement><p>A polygon has six sides, and five of its angles are right angles. How big is the sixth angle? Draw the shape. What does it look like?</p></statement>
+      <hint><p>A hexagon can be cut into four triangles.</p></hint>
+      <answer><p><m>270^\circ</m>; it's an L shape.</p></answer>
+      <solution><p>The six angles add up to <m>4\times 180^\circ=720^\circ</m>. Five right angles use <m>450^\circ</m>, which leaves <m>270^\circ</m>. That's a reflex angle, the inside corner of an L.</p></solution>
+    </exercise>
+
+    <exercise label="sr-guess">
+      <statement><p>You're playing a guessing game with a partner. The clues come one at a time: <q>It has four sides. Its opposite sides are parallel. Its sides are all equal. It has a right angle.</q> After each clue, what's the most special name you can be sure of? Then write a set of three clues for a rectangle that isn't a square.</p></statement>
+      <answer><p>Quadrilateral, parallelogram, rhombus, square.</p></answer>
+      <solution><p>For the last clue: it's a parallelogram, so if one angle is right, then the walk along its sides turns <m>90^\circ</m> there. The next turn has to bring you to the opposite direction, <m>180^\circ</m> in all, so it's <m>90^\circ</m>, too. All four corners end up right, and with four equal sides it's a square. Clues for the rectangle might be: <q>It has four sides. All of its angles are equal. Its sides are not all equal.</q></p></solution>
+    </exercise>
+
+    <exercise label="sr-rhombus">
+      <statement><p>Show that every rhombus is a parallelogram. Cut the rhombus from one corner to the opposite one. What do you know about the two triangles? What does that tell you about the turns as you walk around the rhombus?</p></statement>
+      <hint><p>Use <xref ref="wc-thm-three-sides"/>.</p></hint>
+      <solution><p>Call the corners A, B, C and D, and cut from A to C. The two triangles have the same three side lengths, since the four outside sides are equal and they share the cut. Three sides decide a triangle, so the triangles match, and the angle at B equals the angle at D. Cutting the other way shows that the angles at A and C are equal. So the four angles are two equal pairs, and they add up to <m>360^\circ</m>. That means A and B together make <m>180^\circ</m>.</p>
+      <p>Now walk. The turns at A and B are what's left of two straight angles, <m>360^\circ-180^\circ=180^\circ</m>. So after those two turns you're going in the opposite direction, and the opposite sides are parallel. The same reasoning works starting from B and C.</p></solution>
+    </exercise>
+
+    <exercise label="sr-two-books">
+      <statement><p>Book 1 says a trapezoid has <em>at least</em> one pair of parallel sides. Book 2 says <em>exactly</em> one pair. For each shape, tell whether it's a trapezoid in Book 1 and in Book 2: a square, a shape with only its top and bottom parallel, a lopsided kite with no parallel sides. Then give one reason a teacher might prefer Book 1.</p></statement>
+      <answer><p>Square: yes, no. Only top and bottom parallel: yes, yes. Lopsided kite: no, no.</p></answer>
+      <solution><p>One reason to prefer Book 1: anything that's true for all trapezoids, such as an area formula, is automatically true for parallelograms, rectangles and squares. Another: it matches the way the rest of the family works, where a special shape keeps its wider names.</p></solution>
+    </exercise>
+
+    <exercise label="sr-hoops">
+      <statement><p>In a second grade class, there are two overlapping hoops on the floor. One is labeled <q>four equal sides</q> and the other <q>four square corners.</q> Children place shapes one at a time. A child is holding a square, and says, <q>There are two right places. Can I cut it in half?</q> What has the child understood? What would you ask? Name a shape that belongs in each of the four regions, counting the floor outside both hoops.</p></statement>
+      <solution><p>The child sees that the square fits both labels, which is the whole point of the activity. Ask, <q>Is there a spot on the floor that's inside both hoops at once?</q> and let them walk there. In the overlap: squares. Only in the <q>equal sides</q> hoop: a leaning rhombus. Only in the <q>square corners</q> hoop: a rectangle that's longer than it is wide. Outside both: a triangle, or a parallelogram that leans and has two different side lengths.</p></solution>
+    </exercise>
+
+    <exercise label="sr-floor">
+      <statement><p>You want to cover a floor using only regular pentagons, all the same size. Explain why it fails as soon as you put three of them around one point. Then find a regular polygon that works.</p></statement>
+      <hint><p>How big is each angle of a regular pentagon?</p></hint>
+      <solution><p>Each turn is <m>360^\circ\div 5=72^\circ</m>, so each inside angle is <m>108^\circ</m>. Three of them make <m>324^\circ</m>, which leaves a gap of <m>36^\circ</m>. A fourth one won't fit in it. For polygons that meet corner to corner, you need an angle that goes into 360 evenly. Equilateral triangles work (six at <m>60^\circ</m>), and so do squares (four at <m>90^\circ</m>) and regular hexagons (three at <m>120^\circ</m>).</p></solution>
+    </exercise>
+
+    <exercise label="sr-chatbot">
+      <statement><p>A chatbot writes, <q>A square is not a kite, because a kite has two <em>different</em> pairs of equal sides: one short pair and one long pair.</q> Compare that with the definition in this section. Has the chatbot made a mistake in logic, or is something else going on? What would you say to a student who shows you this answer?</p></statement>
+      <solution><p>Its logic is fine. If a kite had to have a short pair and a long pair, then a square wouldn't be one. The trouble is that it's using a different definition and never said so. Our definition asks for two pairs of equal neighboring sides and says nothing about the pairs being different. You could tell the student: <q>Before you decide whether an answer is right, find out what its words mean. Which definition does our class use?</q></p></solution>
+    </exercise>
+
+    <exercise label="sr-seven">
+      <title><m>\star</m> The missing combination</title>
+      <statement><p>Nobody can make a shape that's a kite and a trapezoid but not a rhombus. Explain why. Suppose the kite has corners A, B, C and D, with <m>AB=AD</m> and <m>CB=CD</m>, and suppose that sides AB and DC are parallel. Show that all four sides are equal.</p></statement>
+      <hint><p>Fold the kite along the line from A to C. Then look for equal angles, and remember what the parallel sides do.</p></hint>
+      <solution>
+        <p>Cut (or fold) the kite along the line from A to C. The two triangles, ABC and ADC, have the same three side lengths, so they match. That means the angle between CA and CB equals the angle between CA and CD.</p>
+        <p>Since AB and DC are parallel, line AC crosses them at the same angle. So the angle between AC and AB equals the angle between CA and CD.</p>
+        <p>Put those together. In triangle ABC, the angle at A and the angle at C are both equal to that same angle. A triangle with two equal angles has two equal sides across from them, so <m>CB=AB</m>. Now all four sides are equal: <m>AD=AB=CB=CD</m>. The shape is a rhombus.</p>
+        <p>(If it's the other pair of sides that's parallel, the same argument works with B and D trading places.)</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="square-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="sr-praxis-must">
+      <statement><p>A quadrilateral has four equal sides and at least one right angle. Which name describes it most exactly?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Rhombus</p></statement><feedback><p>It is a rhombus, but the right angle tells you more. What happens to the other three corners?</p></feedback></choice>
+        <choice><statement><p>Rectangle</p></statement><feedback><p>It is a rectangle, but that leaves out the equal sides.</p></feedback></choice>
+        <choice><statement><p>Kite</p></statement><feedback><p>It is a kite, but there's a much more exact name.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Square</p></statement><feedback><p>Yes. In a rhombus, one right angle forces the other three.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sr-praxis-false">
+      <statement><p>Which statement is false?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>All squares are rhombuses.</p></statement><feedback><p>This is true. A square has four equal sides.</p></feedback></choice>
+        <choice correct="yes"><statement><p>All parallelograms are rectangles.</p></statement><feedback><p>Right, this one is false. A leaning parallelogram has no right angles.</p></feedback></choice>
+        <choice><statement><p>Some rectangles are rhombuses.</p></statement><feedback><p>This is true. The squares are.</p></feedback></choice>
+        <choice><statement><p>All rectangles are quadrilaterals.</p></statement><feedback><p>This is true. A rectangle has four sides.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sr-praxis-student">
+      <statement><p>A student sorts shape cards and leaves a tall, thin, tilted rectangle out of the rectangle pile, saying, <q>That's not a rectangle. It's crooked.</q> Which activity would best address the student's thinking?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Coloring a worksheet of rectangles that all have level sides</p></statement><feedback><p>This would strengthen the very picture that's causing the trouble.</p></feedback></choice>
+        <choice><statement><p>Memorizing the names of the polygons with 5 to 10 sides</p></statement><feedback><p>The student needs to think about what makes a rectangle, not learn more names.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Turning a cut-out rectangle to different positions and checking its corners each time</p></statement><feedback><p>Yes. The student can see that the corners stay square however the shape is turned, so its position isn't part of the definition.</p></feedback></choice>
+        <choice><statement><p>Finding the perimeter of the tilted rectangle with a ruler</p></statement><feedback><p>That's good measuring practice, but it doesn't raise the question of what counts as a rectangle.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sr-praxis-decagon">
+      <statement><p>How many degrees is each inside angle of a regular decagon (10 sides)? <fillin mode="number" answer="144" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each turn is <m>36^\circ</m>, and <m>180-36=144</m>.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>That's the turn at each corner. The inside angle is the rest of the straight angle.</p></feedback></test>
+          <test><numcmp value="1440"/><feedback><p>That's the sum of all ten angles.</p></feedback></test>
+          <test><numcmp value="180"/><feedback><p>That would be a straight line, with no corner at all. A decagon splits into 8 triangles, not 10.</p></feedback></test>
+          <feedback><p>Not yet. Ten equal turns make <m>360^\circ</m>. How big is one?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each turn is <m>360^\circ\div 10=36^\circ</m>, so each inside angle is <m>180^\circ-36^\circ=144^\circ</m>. Or: <m>8\times 180^\circ=1440^\circ</m>, shared among 10 angles.</p></solution>
+    </exercise>
+  </exercises>
+</section>

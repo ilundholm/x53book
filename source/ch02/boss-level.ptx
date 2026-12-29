@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-02">
+  <title>Boss Level: Tie Game</title>
+
+  <introduction>
+    <p>Here's a game with one rule that sounds harmless: each round is worth one more point than the round before. Some versions of it can end in a tie. Others never can, no matter who plays. Set aside 30 to 45 minutes, find a partner, and bring a coin. If the last two tasks feel steep, sleep on them.</p>
+  </introduction>
+
+  <exploration xml:id="boss-tie-game" label="boss-tie-game">
+    <title>Could this game end in a tie?</title>
+    <introduction>
+      <p>Nia and Sol play a game with several rounds. Round 1 is worth 1 point, Round 2 is worth 2 points, Round 3 is worth 3, and so on. Somebody wins every round, and the winner gets all of its points.</p>
+      <p>To follow the game, we'll keep track of the <em>lead</em>: Nia's points minus Sol's points. If Nia is ahead, the lead is positive. If Sol is ahead, it's negative. When Nia wins Round 4, the lead goes up by 4. When Sol wins it, the lead goes down by 4.</p>
+    </introduction>
+    <task>
+      <title>Play it</title>
+      <statement><p>Flip a coin for each round: heads for Nia, tails for Sol. Play a game with 5 rounds, and write the lead after every round. Then find each player's score. Play at least three games. Did you get a tie?</p></statement>
+      <hint><p>If the flips are H, T, T, H, T, the first three leads are 1, <m>-1</m> and <m>-4</m>.</p></hint>
+      <solution><p>For H, T, T, H, T, the lead goes 1, <m>-1</m>, <m>-4</m>, 0, <m>-5</m>. Nia has <m>1+4=5</m> points and Sol has <m>2+3+5=10</m>. There was a tie after 4 rounds, but not at the end. If one of your games ended in a tie after 5 rounds, check your arithmetic. Soon you'll see why.</p></solution>
+    </task>
+    <task>
+      <title>Instant replay</title>
+      <statement><p>In the game H, T, T, H, T, the judges look at Round 3 again and give it to Nia after all. What happens to the lead? Write it with integers, using one subtraction and one addition. Then find a rule: if Round <m>k</m> switches from one player to the other, how much does the lead change?</p></statement>
+      <hint><p>First take away the <m>-3</m>. Then put in <m>+3</m>.</p></hint>
+      <solution><p>The lead was <m>-5</m>. Take away the <m>-3</m> and add 3:
+        <md>-5-(-3)+3=1.</md>
+        It went up by 6, not by 3. Nia gained 3 points <em>and</em> Sol lost 3. In general, switching Round <m>k</m> changes the lead by <m>k</m> twice, which is <m>2k</m>. That's always an even number.</p></solution>
+    </task>
+    <task>
+      <title>Every way it could end</title>
+      <statement><p>List every possible final lead for a game with 3 rounds. Do the same for 4 rounds. What do you notice about the leads in each list? What can you say about 5 rounds?</p></statement>
+      <hint><p>Start with Nia winning everything. Then switch rounds, one at a time.</p></hint>
+      <solution><p>With 3 rounds, the leads are <m>-6</m>, <m>-4</m>, <m>-2</m>, 0, 2, 4 and 6. With 4 rounds, they're all the even numbers from <m>-10</m> to 10. In both lists, every lead is even.</p>
+        <p>With 5 rounds, start with Nia winning everything, for a lead of <m>1+2+3+4+5=15</m>. Every switch changes the lead by an even number. So if you start at 15, you can only ever reach odd numbers. Zero is even, and <em>a 5-round game can't end in a tie</em>.</p></solution>
+    </task>
+    <task>
+      <title>What were the scores?</title>
+      <statement>
+        <p>A game had 8 rounds, and Nia won by 10. You weren't there. Find both scores, and draw a strip diagram that shows how you did it.</p>
+        <p>Then do a bigger one. In a game with 40 rounds, there are 820 points in all. Nia won by 304. What were the scores?</p>
+      </statement>
+      <hint><p>There are <m>1+2+\cdots+8</m> points in all. Pair up 1 with 8, 2 with 7, and so on. If you took away the lead, what would the two strips look like?</p></hint>
+      <solution>
+        <p>The pairs 1 and 8, 2 and 7, 3 and 6, and 4 and 5 each make 9, so there are 36 points in all.</p>
+        <image source="img/ch02-lead.svg" width="85%"><shortdescription>Nia's strip above Sol's strip, with a dashed piece of 10 that makes them the same length</shortdescription></image>
+        <p>This is a compare story and a part-part-whole story at once. Take away the 10-point lead, and the two strips match: <m>36-10=26</m>, which is two equal strips of 13. Sol had 13 and Nia had <m>13+10=23</m>.</p>
+        <p>In the bigger game, <m>820-304=516</m>. (That takes one trade: 820 is also 8 hundreds, 1 ten and 10 ones.) Half of 516 is 258. So Sol had 258 and Nia had <m>258+304=562</m>. Check: <m>562+258=820</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Which games can tie?</title>
+      <statement><p>For a tie, the points have to split into two equal halves. Make a table of the total points for games with 1 round, 2 rounds, 3 rounds, and so on, up to 12. Cross out the games that can't tie. For the shortest four games that are left, show a tie that really works.</p></statement>
+      <solution>
+        <p>The totals are 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66 and 78. An odd total can't be split into equal halves, so games with 1, 2, 5, 6, 9 and 10 rounds are out. That leaves 3, 4, 7, 8, 11 and 12. Here are some ties:</p>
+        <p><ul>
+          <li><p>3 rounds: <m>3=1+2</m></p></li>
+          <li><p>4 rounds: <m>1+4=2+3</m></p></li>
+          <li><p>7 rounds: <m>1+6+7=2+3+4+5</m></p></li>
+          <li><p>8 rounds: use the pairs that make 9, two pairs each.</p></li>
+        </ul></p>
+        <image source="img/ch02-tie-eight.svg" width="88%"><shortdescription>Two strips of the same length: 8, 1, 7 and 2 above 6, 3, 5 and 4</shortdescription></image>
+      </solution>
+    </task>
+    <task>
+      <title>The four-round trick</title>
+      <statement>
+        <p>Suppose a game is tied. Then Nia wins the next round, Sol wins the two after that, and Nia wins the one after those. What's the lead now? Try it starting from different rounds. Explain why it always comes out the same way.</p>
+      </statement>
+      <hint><p>Use the last two of the four rounds. How far apart are they? What about the first two?</p></hint>
+      <solution>
+        <p>The game is tied again! If the next round is Round 5, then <m>5-6-7+8=0</m>.</p>
+        <image source="img/ch02-block-four.svg" width="88%"><shortdescription>Arrows of 5, negative 6, negative 7 and 8 that start at 0 on a number line and end at 0</shortdescription></image>
+        <p>Here's why. After the first two rounds, the lead is down by 1, because the second round was worth 1 more than the first. In the last two rounds, it goes back up by 1, because the fourth round is worth 1 more than the third. It doesn't matter which round you start with. If you slide all four numbers up by the same amount, the differences between them don't change.</p>
+      </solution>
+    </task>
+    <task>
+      <title><m>\star</m> Settle it for every game</title>
+      <statement><p>Put your results together. Exactly which numbers of rounds allow a tie? Could a 100-round game end in a tie? What about a 101-round game?</p></statement>
+      <hint><p>You know that 3 and 4 work. What does the four-round trick do to a game that can tie? What do four more rounds do to a total that's odd?</p></hint>
+      <solution>
+        <p>Start with a tie after 3 rounds. The trick gives a tie after 7, then 11, 15, 19 and so on. Start with a tie after 4 rounds, and it gives 8, 12, 16 and so on, through every multiple of 4. So all of those can tie, and 100 is one of them.</p>
+        <p>What about the rest? The totals for 1 and 2 rounds are odd. Any four rounds in a row include exactly two with odd values, so together they're worth an even number of points. Adding an even number to an odd total leaves it odd. So 5, 6, 9, 10, 13, 14 and so on all have odd totals, and they can never tie. That includes 101, since it's 1 more than a multiple of 4.</p>
+        <p>So a game can tie exactly when the number of rounds is a multiple of 4, or 1 less than a multiple of 4.</p>
+      </solution>
+    </task>
+    <task>
+      <title><m>\star</m> Name your score</title>
+      <statement><p>In a 10-round game there are 55 points. Your partner names any whole number from 0 to 55. Show that Nia could finish with exactly that score. Find a method that never fails, and explain why it doesn't.</p></statement>
+      <hint><p>Try 38. Start with the most valuable round. Let Nia win it if that doesn't put her over.</p></hint>
+      <solution>
+        <p>Go down from Round 10. At each round, let Nia win if the round's points still fit under the number she needs. Otherwise, Sol wins it. For 38, she wins Rounds 10, 9, 8 and 7, which makes 34. She needs 4 more, so she skips 6 and 5, wins Round 4, and is finished.</p>
+        <p>Why can't she get stuck? Look at any moment along the way, when the next round is Round <m>k</m>. The danger would be needing more points than the rest of the rounds can give. There are two cases:</p>
+        <p><ul>
+          <li><p>She takes Round <m>k</m>. Then what she needs and what's available both go down by <m>k</m>. If there was enough before, there still is.</p></li>
+          <li><p>She skips Round <m>k</m>, because she needs less than <m>k</m>. Then she needs at most <m>k-1</m>, and the very next round is worth that much all by itself. (If <m>k</m> is 1, she needs less than 1, so she needs 0 and she's done.)</p></li>
+        </ul></p>
+        <p>At the start, 55 points are enough for any number up to 55. So there are always enough, right down to the last round. At that point nothing is left to give, so she can't need anything more.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>You compared two amounts with a strip, regrouped sums to make them friendlier, traded a ten to subtract, and took away a negative. The surprising part is what finished the job. Nobody could check every 100-round game, since there are far too many. You didn't need to. One small fact about switching a round, and one trick with four rounds, settled all of them.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-02-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-02-teach-it" label="boss-02-teach-it">
+      <title>Ten minutes of adding and subtracting</title>
+      <introduction>
+        <p>Plan a 10-minute activity for a second-grade class about adding or subtracting. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Beat the bot.</em> You play a robot that hears only one word. Read a short story aloud, freeze on the word <q>more</q> or <q>left,</q> and announce your answer in your best robot voice. Children show whether the robot is right or wrong. Then two of them act out the story to settle it.</p></li>
+          <li><p><em>Same answer, different road.</em> Write <m>19+15</m> on the board. Everybody solves it silently, and holds a thumb against their chest when they have an answer. Record three different ways as equations or as jumps on a line, and ask the class which two ways are most alike.</p></li>
+          <li><p><em>Full house.</em> Each pair has a place-value mat, two dice and some blocks. They take turns rolling and adding that many ones to the same mat. When there are ten ones, they trade. After every roll, they say the number and write it. First they each guess how many rolls it will take to reach 50, and why.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will every child decide or do, and not only the ones who raise their hands? What one question will you ask at the end?</p></statement>
+        <solution><p>Plans vary. A strong one has everybody commit to something before the answer comes out, such as a vote, a thumb or a written prediction. It ends with a question about <em>why</em>. For the robot, try <q>What would the robot have to do to get smarter?</q> For the different roads, <q>Why do they all end at the same place?</q> For the mats, <q>When you traded, did your number change? How do you know?</q></p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child who agrees with the robot every time. Ask for the story to be acted out, and then ask the child to put the robot's number into it.</p></li>
+            <li><p>A child who counts <m>19+15</m> by ones. That's a method, and it works. Ask, <q>Is 19 close to a number you like better?</q></p></li>
+            <li><p>A child who takes a ten from the box and leaves the ten ones on the mat. Count the mat together, before and after.</p></li>
+            <li><p>A child who says, <q>I did it the same way, but backward.</q> Stop and let everyone hear it. That may be the commutative property, discovered on the spot.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-02-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss02-stories">
+      <title>Three stories</title>
+      <statement><p>Name the kind of story and the unknown. Then answer the question.</p>
+        <p>(a) A library cart held some books. After 38 were shelved, 47 were left. How many were on the cart at first?</p>
+        <p>(b) Theo's tower is 63 blocks tall, which is 18 blocks taller than Ada's. How tall is Ada's?</p>
+        <p>(c) A choir has 52 singers, and 27 of them are altos. How many aren't?</p></statement>
+      <answer><p>(a) 85 (b) 45 (c) 25</p></answer>
+      <solution><p>(a) Separate, start unknown: <m>?-38=47</m>, so <m>47+38=85</m>.</p>
+      <p>(b) Compare, smaller unknown: <m>63-18=45</m>. (The word <q>taller</q> might fool a bot.)</p>
+      <p>(c) Part-part-whole, one part unknown: <m>52-27=25</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-heads">
+      <title>In your head</title>
+      <statement><p>Find each answer without writing anything down until you're done. Then record what you did.</p>
+        <p>(a) <m>58+34</m></p>
+        <p>(b) <m>403-396</m></p>
+        <p>(c) <m>150-48</m></p>
+        <p>(d) <m>7.95+4.30</m></p></statement>
+      <answer><p>(a) 92 (b) 7 (c) 102 (d) 12.25</p></answer>
+      <solution><p>Here's one way for each.</p>
+      <p>(a) Make a ten: <m>60+32</m>.</p>
+      <p>(b) Find the gap: 4 up to 400, and 3 more.</p>
+      <p>(c) Take away 50, and give 2 back; or slide to <m>152-50</m>.</p>
+      <p>(d) Move 5 hundredths over: <m>8+4.25</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-zeros">
+      <title>Two zeros, two ways</title>
+      <statement><p>Find <m>5002-1847</m> with the standard algorithm, and say what each crossed-out number means. Then find it again with no trading at all.</p></statement>
+      <hint><p>For the second way, use constant difference. What number just below 5002 has large digits?</p></hint>
+      <answer><p>3155</p></answer>
+      <solution><p>Trade 1 thousand for 10 hundreds, 1 of those hundreds for 10 tens, and 1 of those tens for 10 ones. Now 5002 is 4 thousands, 9 hundreds, 9 tens and 12 ones. Take away 1847 to get 3155. For the second way, slide both numbers down by 3: <m>4999-1844=3155</m>. Every digit on top is big enough, so nothing has to be traded.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-integers">
+      <title>Tell me a story</title>
+      <statement><p>Find each answer. Then write a one-sentence story about money, temperature or a game that goes with (b).</p>
+        <p>(a) <m>-13+8</m></p>
+        <p>(b) <m>-8-(-3)</m></p>
+        <p>(c) <m>4-11</m></p>
+        <p>(d) <m>|{-6}|-|{-10}|</m></p></statement>
+      <answer><p>(a) <m>-5</m> (b) <m>-5</m> (c) <m>-7</m> (d) <m>-4</m></p></answer>
+      <solution><p>For (b): <q>Your team was at <m>-8</m> points, and then a 3-point penalty was taken back, so now you're at <m>-5</m>.</q> For (d), <m>6-10=-4</m>. An absolute value can't be negative, but the difference of two of them can.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-trick">
+      <title>Explain why</title>
+      <statement><p>Think of a number. Add 25. Subtract 17. Subtract the number you started with. You have 8. Explain why it always works, and name the properties that you use. Does it work if you start with <m>-30</m>?</p></statement>
+      <solution><p>Call your number <m>n</m>. You did <m>n+25-17-n</m>. Subtracting a number is the same as adding its opposite, so this is a sum, and the commutative and associative properties let you add in any order. Put the <m>n</m> next to its opposite. They make 0, and adding 0 changes nothing (the identity property). What's left is <m>25-17=8</m>. It works for <m>-30</m> as well: <m>-30</m>, <m>-5</m>, <m>-22</m>, and then <m>-22-(-30)=8</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-student">
+      <title>In a third-grade classroom</title>
+      <statement><p>To find <m>62-38</m>, a student writes <m>60-30=30</m>, then <q>2 minus 8 is 6 in the hole,</q> then <m>30-6=24</m>. Is the method valid, or did it get lucky? How would you help the rest of the class see what <q>in the hole</q> means?</p></statement>
+      <solution><p>It's valid. The student subtracts place by place and gets 30 from the tens and <m>-6</m> from the ones. Together they make <m>30+(-6)=24</m>. It always works, because taking away 38 is the same as taking away 30 and then 8. In the ones, 2 of the 8 can be taken from the 2 that are there, and 6 still have to come from somewhere. To show the class, use 6 tens and 2 ones. Take away 3 tens and the 2 ones, and ask, <q>How many more do I still have to take away?</q> The 6 in the hole is the answer to that question.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-receipt">
+      <title>Check the receipt</title>
+      <statement><p>You buy a notebook for $4.79 and a book for $8.35, and you pay with a $20 bill. Estimate your change first. Then find it exactly, with one method for the total and a different one for the change.</p></statement>
+      <answer><p>$6.86</p></answer>
+      <solution><p>The total is about <m>5+8=13</m> dollars, so expect about 7 dollars back. For the total, use compensation: <m>5.00+8.35-0.21=13.14</m>. For the change, count up: 86 cents gets you from 13.14 to 14, and 6 dollars gets you to 20. The change is $6.86, which is close to the estimate.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-three">
+      <title><m>\star</m> Three on a scale</title>
+      <statement><p>Three cats won't stand on a scale alone. Pepper and Olive together weigh 22 pounds. Olive and Juno together weigh 18 pounds. Pepper and Juno together weigh 20 pounds. How much does each cat weigh? Explain it with a picture or in words, without writing any algebra.</p></statement>
+      <hint><p>If you add all three weights, how many times has each cat been counted?</p></hint>
+      <answer><p>Pepper weighs 12, Olive weighs 10, and Juno weighs 8.</p></answer>
+      <solution><p>Add the three weights: <m>22+18+20=60</m>. Each cat stood on the scale twice, so 60 is two of each cat. That means one of each weighs 30. Pepper and Olive are 22 of that, so Juno is <m>30-22=8</m>. In the same way, Pepper is <m>30-18=12</m>, and Olive is <m>30-20=10</m>. Check: <m>12+10=22</m>, <m>10+8=18</m> and <m>12+8=20</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-02-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss02-praxis-story">
+      <statement><p>Which problem has the same structure as <q>Some geese were on a lake. 14 more landed, and then there were 31. How many were there at first?</q></p></statement>
+      <choices randomize="no">
+        <choice><statement><p>31 geese were on a lake. 14 flew away. How many were left?</p></statement><feedback><p>The arithmetic is the same, but the story isn't. Here geese leave, and the end is unknown.</p></feedback></choice>
+        <choice><statement><p>A jar had 31 buttons. Lou added some, and then there were 45. How many did Lou add?</p></statement><feedback><p>This is also a join story. But the change is unknown, not the start.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A jar had some buttons. Lou added 20, and then there were 52. How many were there before?</p></statement><feedback><p>Yes. Both are join stories with the start unknown.</p></feedback></choice>
+        <choice><statement><p>Lou has 31 buttons, 14 more than Max. How many does Max have?</p></statement><feedback><p>This one compares two amounts. Nothing joins.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss02-praxis-property">
+      <statement><p>A student finds <m>7+(3+9)</m> by thinking <m>(7+3)+9</m>. Which property of addition is the student using?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Associative</p></statement><feedback><p>Yes. The order is the same, and the grouping changed.</p></feedback></choice>
+        <choice><statement><p>Commutative</p></statement><feedback><p>The numbers would have to switch places. They're still in the order 7, 3, 9.</p></feedback></choice>
+        <choice><statement><p>Identity</p></statement><feedback><p>That would involve adding 0.</p></feedback></choice>
+        <choice><statement><p>Distributive</p></statement><feedback><p>That property needs both multiplication and addition.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss02-praxis-error">
+      <statement><p>A student finds that <m>305-128=287</m>. Which error most likely led to this answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Subtracting the smaller digit from the larger digit in each column</p></statement><feedback><p>That gives 223: <m>3-1</m>, <m>2-0</m> and <m>8-5</m>.</p></feedback></choice>
+        <choice><statement><p>Adding instead of subtracting in the tens column</p></statement><feedback><p>That would put a 2 in the tens place. Try to rebuild the 8.</p></feedback></choice>
+        <choice><statement><p>Making a mistake with the basic fact <m>15-8</m></p></statement><feedback><p><m>15-8</m> is 7, and the ones digit is 7. The ones are fine.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Writing 10 above the 0 and 15 above the 5 without crossing out the 3</p></statement><feedback><p>Yes. That gives <m>15-8=7</m>, <m>10-2=8</m> and <m>3-1=2</m>. The top row now says <m>300+100+15=415</m>, so 110 appeared from nowhere.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss02-praxis-mental">
+      <statement><p>Which of these is <em>not</em> a correct way to find <m>86-49</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Find <m>86-50</m>, and then add 1.</p></statement><feedback><p>This works. Taking away 50 is 1 too many, so you give 1 back: 37.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Find <m>85-50</m>.</p></statement><feedback><p>Right, this one fails. It moves the numbers in opposite directions and gives 35. The difference is 37.</p></feedback></choice>
+        <choice><statement><p>Find <m>87-50</m>.</p></statement><feedback><p>This works. Both numbers went up by 1, so the difference is still 37.</p></feedback></choice>
+        <choice><statement><p>Count up 1, then 30, then 6, starting at 49.</p></statement><feedback><p>This works. The stops are 50, 80 and 86, and the jumps total 37.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss02-praxis-temp">
+      <statement><p>The temperature was <m>-6</m> degrees at dawn and rose 15 degrees by noon. By evening it had fallen 20 degrees from its noon value. What was the temperature, in degrees, in the evening? <fillin mode="number" answer="-11" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It went from <m>-6</m> up to 9, and then down to <m>-11</m>.</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>At noon it was 9 degrees. If it falls 20 from there, it crosses zero.</p></feedback></test>
+          <test><numcmp value="29"/><feedback><p>After noon the temperature <em>fell</em> 20 degrees.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>That's what you'd get if it had been 6 degrees at dawn. It was 6 <em>below</em> zero.</p></feedback></test>
+          <feedback><p>Not yet. Find the noon temperature first.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>At noon it was <m>-6+15=9</m>. In the evening it was <m>9-20=-11</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss02-praxis-decimal">
+      <statement><p>A student adds <m>4.6+0.37</m> and gets 0.83. What did the student most likely do?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Subtracted instead of adding</p></statement><feedback><p><m>4.6-0.37</m> is 4.23. That's not where 83 comes from.</p></feedback></choice>
+        <choice><statement><p>Forgot to trade 10 tenths for a one</p></statement><feedback><p>There are 9 tenths in all here, so there's nothing to trade.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Lined up the last digits instead of the places</p></statement><feedback><p>Yes. The student found <m>46+37=83</m>, which adds tenths to hundredths. The sum should be 4.97.</p></feedback></choice>
+        <choice><statement><p>Placed the decimal point correctly but added the digits wrong</p></statement><feedback><p>The addition <m>46+37=83</m> is right. The trouble is what the digits stand for.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-counting-is-harder-than-it-looks">
+  <title>Counting Is Harder Than It Looks</title>
+
+  <introduction>
+    <p>You're about to learn to count to ten. You did it once before, when you were about three, and you've forgotten what it was like. We're going to bring it back.</p>
+  </introduction>
+
+  <subsection xml:id="counting-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-counting" label="play-counting">
+      <title>Ten new words</title>
+      <introduction>
+        <figure xml:id="fig-counting">
+          <caption>Learn to count again</caption>
+          <interactive xml:id="int-counting" label="int-counting" iframe="widgets/counting-is-harder-than-it-looks.html" width="100%" aspect="4:5">
+            <shortdescription>Learn ten made-up counting words, answer five counting questions with them, then answer similar questions in English</shortdescription>
+            <static>
+              <p>Here are ten counting words, in order: wib, fol, nusk, plim, gar, tov, jesh, dorp, sarn, kal. Read them out loud three times and cover them up. Have a friend drop a few coins on the table and time you. How many are there? What comes after jesh? What comes before tov? Which is more, dorp or plim? Then try the same kinds of questions in English.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play both rounds. Which question was slowest in the new words? What did you have to do in your head to answer it?</p></statement>
+        <answer><p>For many people it's <q>What comes right before?</q> The only way to get there is to go back to <em>wib</em> and say the whole list, watching for the word that slips by just ahead.</p></answer>
+      </task>
+      <task>
+        <statement><p>You can count the dots in the new words. Suppose the last word you say is <em>tov</em>. Do you feel like you know how many there are?</p></statement>
+        <answer><p>Most people don't. They have a word, but no picture of an amount, so they translate it into <q>six.</q> A three-year-old has nothing to translate it into.</p></answer>
+      </task>
+      <task>
+        <statement><p>Without translating into English, find <em>nusk</em> plus <em>plim</em>. What did your hands do?</p></statement>
+        <hint><p>Put up fingers, saying one new word for each.</p></hint>
+        <answer><p><em>Jesh</em>. If you used your fingers, you did just what a five-year-old does, and for the same reason: you don't have any facts memorized yet.</p></answer>
+      </task>
+      <task>
+        <statement><p>Practice the list and play once more. What got faster? What would it take for the new words to feel like the old ones?</p></statement>
+      </task>
+    </exploration>
+
+    <p>Nothing in that game was hard for you in English. You've had about fifteen years of practice, and the hard parts have become invisible. A kindergarten teacher has to be able to see them again.</p>
+  </subsection>
+
+  <subsection xml:id="counting-principles">
+    <title>What does a child have to know?</title>
+
+    <p>Here are six stickers, and three children who counted them. The teal numbers show what each child said while touching each sticker.</p>
+
+    <figure xml:id="fig-counting-errors">
+      <caption>Three children count the same six stickers. Then the teacher asks, <q>So how many are there?</q></caption>
+      <image source="img/ch01-count-errors.svg" width="92%">
+        <shortdescription>Child A skips a star and says five. Child B counts one star twice and says seven. Child C counts to six, then starts over.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Before you read on, decide what each child can already do, and what's missing.</p>
+
+    <p>Child A skipped a sticker. Child B gave one sticker two numbers. Both of them know the words, in order. What slipped is the matching: one word for each thing.</p>
+
+    <p>Child C is different. The count was perfect! But when the teacher asked how many, Child C started counting all over again. To Child C, <q>how many?</q> means <q>please do the counting thing.</q> This child doesn't know yet that the last word <em>was</em> the answer.</p>
+
+    <definition xml:id="def-counting-principles">
+      <title>What makes counting work</title>
+      <statement>
+        <p><idx>counting principles</idx><idx>one-to-one correspondence</idx><idx>stable order</idx><idx>cardinality</idx>To find out how many by counting, you need three ideas.</p>
+        <p><ul>
+          <li><p><term>One-to-one correspondence</term>: each thing gets exactly one number word. No skipping and no doubling.</p></li>
+          <li><p><term>Stable order</term>: the words come in the same order every time.</p></li>
+          <li><p><term>Cardinality</term>: the last word you say tells how many are in the whole set.</p></li>
+        </ul></p>
+      </statement>
+    </definition>
+
+    <p>The psychologists Rochel Gelman and C. R. Gallistel described these in 1978, along with two more. <em>Abstraction</em>: you can count anything, even claps, or a mix of forks and jokes. <em>Order irrelevance</em>: it doesn't matter which thing you count first.</p>
+
+    <p>Notice what isn't on the list: how <em>high</em> a child can count. Reciting to 50 is like singing the alphabet. It's a good song to know, and it isn't reading.</p>
+  </subsection>
+
+  <subsection xml:id="counting-order">
+    <title>Why doesn't it matter where you start?</title>
+
+    <p>You count the people in the room from left to right and get 23. Your friend starts with their favorites and gets... 23, of course. But why <q>of course</q>? All the people got different numbers. A four-year-old may honestly wonder whether the total could change.</p>
+
+    <figure xml:id="fig-counting-swap">
+      <caption>The same five toys, counted in two orders. Only toys B and D (in gold) traded words.</caption>
+      <image source="img/ch01-swap.svg" width="88%">
+        <shortdescription>Toys A to E are counted 1, 2, 3, 4, 5. Then B and D trade, so the words are 1, 4, 3, 2, 5.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-counting-order">
+      <title>The Any Order Theorem</title>
+      <statement><p>If you count a set correctly in two different orders, you get the same total.</p></statement>
+      <proof>
+        <p>Think of the number words as name tags, one on each toy. Suppose two toys trade tags. The same tags are still being used, so the last word is still the last word, and the total hasn't changed.</p>
+        <p>Now turn the first count into the second, one trade at a time. Find the toy that's supposed to have tag 1, and trade so that it does. Then fix tag 2, then tag 3, and keep going. After enough trades, every toy has its new tag. No trade changed the total, so the two totals are the same.</p>
+      </proof>
+    </theorem>
+
+    <p>That's a real proof, and you can act it out with five children and five paper tags. It uses one-to-one correspondence (every toy has exactly one tag) and cardinality (the last tag is the total). If either of those fails, so does the theorem. Child A and Child B could count twice and get two different answers.</p>
+  </subsection>
+
+  <subsection xml:id="counting-faster">
+    <title>Do you really have to start at one?</title>
+
+    <p>Look at each box in <xref ref="fig-counting-glance"/> for about a second, and say how many dots it has.</p>
+
+    <figure xml:id="fig-counting-glance">
+      <caption>How many, at a glance?</caption>
+      <image source="img/ch01-glance.svg" width="92%">
+        <shortdescription>Three scattered dots, seven scattered dots, and seven dots arranged as a square of four beside a group of three</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>subitizing</idx>You didn't count the first box. You just saw three. Knowing how many at a glance is called <term>subitizing</term>, and it works for very small groups, up to about four. The second box is too many to see at once. The third has just as many dots, but you may have seen a 4 and a 3 and put them together. That's why dice and dominoes have patterns instead of scattered dots.</p>
+
+    <p><idx>counting on</idx>Children find a second shortcut on their own when they're ready. To add 5 blocks and 3 blocks, a beginner counts out 5, counts out 3, and then counts all 8 from the start. Later the child says, <q>Five... six, seven, eight.</q> That's <term>counting on</term>. It's a bigger deal than it sounds. The child has to trust that the 5 really does stand for a whole pile that's already been counted. There's cardinality again.</p>
+
+    <example xml:id="ex-counting-on">
+      <title>Where does counting on go wrong?</title>
+      <statement><p>To find <m>5+3</m>, a child says, <q>Five, six, seven. It's seven!</q> What happened?</p></statement>
+      <solution><p>The child used up a count on the 5 itself. Those three words, <q>five, six, seven,</q> are one word for the old pile and only two for the new blocks. Put 5 blocks in a cup, write 5 on it, and touch each <em>new</em> block: <q>six, seven, eight.</q> One word per new block.</p></solution>
+    </example>
+
+    <p><idx>skip counting</idx>The third shortcut is to make groups. <term>Skip counting</term>, as in <q>5, 10, 15, 20,</q> matches one word to each <em>group</em>. It works only if the groups really are all the same size. Take one more step and you're back at the bundles of ten from <xref ref="sec-mind-reader" text="title"/>.</p>
+
+    <p><idx>zero</idx>And what about zero? Nobody starts counting with it, because you say <q>one</q> when you touch the first thing. But <q>How many elephants are in your kitchen?</q> is a perfectly good question, and it has a number for an answer. Zero is the number of things in an empty set. It's how many you have before you've counted anything.</p>
+  </subsection>
+
+  <subsection xml:id="counting-lens">
+    <title>Teacher's Lens</title>
+    <p>You can learn a lot from watching one child count ten blocks. The trick is knowing what to ask next.</p>
+
+    <activity xml:id="lens-counting" label="lens-counting">
+      <title>What do they know so far?</title>
+      <task>
+        <statement>
+          <p>Two kindergartners each count the same 6 erasers. Both touch each eraser once and say, <q>1, 2, 3, 4, 5, 6.</q> You slide the erasers into a bag and ask how many are in it.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q>Dump them out. I have to count.</q></p></stack>
+          </sidebyside>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada says, <q>Six!</q></p></stack>
+          </sidebyside>
+          <p>What can both children do? What does Ada understand that Milo doesn't yet? Now you drop one more eraser into the bag. What might each of them say?</p>
+        </statement>
+        <solution><p>Both have a stable order and one-to-one correspondence. Ada also has cardinality: the last number she said tells her about the whole bag. When one more goes in, Ada can say <q>seven</q> without looking, because the next number in the list means one more thing. Milo will probably want to dump them out and start from 1. Don't tell him the rule. Give him lots of small sets, and after each count ask, <q>So how many do you have?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo counts 12 scattered buttons. He's fast, and he gets 14. He counts again and gets 11.</p></stack>
+          </sidebyside>
+          <p>What does Theo know? What could he do that would help, without slowing down to a crawl?</p>
+        </statement>
+        <solution><p>He knows the words and that the last one is the answer. He's losing track of which buttons already have a word, so his matching breaks. Ask, <q>How could you tell which ones you've counted?</q> He could slide each one across a line, put them in a row, or drop them in a cup as he goes. Getting two answers is useful, too. Ask him whether 14 and 11 could both be right.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa has just learned to count by twos. She touches 8 crackers one at a time and says, <q>2, 4, 6, 8, 10, 12, 14, 16. Sixteen crackers!</q></p></stack>
+          </sidebyside>
+          <p>Rosa made no mistake in the words. What would you ask her to do?</p>
+        </statement>
+        <solution><p>She has the list of twos, but each word is supposed to go with <em>two</em> crackers. Ask her to slide two crackers over each time she says a word. Then have her check by counting by ones. If the two totals don't match, let her be the one to work out why.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>My niece is four and she can count to 100,</q> says Pat. <q>She's ready for addition.</q></p></stack>
+          </sidebyside>
+          <p>What two-minute test would you give Pat's niece before agreeing?</p>
+        </statement>
+        <solution><p>Reciting to 100 shows a stable order and nothing else. Set out 7 blocks and ask how many there are. Watch whether she touches each one once. Then cover them and ask, <q>How many are under here?</q> Last, ask her to <em>give</em> you 5 blocks from a big pile. That one is harder than it looks, because she has to remember the target and stop there. A child who can do all three is ready to put sets together.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="counting-check">
+    <title>Check Yourself</title>
+
+    <exercise label="counting-check-dogs">
+      <title>Counting dogs</title>
+      <statement><p>A child counts 5 dogs at the park. One runs to the other end of the line, and the child counts it again. <q>Six dogs!</q> Which idea broke down?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Stable order</p></statement><feedback><p>The number words came in the right order. What about the way they were matched to the dogs?</p></feedback></choice>
+        <choice><statement><p>Cardinality</p></statement><feedback><p>The child used the last word as the total, and that's cardinality at work. The trouble came earlier.</p></feedback></choice>
+        <choice correct="yes"><statement><p>One-to-one correspondence</p></statement><feedback><p>Yes. One dog got two number words. Moving targets are hard to count, even for adults.</p></feedback></choice>
+        <choice><statement><p>Subitizing</p></statement><feedback><p>That's seeing how many without counting. This child did count.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="counting-check-on">
+      <title>Four more pages</title>
+      <statement><p>You've read 23 pages. You read 4 more. If you count on, what number do you land on? <fillin mode="number" answer="27" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 24, 25, 26, 27. One word for each new page.</p></feedback></test>
+          <test><numcmp value="26"/><feedback><p>It looks as if you said 23 for the first new page. Page 23 was already read, so the first new one is 24.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>That's counting back. You read <em>more</em> pages.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's how many new pages there are. Start from the 23 you already have.</p></feedback></test>
+          <feedback><p>Not yet. Say one number for each new page, starting with the number after 23.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>What do you say for the first new page?</p></hint>
+      <solution><p>24, 25, 26, 27.</p></solution>
+    </exercise>
+
+    <exercise label="counting-check-match">
+      <title>Who's doing what?</title>
+      <statement><p>Match each child with the idea they're using.</p></statement>
+      <cardsort>
+        <match><premise>Glances at a die and says <q>four</q></premise><response order="3">Subitizing</response></match>
+        <match><premise>Has 6 shells, finds 2 more, and says <q>six... seven, eight</q></premise><response order="5">Counting on</response></match>
+        <match><premise>Counts pairs of socks: <q>2, 4, 6, 8</q></premise><response order="1">Skip counting</response></match>
+        <match><premise>Counts 9 cars and says, <q>So I have nine</q></premise><response order="2">Cardinality</response></match>
+        <match><premise>Puts one napkin at each plate</premise><response order="4">One-to-one correspondence</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="counting-check-order">
+      <title>Start in the middle</title>
+      <statement correct="no"><p>If you count a row of 8 toys correctly starting from the middle one, you could get a different total than if you start at the left end.</p></statement>
+      <feedback><p>This one is false. As long as each toy gets exactly one word, the order doesn't matter. Two different totals mean that at least one of the counts skipped or doubled something.</p></feedback>
+    </exercise>
+
+    <exercise label="counting-check-new">
+      <title>One more time in the new words</title>
+      <statement><p>The new words are wib, fol, nusk, plim, gar, tov, jesh, dorp, sarn, kal. A bag holds <em>gar</em> marbles, and you add <em>nusk</em> more. How many is that, in English? <fillin mode="number" answer="8" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes, <em>dorp</em>. Did you translate first, or count on in the new words?</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>If you counted on, check your first word. The first new marble is <em>tov</em>, not <em>gar</em>.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>That's the difference between them. You're adding marbles.</p></feedback></test>
+          <feedback><p>Not yet. Which word in the list is <em>gar</em>? Now go forward one word for each new marble.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p><em>Gar</em> is the fifth word, and <em>nusk</em> is the third.</p></hint>
+      <solution><p>After <em>gar</em>, count on three words: <em>tov</em>, <em>jesh</em>, <em>dorp</em>. That's the eighth word, so there are 8 marbles.</p></solution>
+    </exercise>
+
+    <exercise label="counting-check-grow">
+      <title>Growing up</title>
+      <statement><p>Four children each have a pile of 5 blocks and a pile of 3 blocks. Each can do everything the one before can do, and more. Put them in order, starting with the child who has the most left to learn.</p></statement>
+      <blocks>
+        <block order="3"><p>Says <q>one, two, three, four</q> while waving a hand over the blocks</p></block>
+        <block order="1"><p>Touches every block once while counting from 1, but when asked how many, counts all of them again</p></block>
+        <block order="4"><p>Touches every block once while counting from 1, and says, <q>There are 8</q></p></block>
+        <block order="2"><p>Says <q>five</q> for the first pile, then <q>six, seven, eight</q></p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="counting-check-evidence">
+      <title>Good evidence</title>
+      <statement><p>You want to know whether a child has cardinality. Which of these would give you good evidence? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>The child counts 7 blocks. You cover them and ask, <q>How many are under here?</q></p></statement><feedback><p>Good. A child who recounts, or guesses, hasn't connected the last word to the whole set.</p></feedback></choice>
+        <choice><statement><p>You ask the child to count out loud as high as possible.</p></statement><feedback><p>That tests the list of words, not what the last one means.</p></feedback></choice>
+        <choice correct="yes"><statement><p>You ask the child to give you 6 blocks from a big pile.</p></statement><feedback><p>Good. The child has to know that stopping at <q>six</q> makes a set of six.</p></feedback></choice>
+        <choice><statement><p>You ask which number comes after 6.</p></statement><feedback><p>A child can answer that from the song alone, with no idea of how many.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="counting-practice">
+    <title>Practice</title>
+
+    <exercise label="counting-pr-napkins">
+      <statement><p>A four-year-old sets the table by putting one napkin at each of 5 plates, without counting anything. What does the child know about the number of napkins and the number of plates? Which counting idea is this, and why might it come before counting?</p></statement>
+      <solution><p>The child knows that there are just as many napkins as plates, even without knowing that there are 5 of each. That's one-to-one correspondence with real things instead of words. Counting is the same kind of matching, with number words in place of napkins, so setting tables and passing out papers are good practice for it.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-sold-out">
+      <statement><p>A theater has 312 seats. Tonight every seat has one person in it, and nobody is standing. How many people are watching? How do you know without counting any of them? What two things would have to be checked?</p></statement>
+      <solution><p>312. Each seat is matched with exactly one person, and each person with exactly one seat, so there are as many people as seats. You'd check that no seat is empty (or holding two people), and that nobody is without a seat.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-chairs">
+      <statement>
+        <p>Here are the chairs set up for a recital. Find the number of chairs in two different ways without counting by ones. Say what each word of your count is matched with.</p>
+        <image source="img/ch01-chairs.svg" width="85%"><shortdescription>Three rows of ten chairs with an aisle after the fifth chair, and a fourth row of three chairs</shortdescription></image>
+      </statement>
+      <answer><p>33 chairs</p></answer>
+      <solution><p>By tens: 10, 20, 30, one word for each full row, and then 31, 32, 33 for the chairs left over. By fives: 5, 10, 15, 20, 25, 30, one word for each half row, and then the same three. You may have found others, such as counting down the columns by fours for the first three columns and by threes for the rest: <m>12+21=33</m>.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-reading">
+      <statement><p>Your professor assigns pages 23 through 41. How many pages is that? A friend subtracts and gets 18. Explain who's right by matching the pages with counting numbers.</p></statement>
+      <hint><p>Try a shorter assignment first: pages 23 through 25.</p></hint>
+      <answer><p>19 pages</p></answer>
+      <solution><p>Page 23 is the 1st, page 24 is the 2nd, page 25 is the 3rd. Each page number is 22 more than its place in line. So page 41 is number <m>41-22=19</m>, and there are 19 pages. Subtracting <m>41-23=18</m> takes away page 23 itself, and you have to read that one.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-twenty-ten">
+      <title>In the classroom</title>
+      <statement><p>A kindergartner counts, <q>...twenty-seven, twenty-eight, twenty-nine, twenty-ten, twenty-eleven.</q> What has this child figured out? What would you say or show next?</p></statement>
+      <solution><p>The child has found the pattern in the words, and is using it. Nobody taught them to say <q>twenty-ten.</q> It even makes sense: twenty and ten is thirty. What's missing is that ten ones make a new bundle, which gets a new name. Show 2 bundles of ten sticks and 9 loose ones, add one more, and ask what we could do with all those loose ones.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-past-kal">
+      <statement><p>Our made-up language stops at <em>kal</em>, which means ten. Invent words for eleven, twelve, twenty and twenty-three, so that anybody who knows the first ten words could guess them. Then compare your words with English. Which English number words between 10 and 20 are the least helpful to a child, and why?</p></statement>
+      <solution><p>One good way: <em>kal-wib</em> (ten-one), <em>kal-fol</em> (ten-two), <em>fol-kal</em> (two tens) and <em>fol-kal-nusk</em>. Mandarin Chinese works like this, with words for 11 and 12 that mean <q>ten one</q> and <q>ten two.</q> In English, <em>eleven</em> and <em>twelve</em> don't sound as if they have a ten in them at all. The <em>teens</em> do, but they say the ones first: we say <q>four</q> and then <q>teen,</q> but write the 1 first. That's one reason some children write 41 for fourteen.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-zero">
+      <statement><p>A first grader says, <q>Zero isn't a number. It's nothing.</q> Give the best argument you can for the child's side. Then write a question about something in the classroom that could help change the child's mind.</p></statement>
+      <solution><p>The child has a point: you never say <q>zero</q> while touching something, and zero cookies look the same as zero cars. But zero answers the same question that other numbers do. Ask, <q>How many of us are wearing a hat today? How many of us are giraffes?</q> Or count down as you eat crackers: three left, two left, one left, and then what?</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-two-counts">
+      <statement><p>Two camp counselors count the same group of kids at the same moment. One gets 26 and the other gets 27. Explain why at least one of them made a mistake. Could they <em>both</em> be wrong? Describe a way to count that makes mistakes less likely.</p></statement>
+      <solution><p>The Any Order Theorem says that all correct counts of one group agree, so 26 and 27 can't both be right. Both could be wrong, if there are really 25 or 28 kids. To make it safer, have the kids sit down as they're counted, line up in rows of five, or count off, with each child saying one number. Each of those protects one-to-one correspondence.</p></solution>
+    </exercise>
+
+    <exercise label="counting-pr-tournament">
+      <title><m>\star</m> Thumb war</title>
+      <statement><p>A dorm holds a thumb war tournament. Lose once, and you're out. If there's an odd number of people left in a round, somebody gets to sit that round out. 37 people sign up. How many matches will it take to get a champion? First work it out round by round. Then find a way to see the answer in one step, using one-to-one correspondence.</p></statement>
+      <hint><p>What does every match produce exactly one of?</p></hint>
+      <answer><p>36 matches</p></answer>
+      <solution><p>Round by round, there are <m>18+9+5+2+1+1=36</m> matches, leaving 19, 10, 5, 3, 2 and then 1 person. Here's the short way. Every match makes exactly one loser, and everybody except the champion loses exactly once. So matches and losers are matched one to one. There are 36 losers, so there are 36 matches. It would work for any number of people: it's always one less.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="counting-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="counting-praxis-bears">
+      <statement><p>A kindergarten student counts 8 plastic bears, touching each bear once and saying the numbers from 1 to 8 in order. When the teacher asks, <q>How many bears are there?</q> the student counts the bears again. Which concept does the student most need to develop?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The last number said in a count tells the number of objects.</p></statement><feedback><p>Yes. That's cardinality. The student's counting is accurate, but it isn't yet an answer to <q>how many?</q></p></feedback></choice>
+        <choice><statement><p>Each object is matched with exactly one number word.</p></statement><feedback><p>The student did that by touching each bear once.</p></feedback></choice>
+        <choice><statement><p>Number words are always said in the same order.</p></statement><feedback><p>The student said 1 to 8 in order.</p></feedback></choice>
+        <choice><statement><p>Written numerals stand for number words.</p></statement><feedback><p>That's an important idea, but nothing here was written.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="counting-praxis-skip">
+      <statement><p>A student has 4 nickels and 3 pennies and counts, <q>5, 10, 15, 20, 25, 30, 35.</q> Which statement best describes the student's error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student doesn't know the sequence for counting by fives.</p></statement><feedback><p>The sequence is right. Look at which coins it was used on.</p></feedback></choice>
+        <choice><statement><p>The student skipped one of the coins.</p></statement><feedback><p>There are 7 coins and 7 number words, so none was skipped.</p></feedback></choice>
+        <choice><statement><p>The student started counting at the wrong number.</p></statement><feedback><p>Starting at 5 is right for the first nickel.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student kept counting by fives after reaching the pennies.</p></statement><feedback><p>Yes. The count should switch from fives to ones: 5, 10, 15, 20, 21, 22, 23.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="counting-praxis-on">
+      <statement><p>To find <m>6+3</m>, which of these students is counting on?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Puts up 6 fingers, then 3 more, and counts all the fingers from 1</p></statement><feedback><p>This is counting <em>all</em>. It works, but it starts over at 1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Says <q>six,</q> and then <q>seven, eight, nine</q></p></statement><feedback><p>Yes. The student treats 6 as already counted and says one word for each of the 3 more.</p></feedback></choice>
+        <choice><statement><p>Says, <q>I know 6 and 4 is 10, so it's 9</q></p></statement><feedback><p>This student is working from a known fact, which usually comes later than counting on.</p></feedback></choice>
+        <choice><statement><p>Says, <q>3, 6, 9</q></p></statement><feedback><p>This student is skip counting by threes. It gets to 9, but it isn't counting on from 6.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="counting-praxis-rows">
+      <statement><p>A student counts a scattered collection of 15 counters three times and gets 15, 16 and 14. Which suggestion would best help the student count accurately?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Practice saying the numbers from 1 to 20 more quickly.</p></statement><feedback><p>The words aren't the problem, and speed may make it worse.</p></feedback></choice>
+        <choice><statement><p>Take the average of the three counts.</p></statement><feedback><p>That happens to give 15 here, but it doesn't fix the counting. Averages of wrong counts aren't usually right.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Move each counter to a new spot as it's counted.</p></statement><feedback><p>Yes. The student is losing track of which counters already have a number, and moving them keeps the matching one to one.</p></feedback></choice>
+        <choice><statement><p>Use counters that are all the same color.</p></statement><feedback><p>Color doesn't show which ones have been counted.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

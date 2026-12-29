@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-same-thing-dressed-differently">
+  <title>Same Thing, Dressed Differently</title>
+
+  <introduction>
+    <p>Pick a number. Don't tell anybody. We're going to push it through three different machines, and we already know what's coming out of each one.</p>
+  </introduction>
+
+  <subsection xml:id="same-thing-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-tricks" label="play-tricks">
+      <title>Three tricks</title>
+      <introduction>
+        <p>Do each trick with your number. Then do it again with a different number, and try to pick one that will break it. (Use a calculator for Trick 3, and keep your numbers positive.)</p>
+        <p><dl width="narrow">
+          <li><title>Trick 1</title><p>Double your number. Add 10. Cut that in half. Subtract your original number.</p></li>
+          <li><title>Trick 2</title><p>Add your number, the number right before it, and the number right after it. Divide by your original number.</p></li>
+          <li><title>Trick 3</title><p>Multiply your number by the number that's 2 more than it. Add 1. Take the square root. Subtract your original number.</p></li>
+        </dl></p>
+      </introduction>
+      <task>
+        <statement><p>What do you get from each trick? Compare with a friend who used other numbers. Try a big number, a fraction, or 0.</p></statement>
+        <answer><p>You always get 5, then 3, then 1. (Trick 2 won't take 0, since you can't divide by 0.)</p></answer>
+      </task>
+      <task>
+        <statement><p>You've tested maybe four numbers. Does that prove Trick 1 works for <em>every</em> number? What would?</p></statement>
+        <solution><p>No. The next number could be the one that breaks it, and you'll never run out of numbers to test. You need an argument about all numbers at once. That's what a variable is for.</p></solution>
+      </task>
+      <task>
+        <statement><p>Do Trick 1 with <m>n</m> in place of your number. Write what you have after each step.</p></statement>
+        <hint><p>Think of <m>n</m> as a sealed bag. After <q>double it and add 10,</q> you have 2 bags and 10 blocks. What is half of that?</p></hint>
+        <solution><p><m>n</m>, then <m>2n</m>, then <m>2n+10</m>, then <m>n+5</m>, then 5. The bag is gone, so it never mattered what was in it.</p></solution>
+      </task>
+      <task>
+        <statement><p>Now explain Tricks 2 and 3 the same way.</p></statement>
+        <hint><p>In Trick 3, look back at <q>the bite</q> in <xref ref="sec-see-it-grow" text="title"/>. What happens when you put its missing corner back?</p></hint>
+        <solution><p>Trick 2 adds <m>n+(n-1)+(n+1)</m>, which is <m>3n</m>. Dividing by <m>n</m> leaves 3. In Trick 3, <m>n(n+2)</m> is a square with sides of <m>n+1</m>, missing one block. Add 1 to fill in the corner, and you have the whole square, <m>(n+1)^2</m>. Its square root is <m>n+1</m>, and subtracting <m>n</m> leaves 1.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Each trick works because two expressions that look different are secretly the same. In Trick 1, half of <m>2n+10</m> is just <m>n+5</m> in a big coat. Let's learn to see through the disguises.</p>
+  </subsection>
+
+  <subsection xml:id="same-thing-parts">
+    <title>What are the pieces of an expression called?</title>
+
+    <p><idx>term</idx><idx>like terms</idx><idx>constant</idx>Take Trick 2 apart. Without its parentheses, the sum is <m>n+n-1+n+1</m>. Five parts are being added, and each one is a <term>term</term>. Three of them are <m>n</m>'s. They're <term>like terms</term>, so they combine into <m>3n</m>. The other two, <m>-1</m> and 1, have no variable. Each is a <term>constant</term>, and together they make 0.</p>
+
+    <p><idx>factor</idx><idx>coefficient</idx>That leaves <m>3n</m>, which is a product. The parts being multiplied, 3 and <m>n</m>, are its <term>factors</term>. The 3 is the <term>coefficient</term> of <m>n</m>, and it counts the <m>n</m>'s. Divide by <m>n</m>, and the coefficient is all that's left.</p>
+
+    <figure xml:id="fig-terms">
+      <caption>The same words on a busier expression, <m>5x+2(x+3)+8</m></caption>
+      <image source="img/ch09-terms.svg" width="85%">
+        <shortdescription>The terms are 5x, 2(x+3) and 8; the coefficient of x is 5; the factors of the middle term are 2 and x+3</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="def-terms">
+      <title>Parts of an expression</title>
+      <statement>
+        <p>Terms are added, and factors are multiplied. A coefficient is the number that multiplies a variable. A constant is a term with no variable. Like terms have exactly the same variables with the same exponents.</p>
+      </statement>
+    </definition>
+
+    <p>Two small things cause trouble. The coefficient of <m>x</m> by itself is 1, because <m>x</m> means one <m>x</m>. And <m>9-4x</m> is the same as <m>9+({-4x})</m>, so its terms are 9 and <m>-4x</m>. The minus sign travels with its term.</p>
+
+    <p>Why can we combine <m>5x</m> and <m>2x</m> but not <m>5x</m> and 2? Five bags and two bags make seven bags, whatever they hold. Five bags and two loose blocks are just that.</p>
+  </subsection>
+
+  <subsection xml:id="same-thing-rectangles">
+    <title>How can a rectangle prove it?</title>
+
+    <exploration xml:id="play-tiles" label="play-tiles">
+      <title>The rectangle factory</title>
+      <introduction>
+        <p>The little squares have an area of 1. The strips are 1 wide and <m>x</m> long. Push all the tiles together into one solid rectangle with no gaps, using every tile. Then stretch <m>x</m>.</p>
+        <figure xml:id="fig-tiles">
+          <caption>The Rectangle Factory</caption>
+          <interactive xml:id="int-tiles" label="int-tiles" iframe="widgets/same-thing-dressed-differently.html" width="100%" aspect="1:1">
+            <shortdescription>Drag algebra tiles together to make solid rectangles, then change the length of x</shortdescription>
+            <static>
+              <p>Cut out of paper: small squares 2 cm on a side, and strips 2 cm wide and about 5.3 cm long. (An odd length keeps the strips from matching a row of squares.) Use 2 strips and 6 squares to make a solid rectangle. Then do the same with 4 strips and 8 squares, in two ways.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Make a rectangle from <m>2x+6</m>. How wide and how tall is it? Use its sides to write its area a second way.</p></statement>
+        <answer><p>One rectangle is 2 by <m>x+3</m>, so its area is <m>2(x+3)</m>. Another is 1 by <m>2x+6</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Stretch <m>x</m>. What happens to your rectangle? What does that tell you about <m>2x+6</m> and <m>2(x+3)</m>?</p></statement>
+        <answer><p>It stays a rectangle, so the two expressions agree for every length you can make <m>x</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Find two different rectangles for <m>4x+8</m>, neither of them 1 tall. Then try <m>3x+5</m>. What goes wrong, and why?</p></statement>
+        <solution><p><m>4x+8</m> makes a 4 by <m>x+2</m> rectangle and a 2 by <m>2x+4</m> rectangle. The tiles of <m>3x+5</m> only make a rectangle that's 1 tall. To share the tiles equally among 2 or more rows, the number of rows has to be a factor of both 3 and 5, and nothing but 1 is.</p></solution>
+      </task>
+      <task>
+        <statement><p>Try <m>x^2+4x+3</m>. The big square is <m>x</m> by <m>x</m>.</p></statement>
+        <answer><p>It makes a rectangle that's <m>x+1</m> by <m>x+3</m>.</p></answer>
+      </task>
+    </exploration>
+
+    <p>A rectangle has one area, but you can report it in two ways: count the pieces, or multiply the sides.</p>
+
+    <theorem xml:id="thm-distributive">
+      <title>The Distributive Property</title>
+      <statement><p><idx>distributive property</idx>For any numbers <m>a</m>, <m>b</m> and <m>c</m>,
+        <md><mrow>a(b+c) \amp= ab+ac</mrow><mrow>a(b-c) \amp= ab-ac</mrow></md></p></statement>
+      <proof>
+        <p>Suppose <m>a</m> is a whole number. Then <m>a(b+c)</m> means <m>a</m> rows, each with <m>b</m> and then <m>c</m> in it. Look down the columns and collect the <m>b</m>'s: there are <m>a</m> of them, worth <m>ab</m>. The <m>c</m>'s are worth <m>ac</m>.</p>
+        <p>If <m>a</m>, <m>b</m> and <m>c</m> are any positive numbers, such as fractions, use areas. A rectangle that's <m>a</m> tall and <m>b+c</m> wide can be cut into one that's <m>b</m> wide and one that's <m>c</m> wide. For <m>b-c</m>, start with width <m>b</m> and cut off a piece of width <m>c</m>. The rules of signs are set up so that the property keeps working for negative numbers, too.</p>
+      </proof>
+    </theorem>
+
+    <figure xml:id="fig-distribute">
+      <caption>Three rows of <m>x+4</m>, pulled apart: <m>3(x+4)=3x+12</m></caption>
+      <image source="img/ch09-distribute.svg" width="80%">
+        <shortdescription>Three strips of length x beside a 3 by 4 array of ones</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>factoring</idx>Going from left to right, from <m>3(x+4)</m> to <m>3x+12</m>, is often called <em>expanding</em>. Going from right to left is called <term>factoring</term>, because you end up with factors. Expanding takes a rectangle apart. Factoring builds one. Combining like terms is really the same property: <m>5x+2x=(5+2)x</m>.</p>
+
+    <example xml:id="ex-simplify">
+      <title>Careful with the minus</title>
+      <statement><p>Write <m>20-3(x-4)</m> with as few terms as possible.</p></statement>
+      <solution>
+        <p>We're taking away 3 groups of <m>x-4</m>, so everything in all three groups goes. That's <m>3x-12</m>.
+          <md>
+            <mrow>20-3(x-4) \amp= 20-(3x-12)</mrow>
+            <mrow>\amp= 20-3x+12</mrow>
+            <mrow>\amp= 32-3x</mrow>
+          </md></p>
+        <p>Why plus 12? Taking away <m>3x</m> takes away too much, because each group was 4 <em>less</em> than <m>x</m>. So we give back <m>3\times 4</m>.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="same-thing-one-number">
+    <title>Can one number settle it?</title>
+
+    <p><idx>evaluate</idx>To <term>evaluate</term> an expression means to put a number in place of the variable and work out the value. Put parentheses around the number when you do. If <m>x</m> is 4, then <m>3x^2</m> is <m>3(4)^2=3\cdot 16=48</m>. The exponent belongs to the <m>x</m> alone. If you want the 3 squared as well, you have to write <m>(3x)^2</m>, which is <m>12^2=144</m>.</p>
+
+    <p>Now for an argument. Theo says that <m>2x+3</m> is the same as <m>5x</m>, and he can prove it: <q>I tried 1. They're both 5.</q> Let's try some more numbers.</p>
+
+    <table xml:id="table-theo">
+      <title>Theo's two expressions</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell><m>x</m></cell><cell>0</cell><cell>1</cell><cell>2</cell><cell>3</cell><cell>10</cell></row>
+        <row><cell><m>2x+3</m></cell><cell>3</cell><cell>5</cell><cell>7</cell><cell>9</cell><cell>23</cell></row>
+        <row><cell><m>5x</m></cell><cell>0</cell><cell>5</cell><cell>10</cell><cell>15</cell><cell>50</cell></row>
+      </tabular>
+    </table>
+
+    <p>Theo happened to pick the only number in the world where they agree. Evidence works differently in the two directions.</p>
+    <p><ul>
+      <li><p><em>One</em> number where the values differ proves that two expressions are not equivalent. You're done.</p></li>
+      <li><p>One number where the values match proves almost nothing. For that, you need a reason that covers every number, such as a rectangle or a property.</p></li>
+    </ul></p>
+
+    <p>So testing a number is a great lie detector. Just avoid 0, 1 and 2 as your test numbers, because they cause too many coincidences. (Check for yourself: <m>x^2</m> and <m>2x</m> agree at both 0 and 2.)</p>
+  </subsection>
+
+  <subsection xml:id="same-thing-lens">
+    <title>Teacher's Lens</title>
+    <p>When a child breaks a rule of algebra, there's usually a picture or a habit behind it. Find out which one before you fix it.</p>
+
+    <activity xml:id="lens-same-thing" label="lens-same-thing">
+      <title>Same or different?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa writes <m>4(x+5)=4x+5</m>. She says, <q>The 4 is next to the <m>x</m>, so it goes with the <m>x</m>.</q></p></stack>
+          </sidebyside>
+          <p>Give two ways to help Rosa: one that shows her <em>that</em> it's wrong, and one that shows her <em>why</em>.</p>
+        </statement>
+        <solution><p><em>That</em>: have her try <m>x=10</m>. The left side is <m>4\times 15=60</m>, and the right side is 45. <em>Why</em>: tell a story. Four friends each order a sandwich for <m>x</m> dollars and a 5-dollar smoothie. The total for <m>4(x+5)</m> includes four smoothies, and Rosa has only paid for one. Tiles do the same job: build 4 rows of <m>x+5</m> and count the ones.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A homework chatbot explains, <q>You can't add <m>3a+2b</m>, because <m>a</m> stands for apples and <m>b</m> stands for bananas, and you can't add apples and bananas.</q></p>
+          <p>What will this explanation teach a child to believe about letters? Find a case where it falls apart.</p>
+        </statement>
+        <solution><p>It teaches that a letter is a <em>thing</em>. But <m>a</m> stands for a number, such as the <em>price</em> of an apple in cents, and numbers can always be added. We leave <m>3a+2b</m> alone because we don't know the two numbers, not because they're different fruits. The explanation falls apart at <m>ab</m> (what's an apple times a banana?) and when <m>a</m> and <m>b</m> happen to be the same number, which they're allowed to be. A better version: 3 bags of one size and 2 bags of another.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>If they're the same, why bother having two ways to write it?</q></p></stack>
+          </sidebyside>
+          <p>Answer her with an example where one form is more useful, and another example where the other form is.</p>
+        </statement>
+        <solution><p>Different outfits are good for different occasions. To find <m>7\times 98</m> in your head, use <m>7(100-2)=700-14=686</m>, which is expanding. To find <m>6\cdot 37+6\cdot 63</m>, go the other way: <m>6(37+63)=600</m>. And if you want to know when <m>2x+6</m> is 0, or whether <m>4x+8</m> is always a multiple of 4 for whole numbers, the factored form tells you at a glance.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="same-thing-check">
+    <title>Check Yourself</title>
+
+    <exercise label="same-check-eval">
+      <title>Work it out</title>
+      <statement><p>What is the value of <m>2x^2+3</m> when <m>x</m> is 5? <fillin mode="number" answer="53" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>2\cdot 25+3</m>.</p></feedback></test>
+          <test><numcmp value="103"/><feedback><p>You squared the 2 as well. The exponent belongs only to the <m>x</m>.</p></feedback></test>
+          <test><numcmp value="23"/><feedback><p>It looks as though <m>5^2</m> turned into <m>5\times 2</m>. What does the exponent mean?</p></feedback></test>
+          <test><numcmp value="56"/><feedback><p>You added 3 before you doubled. Multiply first, and then add.</p></feedback></test>
+          <feedback><p>Not yet. Write <m>2(5)^2+3</m>, and start with the exponent.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>2(5)^2+3=2\cdot 25+3=53</m>.</p></solution>
+    </exercise>
+
+    <exercise label="same-check-equiv">
+      <title>Spot the twin</title>
+      <statement><p>Which expression is equivalent to <m>3(x+4)+2x</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>5x+4</m></p></statement><feedback><p>There are three groups of <m>x+4</m>. How many 4s does that make?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>5x+12</m></p></statement><feedback><p>Yes. Three groups of <m>x+4</m> make <m>3x+12</m>, and two more <m>x</m>'s make <m>5x+12</m>.</p></feedback></choice>
+        <choice><statement><p><m>17x</m></p></statement><feedback><p>The 12 counts ones, not <m>x</m>'s. Test it with <m>x=10</m>.</p></feedback></choice>
+        <choice><statement><p><m>6x^2+12</m></p></statement><feedback><p>That multiplies <m>3x</m> and <m>2x</m>, but the plus sign says to add them.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="same-check-match">
+      <title>Find the pairs</title>
+      <statement><p>Match the equivalent expressions.</p></statement>
+      <cardsort>
+        <match><premise><m>6x+12</m></premise><response order="2"><m>6(x+2)</m></response></match>
+        <match><premise><m>6x+2</m></premise><response order="1"><m>2(3x+1)</m></response></match>
+        <match><premise><m>2x+12</m></premise><response order="4"><m>2(x+6)</m></response></match>
+        <match><premise><m>6x</m></premise><response order="3"><m>x+5x</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="same-check-tf">
+      <title>A strong argument?</title>
+      <statement correct="no"><p>Two expressions both have the value 34 when <m>x</m> is 8, so they must be equivalent.</p></statement>
+      <feedback><p>False. One match could be a coincidence. For example, <m>4x+2</m> and <m>3x+10</m> are both 34 when <m>x</m> is 8, but they're different when <m>x</m> is 0. A match is a hint. It isn't a proof.</p></feedback>
+    </exercise>
+
+    <exercise label="same-check-like">
+      <title>Family members</title>
+      <statement><p>Which of these are like terms with <m>3x</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>-x</m></p></statement><feedback><p><m>-x</m> is one: it's <m>-1</m> times <m>x</m>.</p></feedback></choice>
+        <choice><statement><p><m>3y</m></p></statement><feedback><p><m>3y</m> has the same coefficient but a different variable, and the variable is what counts.</p></feedback></choice>
+        <choice><statement><p><m>3x^2</m></p></statement><feedback><p><m>3x^2</m> has a different exponent. In tiles, it's made of big squares, not strips.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{x}{2}</m></p></statement><feedback><p><m>\frac{x}{2}</m> is one: it's half of an <m>x</m>.</p></feedback></choice>
+        <choice><statement><p><m>3</m></p></statement><feedback><p>3 is a constant. It counts ones, not <m>x</m>'s.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="same-check-factor">
+      <title>Build it backward</title>
+      <statement><p><m>5x+35=5\,(x\;+</m> <fillin mode="number" answer="7" width="4"/> <m>)</m></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each of the 5 rows has an <m>x</m> and 7 ones.</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>Five rows with 35 in each would make 175 ones. The 35 ones have to be shared among the 5 rows.</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>That's <m>35-5</m>. Sharing among 5 rows is dividing, not subtracting.</p></feedback></test>
+          <feedback><p>Not yet. Picture 5 equal rows. Each one gets an <m>x</m> and how many ones?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>35\div 5=7</m>, so <m>5x+35=5(x+7)</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="same-thing-practice">
+    <title>Practice</title>
+
+    <exercise label="same-parts">
+      <statement><p>Look at the expression <m>7x+4-x+2y</m>. List its terms. What is the coefficient of each variable term? Which term is the constant? Which are like terms? Combine them.</p></statement>
+      <answer><p>The terms are <m>7x</m>, 4, <m>-x</m> and <m>2y</m>. The coefficients are 7, <m>-1</m> and 2. The constant is 4. <m>7x</m> and <m>-x</m> are like terms, so the expression is equivalent to <m>6x+2y+4</m>.</p></answer>
+    </exercise>
+
+    <exercise label="same-simplify">
+      <statement><p>Write each expression with as few terms as possible. Then test your answer with <m>x=10</m>.</p>
+        <p>(a) <m>5x+3+2x-1</m></p>
+        <p>(b) <m>4(x+3)+2x</m></p>
+        <p>(c) <m>10-3(x-2)</m></p></statement>
+      <answer><p>(a) <m>7x+2</m> (b) <m>6x+12</m> (c) <m>16-3x</m></p></answer>
+      <solution><p>(a) <m>7x+2</m>. At 10, both are 72.</p>
+        <p>(b) <m>4x+12+2x=6x+12</m>. At 10, both are 72.</p>
+        <p>(c) <m>10-3x+6=16-3x</m>. At 10, both are <m>-14</m>. If you got <m>4-3x</m>, the test catches it, since that would be <m>-26</m>.</p></solution>
+    </exercise>
+
+    <exercise label="same-evaluate">
+      <statement><p>Evaluate each expression when <m>x</m> is 6.</p>
+        <p>(a) <m>x^2-2x</m></p>
+        <p>(b) <m>(2x)^2</m></p>
+        <p>(c) <m>30-2(x+5)</m></p>
+        <p>(d) <m>\dfrac{x+12}{3}</m></p></statement>
+      <answer><p>(a) 24 (b) 144 (c) 8 (d) 6</p></answer>
+      <solution><p>(a) <m>36-12=24</m>.</p>
+      <p>(b) <m>12^2=144</m>.</p>
+      <p>(c) <m>30-2\cdot 11=8</m>.</p>
+      <p>(d) <m>18\div 3=6</m>. The fraction bar acts like parentheses, so add first.</p></solution>
+    </exercise>
+
+    <exercise label="same-read">
+      <statement>
+        <p>Write two equivalent expressions for the area of this rectangle. Then check them with <m>x=4</m>.</p>
+        <image source="img/ch09-tiles-read.svg" width="75%"><shortdescription>Three rows of tiles, each with two strips of length x and one unit square</shortdescription></image>
+      </statement>
+      <answer><p><m>3(2x+1)</m> and <m>6x+3</m>. Both are 27 when <m>x=4</m>.</p></answer>
+    </exercise>
+
+    <exercise label="same-factor-all">
+      <statement><p>Draw every rectangle you can make with 8 strips and 20 small squares. Write each one as a product. Which numbers of rows work, and why only those?</p></statement>
+      <hint><p>Every row has to look the same.</p></hint>
+      <solution><p>1 row: <m>1(8x+20)</m>. 2 rows: <m>2(4x+10)</m>. 4 rows: <m>4(2x+5)</m>. The number of rows has to divide both 8 and 20 evenly, so only the common factors 1, 2 and 4 work. The one with the most rows uses the greatest common factor. (You could turn each rectangle on its side, but it would be the same rectangle.)</p></solution>
+    </exercise>
+
+    <exercise label="same-invent">
+      <statement><p>Invent a number trick with at least four steps that always ends in 7. Include a step that multiplies and a step that divides. Then prove that it works, and try it on somebody.</p></statement>
+      <hint><p>Work backward. Just before the end, you'd like to have <m>n+7</m>.</p></hint>
+      <solution><p>Here's one: triple your number, add 21, divide by 3, and subtract your original number. With <m>n</m>, you have <m>3n</m>, then <m>3n+21</m>, then <m>n+7</m>, then 7. The division has to share <em>everything</em>, so the number you add should be 3 times 7.</p></solution>
+    </exercise>
+
+    <exercise label="same-classroom">
+      <title>In a sixth-grade classroom</title>
+      <statement><p>Four students wrote expressions for <q>5 more than a number, doubled.</q>
+        <ul>
+          <li><p>Kai: <m>2(n+5)</m></p></li>
+          <li><p>Noor: <m>2n+10</m></p></li>
+          <li><p>Jamal: <m>2n+5</m></p></li>
+          <li><p>Elle: <m>n+5+n+5</m></p></li>
+        </ul>
+        Which are equivalent? How could one number sort them out? Is anyone wrong?</p></statement>
+      <solution><p>Try <m>n=10</m>. Kai, Noor and Elle all get 30, and Jamal gets 25. So Jamal's isn't equivalent to the others. The other three really are equivalent, and not just at 10: <m>2(n+5)=2n+10</m> by the distributive property, and <m>n+5+n+5</m> is two groups of <m>n+5</m> written out. But Jamal isn't being careless. The phrase can be read as <q>5 more than [a number, doubled],</q> which is just what Jamal wrote. The English is unclear, and that's one good reason to have algebra.</p></solution>
+    </exercise>
+
+    <exercise label="same-never">
+      <statement><p>Explain why <m>3(x+2)</m> and <m>3x+2</m> can't have the same value for <em>any</em> number <m>x</m>. How far apart are they? Then find a pair of expressions that agree at exactly one number.</p></statement>
+      <solution><p><m>3(x+2)</m> is <m>3x+6</m>, so it's always 4 more than <m>3x+2</m>, no matter what <m>x</m> is. For the second part, there are many choices. For example, <m>3x+2</m> and <m>x+10</m> agree only at <m>x=4</m>. Setting the two expressions equal and solving tells you where they meet.</p></solution>
+    </exercise>
+
+    <exercise label="same-calendar">
+      <title><m>\star</m> The calendar secret</title>
+      <statement><p>On a calendar page, choose any 2 by 2 square of dates. Multiply the two dates on each diagonal, and subtract the smaller product from the larger.</p>
+        <p>(a) Try it with at least three squares. What do you notice?</p>
+        <p>(b) Call the date in the top left corner <m>n</m>, and explain why it always happens.</p>
+        <p>(c) On some other planet, a week has <m>w</m> days. What's the secret there?</p></statement>
+      <hint><p>If the top left date is <m>n</m>, the one below it is <m>n+7</m>. What are the other two?</p></hint>
+      <solution><p>(a) You always get 7. For example, with 9, 10, 16 and 17, the products are <m>10\cdot 16=160</m> and <m>9\cdot 17=153</m>.</p>
+        <p>(b) The dates are <m>n</m> and <m>n+1</m> on top, and <m>n+7</m> and <m>n+8</m> below. One diagonal gives <m>n(n+8)=n^2+8n</m>. For the other, picture a rectangle that's <m>n+1</m> by <m>n+7</m>. It has a big square <m>n^2</m>, then <m>7n</m> and <m>1n</m>, and a corner of <m>1\times 7</m>: <m>n^2+8n+7</m>. The difference is that 7 in the corner.</p>
+        <p>(c) It's always <m>w</m>. The diagonals are <m>n(n+w+1)</m> and <m>(n+1)(n+w)</m>, and the second has an extra corner of <m>1\times w</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="same-thing-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="same-praxis-simplify">
+      <statement><p>Which expression is equivalent to <m>12-2(x-5)</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>10x-50</m></p></statement><feedback><p>This subtracts 2 from 12 first. The 2 is multiplying the parentheses, and multiplication comes before subtraction.</p></feedback></choice>
+        <choice><statement><p><m>2-2x</m></p></statement><feedback><p>Taking away 2 groups of <m>x-5</m> gives back 10. It doesn't take 10 more away.</p></feedback></choice>
+        <choice><statement><p><m>7-2x</m></p></statement><feedback><p>The 2 multiplies the 5 as well as the <m>x</m>, and then the sign needs another look.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>22-2x</m></p></statement><feedback><p>Yes: <m>12-2x+10</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="same-praxis-eval">
+      <statement><p>What is the value of <m>4(n-3)+n^2</m> when <m>n=6</m>? <fillin mode="number" answer="48" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>4\cdot 3+36</m>.</p></feedback></test>
+          <test><numcmp value="57"/><feedback><p>It looks as though the 4 multiplied only the 6. It multiplies everything in the parentheses.</p></feedback></test>
+          <test><numcmp value="24"/><feedback><p>It looks as though <m>6^2</m> became 12. What is 6 squared?</p></feedback></test>
+          <feedback><p>Not yet. Work out the parentheses and the exponent first, then multiply, then add.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>4(6-3)+6^2=4\cdot 3+36=48</m>.</p></solution>
+    </exercise>
+
+    <exercise label="same-praxis-student">
+      <statement><p>A student writes <m>2(x+7)=2x+7</m>. Which of these would give the clearest evidence to the student that the two expressions aren't equivalent?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Rewriting <m>2(x+7)</m> as <m>(x+7)\cdot 2</m></p></statement><feedback><p>That's true, but the student could make the same mistake with it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Evaluating both expressions at <m>x=3</m></p></statement><feedback><p>Yes. The values are 20 and 13, and one difference is enough to prove that they aren't equivalent.</p></feedback></choice>
+        <choice><statement><p>Pointing out that both expressions contain 2, <m>x</m> and 7</p></statement><feedback><p>That's what makes them look alike. It doesn't show a difference.</p></feedback></choice>
+        <choice><statement><p>Solving <m>2x+7=0</m></p></statement><feedback><p>That only tells the student about one of the expressions.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="same-praxis-vocab">
+      <statement><p>Which statement about the expression <m>9+x-4y</m> is true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It has two terms.</p></statement><feedback><p>Count the parts being added: 9, <m>x</m> and <m>-4y</m>.</p></feedback></choice>
+        <choice><statement><p>The coefficient of <m>y</m> is 4.</p></statement><feedback><p>The minus sign belongs to the term, so the coefficient is <m>-4</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The coefficient of <m>x</m> is 1.</p></statement><feedback><p>Yes. <m>x</m> means <m>1x</m>.</p></feedback></choice>
+        <choice><statement><p><m>x</m> and <m>-4y</m> are like terms.</p></statement><feedback><p>Like terms have the same variable, and these two don't.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-fill-it-or-wrap-it">
+  <title>Fill It or Wrap It</title>
+
+  <introduction>
+    <p>You make soap, one little cube at a time, and you've just sold 24 of them to a single customer. They have to go in a box, packed tight, with no empty space. You pay for cardboard by the square.</p>
+    <p>All the boxes that work hold the same soap. One of them costs almost twice as much as another.</p>
+  </introduction>
+
+  <subsection xml:id="fill-play">
+    <title>Play</title>
+
+    <exploration xml:id="fw-play-ship" label="fw-play-ship">
+      <title>Box them up</title>
+      <introduction>
+        <p>Change the length, width and height until exactly 24 cubes fit. Then wrap the box. After the first one, you'll have to predict before you wrap.</p>
+        <figure xml:id="fw-fig-ship">
+          <caption>Box Them Up</caption>
+          <interactive xml:id="fw-int-ship" label="fw-int-ship" iframe="widgets/fill-it-or-wrap-it.html" width="100%" aspect="4:5">
+            <shortdescription>Choose the length, width and height of a box that holds 24 cubes, then see its cardboard opened out flat and counted</shortdescription>
+            <static>
+              <p>Use 24 cubes, such as sugar cubes or small blocks. Stack them into a solid box, with no holes and nothing sticking out. Count the squares on the outside, including the bottom. Then take it apart and make a different box. Keep a list.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Wrap at least four boxes, making a prediction each time. Which one takes the least cardboard? Which one takes the most?</p></statement>
+        <answer><p>The least is 2 by 3 by 4, with 52 squares. The most is 1 by 1 by 24, with 98.</p></answer>
+      </task>
+      <task>
+        <statement><p>Find <em>every</em> box that holds 24. How can you be sure that you haven't missed one? (Turning a box on its side doesn't make a new box.)</p></statement>
+        <hint><p>List them in order, starting with the ones whose shortest side is 1.</p></hint>
+        <solution><p>There are six. With a shortest side of 1, the other two sides multiply to 24: 1 by 24, 2 by 12, 3 by 8 and 4 by 6. With a shortest side of 2, the other two multiply to 12 and neither can be 1: 2 by 6 and 3 by 4. The shortest side can't be 3 or more, because <m>3\times 3\times 3=27</m> is already too many.</p></solution>
+      </task>
+      <task>
+        <statement><p>Look at the cheap boxes and the expensive ones. How would you describe the difference to somebody who can't see them?</p></statement>
+        <answer><p>The cheap ones are chunky, with sides that are close to equal. The expensive ones are long and skinny, or flat.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now you get an order for 64 cubes. Before you touch anything, name the box that you think takes the least cardboard, and the one that takes the most. Then check. What about 36?</p></statement>
+        <answer><p>For 64: 4 by 4 by 4 takes the least (96) and 1 by 1 by 64 the most (258). For 36: 3 by 3 by 4 takes the least (66) and 1 by 1 by 36 the most (146).</p></answer>
+      </task>
+    </exploration>
+
+    <p>So there are two different things to know about a box: what it takes to <em>fill</em> it, and what it takes to <em>wrap</em> it. Knowing one doesn't tell you the other.</p>
+
+    <definition xml:id="fw-def-volume">
+      <title>Volume</title>
+      <statement><p><idx>volume</idx><idx>cubic unit</idx>The <term>volume</term> of a solid is how much space it fills. We measure it in <term>cubic units</term>. A cubic inch is the space inside a cube whose edges are all 1 inch long. Surface area covers the outside, so it's measured in <em>square</em> units.</p></statement>
+    </definition>
+  </subsection>
+
+  <subsection xml:id="fill-touch">
+    <title>Where did all that cardboard go?</title>
+
+    <p>Twenty-four loose cubes have <m>24\times 6=144</m> squares on them. The chunky box shows only 52 of those to the world. Where did the other 92 go?</p>
+
+    <figure xml:id="fw-fig-touch">
+      <caption>When two cubes touch, two squares disappear from the outside: the shaded one, and the one it's pressed against.</caption>
+      <image source="img/ch15-touch.svg" width="85%">
+        <shortdescription>Two separate cubes, one with a shaded square facing the other, then the same two cubes pushed together</shortdescription>
+      </image>
+    </figure>
+
+    <p>They went inside. Each place where two cubes touch hides two squares. So here's a different way to figure out the cardboard: count the touches.
+      <md>\text{outside}=144-2\times\text{touches}</md></p>
+
+    <example xml:id="fw-ex-touches">
+      <title>Counting touches</title>
+      <statement><p>How many touches are there in the 1 by 1 by 24 stick? How many are in the 2 by 3 by 4 box? Use them to explain the 98 and the 52.</p></statement>
+      <solution>
+        <p>In the stick, the cubes stand in one line, and there are 23 places where neighbors touch. That hides 46 squares, and <m>144-46=98</m>.</p>
+        <p>In the 2 by 3 by 4 box, count in one direction at a time. Along the side of length 4 there are 6 lines of cubes with 3 touches each: 18. Along the 3 there are 8 lines with 2 touches: 16. Along the 2 there are 12 lines with 1 touch: 12. That's <m>18+16+12=46</m> touches, which hide 92 squares, and <m>144-92=52</m>.</p>
+      </solution>
+    </example>
+
+    <p>Now the pattern has a reason. In a long skinny box, most cubes have only two neighbors, so nearly all of their squares are stuck on the outside. In a chunky box, cubes have neighbors in every direction, and they hide each other's squares.</p>
+
+    <p>The same idea is at work whenever something huddles or spreads out. A block of ice melts slowly. Crush it, and it's the same ice with far more outside for the warm air to reach, so it melts fast. Puppies pile up to stay warm. And a chopped potato cooks sooner than a whole one.</p>
+  </subsection>
+
+  <subsection xml:id="fill-layers">
+    <title>Why do we multiply three numbers?</title>
+
+    <p>You could find a volume by counting cubes one at a time. Nobody wants to do that twice. Look for layers instead.</p>
+
+    <figure xml:id="fw-fig-layers">
+      <caption>A box that's 4 long, 3 wide and 3 high, one layer at a time</caption>
+      <image source="img/ch15-layers.svg" width="80%">
+        <shortdescription>Three separated layers of cubes, each 4 long and 3 wide, labeled 4 times 3 equals 12</shortdescription>
+      </image>
+    </figure>
+
+    <p>The bottom layer has <m>4\times 3=12</m> cubes, one standing on each square of the base. There are 3 layers just like it, so the box holds <m>12\times 3=36</m>. In general,
+      <md>V = l\times w\times h.</md>
+      The first multiplication counts the cubes in one layer. The second counts layers.</p>
+
+    <p>That works when the edges are whole numbers. But real boxes don't care about whole numbers. What if one is <m>2\tfrac12</m> inches wide?</p>
+
+    <exploration xml:id="fw-play-half" label="fw-play-half">
+      <title>How many half-inch cubes?</title>
+      <introduction>
+        <p>Take a cube whose edges are 1 inch long. You want to fill it with little cubes whose edges are <m>\tfrac12</m> inch long. Don't look at the picture for too long. Just answer: how many little cubes will it take?</p>
+        <image source="img/ch15-half.svg" width="85%"><shortdescription>A one-inch cube cut in half in all three directions, and one small cube with edges of one half inch</shortdescription></image>
+      </introduction>
+      <task>
+        <statement><p>Lots of people say 2, and it's a reasonable first thought. How many does it really take? What's the volume of one little cube?</p></statement>
+        <answer><p>8, so each one is <m>\tfrac18</m> of a cubic inch.</p></answer>
+      </task>
+      <task>
+        <statement><p>A box is <m>2\tfrac12</m> inches long, <m>1\tfrac12</m> inches wide and 3 inches high. How many half-inch cubes fill it? What's its volume in cubic inches?</p></statement>
+        <hint><p>How many half-inch cubes fit along each edge?</p></hint>
+        <solution><p>Along the edges, there's room for 5, 3 and 6 little cubes. That's <m>5\times 3\times 6=90</m>. Eight of them make a cubic inch, so the volume is <m>90\div 8=11\tfrac14</m> cubic inches.</p></solution>
+      </task>
+      <task>
+        <statement><p>Now multiply <m>2\tfrac12\times 1\tfrac12\times 3</m>. What do you get? Is that a coincidence?</p></statement>
+        <answer><p>It's <m>11\tfrac14</m> again, and it's no coincidence. Read on.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="fw-thm-fraction">
+      <title>Multiplying works for fractions, too</title>
+      <statement><p>If the edges of a box are any whole numbers or fractions of an inch, its volume in cubic inches is length times width times height.</p></statement>
+      <proof>
+        <p>Write the three edges with a common denominator. For our box, that's <m>\tfrac52</m>, <m>\tfrac32</m> and <m>\tfrac62</m>. Little cubes with edges of <m>\tfrac12</m> inch now fit exactly, with nothing left over. The tops of the fractions say how many go along each edge, so there are <m>5\times 3\times 6</m> of them.</p>
+        <p>An inch cube holds <m>2\times 2\times 2=8</m> little cubes. So the volume is
+        <md>\frac{5\times 3\times 6}{2\times 2\times 2}=\frac52\times\frac32\times\frac62,</md>
+        which is length times width times height. Any other common denominator works the same way. With thirds, for example, an inch cube holds <m>3\times 3\times 3=27</m> little cubes.</p>
+      </proof>
+    </theorem>
+  </subsection>
+
+  <subsection xml:id="fill-base">
+    <title>Does the base have to be a rectangle?</title>
+
+    <p>Nothing about layers depends on the shape of the floor. Pour an inch of water into a container with straight sides. How many cubic inches of water is that? One for every square inch of the base, even if some of the squares get cut up at the edges. Pour another inch, and you add the same amount again.</p>
+
+    <figure xml:id="fw-fig-base">
+      <caption>Each shaded layer is 1 unit deep. Its volume is the area of the base, whatever shape the base is.</caption>
+      <image source="img/ch15-any-base.svg" width="92%">
+        <shortdescription>A box, a triangular prism and a cylinder, each with one shaded layer at the bottom</shortdescription>
+      </image>
+    </figure>
+
+    <principle xml:id="fw-prin-base">
+      <title>Base times height</title>
+      <statement><p>For any prism or cylinder, the volume is the area of the base times the height:
+        <md>V = B\times h.</md>
+        Here <m>B</m> is an area, and <m>h</m> is measured straight up from the base.</p></statement>
+    </principle>
+
+    <example xml:id="fw-ex-two">
+      <title>Back to the wedge and the can</title>
+      <statement><p>In <xref ref="sec-unfold-it" text="title"/>, we covered a foam wedge and a can. How much foam is in the wedge? It's a triangular prism 6 feet long, and its base is a right triangle with short sides of 3 and 4 feet. How much does the can hold? It has a radius of 1.5 inches and a height of 4 inches.</p></statement>
+      <solution>
+        <p>The base of the wedge has area <m>\tfrac12\times 4\times 3=6</m> square feet. The prism is 6 feet long, so <m>V=6\times 6=36</m> cubic feet. (The wedge is lying down, so its height as a prism runs along the floor.)</p>
+        <p>The base of the can has area <m>\pi\times 1.5^2=2.25\pi</m> square inches. So <m>V=2.25\pi\times 4=9\pi</m>, or about 28.3 cubic inches.</p>
+      </solution>
+    </example>
+
+    <p>What about solids that come to a point? The layers shrink as you go up, so they hold less. Exactly how much less is a lovely surprise: a pyramid or a cone holds <m>\tfrac13</m> as much as the prism or cylinder with the same base and height. The starred problem below shows you why, for one kind of pyramid.</p>
+  </subsection>
+
+  <subsection xml:id="fill-lens">
+    <title>Teacher's Lens</title>
+    <p>Before a formula means anything, a child has to see the cubes you <em>can't</em> see. That's harder than it sounds, and it's worth a day with real blocks.</p>
+
+    <activity xml:id="fw-lens-volume" label="fw-lens-volume">
+      <title>What are they counting?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>The question asks how many cubes are in this box. Milo says, <q>26! I counted them all.</q></p></stack>
+          </sidebyside>
+          <p><image source="img/ch15-soap.svg" width="66%"><shortdescription>A box of cubes that's 4 long, 3 wide and 2 high, with every square on three of its sides drawn</shortdescription></image></p>
+          <p>What did Milo count? What would you hand him?</p>
+        </statement>
+        <solution><p>He counted squares: 12 on top, 8 in front and 6 on the side make 26. So a corner cube got counted up to three times, and the cubes in the middle didn't get counted at all. The box really holds <m>4\times 3\times 2=24</m>. His answer is close, so a quick <q>almost!</q> would hide a big misunderstanding. Hand him 24 blocks and ask him to build it. Then lift off the top layer: <q>How many did I just pick up? How many are left?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pat advises, <q>Want a box that holds more? Look for the one with more cardboard. More box, more room!</q></p></stack>
+          </sidebyside>
+          <p>Find two boxes that prove Pat wrong.</p>
+        </statement>
+        <solution><p>The 1 by 1 by 24 box takes 98 squares and holds 24 cubes. A 3 by 3 by 3 box takes only 54 squares and holds 27. Less cardboard, more room. (Pat would be right if the boxes had the <em>same shape</em>. That's a story for <xref ref="sec-twice-as-big" text="title"/>.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>If you just know there are 12 cubes in the bottom layer, do you even need to know how long and wide it is?</q></p></stack>
+          </sidebyside>
+          <p>How would you answer? Which formula has Ada just discovered?</p>
+        </statement>
+        <solution><p>You don't. The number of layers is all you still need. That's <m>V=B\times h</m>, and it's more powerful than <m>l\times w\times h</m>, because it doesn't care whether the base is a rectangle. Ask her, <q>What if the bottom layer were a triangle or a circle? What would you want to know about it?</q></p></solution>
+      </task>
+      <task>
+        <statement><p>You're choosing the first volume task for a fifth-grade class. In Task 1, children fill a small box completely with cubes and count them. In Task 2, they get a bigger box and only enough cubes to cover the bottom and make one tower up the side. What does each task teach? Which order would you use?</p></statement>
+        <solution><p>Task 1 says what volume <em>means</em>: how many cubes fit, with no gaps. Children can finish it by counting. Task 2 can't be finished by counting, because there aren't enough cubes. They have to picture the missing layers, and that's where the multiplication comes from. Start with 1, and don't stay there long. If a child gets stuck on Task 2, let them build the second layer, and ask what the third one would look like.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="fill-check">
+    <title>Check Yourself</title>
+
+    <exercise label="fw-check-which">
+      <title>Fill or wrap?</title>
+      <statement><p>Which of these are questions about volume? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>How much sand fits in a sandbox?</p></statement><feedback><p>Yes. The sand fills the box.</p></feedback></choice>
+        <choice><statement><p>How much paint covers a toy chest?</p></statement><feedback><p>Paint covers the outside, so this one is about surface area.</p></feedback></choice>
+        <choice><statement><p>How much fabric makes a tent, including the floor?</p></statement><feedback><p>The fabric is the outside of the solid. That's surface area.</p></feedback></choice>
+        <choice correct="yes"><statement><p>How much air is in a classroom?</p></statement><feedback><p>Yes. The air fills the room.</p></feedback></choice>
+        <choice correct="yes"><statement><p>How many moving boxes will a truck hold?</p></statement><feedback><p>Yes. The boxes are the units that fill the space.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fw-check-planter">
+      <title>A box of dirt</title>
+      <statement><p>A planter is <m>3\tfrac12</m> feet long, 2 feet wide and <m>1\tfrac12</m> feet deep inside. How many cubic feet of soil fill it? Give a decimal. <fillin mode="number" answer="10.5" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 7 square feet of bottom, <m>1\tfrac12</m> feet deep.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's the area of the bottom. How deep is the soil?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's <m>3\times 2\times 1</m>, with the fractions left out. The extra half feet hold soil, too.</p></feedback></test>
+          <test><numcmp value="6.25"/><feedback><p>It looks as if you multiplied the whole numbers and the fractions separately. Try <m>3\tfrac12\times 2</m> first.</p></feedback></test>
+          <test><numcmp value="30.5"/><feedback><p>That's the surface area. This question asks what it takes to fill the planter.</p></feedback></test>
+          <feedback><p>Not yet. Find the area of the bottom, and then multiply by the depth.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The bottom is <m>3\tfrac12\times 2=7</m> square feet, and <m>7\times 1\tfrac12=10\tfrac12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fw-check-thirds">
+      <title>Tiny cubes</title>
+      <statement><p>How many cubes with edges of <m>\tfrac13</m> inch does it take to fill 1 cubic inch? <fillin mode="number" answer="27" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>3\times 3\times 3</m>.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>Three of them reach along one edge. That's a short row, not a full cube.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's one layer. How many layers fill the cube?</p></feedback></test>
+          <feedback><p>Not yet. How many fit along one edge? In one layer?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are 3 along each edge, so a layer has 9, and 3 layers make 27.</p></solution>
+    </exercise>
+
+    <exercise label="fw-check-least">
+      <title>Save the cardboard</title>
+      <statement><p>All of these boxes hold 72 cubes. Without working out every surface area, pick the one that takes the least cardboard.</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2 by 6 by 6</p></statement><feedback><p>This one is pretty flat (120 squares). Look for sides that are closer to equal.</p></feedback></choice>
+        <choice><statement><p>1 by 8 by 9</p></statement><feedback><p>It's only one cube thick, so every cube has at least two squares on the outside (178 squares in all).</p></feedback></choice>
+        <choice correct="yes"><statement><p>3 by 4 by 6</p></statement><feedback><p>Yes. It's the closest to a cube, and it takes 108 squares.</p></feedback></choice>
+        <choice><statement><p>2 by 4 by 9</p></statement><feedback><p>The long side keeps a lot of squares on the outside (124 of them). Is there a chunkier box?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fw-check-same">
+      <title>Same wrap, same room?</title>
+      <statement correct="no"><p>True or false: if two boxes have the same surface area, then they have the same volume.</p></statement>
+      <feedback><p>It's false. A 1 by 1 by 5 box and a 1 by 2 by 3 box both have a surface area of 22 square units. One holds 5 cubes, and the other holds 6.</p></feedback>
+    </exercise>
+
+    <exercise label="fw-check-order">
+      <title>Put the reason in order</title>
+      <statement><p>A box is <m>\tfrac23</m> foot by <m>\tfrac43</m> feet by 2 feet. These steps explain why its volume is <m>\tfrac23\times\tfrac43\times 2</m>. Put them in order.</p></statement>
+      <blocks>
+        <block order="3"><p>Write every edge in thirds of a foot: <m>\tfrac23</m>, <m>\tfrac43</m> and <m>\tfrac63</m>.</p></block>
+        <block order="1"><p>So cubes with edges of <m>\tfrac13</m> foot fit exactly along those edges: 2, 4 and 6 of them.</p></block>
+        <block order="4"><p>Multiply to find how many of those little cubes fill the box: 48.</p></block>
+        <block order="2"><p>Since 27 little cubes make 1 cubic foot, divide the 48 by 27.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fill-practice">
+    <title>Practice</title>
+
+    <exercise label="fw-both">
+      <statement><p>A closed box is 5 inches by 4 inches by 3 inches. Find its volume and its surface area. Write the units with each answer, and explain why the units are different.</p></statement>
+      <answer><p>60 cubic inches and 94 square inches</p></answer>
+      <solution><p>The volume is <m>5\times 4\times 3=60</m> cubic inches, the number of inch cubes that fill it. The surface area is <m>2(20+15+12)=94</m> square inches, the number of inch squares that cover it. Cubes fill, and squares cover.</p></solution>
+    </exercise>
+
+    <exercise label="fw-tank">
+      <statement><p>The bottom of a fish tank is <m>2\tfrac12</m> feet long and <m>1\tfrac14</m> feet wide. You pour in 5 cubic feet of water. How deep is it?</p></statement>
+      <hint><p>How much water makes a layer 1 foot deep?</p></hint>
+      <answer><p><m>1\tfrac35</m> feet, or 1.6 feet</p></answer>
+      <solution><p>The bottom has area <m>\tfrac52\times\tfrac54=\tfrac{25}8</m> square feet, so a layer 1 foot deep takes <m>\tfrac{25}8</m> cubic feet. The depth is <m>5\div\tfrac{25}8=5\times\tfrac8{25}=\tfrac85</m> feet.</p></solution>
+    </exercise>
+
+    <exercise label="fw-stairs">
+      <statement>
+        <p>The theater club is building a solid step unit out of plywood, with two steps the same depth.</p>
+        <p>(a) What's the area of the L-shaped side?</p>
+        <p>(b) What's the volume of the whole unit?</p>
+        <p>(c) They'll paint everything except the bottom. How many square feet is that?</p>
+        <image source="img/ch15-stairs.svg" width="80%"><shortdescription>Two steps, 4 feet wide and 6 feet deep in all. The first is 2 feet high and 3 deep. The second is 4 feet high.</shortdescription></image>
+      </statement>
+      <hint><p>The unit is a prism, and its base is the L-shaped side. For (c), imagine looking straight down from above. What do the two flat treads look like together?</p></hint>
+      <answer><p>(a) 18 square feet; (b) 72 cubic feet; (c) 92 square feet</p></answer>
+      <solution><p>(a) The L is a 3 by 2 rectangle and a 3 by 4 rectangle: <m>6+12=18</m>.</p>
+      <p>(b) It's a prism with that base, 4 feet long: <m>18\times 4=72</m>.</p>
+      <p>(c) The two sides are <m>2\times 18=36</m>. The treads together make a 4 by 6 rectangle: 24. The two risers are 4 by 2 each: 16, which matches the back, 4 by 4: 16. That's <m>36+24+16+16=92</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fw-half-claim">
+      <statement><p>A student writes, <q>Two half-inch cubes make one cubic inch, because <m>\tfrac12+\tfrac12=1</m>.</q> What does the student have right? Explain, with a drawing or with blocks, why two cubes aren't nearly enough.</p></statement>
+      <solution><p>Two half inches do make an inch. That's a fact about <em>length</em>, and two of those cubes side by side do reach across the inch. But they make a little stick that's only half an inch wide and half an inch tall. You need 2 sticks to cover the bottom layer, and then 2 layers: <m>2\times 2\times 2=8</m>. Each small cube is half as long, half as wide <em>and</em> half as tall, so it's <m>\tfrac12\times\tfrac12\times\tfrac12=\tfrac18</m> of a cubic inch.</p></solution>
+    </exercise>
+
+    <exercise label="fw-combine">
+      <statement><p>Two gift boxes are each 6 inches by 4 inches by 2 inches. You want to wrap them together as one package. Sketch the three ways to put them face to face. Which way uses the least paper, not counting overlap? How do you know without finding any surface areas?</p></statement>
+      <hint><p>What happens to the two faces that touch?</p></hint>
+      <answer><p>Stack them with the 6 by 4 faces touching. That takes 128 square inches.</p></answer>
+      <solution><p>Whichever two faces touch disappear inside the package. So hide the biggest ones you have, the 6 by 4 faces. Each box alone has a surface area of <m>2(24+12+8)=88</m>, so together they'd take 176. Hiding two 24s leaves <m>176-48=128</m>. The other two ways hide less: 152 with the 6 by 2 faces touching, and 160 with the 4 by 2 faces touching.</p></solution>
+    </exercise>
+
+    <exercise label="fw-can-box">
+      <statement><p>A can has a radius of 2 inches and a height of 5 inches. It fits snugly in a box, touching all four sides, the top and the bottom. What are the dimensions of the box? What fraction of the box does the can fill? Would the answer change if the can were taller?</p></statement>
+      <answer><p>The box is 4 by 4 by 5. The can fills <m>\tfrac{\pi}4</m> of it, about 79%, and the height doesn't matter.</p></answer>
+      <solution><p>The can's volume is <m>\pi\times 2^2\times 5=20\pi</m>, and the box's is <m>4\times 4\times 5=80</m>. The fraction is <m>\tfrac{20\pi}{80}=\tfrac{\pi}4\approx 0.785</m>. A taller can needs a taller box, and both volumes grow by the same factor. It really comes down to comparing the circle with the square around it. That's why a crate of cans standing in straight rows is about 21% air, whatever size the cans are.</p></solution>
+    </exercise>
+
+    <exercise label="fw-class-cubes">
+      <statement><p>A group of fifth graders has a box that measures 5 by 6 by 8 in centimeters, inside, and a cup of 60 centimeter cubes. They say, <q>We can't find the volume. We ran out.</q> What could you ask that would let them finish, without telling them the formula?</p></statement>
+      <solution><p>Ask, <q>How much of the box could you cover with what you have?</q> Sixty cubes is enough for two full layers on the 5 by 6 bottom, or one layer and a tower up the side. Then ask, <q>If I got you more cubes, how many layers would there be? How do you know?</q> Eight layers of 30 make 240. Running out is the best thing that could have happened. It gave them a reason to think about layers.</p></solution>
+    </exercise>
+
+    <exercise label="fw-double-wrap">
+      <statement><p>You have 27 cubes stacked in a 3 by 3 by 3 block.</p>
+      <p>(a) How many squares are on the outside?</p>
+      <p>(b) Take away one <em>corner</em> cube. How does the number of outside squares change? Explain.</p>
+      <p>(c) Now, from the full block, take away one cube from the middle of a face instead. What happens?</p></statement>
+      <hint><p>Which squares disappear, and which ones that used to be hidden show up?</p></hint>
+      <answer><p>(a) 54; (b) it doesn't change; (c) it goes up by 4, to 58</p></answer>
+      <solution><p>(a) <m>6\times 9=54</m>.</p>
+      <p>(b) The corner cube was showing 3 squares. Take it away, and the 3 neighbors it was touching each show a new square. Three go, three come, and it's still 54.</p>
+      <p>(c) The middle cube was showing 1 square and touching 5 neighbors. Take it away, and you lose 1 and gain 5. The block has less soap in it, but it takes more to cover every bit of its surface.</p></solution>
+    </exercise>
+
+    <exercise label="fw-three">
+      <title><m>\star</m> One third</title>
+      <statement>
+        <p>Pick one corner of a cube (the dot). Three of the cube's faces touch that corner, and three don't. Connect the dot to all the corners of each face that it <em>doesn't</em> touch.</p>
+        <image source="img/ch15-three.svg" width="98%"><shortdescription>A cube with one corner marked, and three pyramids, each with a face of the cube as its base and its tip at that corner</shortdescription></image>
+        <p>Explain why this cuts the cube into three congruent pyramids. What does that say about the volume of each one? If the cube has edges of 6 inches, what is the volume of one pyramid?</p>
+      </statement>
+      <hint><p>Look at the cube from straight above the dot, along the long diagonal. What would a one-third turn do?</p></hint>
+      <answer><p>Each is <m>\tfrac13</m> of the cube: 72 cubic inches.</p></answer>
+      <solution><p>Pick any point in the cube, and walk straight away from the dot through that point until you leave the cube. You have to leave through one of the three faces that the dot doesn't touch, and that tells you which pyramid the point was in. So the three pyramids fill the cube, with no overlap.</p>
+      <p>Look along the long diagonal from the dot to the opposite corner. Turning the cube a third of the way around that line puts it back in its own outline and moves each of those three faces to the next. So it moves each pyramid onto the next one, and they're congruent. Each has <m>\tfrac13</m> of the volume: <m>216\div 3=72</m> cubic inches. That's <m>\tfrac13\times B\times h</m>, with a base of 36 and a height of 6.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fill-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="fw-praxis-fraction">
+      <statement><p>A box is <m>\tfrac34</m> foot high, 2 feet wide and <m>1\tfrac13</m> feet long. What is its volume in cubic feet?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>1\tfrac12</m></p></statement><feedback><p>That's <m>\tfrac34\times 2</m>. The length is <m>1\tfrac13</m> feet, so multiply by that, too.</p></feedback></choice>
+        <choice correct="yes"><statement><p>2</p></statement><feedback><p>Yes: <m>\tfrac34\times 2\times\tfrac43=2</m>.</p></feedback></choice>
+        <choice><statement><p><m>2\tfrac14</m></p></statement><feedback><p>Check how you rewrote <m>1\tfrac13</m>. How many thirds is it?</p></feedback></choice>
+        <choice><statement><p><m>4\tfrac1{12}</m></p></statement><feedback><p>That's the sum of the three lengths. To count cubes, multiply.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fw-praxis-cube">
+      <statement><p>The surface area of a cube is 150 square centimeters. What is its volume in cubic centimeters? <fillin mode="number" answer="125" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each face is 25, so each edge is 5.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>That's the area of one face. Use it to find the length of an edge.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's the length of an edge. Now find the volume.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>You added the three edges. How many centimeter cubes fill it?</p></feedback></test>
+          <feedback><p>Not yet. Six equal faces share the 150.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each face is <m>150\div 6=25</m> square centimeters, so each edge is 5 centimeters. The volume is <m>5\times 5\times 5=125</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fw-praxis-open">
+      <statement><p>A storage bin has no lid. It's 10 inches long, 6 inches wide and 4 inches high. How many square inches of plastic make up its outside? <fillin mode="number" answer="188" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: a bottom of 60 and four sides that add up to 128.</p></feedback></test>
+          <test><numcmp value="248"/><feedback><p>That includes a lid. This bin doesn't have one.</p></feedback></test>
+          <test><numcmp value="240"/><feedback><p>That's the volume. The question asks about the plastic on the outside.</p></feedback></test>
+          <test><numcmp value="128"/><feedback><p>That's the four sides. What will keep things from falling out the bottom?</p></feedback></test>
+          <feedback><p>Not yet. Sketch the net. It has five rectangles.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The bottom is <m>10\times 6=60</m>. Two sides are 10 by 4 and two are 6 by 4: <m>80+48=128</m>. The total is 188.</p></solution>
+    </exercise>
+
+    <exercise label="fw-praxis-wedge">
+      <statement><p>The base of a prism is a right triangle with sides of 6, 8 and 10 inches. The prism is 9 inches long. A student finds its volume by multiplying <m>6\times 8\times 9=432</m>. What should the teacher say about this answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It's correct, because volume is always the product of three lengths.</p></statement><feedback><p>That's true for boxes. This base isn't a rectangle.</p></feedback></choice>
+        <choice><statement><p>The student should have used the 10 as well, because the triangle has three sides.</p></statement><feedback><p>The 10 is the slanted side. You don't need it for the area of the triangle.</p></feedback></choice>
+        <choice><statement><p>It's the surface area of the prism, not the volume.</p></statement><feedback><p>The surface area is <m>24\times 9+48=264</m> square inches. The student is multiplying three lengths, so they're thinking about volume.</p></feedback></choice>
+        <choice correct="yes"><statement><p>It's the volume of a box that two of these prisms would make, so the answer should be half as much.</p></statement><feedback><p>Yes. The base has area <m>\tfrac12\times 6\times 8=24</m>, and <m>24\times 9=216</m>, which is half of 432.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

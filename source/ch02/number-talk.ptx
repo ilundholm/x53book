@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-number-talk">
+  <title>Number Talk</title>
+
+  <introduction>
+    <p>Four friends are splitting a food order, and two bags need to be added up: 47 dollars and 38 dollars. A few seconds later, all four of them say 85. Nobody used paper, nobody used a phone, and no two of them did the same thing.</p>
+    <p>Before you read on, do it in your own head. Then try to catch what your head did.</p>
+  </introduction>
+
+  <subsection xml:id="number-talk-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-number-talk" label="play-number-talk">
+      <title>Number Line Golf</title>
+      <introduction>
+        <p>In golf, the lowest score wins. Here you travel along a number line with nothing marked on it, in jumps of 1, 10 or 100, forward or back. Use as few jumps as you can. Your moves get written down as equations.</p>
+        <figure xml:id="fig-nt-golf">
+          <caption>Number Line Golf</caption>
+          <interactive xml:id="int-number-talk" label="int-number-talk" iframe="widgets/number-talk.html" width="100%" aspect="4:5">
+            <shortdescription>Add or subtract by jumping along an empty number line in ones, tens and hundreds, using as few jumps as possible</shortdescription>
+            <static>
+              <p>Draw a line, and put a dot near the left end for 47. Get to <m>47+38</m> with jumps of 1, 10 or 100, forward or back, and label each place you land. You can do it in 11 jumps. You can also do it in 6. Then try <m>36+29</m>, <m>63-28</m>, <m>402-398</m>, <m>85+197</m> and <m>\$5.00-\$1.98</m>. For a subtraction, you may start at the first number and jump back, or start at the second number and find how far it is to the first.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play all six holes. On which ones does it pay to go too far and come back? What do those numbers have in common?</p></statement>
+        <answer><p>It pays to overshoot on every hole except <m>402-398</m>, where the best way is a short walk forward. The numbers 38, 29, 28, 197 and 198 are all a little less than a round number.</p></answer>
+      </task>
+      <task>
+        <statement><p>For the subtraction holes, you can take away or you can find the gap. Which is better for <m>63-28</m>? Which is better for <m>402-398</m>? How could you tell just by looking?</p></statement>
+        <hint><p>Try each hole both ways, and compare your scores.</p></hint>
+        <solution><p>For <m>63-28</m>, taking away wins: 5 jumps, against 8 for the gap. For <m>402-398</m>, the gap wins: 4 jumps, against 6. When the two numbers are close together, walking from one to the other is a short trip. When the number you're taking away is small, or close to a round number, going back is quick.</p></solution>
+      </task>
+      <task>
+        <statement><p>Par (the fewest jumps that will do it) for <m>47+38</m> is 6. Suppose you started at 38 and added 47. What would par be? Would you land in the same place?</p></statement>
+        <hint><p>Going forward 47 could be 4 tens and 7 ones, or 5 tens and then 3 back.</p></hint>
+        <answer><p>Par would be 8, because it takes 8 jumps to make 47. But you'd still land on 85.</p></answer>
+      </task>
+    </exploration>
+
+    <p>That last question hides something worth noticing. The two trips have different starts, different jumps and different stops along the way, and yet they always end at the same place. Do they have to?</p>
+  </subsection>
+
+  <subsection xml:id="number-talk-permission">
+    <title>Who gave them permission?</title>
+
+    <p>Here's what our four friends did with <m>47+38</m>. Three of them traveled along a line.</p>
+
+    <figure xml:id="fig-nt-lines">
+      <caption>Ada stops at a ten, Rosa jumps the tens first, and Milo goes too far and comes back</caption>
+      <image source="img/ch02-three-lines.svg" width="92%">
+        <shortdescription>Jumps from 47 to 85: 3 then 35; 30 then 8; and 40 forward then 2 back</shortdescription>
+      </image>
+    </figure>
+
+    <p>Theo split both numbers instead. He said, <q>40 and 30 is 70. 7 and 8 is 15. So 85.</q></p>
+
+    <p>They all changed the problem. Nobody added 47 and 38. They added 50 and 35, or 70 and 15, and announced it as the answer to a different question. That ought to make you a little suspicious. It's allowed only because addition obeys some rules.</p>
+
+    <definition xml:id="def-nt-properties">
+      <title>Properties of addition</title>
+      <statement>
+        <p><idx><h>commutative property</h><h>of addition</h></idx><idx><h>associative property</h><h>of addition</h></idx><idx><h>identity property</h><h>of addition</h></idx>For any numbers <m>a</m>, <m>b</m> and <m>c</m>:</p>
+        <p><ul>
+          <li><p><term>Commutative property</term>: you can switch the order. <m>a+b=b+a</m></p></li>
+          <li><p><term>Associative property</term>: you can change the grouping. <m>(a+b)+c=a+(b+c)</m></p></li>
+          <li><p><term>Identity property</term>: adding 0 changes nothing. <m>a+0=a</m></p></li>
+        </ul></p>
+      </statement>
+    </definition>
+
+    <p>Why are these true? Think about what adding means. You have some blocks here and some blocks there, and you want to know how many there are in all. Turn the picture around, or push a different pair of piles together first. Nobody has brought any blocks or taken any away, so the count can't change.</p>
+
+    <figure xml:id="fig-nt-turn">
+      <caption>The same strip, turned around: <m>47+38=38+47</m></caption>
+      <image source="img/ch02-turn.svg" width="80%">
+        <shortdescription>A strip made of 47 and 38, and below it a strip of the same length made of 38 and 47</shortdescription>
+      </image>
+    </figure>
+
+    <p>Now we can check everybody's permission slip. Ada wanted to get to 50, so she needed a 3, and she took it from the 38:
+      <md>
+        <mrow>47+38 \amp= 47+(3+35)</mrow>
+        <mrow>\amp= (47+3)+35</mrow>
+        <mrow>\amp= 50+35 = 85</mrow>
+      </md>
+      The step from the first line to the second is the associative property. The 3 changed partners.</p>
+
+    <p>Milo added 40 when he only needed 38. That's fine if you add nothing in disguise, because <m>2-2</m> is 0:
+      <md>
+        <mrow>47+38 \amp= 47+38+2-2</mrow>
+        <mrow>\amp= 47+40-2</mrow>
+        <mrow>\amp= 87-2 = 85</mrow>
+      </md>
+      Teachers call this <term>compensation</term><idx>compensation</idx>: change a number to make it friendlier, and then make up for it.</p>
+
+    <example xml:id="ex-nt-theo">
+      <title>What Theo needs</title>
+      <statement><p>Which properties does Theo need for <m>47+38=(40+30)+(7+8)</m>?</p></statement>
+      <solution><p>He starts with <m>(40+7)+(30+8)</m>. He wants the 30 beside the 40, so the 7 and the 30 have to trade places. That's the commutative property. Then he has to regroup, so that 40 goes with 30, and 7 goes with 8. That's the associative property. Children do both at once by saying, <q>I put the tens together and the ones together.</q></p></solution>
+    </example>
+
+    <p>You've used these properties since first grade. To find <m>2+9</m>, a child who has discovered the commutative property starts at 9 and counts up two, instead of starting at 2 and counting up nine. And for <m>8+5</m>, there's a move worth more than any flash card.</p>
+
+    <figure xml:id="fig-nt-ten">
+      <caption>Making a ten: <m>8+5=8+(2+3)=(8+2)+3=10+3</m></caption>
+      <image source="img/ch02-make-ten.svg" width="85%">
+        <shortdescription>A ten-frame with 8 dots is filled by 2 of the 5 dots beside it, which leaves 3</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>making a ten</idx>This is <term>making a ten</term>. The 5 gives up 2 to fill the frame, and 3 are left. It works because our number system bundles by tens, so <m>10+3</m> doesn't need any adding at all. It's just the name of 13. Ada's trip through 50 is the same idea, a few years older.</p>
+  </subsection>
+
+  <subsection xml:id="number-talk-slide">
+    <title>What happens when you try that with subtraction?</title>
+
+    <exploration xml:id="play-nt-legal" label="play-nt-legal">
+      <title>Legal or not?</title>
+      <introduction>
+        <p>Each line changes a problem into another one. Decide which changes are legal, meaning that the two sides really are equal.</p>
+        <p>A. <m>56+27=60+23</m></p>
+        <p>B. <m>56+27=60+31</m></p>
+        <p>C. <m>83-47=86-50</m></p>
+        <p>D. <m>83-47=80-50</m></p>
+        <p>E. <m>83-47=80-44</m></p>
+      </introduction>
+      <task>
+        <statement><p>Which ones are legal?</p></statement>
+        <answer><p>A, C and E</p></answer>
+      </task>
+      <task>
+        <statement><p>In A, one number went up by 4 and the other went <em>down</em> by 4. In C, both numbers went <em>up</em> by 3. Why would adding and subtracting want opposite things? Try to explain it before you read on.</p></statement>
+        <hint><p>For subtraction, think about the gap between two marks on a number line.</p></hint>
+      </task>
+    </exploration>
+
+    <p>With addition, you have a fixed pile of blocks in two parts. If one part gets 4 more, they had to come from the other part. So one goes up and the other goes down.</p>
+
+    <p>With subtraction, you're measuring the distance between two numbers. If only one of them moves, the distance changes. To keep it the same, they have to move <em>together</em>.</p>
+
+    <theorem xml:id="thm-nt-slide">
+      <title>Constant Difference</title>
+      <statement><p><idx>constant difference</idx>If you add the same amount to both numbers in a subtraction, or take the same amount from both, the difference doesn't change:
+        <md>(a+k)-(b+k)=a-b.</md></p></statement>
+      <proof>
+        <p>Suppose two people stand on a staircase, one on step <m>a</m> and one on step <m>b</m>. The difference <m>a-b</m> is how many steps apart they are. If both of them climb <m>k</m> steps, they're standing on different steps, but they're just as far apart as before. The same thing happens if both go down.</p>
+      </proof>
+    </theorem>
+
+    <figure xml:id="fig-nt-slide">
+      <caption>Slide both ends up by 2: <m>63-28=65-30</m></caption>
+      <image source="img/ch02-slide.svg" width="85%">
+        <shortdescription>A bar from 28 to 63 and an equally long bar from 30 to 65, above a number line</shortdescription>
+      </image>
+    </figure>
+
+    <p>So <m>63-28</m> can become <m>65-30</m>, which is 35 before you've finished reading it. The trick is to slide until the number you're <em>taking away</em> is round.</p>
+
+    <p>While we're here: subtraction doesn't have the properties that addition has. It isn't commutative, since <m>5-3</m> and <m>3-5</m> aren't the same. (What is <m>3-5</m>, then? That's coming in <xref ref="sec-below-zero" text="title"/>.) It isn't associative either: <m>(12-5)-3</m> is 4, but <m>12-(5-3)</m> is 10.</p>
+  </subsection>
+
+  <subsection xml:id="number-talk-money">
+    <title>Does any of this work with money?</title>
+
+    <p>It works even better with money, because prices love to sit just below round numbers.</p>
+
+    <example xml:id="ex-nt-money">
+      <title>At the register</title>
+      <statement><p>In your head:</p>
+      <p>(a) find <m>\$3.98+\$2.47</m>.</p>
+      <p>(b) You pay for a $13.65 lunch with a $20 bill. How much change should you get?</p></statement>
+      <solution>
+        <p>(a) Move 2 cents from the second price to the first: <m>4.00+2.45=6.45</m>. Or add 4 and take back 2 cents: <m>2.47+4=6.47</m>, and then 6.45.</p>
+        <p>(b) Find the gap. From $13.65, 35 cents gets you to $14, and 6 dollars more gets you to $20. The change is $6.35. Before cash registers did the thinking, that's how people made change. They counted up out loud as they put the money in your hand.</p>
+      </solution>
+    </example>
+
+    <p>Nothing new had to be true for this to work. The properties hold for decimals too, because dimes and pennies can be regrouped just as well as blocks can.</p>
+  </subsection>
+
+  <subsection xml:id="number-talk-lens">
+    <title>Teacher's Lens</title>
+    <p><idx>number talk</idx>In a <term>number talk</term>, a teacher writes one problem on the board, everyone solves it mentally, and then several children explain their thinking while the teacher records it in equations. It takes about ten minutes. The teacher's hardest job is following what somebody else is thinking, live. Here's some practice.</p>
+
+    <activity xml:id="lens-number-talk" label="lens-number-talk">
+      <title>Today's problem: 52 &#x2212; 29</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo: <q>52 take away 30 is 22. Then add 1, so 23.</q></p></stack>
+          </sidebyside>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada: <q>1, then 20, then 2. It's 23.</q></p></stack>
+          </sidebyside>
+          <p>Record each child's thinking with a number line or with equations. A classmate asks Theo, <q>Why did you add? It's a take-away problem!</q> How would you like Theo to answer?</p>
+        </statement>
+        <solution><p>Theo: <m>52-30=22</m>, and then <m>22+1=23</m>. He took away one too many, so he gave one back. You'd like to hear something like that, about <em>what the 1 is</em>, and not only <q>because it works.</q> Ada was finding the gap: from 29, up 1 to 30, up 20 to 50, up 2 to 52. The jumps total <m>1+20+2=23</m>. Ask her where she started, because she skipped that part, and the others can't follow without it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa: <q>I moved 1 over to make it friendly. <m>51-30</m> is 21.</q></p></stack>
+          </sidebyside>
+          <p>What does Rosa understand well? What would help her see the problem?</p>
+        </statement>
+        <solution><p>She knows that 30 is friendlier than 29, and she's using a method that works perfectly for <em>adding</em>: <m>52+29=51+30</m>. She's assuming that subtraction plays by the same rule. Show her 29 and 52 on a number line and ask, <q>How far apart are they? Now move them to 30 and 51. Did they get closer or farther?</q> They got closer by 2, and her answer is 2 too small. Then ask what she'd have to do to 52 to keep the gap the same. Smaller numbers help too: is <m>7-4</m> equal to <m>6-5</m>?</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You want your class to discover compensation. Which set of problems would you put up, one at a time, and why?</p>
+          <p>Set 1: <m>34+20</m>, then <m>34+19</m>, then <m>34+49</m></p>
+          <p>Set 2: <m>34+12</m>, then <m>45+23</m>, then <m>61+35</m></p>
+        </statement>
+        <solution><p>Set 1. The first problem helps with the second, if you notice that 19 is 1 less than 20. The third finds out whether the idea stuck, since 49 is close to 50 but nobody has mentioned 50. Set 2 is fine practice, but its problems have nothing to do with each other, and no number in it is near a ten from below. Sets like the first one take a few minutes to plan, and they do a lot of the teaching for you.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat says, <q>All these strategies just confuse kids. Pick the best one, teach that, and move on.</q></p></stack>
+          </sidebyside>
+          <p>Pat has a point worth taking seriously, and also a problem. What's each one?</p>
+        </statement>
+        <solution><p>The point: a pile of tricks, each one memorized without a reason, <em>is</em> confusing. A child doesn't need six methods for every problem. The problem: no single strategy is best. The gap is quicker for <m>402-398</m>, and it's slower for <m>402-5</m>. Choosing well means looking at the numbers first, and children learn that by comparing strategies, not by being handed one.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="number-talk-check">
+    <title>Check Yourself</title>
+
+    <exercise label="nt-check-match">
+      <title>What did they do?</title>
+      <statement><p>Four people added 68 and 27. Match each person's work with its description.</p></statement>
+      <cardsort>
+        <match><premise><m>68+2+25</m></premise><response order="3">Made a ten</response></match>
+        <match><premise><m>60+20</m> and <m>8+7</m></premise><response order="4">Split both numbers by place</response></match>
+        <match><premise><m>68+30-3</m></premise><response order="1">Added too much and made up for it</response></match>
+        <match><premise><m>27+68</m></premise><response order="2">Switched the order</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="nt-check-slide">
+      <title>Keep the gap</title>
+      <statement><p><m>91-57=94-{}</m> <fillin mode="number" answer="60" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Both numbers went up by 3, so the gap stays at 34.</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>One went up by 3 and the other went down by 3. That's how addition works. What happens to the distance between two numbers when they move in opposite directions?</p></feedback></test>
+          <test><numcmp value="34"/><feedback><p>That's the difference, <m>91-57</m>. What do you take away from 94 to get 34?</p></feedback></test>
+          <test><numcmp value="57"/><feedback><p>If only the first number changes, the gap changes, too.</p></feedback></test>
+          <feedback><p>Not yet. How far did 91 move? The other number has to move with it.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Picture two people on a staircase. The one on step 91 just climbed to step 94.</p></hint>
+      <solution><p>Slide both numbers up by 3: <m>91-57=94-60=34</m>.</p></solution>
+    </exercise>
+
+    <exercise label="nt-check-property">
+      <title>Which property?</title>
+      <statement><p>Which property lets you say that <m>29+(1+46)=(29+1)+46</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Commutative property</p></statement><feedback><p>That one switches the order. Here the numbers are in the same order on both sides: 29, 1, 46.</p></feedback></choice>
+        <choice><statement><p>Identity property</p></statement><feedback><p>That one is about adding 0.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Associative property</p></statement><feedback><p>Yes. The order stays the same, and the 1 changes partners.</p></feedback></choice>
+        <choice><statement><p>Constant difference</p></statement><feedback><p>That's about subtraction, and there's no subtraction here.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nt-check-tf">
+      <title>True or false?</title>
+      <statement correct="no"><p><m>74-38=76-36</m></p></statement>
+      <feedback><p>It's false. The left side is 36 and the right side is 40. The numbers moved in opposite directions, so they got farther apart. To keep the difference, use <m>76-40</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="nt-check-order">
+      <title>Make a ten, step by step</title>
+      <statement><p>These steps add 58 and 36 by making a ten. Put them in order, starting with the original problem.</p></statement>
+      <blocks>
+        <block order="3"><p><m>{58+36}</m></p></block>
+        <block order="5"><p><m>{58+(2+34)}</m></p></block>
+        <block order="1"><p><m>{(58+2)+34}</m></p></block>
+        <block order="4"><p><m>{60+34}</m></p></block>
+        <block order="2"><p><m>{94}</m></p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="nt-check-change">
+      <title>Is this the right change?</title>
+      <statement><p>You buy a $6.35 sandwich and pay with a $10 bill. How many dollars should you get back? Do it in your head, and write your answer as a decimal. <fillin mode="number" answer="3.65" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 65 cents gets you to $7, and 3 dollars more gets you to $10.</p></feedback></test>
+          <test><numcmp value="4.65"/><feedback><p>That's a dollar too much. After 65 cents, you're already at $7.</p></feedback></test>
+          <test><numcmp value="4.35"/><feedback><p>Check by adding: $6.35 and $4.35 make $10.70.</p></feedback></test>
+          <test><numcmp value="3.75"/><feedback><p>Close. How many cents is it from $6.35 to $7?</p></feedback></test>
+          <feedback><p>Not yet. Start at $6.35 and count up. What's the first friendly stop?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Go to the next whole dollar first.</p></hint>
+      <solution><p>From 6.35 to 7 is 0.65, and from 7 to 10 is 3. The change is $3.65.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="number-talk-practice">
+    <title>Practice</title>
+
+    <exercise label="nt-heads">
+      <statement><p>Do each of these in your head in two different ways. Record both ways with equations, and say which one you liked better.</p>
+        <p>(a) <m>76+19</m></p>
+        <p>(b) <m>84-37</m></p>
+        <p>(c) <m>300-196</m></p>
+        <p>(d) <m>5.99+3.50</m></p></statement>
+      <answer><p>(a) 95 (b) 47 (c) 104 (d) 9.49</p></answer>
+      <solution><p>Here's one pair for each.</p>
+      <p>(a) <m>76+20-1</m>, or <m>75+20</m>.</p>
+      <p>(b) <m>87-40</m>, or up from 37: <m>3+40+4</m>.</p>
+      <p>(c) <m>304-200</m>, or up from 196: <m>4+100</m>.</p>
+      <p>(d) <m>6+3.49</m>, or <m>6+3.50-0.01</m>.</p></solution>
+    </exercise>
+
+    <exercise label="nt-read">
+      <statement>
+        <p>A student drew this to solve a subtraction problem. What was the problem? What's the answer, and where is it in the picture?</p>
+        <image source="img/ch02-read-jumps.svg" width="90%"><shortdescription>Jumps on a number line from 156 to 160, then to 200, then to 227, labeled 4, 40 and 27</shortdescription></image>
+      </statement>
+      <answer><p><m>227-156=71</m>. The answer is the total of the jumps.</p></answer>
+      <solution><p>The student found the gap between 156 and 227 by counting up: <m>4+40+27=71</m>. The answer isn't written at any landing point. It's the total distance traveled, and children often need to be asked where the answer is in a drawing like this.</p></solution>
+    </exercise>
+
+    <exercise label="nt-explain-order">
+      <title>Explain why</title>
+      <statement><p>To find <m>4+59</m>, a first grader starts at 59 and counts, <q>60, 61, 62, 63.</q> What property is the child using? Explain, with blocks and not with a rule, why the child isn't solving a different problem.</p></statement>
+      <solution><p>The child is using the commutative property: <m>4+59=59+4</m>. Imagine a pile of 4 blocks and a pile of 59 blocks. Counting every block tells you how many there are, whichever pile you count first, because walking around to the other side of the table doesn't change the number of blocks.</p></solution>
+    </exercise>
+
+    <exercise label="nt-shop">
+      <statement><p>You're buying things for $2.99, $4.49 and $1.51. Find the total in your head by adding in a good order. Which properties let you do that?</p></statement>
+      <answer><p>$8.99</p></answer>
+      <solution><p>The last two make <m>4.49+1.51=6.00</m>. Then <m>6+2.99=8.99</m>. Adding the last two first is the associative property. If you then put the 6 in front of the 2.99, that's the commutative property.</p></solution>
+    </exercise>
+
+    <exercise label="nt-choose">
+      <statement><p>For each problem, decide <em>before</em> you solve it whether you'd rather take away or find the gap. Then solve it.</p>
+        <p>(a) <m>81-4</m></p>
+        <p>(b) <m>81-77</m></p>
+        <p>(c) <m>500-20</m></p>
+        <p>(d) <m>500-488</m></p>
+        <p>Write a sentence of advice for a third grader about how to choose.</p></statement>
+      <answer><p>(a) Take away: 77 (b) Gap: 4 (c) Take away: 480 (d) Gap: 12</p></answer>
+      <solution><p>One piece of advice: <q>If the number you're taking away is small, take it away. If the two numbers are close together, count up from one to the other.</q> Notice that (a) and (b) are partners. Both of them come from <m>77+4=81</m>.</p></solution>
+    </exercise>
+
+    <exercise label="nt-thousand">
+      <title>Explain why</title>
+      <statement><p>On live television, Pundit Pat has to find <m>1000-647</m>, and writes <m>999-646</m> instead. Viewers complain: <q>You can't just change the problem!</q> Is it legal? Why would anyone want to do it? Find the answer both ways.</p></statement>
+      <solution><p>It's legal, and it's clever. (Yes, Pat.) Both numbers went down by 1, so the difference is the same. It's helpful because every digit of 999 is a 9, so you can subtract each place without any regrouping: <m>9-6</m>, <m>9-4</m>, <m>9-6</m>, which gives 353. Counting up from 647 agrees: <m>3+50+300=353</m>.</p></solution>
+    </exercise>
+
+    <exercise label="nt-record">
+      <title>In a second-grade classroom</title>
+      <statement><p>For <m>46+38</m>, a student says, <q>I took 4 from the 38 and gave it to the 46. That's 50 and 34. 84!</q> Another student says, <q>That's cheating. You changed the numbers.</q> Record the first student's thinking in equations. Then write what you'd say or ask so that the class settles the argument, not you.</p></statement>
+      <solution><p>One way to record it: <m>46+38=46+(4+34)=(46+4)+34=50+34=84</m>. To settle the argument, put out 46 blocks and 38 blocks, have the student move 4 of them, and ask the class, <q>Did anyone add any blocks? Did anyone take any off the table?</q> The numbers did change, and the total didn't. The second student is right to ask, because some changes aren't legal. You might ask the class to find a change that <em>would</em> be cheating.</p></solution>
+    </exercise>
+
+    <exercise label="nt-associative">
+      <statement><p>A friend says, <q><m>(a-b)-c</m> is never equal to <m>a-(b-c)</m>.</q> Test it with some numbers. Is your friend right? If not, find exactly when the two are equal.</p></statement>
+      <hint><p>Compare <m>(20-8)-3</m> with <m>20-(8-3)</m>. How far apart are they? Try a different <m>c</m>.</p></hint>
+      <answer><p>They're equal only when <m>c=0</m>.</p></answer>
+      <solution><p><m>(20-8)-3=9</m> and <m>20-(8-3)=15</m>, which is 6 more. In the first one, you take away 8 and then 3 more. In the second, you take away 3 <em>less</em> than 8. So they differ by 3 twice, or in general by <m>2c</m>. That's 0 only when <m>c</m> is 0. Your friend was almost right.</p></solution>
+    </exercise>
+
+    <exercise label="nt-hardest">
+      <title><m>\star</m> The hardest hole</title>
+      <statement><p>You're designing a hole for Number Line Golf that adds a number from 1 to 99. Which number would force players to use the most jumps, even if they play perfectly? Explain why no number under 100 can be worse.</p></statement>
+      <hint><p>How many single jumps could you ever need to get to the nearest ten? Then how many tens?</p></hint>
+      <answer><p>55, which takes 10 jumps</p></answer>
+      <solution><p>Think backward, from the number to 0. Whatever the ones digit is, you can reach a multiple of ten with at most 5 single jumps, by going up or down, whichever is closer. From there you have a number of tens between 0 and 10. For 5 tens or fewer, use that many jumps. For 6 or more, jump 100 and come back, which takes at most <m>1+4=5</m>. So 10 jumps are always enough.</p>
+        <p>To need all 10, you need 5 single jumps, so the number has to end in 5. You also need 5 jumps for the tens whether you round down or up. With 45 you can round down to 40 and use <m>5+4=9</m>. With 65 you can round up to 70, which is <m>100-30</m>, for <m>5+4=9</m>. Only 55 is stuck between the two: 50 takes 5 jumps, and so does 60. It needs 10.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="number-talk-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="nt-praxis-property">
+      <statement><p>To add <m>17+25+3</m>, a student first finds <m>17+3</m> and then adds 25. Which property or properties justify adding 17 and 3 first?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The commutative and associative properties of addition</p></statement><feedback><p>Yes. The 25 and the 3 switch places, and then 17 is grouped with 3.</p></feedback></choice>
+        <choice><statement><p>The associative property of addition only</p></statement><feedback><p>Changing the grouping alone would let you start with <m>25+3</m>. To put 17 beside 3, something has to move.</p></feedback></choice>
+        <choice><statement><p>The identity property of addition</p></statement><feedback><p>That property is about adding 0.</p></feedback></choice>
+        <choice><statement><p>The distributive property</p></statement><feedback><p>That one connects multiplication and addition. Nothing is being multiplied here.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nt-praxis-student">
+      <statement><p>To find <m>83-29</m>, a student writes <m>83-30=53</m> and then <m>53-1=52</m>. Which statement best describes the student's work?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The method is valid, and the answer is correct.</p></statement><feedback><p>Check by adding: <m>52+29=81</m>, not 83.</p></feedback></choice>
+        <choice><statement><p>The student made a mistake in subtracting 30 from 83.</p></statement><feedback><p><m>83-30</m> is 53, so that step is right.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student took away 1 too many and then adjusted in the wrong direction.</p></statement><feedback><p>Yes. Taking away 30 removes 1 more than 29, so 1 should be given back: <m>53+1=54</m>.</p></feedback></choice>
+        <choice><statement><p>The student can't use 30, because the problem says 29.</p></statement><feedback><p>Using 30 is a good idea. The question is what to do afterward.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nt-praxis-equal">
+      <statement><p>Which expression has the same value as <m>624-397</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>621-400</m></p></statement><feedback><p>The numbers moved in opposite directions, so the gap changed by 6.</p></feedback></choice>
+        <choice><statement><p><m>624-400-3</m></p></statement><feedback><p>Taking away 400 is 3 too many. Should you take away 3 more, or give 3 back?</p></feedback></choice>
+        <choice><statement><p><m>(600-373)+24</m></p></statement><feedback><p>Taking 24 from both numbers already keeps the difference the same, so there's nothing left to add.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>627-400</m></p></statement><feedback><p>Yes. Both numbers went up by 3, so the difference is still 227.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nt-praxis-number">
+      <statement><p>Use mental math to find <m>6.02-4.98</m>. <fillin mode="number" answer="1.04" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's 0.02 up to 5, 1 up to 6, and 0.02 more.</p></feedback></test>
+          <test><numcmp value="2.96"/><feedback><p>That subtracts the smaller digits from the larger ones in each place. How far is it from 4.98 to 6.02?</p></feedback></test>
+          <test><numcmp value="1.4"/><feedback><p>You have the right digits. Is 0.02 and 0.02 four tenths, or four hundredths?</p></feedback></test>
+          <test><numcmp value="2.04"/><feedback><p>That's too much by 1. Count up from 4.98 to 5, and then to 6.</p></feedback></test>
+          <feedback><p>Not yet. Both numbers are close to whole numbers. Count up from the smaller one.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Slide both numbers up by 0.02: <m>6.04-5.00=1.04</m>.</p></solution>
+    </exercise>
+  </exercises>
+</section>

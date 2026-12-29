@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-15">
+  <title>Boss Level: The Disappearing Cube</title>
+
+  <introduction>
+    <p>You're going to drill holes in a cube until there's almost nothing left of it. That should make it easier to wrap. It won't.</p>
+    <p>Set aside 30 to 45 minutes. You'll use nets, volume, surface area and scaling. At the end there's a cut through the middle that you should not look at until you've made a prediction.</p>
+  </introduction>
+
+  <exploration xml:id="boss15-play" label="boss15-play">
+    <title>Fill it, wrap it, drill it</title>
+    <introduction>
+      <p>Start with a solid cube, 3 inches on each edge. Think of it as 27 one-inch cubes. Now drill a square hole, 1 inch wide, straight through the middle of the cube from front to back. Do it again from left to right, and again from top to bottom. That's <q>drilled once.</q></p>
+      <p>Press Drill, and drag the cube to look around. Leave the Cut button alone for now.</p>
+      <figure xml:id="boss15-fig-cube">
+        <caption>The Disappearing Cube</caption>
+        <interactive xml:id="boss15-int-cube" label="boss15-int-cube" iframe="widgets/disappearing-cube.html" width="100%" aspect="1:1">
+          <shortdescription>A cube you can turn around, drill with square holes up to three times, and slice in half from corner to corner</shortdescription>
+          <static>
+            <p>On the left, a cube has been drilled once. On the right, each of its small cubes has been drilled the same way.</p>
+            <image source="img/ch15-sponge.svg" width="95%"><shortdescription>A cube with a square hole through the middle of each face, and the same cube with every small cube drilled, too</shortdescription></image>
+          </static>
+        </interactive>
+      </figure>
+    </introduction>
+    <task>
+      <title>How much is left?</title>
+      <statement><p>How many of the 27 small cubes did the drill remove? How many cubic inches are left?</p></statement>
+      <hint><p>Three holes, each 3 cubes long. But they all pass through the same place.</p></hint>
+      <solution><p>It removed 7: one from the middle of each of the 6 faces, and the one in the very center, which all three holes share. (If you said 9, you counted the center three times.) That leaves <m>27-7=20</m> cubic inches.</p></solution>
+    </task>
+    <task>
+      <title>Now paint it</title>
+      <statement><p>Before drilling, the surface area was <m>6\times 9=54</m> square inches. Predict: after drilling, is there less to paint, the same amount, or more? Then count. Paint gets inside the holes, too.</p></statement>
+      <hint><p>How many square inches did each hole take away from the outside? How many square inches of wall does each opening have, until it reaches the center?</p></hint>
+      <solution><p>There's more. Each face lost its middle square, so the outside has <m>54-6=48</m>. From each of the 6 openings, a little hallway runs in, 1 inch long, with 4 walls of 1 square inch each: <m>6\times 4=24</m>. The very center has no walls at all, just openings. In all, <m>48+24=72</m> square inches.</p></solution>
+    </task>
+    <task>
+      <title>Build it out of paper</title>
+      <statement><p>You could build the drilled cube from 20 paper cubes, each one folded from its own net and then glued to its neighbors. How many squares of paper would you cut out? How many folds would you make? How many of the squares would end up glued out of sight? Check that your answers fit with the 72.</p></statement>
+      <hint><p>There are two kinds of small cubes left: 8 at the corners, and 12 in the middles of the edges. Which ones touch which?</p></hint>
+      <solution><p>Twenty cubes take <m>20\times 6=120</m> squares. Every net of a cube has 5 folds, so that's 100 folds. Each edge cube touches the two corner cubes at its ends and nothing else, so there are <m>12\times 2=24</m> touches. Each touch hides 2 squares, for 48. And <m>120-48=72</m>.</p></solution>
+    </task>
+    <task>
+      <title>Drill again</title>
+      <statement><p>Press <q>Drill again.</q> Each of the 20 small cubes has been replaced by a drilled cube that's <m>\tfrac13</m> as wide as the one you just painted. Use the scaling rules to find the volume and the surface area now. (Don't count. There are 400 tiny cubes.)</p></statement>
+      <hint><p>First, find the volume and surface area of <em>one</em> of the 20 little drilled cubes. For the surface area, remember that they still hide squares where they touch, and those squares have holes in them.</p></hint>
+      <solution>
+        <p>Each little drilled cube is the big one scaled by <m>\tfrac13</m>. Its volume is <m>20\times\tfrac1{27}=\tfrac{20}{27}</m> cubic inch, and there are 20 of them. That's <m>\tfrac{400}{27}</m>, or about 14.8 cubic inches.</p>
+        <p>Its surface area is <m>72\times\tfrac19=8</m> square inches, so 20 of them have 160. Now subtract what's hidden. There are still 24 touches, and each one hides two drilled faces. A drilled face is a square inch with a hole <m>\tfrac13</m> inch wide in it, so its area is <m>1-\tfrac19=\tfrac89</m>. The hidden part is <m>48\times\tfrac89=42\tfrac23</m>. That leaves <m>160-42\tfrac23=117\tfrac13</m> square inches.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Never stop</title>
+      <statement>
+        <p>Make a table of the volume and the surface area after 0, 1 and 2 drillings. (After a third one, they're about 11.0 cubic inches and 222.8 square inches.) Suppose you could keep drilling forever. What happens to the volume? What happens to the surface area? How do you know?</p>
+      </statement>
+      <hint><p>What do you multiply the volume by each time? For the surface area, 20 copies at <m>\tfrac19</m> of the size would multiply it by what, if nothing were hidden?</p></hint>
+      <solution>
+        <table xml:id="boss15-tab-levels">
+          <title>What drilling does to a 3-inch cube</title>
+          <tabular halign="center">
+            <row header="yes" bottom="medium"><cell>Times drilled</cell><cell>Volume (cubic in.)</cell><cell>Surface area (sq. in.)</cell></row>
+            <row><cell>0</cell><cell>27</cell><cell>54</cell></row>
+            <row><cell>1</cell><cell>20</cell><cell>72</cell></row>
+            <row><cell>2</cell><cell>14.8</cell><cell>117.3</cell></row>
+            <row><cell>3</cell><cell>11.0</cell><cell>222.8</cell></row>
+          </tabular>
+        </table>
+        <p>Every time, 20 of every 27 parts survive, so the volume gets multiplied by <m>\tfrac{20}{27}</m>. Do that enough times and it's as close to 0 as you like.</p>
+        <p>The surface area goes the other way. Twenty copies, each with <m>\tfrac19</m> of the area, would multiply it by <m>\tfrac{20}9</m>, which is more than 2. The hidden part takes some away. But the hidden faces keep getting drilled, too, so there's less to subtract each time. After the first few rounds, the surface area more than doubles with every drilling. It grows past any number you can name.</p>
+        <p>So here is the strangest box in the book. To fill it takes almost nothing. To wrap it, all the paper in the world isn't enough.</p>
+      </solution>
+    </task>
+    <task>
+      <title><m>\star</m> The cut</title>
+      <statement><p>Go back to the cube that's been drilled only once. (Press <q>Undo.</q>) Point one corner straight at yourself, and slice across, halfway between that corner and the opposite one. On a <em>solid</em> cube, the fresh face would be a regular hexagon. (You met it in <xref ref="sec-take-it-apart" text="title"/>.) What will the hole in the middle of it look like? Draw your prediction first. Really. Then press <q>Cut it in half,</q> and explain what you see.</p></statement>
+      <hint><p>Think about one tunnel by itself. It's a square tunnel, and the knife goes through it at a slant. What shape does that cut make? Then remember that there are three tunnels.</p></hint>
+      <solution>
+        <p>It's a star with six points. A slanted cut through one square tunnel makes a stretched square: a rhombus, with two sharp corners. The three tunnels all cross at the center, and they're all slanted the same amount, but they point in three different directions. So the hole is three rhombuses, one on top of another, each turned a third of a full turn from the last. Three rhombuses with two sharp corners each make six points.</p>
+        <image source="img/ch15-star-cut.svg" width="95%"><shortdescription>Two hexagons. One has a six-pointed star cut out of its center. The other has that star and six small ones around it.</shortdescription></image>
+        <p>Drill again and cut again. Six smaller stars appear around the large one, because the cut also goes through the exact middle of six of the small drilled cubes. A third drilling gives each of those six of its own, and puts one more near the middle of each side of the hexagon.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>This cube is called a Menger sponge, after the mathematician Karl Menger, who described it in 1926. Nobody will ever build one all the way, because it takes forever. But you just worked out exactly what it would be like, using nothing except layers, touches and three scaling rules.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-15-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-15-teach-it" label="boss-15-teach-it">
+      <title>Ten minutes of solids</title>
+      <introduction>
+        <p>Plan a 10-minute activity about volume or surface area for a fifth-grade class. Fifth graders are meeting volume for the first time. They can multiply three numbers, but many of them still count the squares they see instead of the cubes that are there. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Same dozen.</em> Each pair gets 12 cubes and builds a solid box. How many different boxes can the class find? Which one would you want to paint?</p></li>
+          <li><p><em>Under the napkin.</em> Hide a small box made of cubes under a napkin. Show only the top layer. Then say how many layers there are. How many cubes are hiding?</p></li>
+          <li><p><em>Before you open it.</em> Each group gets a small food box and draws the net they think it has. Then they cut it open and compare.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will every child predict? What will be in their hands? What question will you end with?</p></statement>
+        <solution><p>Plans vary. A strong one gets materials into every pair's hands in the first two minutes and has everybody commit to a prediction before they build, cut or lift the napkin. It ends with a question about structure, such as <q>How did you know how many were in the layer you couldn't see?</q> Decide ahead of time what you'll do with the cubes while you talk. (Lids on, or hands off.)</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child who counts the squares on the outside and reports that as the number of cubes. Have them take the box apart, one layer at a time, and count what's in their hand.</p></li>
+            <li><p>A child who says that 2 by 6 by 1 and 6 by 1 by 2 are different boxes. Ask whether you'd need a new lid, or whether you could just turn it.</p></li>
+            <li><p>A child who mixes up <q>fill</q> and <q>cover.</q> Ask what they'd buy for each job, sand or paper.</p></li>
+            <li><p>A child who multiplies all three numbers right away. Ask, <q>What does the first multiplication count? Show me on the box.</q></p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-15-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss15-glued">
+      <title>Base to base</title>
+      <statement><p>Two square pyramids of the same size are glued together, base to base. How many faces, vertices and edges does the new solid have? Check with Euler's formula. How many cuts would open it into a net?</p></statement>
+      <answer><p>8 faces, 6 vertices and 12 edges; 5 cuts</p></answer>
+      <solution><p>The two square bases are hidden inside, so only the triangles are left: <m>4+4=8</m>. The vertices are the 4 corners of the square and 2 tips. The edges are 4 around the middle, 4 going up and 4 going down. Check: <m>6-12+8=2</m>. Opening it takes one cut less than the number of vertices, so 5, and that leaves 7 folds to hold the 8 faces together.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-tray">
+      <title>A tray from one sheet</title>
+      <statement><p>You have a 10 by 14 inch sheet of cardboard. You cut a 2 by 2 inch square out of each corner and fold up the sides to make an open tray. Find its volume. Then find the area of the cardboard in the tray in two ways.</p></statement>
+      <answer><p>120 cubic inches; 124 square inches</p></answer>
+      <solution><p>The bottom is <m>10-4=6</m> by <m>14-4=10</m>, and the sides are 2 inches high, so <m>V=60\times 2=120</m>. For the cardboard, take the sheet and subtract the corners: <m>140-16=124</m>. Or add up the faces: <m>60+2\times 12+2\times 20=124</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-playhouse">
+      <title>The playhouse</title>
+      <statement>
+        <p>Here's a playhouse. Its front is a rectangle with a triangle on top.</p>
+        <p>(a) How many cubic feet of space does it hold?</p>
+        <p>(b) You're going to paint the outside: the four walls, both triangles and the roof, but not the floor. How many square feet is that?</p>
+        <image source="img/ch15-playhouse.svg" width="95%"><shortdescription>A house 8 feet wide and 6 feet deep, with 5-foot walls, a triangular gable 3 feet high, and slanted roof edges of 5 feet</shortdescription></image>
+      </statement>
+      <hint><p>The whole playhouse is a prism. What shape is its base?</p></hint>
+      <answer><p>(a) 312 cubic feet; (b) 224 square feet</p></answer>
+      <solution><p>(a) The front has area <m>8\times 5+\tfrac12\times 8\times 3=52</m> square feet. The house is 6 feet deep, so <m>V=52\times 6=312</m>.</p>
+      <p>(b) The front and back are <m>2\times 52=104</m>. The side walls are <m>2\times(6\times 5)=60</m>, and the two halves of the roof are <m>2\times(6\times 5)=60</m>. The total is 224.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-candle">
+      <title>Melt it down</title>
+      <statement><p>A candle is a cylinder with a radius of 2 inches and a height of 9 inches. You melt it and pour the wax into a round mold with a radius of 3 inches. How deep is the wax? Did you need to know what <m>\pi</m> is?</p></statement>
+      <answer><p>4 inches, and no</p></answer>
+      <solution><p>Melting doesn't change the volume, which is <m>\pi\times 2^2\times 9=36\pi</m>. Each inch of depth in the new mold takes <m>\pi\times 3^2=9\pi</m>, and <m>36\pi\div 9\pi=4</m>. The <m>\pi</m> is in both volumes, so it divides out.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-tank">
+      <title>Half a tank</title>
+      <statement><p>A fish tank holds 40 gallons and takes 14 square feet of glass. You'd like one with the same shape that's half as long, half as wide and half as high. How many gallons does it hold? How much glass does it take? For each gallon of water, which tank uses more glass?</p></statement>
+      <answer><p>5 gallons; <m>3\tfrac12</m> square feet; the small one</p></answer>
+      <solution><p>The scale factor is <m>\tfrac12</m>. Volume is multiplied by <m>\tfrac18</m>, so it holds 5 gallons. Area is multiplied by <m>\tfrac14</m>, so it takes <m>3\tfrac12</m> square feet. The large tank uses <m>14\div 40=0.35</m> square foot per gallon, and the small one uses <m>3.5\div 5=0.7</m>, twice as much.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-mixed-number">
+      <title>Where did the rest go?</title>
+      <statement><p>A box is <m>2\tfrac12</m> by 4 by 3. A student writes, <q><m>2\times 4\times 3=24</m>, and then I add the <m>\tfrac12</m>, so it's <m>24\tfrac12</m>.</q> What does the student understand? Use layers or slabs to show what the <m>\tfrac12</m> is really worth.</p></statement>
+      <solution><p>The student knows to break the box into a whole-number part and the rest, and that's a fine plan. The whole-number part is right, too. But the extra piece isn't <m>\tfrac12</m> of one cube. It's a slab, half a unit thick, along a whole 4 by 3 side of the box. That's 12 half cubes, or 6 cubic units. So the volume is <m>24+6=30</m>, the same as <m>2\tfrac12\times 12</m>. Have the student sketch the box, cut off the slab, and ask, <q>How many half cubes are in this piece?</q></p></solution>
+    </exercise>
+
+    <exercise label="boss15-frosting">
+      <title>Corner pieces</title>
+      <statement><p>A cake is 4 units long, 4 units wide and 3 units high. It's frosted on the top and all four sides, but not on the bottom. You cut it into 48 unit cubes. How many pieces have 3 frosted faces? 2? 1? None? Find a way to check your answers.</p></statement>
+      <hint><p>Go one layer at a time. The top layer is different from the other two.</p></hint>
+      <answer><p>4 pieces have 3, 16 have 2, 20 have 1, and 8 have none.</p></answer>
+      <solution><p>In the top layer, the 4 corners have 3 frosted faces, the 8 others along the edge have 2, and the 4 in the middle have 1. In each lower layer, the 4 corners have 2, the 8 others along the edge have 1, and the 4 in the middle have none. Add them up: 4 with 3, <m>8+4+4=16</m> with 2, <m>4+8+8=20</m> with 1, and <m>4+4=8</m> with none. That's 48 pieces. For a second check, count frosted squares: <m>4\times 3+16\times 2+20=64</m>, which matches the frosted area, <m>16+4\times 12=64</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-frame">
+      <title><m>\star</m> The formula breaks</title>
+      <statement>
+        <p>This picture frame is a solid with flat faces, and there's a hole through it. The front and the back are each made of 4 trapezoids. Count its vertices, edges and faces, and work out <m>V-E+F</m>. Now go back to the proof of Euler's formula in <xref ref="sec-unfold-it" text="title"/>. Which sentence isn't true for this solid?</p>
+        <image source="img/ch15-frame.svg" width="70%"><shortdescription>A thick rectangular picture frame with a rectangular opening. Its front is made of four trapezoids.</shortdescription></image>
+      </statement>
+      <hint><p>The proof says that a loop of cuts would make a piece fall off. Try to find a loop on the frame where that doesn't happen.</p></hint>
+      <answer><p><m>16-32+16=0</m>, not 2.</p></answer>
+      <solution><p>There are 8 vertices on the outside and 8 around the opening: 16. The faces are 4 in front, 4 in back, 4 around the outside and 4 inside the opening: 16. Each face has 4 sides, and each edge belongs to 2 faces, so there are <m>16\times 4\div 2=32</m> edges. That gives <m>16-32+16=0</m>.</p>
+      <p>The sentence that fails is the one about loops. On this frame, you can cut all the way around one arm of the frame, like cutting a ring, and nothing falls off. The frame just opens up. So the network of cuts can have loops in it, and has to. That's why the theorem said <q>no holes going through it.</q></p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-15-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss15-praxis-edges">
+      <statement><p>A solid has one face that's a hexagon and six faces that are triangles. How many edges does it have? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's a hexagonal pyramid, with 6 edges around the base and 6 going up.</p></feedback></test>
+          <test><numcmp value="24"/><feedback><p>That's the number of sides on all the faces. How many faces share each edge?</p></feedback></test>
+          <test><numcmp value="18"/><feedback><p>That's a hexagonal prism. This solid has only one hexagon.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's the number of faces, and of vertices, too. How many edges?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's the edges around the hexagon. What about the ones between the triangles?</p></feedback></test>
+          <feedback><p>Not yet. Name the solid first. What has one base and a triangle for every side of it?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>It's a hexagonal pyramid: <m>6+6=12</m> edges. Or count sides: <m>6+6\times 3=24</m>, and each edge uses 2 of them.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-praxis-label">
+      <statement><p>The net of a cylinder has a rectangle that is <m>8\pi</m> centimeters long and 5 centimeters high. The long side wraps around the circles. What is the volume of the cylinder in cubic centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>40\pi</m></p></statement><feedback><p>That's the area of the rectangle, in square centimeters. Use its length to find the radius of the circle.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>80\pi</m></p></statement><feedback><p>Yes. The circumference is <m>8\pi</m>, so the radius is 4, and <m>\pi\times 4^2\times 5=80\pi</m>.</p></feedback></choice>
+        <choice><statement><p><m>72\pi</m></p></statement><feedback><p>That's the whole surface area: the rectangle and two circles. What fills the can?</p></feedback></choice>
+        <choice><statement><p><m>320\pi</m></p></statement><feedback><p>You used 8 for the radius. If the circumference is <m>8\pi</m>, then 8 is the diameter.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss15-praxis-quarter">
+      <statement><p>How many cubes with edges of <m>\tfrac14</m> inch are needed to fill a box that is <m>1\tfrac12</m> inches by 1 inch by <m>\tfrac34</m> inch? <fillin mode="number" answer="72" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>6\times 4\times 3</m>.</p></feedback></test>
+          <test><numcmp value="1.125"/><feedback><p>That's the volume in cubic inches. The question asks for the number of little cubes.</p></feedback></test>
+          <test><numcmp value="4.5"/><feedback><p>You multiplied the volume by 4. How many quarter-inch cubes are in one whole cubic inch?</p></feedback></test>
+          <test><numcmp value="18"/><feedback><p>It looks as if you used 16 little cubes in a cubic inch. There are 16 in one <em>layer</em> of it.</p></feedback></test>
+          <test><numcmp value="13"/><feedback><p>You found 6, 4 and 3. To count cubes in layers, multiply.</p></feedback></test>
+          <feedback><p>Not yet. How many quarter inches fit along each edge?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Along the edges, 6, 4 and 3 little cubes fit, and <m>6\times 4\times 3=72</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss15-praxis-scale">
+      <statement><p>A solid has a surface area of 52 square inches and a volume of 24 cubic inches. A larger solid has the same shape, with every length 3 times as long. What are its surface area and volume?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>156 square inches and 72 cubic inches</p></statement><feedback><p>You multiplied both by 3. That works for lengths. Area grows in two directions and volume in three.</p></feedback></choice>
+        <choice><statement><p>156 square inches and 216 cubic inches</p></statement><feedback><p>You're using 3 for area and 9 for volume. Each of those needs one more factor of 3.</p></feedback></choice>
+        <choice><statement><p>468 square inches and 216 cubic inches</p></statement><feedback><p>The area is right. The volume needs three factors of 3, not two.</p></feedback></choice>
+        <choice correct="yes"><statement><p>468 square inches and 648 cubic inches</p></statement><feedback><p>Yes: <m>52\times 9</m> and <m>24\times 27</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss15-praxis-notch">
+      <statement><p>A wooden block is 5 by 4 by 3 inches, and it stands 3 inches high. A post with a 1 by 1 inch base is cut out of one corner, all the way from top to bottom. How do the volume and surface area of the block change?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Both stay the same.</p></statement><feedback><p>Some wood is gone, so the volume can't be the same.</p></feedback></choice>
+        <choice><statement><p>The volume goes down by 3 cubic inches, and the surface area stays the same.</p></statement><feedback><p>The side walls do stay the same, because the notch has two new walls just like the ones it replaced. Look at the top and the bottom.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The volume goes down by 3 cubic inches, and the surface area goes down by 2 square inches.</p></statement><feedback><p>Yes. The post has a volume of 3. The new walls match the ones that were removed, but the top and the bottom each lose 1 square inch.</p></feedback></choice>
+        <choice><statement><p>The volume goes down by 3 cubic inches, and the surface area goes down by 14 square inches.</p></statement><feedback><p>14 is the surface area of the post by itself. Some of its faces were inside the block before, and cutting uncovers new walls.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss15-praxis-class">
+      <statement><p>Students are finding the volume of a 6 by 5 by 4 box. One student says, <q>There are 30 cubes in the bottom layer, so I'll add <m>30+30+30+30</m>.</q> Which response would best build on the student's thinking?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>That's too slow. Use length times width times height.</q></p></statement><feedback><p>The student is one small step from finding that for themselves. This takes the step away and gives no reason for it.</p></feedback></choice>
+        <choice><statement><p><q>Check whether there are really 30 cubes in the bottom layer.</q></p></statement><feedback><p>There are, since <m>6\times 5=30</m>. The student's layer is right.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>Why are there four 30s? How could you figure it out if the box were 20 layers high?</q></p></statement><feedback><p>Yes. The student already sees equal layers. This question connects them to the height and gives a reason to multiply.</p></feedback></choice>
+        <choice><statement><p><q>What is the surface area of the box?</q></p></statement><feedback><p>That's a different question. It leads away from the good idea the student just had.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <conclusion>
+    <p>And that's the last page. You started this book by letting it read your mind, and somewhere along the way you learned to read other people's: what Milo heard, why Rosa counted what she counted, what Ada was about to ask. One day soon a child will look up at you and say, <q>But <em>why</em> does it work?</q> and we're glad that you're the one they'll be asking.</p>
+  </conclusion>
+</section>

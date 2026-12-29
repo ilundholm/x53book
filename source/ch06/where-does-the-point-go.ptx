@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-where-does-the-point-go">
+  <title>Where Does the Point Go?</title>
+
+  <introduction>
+    <p>You stop at a store that sells leftover craft supplies by the yard and by the pound. The bank says you spent $72.28. The receipt says $919. The multiplying is fine. The printer just forgot every decimal point in the last column. Can you put them all back without multiplying anything?</p>
+  </introduction>
+
+  <subsection xml:id="point-play">
+    <title>Play</title>
+
+    <exploration xml:id="point-play-receipt" label="point-play-receipt">
+      <title>The broken receipt</title>
+      <introduction>
+        <p>Each line shows how much you bought and the price of 1 yard or 1 pound. This printer also leaves off zeros at the end of a number, so a price of $2.40 shows up as 2.4. Tap a line, move the point, and then check it on a grid.</p>
+        <figure xml:id="fig-point-receipt">
+          <caption>The Broken Receipt</caption>
+          <interactive xml:id="int-point" label="int-point" iframe="widgets/where-does-the-point-go.html" width="100%" aspect="3:5">
+            <shortdescription>A six-line receipt with no decimal points, a point you can slide along the digits, and a grid of one-dollar squares to check on</shortdescription>
+            <static>
+              <p>The six costs lost their points, and any zeros at the end: 3.2 yards at $2.40 is 768, 4.5 yards at $1.80 is 81, 0.6 pound at $0.70 is 42, 2.5 yards at $6.40 is 16, 0.4 pound at $0.20 is 8, and 12.5 yards at $3.20 is 4. Put each point back by estimating. You may need to write in some zeros. The total should be $72.28. Check a line by outlining it on grid paper, with 10 small squares to a yard and 10 to a dollar.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Fix the ribbon by estimating, and don't use any rules. How did you know that it couldn't be $76.80 or $0.77?</p></statement>
+        <answer><p>About 3 yards at a little over $2 each has to be around $7, so it's $7.68.</p></answer>
+      </task>
+      <task>
+        <statement><p>Fix the rest of the receipt. Which line was the hardest? When you're done, does your total match the bank's?</p></statement>
+        <hint><p>For the paper, 0.4 of a pound costs less than half of the price of a pound, and the price is only 20 cents. For the canvas, 12 yards at about $3 is far more than $4. Remember that the printer drops zeros.</p></hint>
+        <answer><p>$7.68, $8.10, $0.42, $16.00, $0.08 and $40.00</p></answer>
+      </task>
+      <task>
+        <statement><p>You may have learned a rule: count the decimal places in both numbers, and give the answer that many. Every line here has one place in the amount and one in the price. So use the rule on the digits that got printed, and give each cost two places. Which lines does it get right? Which does it get wrong?</p></statement>
+        <answer><p>It's right for the ribbon, the foam and the paper. It's wrong for the felt ($0.81), the lace ($0.16) and the canvas ($0.04).</p></answer>
+      </task>
+      <task>
+        <statement><p>What do the three wrong lines have in common? (Multiply <m>45\times18</m>.) So is the rule broken?</p></statement>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="point-pennies">
+    <title>What do the little squares count?</title>
+
+    <p>Go back to the ribbon. It's 3.2 yards at $2.40 a yard, so draw a rectangle that's 3.2 by 2.4. Every big square is 1 yard by 1 dollar, and it stands for $1. Now cut each side into tenths.</p>
+
+    <figure xml:id="fig-point-pennies">
+      <caption>32 columns and 24 rows. A big square is a dollar, and a tiny one is a penny.</caption>
+      <image source="img/ch06b-pennies.svg" width="92%">
+        <shortdescription>A 3.2 by 2.4 rectangle ruled into tenths both ways. One big square is outlined, and one tiny square is black.</shortdescription>
+      </image>
+    </figure>
+
+    <p>A big square has 10 rows of 10 tiny ones, or 100. So each tiny square is worth 1 cent. A tenth of a yard, at a tenth of a dollar a yard, costs a hundredth of a dollar. How many tiny squares are there? There are 24 rows of 32, and <m>24\times32=768</m>. The ribbon costs 768 pennies.</p>
+
+    <p>So that's what the printer was telling you. The digits 768 are a perfectly good count. They just don't say what's being counted. The decimal point is what names the pieces.</p>
+
+    <theorem xml:id="thm-point-places">
+      <title>Counting decimal places</title>
+      <statement><p><idx><h>decimal</h><h>multiplying</h></idx>To multiply two decimals, multiply as if there were no points. Then give the product as many decimal places as the two numbers have together. (Count the zeros at the end of the product before you drop any.)</p></statement>
+      <proof>
+        <p>A number with one decimal place is a whole number of tenths. With two places, it's a whole number of hundredths, and so on. For example, 1.3 is 13 tenths, and 0.21 is 21 hundredths.</p>
+        <p>Multiply them as fractions:
+          <md>\frac{13}{10}\times\frac{21}{100}=\frac{13\times21}{10\times100}=\frac{273}{1000}.</md>
+          The tops give the whole-number product. The bottoms say what kind of pieces they are. One 0 from the 10 and two 0s from the 100 make three 0s, so the pieces are thousandths, and thousandths take three decimal places: 0.273.</p>
+        <p>It goes the same way with any other numbers of places. The zeros in the two denominators get put together, and each zero stands for one decimal place.</p>
+      </proof>
+    </theorem>
+
+    <p>And that settles the case of the felt. <m>45\times18=810</m>, so the felt cost 810 pennies, or $8.10. The rule was right. But the printer threw away a zero, and then the rule had the wrong digits to count. Your calculator does the same thing. Ask it for <m>4.5\times1.8</m>, and it says 8.1.</p>
+  </subsection>
+
+  <subsection xml:id="point-estimate">
+    <title>How good does an estimate have to be?</title>
+
+    <p>Not very! Sliding the point one place makes a number 10 times as big or a tenth as big. So the felt could be 0.81, or 8.1, or 81, and those aren't close calls. If you know that it's a few dollars, you're done.</p>
+
+    <p>Here's a way to say how sloppy you can be. Suppose that your estimate is no more than 3 times too big or 3 times too small. The next candidates are 10 times too big and 10 times too small, so there's still only one that's within 3 times of your estimate. You could round 4.5 yards to 5, round $1.80 to $1, and guess $5. It isn't a good price for felt. It puts the point in the right place anyway.</p>
+
+    <example xml:id="ex-point-calculator">
+      <title>Should you believe the calculator?</title>
+      <statement><p>Your phone plan charges $9.50 for each extra gigabyte. You went over by 0.62 of a gigabyte. A calculator says 58.9. Do you believe it?</p></statement>
+      <solution>
+        <p>No. You used less than 1 gigabyte, so you should pay less than $9.50. It's a bit more than half of that, or about $5 or $6. Somebody skipped a decimal point while typing, and the real answer is $5.89.</p>
+        <p>The rule agrees. <m>95\times62=5890</m>, and the numbers 9.5 and 0.62 have three places together: 5.890.</p>
+      </solution>
+    </example>
+
+    <p>So you have two ways to place the point. The rule is exact, and it doesn't warn you if you've miscounted. The estimate is rough, and it catches nearly everything. Use each one to check the other. And notice that once again, multiplying by a number less than 1 gave you less than what you started with. You've known why since <xref ref="sec-tear-it-up" text="title"/>.</p>
+  </subsection>
+
+  <subsection xml:id="point-divide">
+    <title>Can you just move the point when you divide?</title>
+
+    <p>You're about to get on a long flight, and your phone has 4.8 gigabytes of free space. Each episode takes 0.6 of a gigabyte. How many can you download?</p>
+
+    <exploration xml:id="point-play-scale" label="point-play-scale">
+      <title>Same question, different units</title>
+      <introduction>
+        <figure xml:id="fig-point-scale">
+          <caption>One strip, measured in gigabytes and in tenths of a gigabyte</caption>
+          <image source="img/ch06b-scale.svg" width="94%">
+            <shortdescription>A strip cut into 8 equal pieces. The top scale runs from 0 to 4.8 by 0.6, and the bottom scale runs from 0 to 48 by 6.</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Read the picture in gigabytes, and then in tenths of a gigabyte. What division problem does each scale show? What's the same about them?</p></statement>
+        <answer><p><m>4.8\div0.6</m> and <m>48\div6</m>. The strip and the episodes are the same, so both answers are 8.</p></answer>
+      </task>
+      <task>
+        <statement><p>There are 1,000 megabytes in a gigabyte. Write the same question in megabytes. Did the answer change?</p></statement>
+        <answer><p><m>4800\div600=8</m>. It's still 8 episodes.</p></answer>
+      </task>
+      <task>
+        <statement><p>Someone writes <m>4.8\div6=0.8</m> and says that they just moved the point. What question did they really answer?</p></statement>
+        <hint><p>How big is each episode in their version?</p></hint>
+        <answer><p>They asked how many 6-gigabyte episodes fit in 4.8 gigabytes. Each episode got ten times as big, and the phone didn't.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="thm-point-scale">
+      <title>Dividing decimals</title>
+      <statement><p><idx><h>decimal</h><h>dividing</h></idx>If you multiply both numbers in a division problem by the same amount (not 0), the quotient doesn't change. So you can move both points the same number of places, until you're dividing by a whole number.</p></statement>
+      <proof>
+        <p>The quotient tells how many of the second number fit in the first. Make everything 10 times as long, and exactly as many fit, just as a photo of 8 people still has 8 people in it when you enlarge it.</p>
+        <p>Or write the division as a fraction. <m>\frac{4.8}{0.6}=\frac{4.8\times10}{0.6\times10}=\frac{48}{6}</m>, which is only multiplying by <m>\frac{10}{10}</m>, or 1.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-point-sauce">
+      <title>When it doesn't come out even</title>
+      <statement><p>Find <m>0.36\div1.5</m>.</p></statement>
+      <solution>
+        <p>Move both points one place: <m>3.6\div15</m>. Expect something small, since 15 people are sharing less than 4 of something.</p>
+        <p>3.6 is 36 tenths. Share them among 15, and everybody gets 2 tenths, with 6 tenths left. Trade those for 60 hundredths, and everybody gets 4 more hundredths. So the quotient is 0.24. The digits are in the right places because you kept track of what you were sharing.</p>
+        <p>Check: <m>0.24\times1.5</m> is 0.24 and half of 0.24, or 0.36.</p>
+      </solution>
+    </example>
+
+    <p>Notice that nobody ever has to <q>put the point back</q> after dividing this way. You didn't change the answer. You changed the question to an easier one with the same answer.</p>
+  </subsection>
+
+  <subsection xml:id="point-lens">
+    <title>Teacher's Lens</title>
+    <p>Decimal rules sound alike, and children mix them up. Before you ask <q>What's the rule?</q> try asking <q>About how big should it be?</q></p>
+
+    <activity xml:id="point-lens-act" label="point-lens-act">
+      <title>Is it about right?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo writes <m>0.4\times0.2=0.8</m>. <q>Four times two is eight, and I kept the point where it was.</q></p></stack>
+          </sidebyside>
+          <p>Where would Milo's method be right? What picture would you give him?</p>
+        </statement>
+        <solution><p>It's right for adding. In <m>0.4+0.2=0.6</m>, tenths and tenths make tenths, and the point does stay put. Ask him first whether 0.4 of something could be bigger than the thing you started with. Then give him a 10-by-10 square. Have him shade 4 columns for 0.4, and mark 2 of the 10 rows. The part where they overlap is 8 little squares. <q>Eight of <em>what?</em></q> They're hundredths, so it's 0.08.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa finds <m>2.5\times1.6</m>. She works out <m>25\times16=400</m>, crosses out the zeros <q>because they don't matter,</q> counts two decimal places, and writes 0.04.</p></stack>
+          </sidebyside>
+          <p>Rosa has learned two true things. What are they, and how did they get her into trouble?</p>
+        </statement>
+        <solution><p>It's true that you count the places, and it's true that zeros at the end of a <em>decimal</em> can be dropped. But she dropped them too soon. In 400, the zeros are doing a job, and without them it's just 4. The product is 400 hundredths, or 4.00, and <em>then</em> the zeros can go. Ask her, <q>If you had 2 and a half groups of about a dollar and a half, would you have 4 cents?</q> An estimate would have stopped her.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo has to find how many 0.25-pound scoops are in 1.5 pounds of trail mix. He writes <m>1.5\div25=0.06</m>.</p></stack>
+          </sidebyside>
+          <p>What did Theo skip? How could he have known without redoing the division?</p>
+        </statement>
+        <solution><p>He moved the point two places in 0.25 and forgot to move it in 1.5. It should be <m>150\div25=6</m>. His answer says that you can't even get a tenth of a scoop out of a pound and a half. Ask him to say how many scoops are in <em>one</em> pound (4), and he'll know that there are more than 4. Don't ask only for the rule. Ask what 150 and 25 are counting. (They're both hundredths of a pound.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You want one example that shows children why the places get counted. You're choosing between <m>0.3\times0.7</m>, <m>2.5\times0.4</m> and <m>1.32\times2.75</m>. Which would you start with? What is each of the others good for?</p>
+        </statement>
+        <solution><p><m>0.3\times0.7=0.21</m> is a good first one. It fits in a single 10-by-10 square, and the 21 overlapping squares really are 21 hundredths. Save <m>2.5\times0.4=1</m> for later, to start an argument: where did the decimal places go? <m>1.32\times2.75</m> is good for practicing with estimates, since it's about 3 or 4. But nobody wants to draw 36,300 tiny squares.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="point-check">
+    <title>Check Yourself</title>
+
+    <exercise label="point-check-place">
+      <title>One more line</title>
+      <statement><p>A printer says that 6.8 yards at $5.20 a yard costs 3536. What should it say? $<fillin mode="number" answer="35.36" width="7"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's about 7 yards at $5 each, or $35.</p></feedback></test>
+          <test><numcmp value="3.536"/><feedback><p>Would $3.54 buy even one yard?</p></feedback></test>
+          <test><numcmp value="353.6"/><feedback><p>At $5 a yard, that would buy about 70 yards.</p></feedback></test>
+          <feedback><p>Not yet. Keep the digits 3536 in order, and estimate: about how much are 7 yards at $5?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Round 6.8 to 7, and $5.20 to $5.</p></hint>
+      <solution><p>$35.36. The estimate is $35. Also, 68 tenths times 52 tenths is 3,536 hundredths.</p></solution>
+    </exercise>
+
+    <exercise label="point-check-small">
+      <title>Three tenths of two tenths</title>
+      <statement><p><m>0.3\times0.2={}</m></p></statement>
+      <choices randomize="no">
+        <choice><statement><p>6</p></statement><feedback><p>That's <m>3\times2</m>. Is three tenths of a small number going to be 6?</p></feedback></choice>
+        <choice><statement><p>0.6</p></statement><feedback><p>That's more than 0.3 and more than 0.2. Tenths of <em>tenths</em> are smaller pieces. What are they?</p></feedback></choice>
+        <choice><statement><p>0.5</p></statement><feedback><p>That's <m>0.3+0.2</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>0.06</p></statement><feedback><p>Yes: 6 of the 100 little squares.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="point-check-whole">
+      <title>No decimal places left</title>
+      <statement correct="no"><p>True or false? If two numbers each have one digit after the decimal point, and neither digit is 0, then their product can't be a whole number.</p></statement>
+      <feedback><p>It's false. <m>2.5\times0.4=1.00=1</m>. The rule gives two places, but they can both be zeros. The lace and the canvas did the same thing.</p></feedback>
+    </exercise>
+
+    <exercise label="point-check-match">
+      <title>Same quotient, friendlier numbers</title>
+      <statement><p>Match each division problem with one that has the same answer.</p></statement>
+      <cardsort>
+        <match><premise><m>5.4\div0.9</m></premise><response order="2"><m>54\div9</m></response></match>
+        <match><premise><m>5.4\div0.09</m></premise><response order="3"><m>540\div9</m></response></match>
+        <match><premise><m>54\div0.09</m></premise><response order="4"><m>5400\div9</m></response></match>
+        <match><premise><m>0.54\div0.9</m></premise><response order="1"><m>5.4\div9</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="point-check-divide">
+      <title>A lot of little ones</title>
+      <statement><p><m>3\div0.04={}</m><fillin mode="number" answer="75" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>300\div4</m>. There are 25 of them in every 1.</p></feedback></test>
+          <test><numcmp value="0.75"/><feedback><p>That's <m>3\div4</m>. You multiplied 0.04 by 100. What has to happen to the 3?</p></feedback></test>
+          <test><numcmp value="7.5"/><feedback><p>That would be right for <m>3\div0.4</m>. The number you're dividing by is in hundredths.</p></feedback></test>
+          <test><numcmp value="0.12"/><feedback><p>That's <m>3\times0.04</m>. How many 0.04s fit in 3?</p></feedback></test>
+          <feedback><p>Not yet. If something costs 4 cents, how many could you buy with $3?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Count everything in hundredths.</p></hint>
+      <solution><p>3 is 300 hundredths, and <m>300\div4=75</m>.</p></solution>
+    </exercise>
+
+    <exercise label="point-check-order">
+      <title>Put the reasons in order</title>
+      <statement><p>Here's why <m>1.3\times0.7</m> has two decimal places. Put the steps in an order that makes sense.</p></statement>
+      <blocks>
+        <block order="3"><p>1.3 is 13 tenths, and 0.7 is 7 tenths.</p></block>
+        <block order="1"><p>So a rectangle that's 1.3 by 0.7 can be cut into 7 rows of 13 tiny squares, or 91 of them.</p></block>
+        <block order="4"><p>Each of those tiny squares is a tenth by a tenth, so it's one hundredth of a whole square.</p></block>
+        <block order="2"><p>That makes 91 hundredths, and hundredths are written with two decimal places: 0.91.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="point-practice">
+    <title>Practice</title>
+
+    <exercise label="point-pr-one-fact">
+      <title>One fact, six answers</title>
+      <statement><p>All you're given is <m>47\times36=1692</m>. Find each answer. Estimate first.</p>
+        <p>(a) <m>4.7\times3.6</m></p>
+        <p>(b) <m>0.47\times3.6</m></p>
+        <p>(c) <m>47\times0.036</m></p>
+        <p>(d) <m>0.47\times0.36</m></p>
+        <p>(e) <m>16.92\div3.6</m></p>
+        <p>(f) <m>169.2\div0.47</m></p></statement>
+      <answer><p>(a) 16.92; (b) 1.692; (c) 1.692; (d) 0.1692; (e) 4.7; (f) 360</p></answer>
+    </exercise>
+
+    <exercise label="point-pr-read">
+      <title>Read the squares</title>
+      <statement>
+        <p>Each large square is 1. What multiplication problem does the shaded rectangle show? How many tiny squares are shaded? What's the product?</p>
+        <image source="img/ch06b-read-grid.svg" width="88%"><shortdescription>Two ten-by-ten squares side by side. A rectangle 14 columns wide and 6 rows tall is shaded.</shortdescription></image>
+      </statement>
+      <answer><p><m>1.4\times0.6=0.84</m></p></answer>
+      <solution><p>It's 14 tenths wide and 6 tenths tall. There are <m>6\times14=84</m> tiny squares, and each one is a hundredth, so it's 0.84. (It isn't <m>\frac{84}{200}</m>, because one whole is <em>one</em> large square.)</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-line-up">
+      <title>To line up or not</title>
+      <statement><p>A student asks, <q>When I add <m>3.2+0.45</m>, I have to line up the points. When I multiply <m>3.2\times0.45</m>, I don't. Why not?</q> Write an answer. Then find both.</p></statement>
+      <solution><p>When you add, you're putting pieces together, and the pieces have to be the same size. Lining up the points puts tenths with tenths. When you multiply, every digit of one number meets every digit of the other, whatever sizes they are, so lining up wouldn't match anything. You take care of the sizes at the end. The sum is 3.65. The product is <m>32\times45=1440</m> thousandths, or 1.44.</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-pump">
+      <title>Missing zero</title>
+      <statement><p>You buy 11.6 gallons of gas at $3.25 a gallon. Your calculator says 37.7. Your friend says, <q>That's wrong. There should be three decimal places.</q> Who's right? What will the pump say?</p></statement>
+      <solution><p>They're both onto something. <m>116\times325=37{,}700</m>, so the product is 37.700, and it does have three places before you drop the zeros. The calculator dropped two of them. It makes sense, too: about 12 gallons at about $3 is $36. The pump will say $37.70.</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-molds">
+      <title>Candles</title>
+      <statement><p>You melted 3.6 liters of wax, and each candle mold holds 0.24 liter. How many candles can you make? Explain what you did to the points, and why that didn't change the answer.</p></statement>
+      <solution><p>Move both points two places: <m>360\div24=15</m> candles. Both numbers are now in hundredths of a liter. The wax and the molds didn't change. Only the unit did, so the same number of molds get filled.</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-opposite">
+      <title>Which way do they go?</title>
+      <statement><p>Someone wants to find <m>12.5\times0.8</m> and thinks of it as <m>1.25\times8</m>. Is that allowed? The points moved in <em>opposite</em> directions, but in division they have to move the <em>same</em> way. Explain why each one works.</p></statement>
+      <hint><p>What happened to each number? What happens to a rectangle if it's ten times as tall and a tenth as wide?</p></hint>
+      <solution><p>It's allowed, and both products are 10. One number was divided by 10, and the other was multiplied by 10, so the product didn't change. (One side of the rectangle shrank, and the other side grew to make up for it.) In division, the question is how many of one thing fit in another. If the wax gets ten times as big, the molds have to get ten times as big as well, or a different number will fit.</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-three-ways">
+      <title>Where could they have been?</title>
+      <statement><p>A smudged worksheet says <m>36\times15=5.4</m>. The answer is right, but the points have worn off of the first two numbers. Find at least three ways to put them back. Is there a way to get 5.4 with exactly one decimal place in each number?</p></statement>
+      <solution><p><m>36\times15=540</m>, so we need 540 hundredths. That takes two decimal places in all: <m>3.6\times1.5</m>, <m>0.36\times15</m> or <m>36\times0.15</m>. The first of those has one place in each. (You could go on, with something like <m>0.036\times150</m>, if you're willing to add zeros.)</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-class">
+      <title>Two answers on the board</title>
+      <statement><p>In a sixth-grade class, one student says that <m>0.75\div0.5</m> is 0.15. Another says that it's 1.5. The first student says, <q>Mine has to be right. When you divide, the answer gets smaller.</q> Name a story or model that would let the class settle it. What would you say about the first student's reason?</p></statement>
+      <solution><p>Money works well. How many half-dollars are in 75 cents? There's one, and then half of another, so it's 1.5. Or draw a strip that's 75 hundredths long and lay 50-hundredth pieces along it. The student's reason was true for years, because every divisor was a whole number. When you divide a positive number by something less than 1, the answer is <em>more</em> than what you started with. The student may also have divided 75 by 5 and then counted places, which is the rule for multiplying. (<m>75\div50=1.5</m>.)</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-chatbot">
+      <title>Check the chatbot</title>
+      <statement><p>A chatbot says, <q>To find <m>0.25\times0.16</m>, multiply <m>25\times16=400</m>. There are four decimal places in total, so the answer is 0.0004.</q> Find the mistake. Then show how an estimate would have caught it.</p></statement>
+      <solution><p>Four places in 400 gives 0.0400, or 0.04. The chatbot dropped the two zeros first and then counted four places in 4. An estimate: 0.25 is a fourth, and a fourth of 0.16 is 0.04. Even a rough one works. A fourth of about 0.2 is about 0.05, which is more than 100 times as big as 0.0004.</p></solution>
+    </exercise>
+
+    <exercise label="point-pr-vanish">
+      <title><m>\star</m> Vanishing decimals</title>
+      <statement><p><m>2.5\times0.4</m> is a whole number, even though 2.5 and 0.4 aren't. Look for other pairs like that, in which both numbers have exactly one decimal place, and it isn't 0. Which numbers can be in a pair? Can 1.5? Can 7.5? Can 0.6? Explain how you know.</p></statement>
+      <hint><p>Count in tenths. You need two whole numbers that don't end in 0, with a product that ends in 00. Where will the factors of 100 come from?</p></hint>
+      <solution>
+        <p>In tenths, the two numbers are whole numbers that don't end in 0, and their product has to be a multiple of 100, which is <m>2\times2\times5\times5</m>. If one of them had both a 2 and a 5 in it, it would be a multiple of 10 and end in 0. So one number has to supply both 5s, and the other has to supply both 2s.</p>
+        <p>The first number (in tenths) is an odd multiple of 25: 25, 75, 125, 175, and so on. That's 2.5, 7.5, 12.5, 17.5, and so on. The other is a multiple of 4 that doesn't end in 0: 0.4, 0.8, 1.2, 1.6, 2.4, and so on. Any number from the first list goes with any number from the second.</p>
+        <p>So 7.5 works, as in <m>7.5\times0.4=3</m>. But 1.5 is 15 tenths, which has only one 5 in it, and 0.6 is 6 tenths, which has only one 2. Neither one can be in a pair.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="point-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="point-px-estimate">
+      <statement><p>A student multiplies 19.6 by 0.52 and gets the correct digits, 10192. Which is the correct product?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1.0192</p></statement><feedback><p>0.52 is about half. Is half of 19.6 about 1?</p></feedback></choice>
+        <choice correct="yes"><statement><p>10.192</p></statement><feedback><p>Yes. It's about half of 20, and 1 place and 2 places make 3.</p></feedback></choice>
+        <choice><statement><p>101.92</p></statement><feedback><p>Multiplying by 0.52 should give less than 19.6.</p></feedback></choice>
+        <choice><statement><p>1,019.2</p></statement><feedback><p>That's 100 times too big. What's about half of 20?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="point-px-equal">
+      <statement><p>Which expressions have the same value as <m>8.4\div0.07</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>840\div7</m></p></statement><feedback><p><m>840\div7</m> matches. Both numbers were multiplied by 100.</p></feedback></choice>
+        <choice><statement><p><m>84\div7</m></p></statement><feedback><p>In <m>84\div7</m>, the first number was multiplied by 10 and the second by 100.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>84\div0.7</m></p></statement><feedback><p><m>84\div0.7</m> matches. Both numbers were multiplied by 10.</p></feedback></choice>
+        <choice><statement><p><m>0.084\div7</m></p></statement><feedback><p>In <m>0.084\div7</m>, the points moved in opposite directions. That works for multiplying, not for dividing.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="point-px-error">
+      <statement><p>A student's work shows <m>0.6\times0.3=1.8</m> and <m>0.7\times0.5=3.5</m>. If the student makes the same error, what will the student write for <m>0.4\times0.8</m>?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>3.2</p></statement><feedback><p>Yes. The student multiplies correctly and then keeps one decimal place, as if the pieces were still tenths.</p></feedback></choice>
+        <choice><statement><p>0.32</p></statement><feedback><p>That's the correct product. What did this student do with <m>6\times3=18</m>?</p></feedback></choice>
+        <choice><statement><p>1.2</p></statement><feedback><p>That's <m>0.4+0.8</m>. The student isn't adding.</p></feedback></choice>
+        <choice><statement><p>32</p></statement><feedback><p>This student does put in a point. How many places after it are there each time?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="point-px-scoops">
+      <statement><p>A class has 4.5 kilograms of sand for a science project. Each group needs 0.75 kilogram. How many groups can the sand supply? <fillin mode="number" answer="6" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>450\div75=6</m>.</p></feedback></test>
+          <test><numcmp value="0.6"/><feedback><p>That's <m>45\div75</m>. There's enough for at least one group, so the answer should be more than 1. How many places did each point move?</p></feedback></test>
+          <test><numcmp value="0.06"/><feedback><p>That's <m>4.5\div75</m>. The point moved in only one of the numbers.</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>60 groups would need 45 kilograms. Check how far each point moved.</p></feedback></test>
+          <test><numcmp value="3.375"/><feedback><p>That's <m>4.5\times0.75</m>. How many 0.75s fit in 4.5?</p></feedback></test>
+          <feedback><p>Not yet. How much sand do 2 groups need? What about 4?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Write both amounts in hundredths of a kilogram.</p></hint>
+      <solution><p><m>4.5\div0.75=450\div75=6</m>. You could also count up: 2 groups need 1.5 kilograms, 4 need 3, and 6 need 4.5.</p></solution>
+    </exercise>
+  </exercises>
+</section>

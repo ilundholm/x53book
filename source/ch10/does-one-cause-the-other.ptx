@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-does-one-cause-the-other">
+  <title>Does One Cause the Other?</title>
+
+  <introduction>
+    <p>In towns where people own more phone chargers, people live longer. (We made up the towns. Would you have been surprised if we hadn't?) Should you mail your grandfather a box of chargers?</p>
+  </introduction>
+
+  <subsection xml:id="one-cause-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-one-cause" label="play-one-cause">
+      <title>The hidden variable</title>
+      <introduction>
+        <p>Here are three cases with three sets of data. In each one, there's something the graph isn't telling you.</p>
+        <figure xml:id="fig-one-cause">
+          <caption>Guess the trend, draw the line, and then bring in the hidden variable.</caption>
+          <interactive xml:id="int-one-cause" label="int-one-cause" iframe="widgets/does-one-cause-the-other.html" width="100%" aspect="4:5">
+            <shortdescription>Guess the trend in three scatterplots, fit a line by eye, and then split the dots into groups by a third variable</shortdescription>
+            <static>
+              <image source="img/ch10b-piano.svg" width="95%"><shortdescription>Wrong notes against practice. Each of three groups slopes down, but the line through all the dots slopes up.</shortdescription></image>
+              <p>This is the second case. Each dot is a piano student. Cover the key and the solid lines, and look at the dashed line through all 24 dots. What does it seem to say about practicing? Then uncover the rest.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with the chargers. Make your guess, and then drag the handles to draw a line through the middle of the dots. Can you get your average miss within 0.1 of the computer's?</p></statement>
+        <hint><p>Turn on <q>Show my misses.</q> A good line has about as much gray above it as below it, all the way along.</p></hint>
+        <answer><p>The dots go up. The computer's line misses by about 1.5 years, and it climbs about 0.8 of a year for each extra charger per home.</p></answer>
+      </task>
+      <task>
+        <statement><p>Take that line at its word. How many years would 10 more chargers per home be worth? Then bring in the hidden variable. Look at one group at a time. What happened to those years?</p></statement>
+        <answer><p>About 8 years. But inside each group, the line is flat. Among towns with similar incomes, the ones with more chargers don't live any longer.</p></answer>
+      </task>
+      <task>
+        <statement><p>On to the piano students. Before you bring in the hidden variable, write down the advice that the graph seems to give. Then bring it in, and write down your advice again.</p></statement>
+        <answer><p>At first it looks as if practicing <em>causes</em> wrong notes, so everyone should stop. But in each group, the students who practiced more played fewer wrong notes. The trend didn't just go away. It turned around.</p></answer>
+      </task>
+      <task>
+        <statement><p>In the last case, does the hidden variable change anything? What's different about how those dots came to be where they are?</p></statement>
+        <answer><p>Nothing changes. All three groups follow about the same line. Here somebody <em>chose</em> how high to drop each ball, and the color had nothing to do with it.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Same kind of graph, same kind of upward trend, three very different truths. The dots alone can't tell you which one you're looking at. So let's sort out what they do tell you.</p>
+  </subsection>
+
+  <subsection xml:id="one-cause-scatter">
+    <title>What can the dots tell you?</title>
+
+    <definition xml:id="def-scatterplot">
+      <title>Scatterplot</title>
+      <statement>
+        <p><idx>scatterplot</idx><idx>association</idx>A <term>scatterplot</term> shows two measurements for each person or thing. Each one gets a single dot, placed by its two numbers.</p>
+        <p>There's a <term>positive association</term> if larger values of one tend to go with larger values of the other, so that the dots climb to the right. There's a <term>negative association</term> if larger values of one tend to go with smaller values of the other, so that the dots fall.</p>
+      </statement>
+    </definition>
+
+    <p>Look for three things: which way the dots go, how closely they follow a line or a curve, and whether any dots are far from the rest.</p>
+
+    <figure xml:id="fig-four-trends">
+      <caption>Direction and strength are two different questions.</caption>
+      <image source="img/ch10b-four-trends.svg" width="100%">
+        <shortdescription>Four scatterplots: strong and positive, weak and negative, no association, and strong but curved like a U</shortdescription>
+      </image>
+    </figure>
+
+    <p><q>Negative</q> doesn't mean weak, and it doesn't mean bad. Dots that hug a falling line show a strong association, and a stronger one than dots that drift upward in a cloud.</p>
+
+    <p><idx>trend line</idx>If the dots roughly follow a straight line, you can draw a <term>trend line</term> through the middle of them, just as you did with the handles. It doesn't have to touch any dots. Its job is to give a reasonable prediction for a value you haven't seen.</p>
+  </subsection>
+
+  <subsection xml:id="one-cause-overreach">
+    <title>How far can you trust the line?</title>
+
+    <figure xml:id="fig-sunflower">
+      <caption>One sunflower, measured once a week by a class</caption>
+      <image source="img/ch10b-sunflower.svg" width="95%">
+        <shortdescription>Eight dots from (1, 7) to (8, 68) in weeks and inches, close to a line that climbs 9 inches per week</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="ex-sunflower">
+      <title>The flower that ate the school</title>
+      <statement><p>The trend line in <xref ref="fig-sunflower"/> is <m>y=9x-3</m>, where <m>x</m> is the number of weeks and <m>y</m> is the height in inches. What does the 9 mean? What does the line predict for <m>5\tfrac12</m> weeks? For one year?</p></statement>
+      <solution>
+        <p>The 9 is the slope: the flower grew about 9 inches per week. At <m>5\tfrac12</m> weeks, the line gives <m>9(5.5)-3=46.5</m> inches. That's believable, since it's between the 43 inches at week 5 and the 50 inches at week 6.</p>
+        <p>One year is 52 weeks, and <m>9(52)-3=465</m> inches. That's almost 39 feet. The arithmetic is perfect. The flower will not be cooperating.</p>
+      </solution>
+    </example>
+
+    <p><idx>interpolation</idx><idx>extrapolation</idx>Predicting <em>between</em> the values you have is called <term>interpolation</term>, and it's usually safe when the trend is strong. Predicting <em>beyond</em> them is called <term>extrapolation</term>. A line goes on forever, but sunflowers don't. The farther out you go, the more you're trusting something nobody has checked.</p>
+  </subsection>
+
+  <subsection xml:id="one-cause-flip">
+    <title>How can a trend turn around?</title>
+
+    <figure xml:id="fig-piano">
+      <caption>All 24 piano students. The dashed line is the trend for everyone together.</caption>
+      <image source="img/ch10b-piano.svg" width="100%">
+        <shortdescription>Three groups of eight dots, each sloping down. Harder pieces are up and to the right. The dashed line slopes up.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Among students with pieces of the same difficulty, 10 more minutes of practice goes along with about 2 <em>fewer</em> wrong notes. For everyone together, 10 more minutes goes along with about <m>1\tfrac12</m> <em>more</em>. Both of those are true. How?</p>
+
+    <p>A hard piece does two things at once. It makes you practice more, which moves your dot to the right. It also makes you hit more wrong notes, which moves your dot up. So the hard-piece group sits up and to the right of the easy-piece group. When you draw one line through everybody, it runs from the easy group to the hard group. It's measuring the <em>pieces</em>, not the practice.</p>
+
+    <definition xml:id="def-lurking">
+      <title>Lurking variable</title>
+      <statement><p><idx>lurking variable</idx>A <term>lurking variable</term> is one that isn't on the graph but affects both of the variables that are.</p></statement>
+    </definition>
+
+    <p><idx>causation</idx>So when <m>A</m> and <m>B</m> go up together, there are always at least four stories to consider.</p>
+
+    <p><ul>
+      <li><p><em><m>A</m> causes <m>B</m>.</em> A higher drop makes a higher bounce.</p></li>
+      <li><p><em><m>B</m> causes <m>A</m>.</em> On days with more umbrellas there's more rain, but the umbrellas aren't doing it.</p></li>
+      <li><p><em>Something else affects both.</em> In our chargers case, a town with more money has more phones, and it also has more doctors and safer jobs.</p></li>
+      <li><p><em>It's luck.</em> Compare enough pairs of things, and some of them will match by accident.</p></li>
+    </ul></p>
+
+    <p>A scatterplot shows that two things are <em>associated</em>. It can't tell you which of those four stories is true. For that, you need to know where the dots came from.</p>
+  </subsection>
+
+  <subsection xml:id="one-cause-shuffle">
+    <title>Then how does anybody find out?</title>
+
+    <p>You could look inside groups with the same income, as we did. But what about the lurking variables that nobody has thought of? It turns out you can defeat those too, without knowing what they are. Get a deck of cards.</p>
+
+    <exploration xml:id="play-deck" label="play-deck">
+      <title>Let the deck decide</title>
+      <introduction><p>The 52 cards are 52 towns. The red cards are the wealthier ones. You have enough chargers for 26 towns.</p></introduction>
+      <task>
+        <statement><p>First, let the towns <em>choose</em>. Wealthier towns tend to pick up more gadgets, so put 20 red cards and 6 black cards in the charger pile. If the charger pile lives longer, what will you have learned?</p></statement>
+        <answer><p>Not much. That pile has 20 of the 26 wealthier towns in it. It might have lived longer with no chargers at all.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now shuffle all 52 cards and deal them into two piles of 26. The first pile gets chargers. Predict how many red cards it has, and then count. Do it a few times.</p></statement>
+        <answer><p>Usually close to 13. About 95% of the time, you'll have from 10 to 16.</p></answer>
+      </task>
+      <task>
+        <statement><p>Suppose that hearts are towns with cleaner air, and face cards are towns with better hospitals. You didn't think about either one while you were dealing. Count them in each pile. Then invent a trait of your own and count that. What do you notice?</p></statement>
+        <answer><p>They're split roughly in half as well. The shuffle spread out traits that you hadn't even thought of yet.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try a rare trait, like the four aces. Does the shuffle always balance them? What would help?</p></statement>
+        <answer><p>No. All four aces land in the same pile about 11% of the time. More cards would help. Small groups can be lopsided by luck, and big ones hardly ever are.</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>experiment</idx><idx>observational study</idx><idx>random assignment</idx>In an <term>observational study</term>, you watch and measure without changing anything. In an <term>experiment</term>, you decide who gets what. The best experiments use <term>random assignment</term>, which means that a shuffle or a coin flip does the deciding.</p>
+
+    <principle xml:id="prin-shuffle">
+      <title>What a Shuffle Buys</title>
+      <statement><p>If large groups are chosen by random assignment, then before the experiment starts, they're alike in nearly every way, including ways nobody thought to measure. If they end up very different, the treatment is the likely cause.</p></statement>
+    </principle>
+
+    <p>Why does it work? A lurking variable needs a way to steer people into one group. The shuffle can't see anybody's income, or courage, or grandmother. It gives nothing a chance to steer. All that's left is luck, and you saw in <xref ref="sec-ask-a-better-question" text="title"/> that luck shrinks when the numbers get big.</p>
+
+    <p>Sometimes an experiment would be cruel or impossible. You can't flip a coin to decide who grows up next to a highway. Then researchers need many careful observational studies, and they rule out the other stories one by one. It can be done. It just can't be done with one scatterplot.</p>
+  </subsection>
+
+  <subsection xml:id="one-cause-lens">
+    <title>Teacher's Lens</title>
+    <p>Children notice patterns all day long, and they're quick to say why. Praise the noticing, and then ask for another <q>why.</q></p>
+
+    <activity xml:id="lens-one-cause" label="lens-one-cause">
+      <title>What story are they telling?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo's group measured how far 12 classmates live from school and how long they take to get there. He plots the 12 dots perfectly. Then he connects them in order, from left to right, with a jagged line.</p></stack>
+          </sidebyside>
+          <p>Where has Milo seen graphs like that? What's wrong with it here? What would you ask?</p>
+        </statement>
+        <solution><p>In a line graph, one thing changes over time, and the line shows how it got from one value to the next. Here the dots are 12 different children. Point to a zig between two dots and ask, <q>Who's this?</q> Nobody turned into anybody else. Then ask him to draw one straight line that shows how the whole crowd is going, even if it misses every single dot.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa checks her sunflower against the trend line. <q>The line says 42 inches at week 5, and mine is 43. I must have measured wrong.</q> She reaches for the eraser.</p></stack>
+          </sidebyside>
+          <p>What does Rosa believe about data and lines? What do you say before the eraser lands?</p>
+        </statement>
+        <solution><p>She thinks the line is the right answer and her measurement is an attempt at it. It's the other way around. The flower is real, and the line is our simple summary of it. Tell her, <q>The flower gets to be 43 inches.</q> Changing data to fit a line is one of the most serious mistakes a scientist can make, and she can learn that in fourth grade. (Measuring again is always fine.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>Nearly every child on the honor roll has a library card,</q> says Pat. <q>So let's hand out cards to everyone, and watch the grades go up!</q></p></stack>
+          </sidebyside>
+          <p>Name two lurking variables. Is Pat's plan a bad idea? What would you need in order to find out whether it raises grades?</p>
+        </statement>
+        <solution><p>A child with a card may have an adult with time to drive to the library, a family that reads together, or a home close by. Any of those might help with grades. Handing out library cards is still a lovely idea. The trouble is only with the promise. To test it, you could take a large group of children without cards, choose half of them at random to get cards now (the rest get theirs next semester), and compare.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Her class finds that children who sit in the front row answer more questions. <q>Maybe the front row makes you talk,</q> says Ada. <q>Or maybe talkers like the front.</q></p></stack>
+          </sidebyside>
+          <p>What has Ada done that Pat didn't? Help her class design an experiment that could tell the two stories apart.</p>
+        </statement>
+        <solution><p>She came up with a second story, and it runs the other way. That's the most important habit in this section. For an experiment, draw names from a hat for seats on Monday, count each child's answers for a week, and then draw again. If the front row makes people talk, then whoever lands there should answer more than usual. If talkers just like the front, the talkers will go on talking from the back.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="one-cause-check">
+    <title>Check Yourself</title>
+
+    <exercise label="oc-check-strong">
+      <title>Which is stronger?</title>
+      <statement correct="yes"><p>Dots that lie very close to a falling line show a stronger association than dots that are loosely scattered around a rising line.</p></statement>
+      <feedback><p>True. Strength is about how closely the dots follow the pattern. Direction is a separate question. A negative association can be very strong.</p></feedback>
+    </exercise>
+
+    <exercise label="oc-check-lurk">
+      <title>Who's behind it?</title>
+      <statement><p>Match each association with the most likely lurking variable.</p></statement>
+      <cardsort>
+        <match><premise>On days when more people carry umbrellas, more cars have their headlights on.</premise><response order="3">Rain</response></match>
+        <match><premise>Children who know more multiplication facts have lost more baby teeth.</premise><response order="4">Age</response></match>
+        <match><premise>Homes with more toothbrushes use more hot water.</premise><response order="2">Number of people living there</response></match>
+        <match><premise>On nights when the library is fullest, the campus printer jams the most.</premise><response order="1">Final exams</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="oc-check-predict">
+      <title>Follow the line</title>
+      <statement><p>At a food bank, a trend line for the number of helpers and the number of boxes packed in an hour goes through (2, 20) and (6, 44). How many boxes does it predict for 5 helpers? <fillin mode="number" answer="38" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The slope is 6 boxes per helper, and three more helpers than 2 adds 18 boxes.</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>You found the slope, 6, and multiplied by 5. But the line doesn't start at (0, 0). Start from a point you know.</p></feedback></test>
+          <test><numcmp value="50"/><feedback><p>That uses 10 boxes per helper, which works for 2 helpers but not for 6. How much does each <em>extra</em> helper add?</p></feedback></test>
+          <test><numcmp value="32"/><feedback><p>That's halfway between, for 4 helpers.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's the slope. Now use it to get from 2 helpers to 5.</p></feedback></test>
+          <feedback><p>Not yet. From 2 helpers to 6 helpers, how many boxes are added? How many is that for each helper?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>The line climbs 24 boxes for 4 helpers.</p></hint>
+      <solution><p>The slope is <m>\tfrac{44-20}{6-2}=6</m> boxes per helper. Going from 2 helpers to 5 adds <m>3\times6=18</m>, and <m>20+18=38</m>.</p></solution>
+    </exercise>
+
+    <exercise label="oc-check-trust">
+      <title>Lemonade forecast</title>
+      <statement><p>A lemonade stand kept records on 30 summer days with high temperatures between 65 and 95 degrees. The dots follow a rising line closely. Which predictions from the line would you trust? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>Sales on a 20-degree day</p></statement><feedback><p>That's far outside the data. The line might even predict a negative number of cups.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Sales on a 72-degree day</p></statement><feedback><p>Yes. It's between the temperatures they've seen, and the trend is strong.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Sales on an 88-degree day</p></statement><feedback><p>Yes, this is interpolation too.</p></feedback></choice>
+        <choice><statement><p>Sales on a 130-degree day</p></statement><feedback><p>The line would say to expect a record. At 130 degrees, nobody is out for a stroll.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oc-check-experiment">
+      <title>Spot the experiment</title>
+      <statement><p>Which of these is an experiment with random assignment?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A school compares the grades of students who chose to join the chess club with the grades of students who didn't.</p></statement><feedback><p>The students chose for themselves, and whatever made them choose might matter to their grades, too.</p></feedback></choice>
+        <choice><statement><p>A researcher picks 1,000 adults at random and asks how much they sleep and how happy they are.</p></statement><feedback><p>That's a good random <em>sample</em>. But nobody was given anything. It's an observational study.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A shop flips a coin for each order to decide whether to tuck in a thank-you note, and then sees who orders again.</p></statement><feedback><p>Yes. The coin decides who gets a note, so the two groups should be alike in every other way.</p></feedback></choice>
+        <choice><statement><p>A city compares accidents in the year before a new traffic light with accidents in the year after.</p></statement><feedback><p>Other things may have changed between those two years, such as the weather or the number of cars.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oc-check-headline">
+      <title>Edit the headline</title>
+      <statement><p>An observational study of 4,000 adults finds that people who sing in choirs report being happier. Which headline is fair?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Join a choir and get happier!</p></statement><feedback><p>This says that the choir does it. Happy people may be the ones who join.</p></feedback></choice>
+        <choice><statement><p>Happiness makes people want to sing</p></statement><feedback><p>This is the reverse story. The study can't support that one, either.</p></feedback></choice>
+        <choice><statement><p>Choirs and happiness: no connection</p></statement><feedback><p>There <em>is</em> an association. What we don't know is the reason for it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Choir singers report being happier than others</p></statement><feedback><p>Yes. It says what was found, and it leaves the reason open.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="one-cause-practice">
+    <title>Practice</title>
+
+    <exercise label="oc-line">
+      <title>Waiting in line</title>
+      <statement>
+        <p>Imani timed eight waits at a campus sandwich counter.</p>
+        <tabular halign="center" row-headers="yes">
+          <row header="yes" bottom="medium"><cell>People ahead</cell><cell>Minutes</cell></row>
+          <row><cell>1</cell><cell>3</cell></row>
+          <row><cell>2</cell><cell>6</cell></row>
+          <row><cell>3</cell><cell>7</cell></row>
+          <row><cell>4</cell><cell>10</cell></row>
+          <row><cell>6</cell><cell>13</cell></row>
+          <row><cell>8</cell><cell>18</cell></row>
+          <row><cell>9</cell><cell>19</cell></row>
+          <row><cell>10</cell><cell>22</cell></row>
+        </tabular>
+        <p>Make a scatterplot and draw a trend line by eye. About how much does each extra person add? Predict the wait with 7 people ahead. Would you use your line for 200 people?</p>
+      </statement>
+      <answer><p>About 2 minutes per person, and about 15 or 16 minutes for 7 people.</p></answer>
+      <solution><p>The dots climb steadily, close to the line <m>y=2x+1.3</m>. (Yours may be a little different.) For 7 people, that's about 15 minutes. For 200 people it says nearly 7 hours. If the counter ever had 200 people waiting, they'd open another register or run out of bread, so the line wouldn't mean much.</p></solution>
+    </exercise>
+
+    <exercise label="oc-laptops">
+      <title>Read the dots</title>
+      <statement>
+        <image source="img/ch10b-laptops.svg" width="95%"><shortdescription>Twelve dots. Price falls from about 600 dollars at age 1 to 150 at age 7, except for one at age 6 and 610.</shortdescription></image>
+        <p>Each dot is a used laptop for sale.</p>
+        <p>(a) Describe the association.</p>
+        <p>(b) One dot doesn't fit. Tell two different stories that could explain it.</p>
+        <p>(c) Leave that dot out, and use a trend line to estimate a fair price for a laptop that's <m>2\tfrac12</m> years old.</p>
+        <p>(d) What does your line say about one that's 10 years old?</p>
+      </statement>
+      <answer><p>(a) Strong and negative, with one outlier (b) Answers vary. (c) About $490 (d) The price is less than zero.</p></answer>
+      <solution><p>(b) The laptop that's 6 years old and costs $610 might be a powerful model that was very expensive when it was new. It might also be a seller who's dreaming, or a typing mistake. (c) Without it, the prices drop about $80 a year, along a line close to <m>y=690-80x</m>. At 2.5 years, that's $490. (d) The line gives <m>690-800</m>, or <m>-110</m> dollars, so somebody would pay you to take it. The line has run out of road by then.</p></solution>
+    </exercise>
+
+    <exercise label="oc-tutoring">
+      <title>Explain why</title>
+      <statement><p>At a college, students who visit the math tutoring center have lower quiz averages than students who never go. A friend says, <q>I'm not going near that place.</q> Explain to your friend how tutoring could be helping <em>every single person</em> who goes and still produce that result.</p></statement>
+      <hint><p>Who decides to go?</p></hint>
+      <solution><p>People who are already doing fine don't have much reason to go. Suppose the visitors would have averaged 60 without help, and tutoring raised them to 70. If everyone else averages 80, the visitors still look worse, even though each of them gained 10 points. The right comparison isn't with other students. It's with what the same students would have done without tutoring.</p></solution>
+    </exercise>
+
+    <exercise label="oc-bumps">
+      <title>Which way does it go?</title>
+      <statement><p>A town councilor notices that streets with more speed bumps get more complaints about speeding. <q>The speed bumps are making people drive faster!</q> Tell a more likely story. How could the town check?</p></statement>
+      <solution><p>The arrow probably goes the other way. Streets with fast drivers get complaints, and then the town puts in speed bumps. To check, measure speeds on the same streets before and after the bumps go in. Better yet, take a list of streets that are waiting for bumps, choose half of them at random to get bumps first, and compare the two halves.</p></solution>
+    </exercise>
+
+    <exercise label="oc-music">
+      <title>Design an experiment</title>
+      <statement><p>Does listening to music while you read help you remember what you read? You have 60 volunteers. Design an experiment. Say who does what, how you'll decide, what you'll measure, and what you'll keep the same. What goes wrong if you let the volunteers choose?</p></statement>
+      <solution><p>Shuffle 60 name cards and deal two piles of 30. Everyone reads the same pages for the same length of time in the same kind of room. One group has music, and the other has silence. Then give everyone the same short quiz, and compare the scores with two box plots. If the volunteers choose, then the music group is full of people who already like to study with music, and they may be different in other ways, too. You'd never know what made the difference.</p></solution>
+    </exercise>
+
+    <exercise label="oc-class">
+      <title>Up, down and nothing</title>
+      <statement><p>Your fifth graders are going to collect data about objects or people in the room and make scatterplots. Suggest a pair of measurements that should have a positive association, a pair that should have a negative association, and a pair that should have none. Why is it worth including the last one?</p></statement>
+      <solution><p>Answers vary. Positive: the distance across round objects (cups, lids, coins) and the distance around them. Those dots will be nearly a straight line, for a reason that's worth a chapter of its own. Negative: the size of the step you use and the number of steps it takes to cross the gym. (That one's strong but curved.) None: the number of letters in your first name and the number of buttons you're wearing. Without an example of <q>nothing,</q> children may decide that every scatterplot has a trend and that it's their job to find it.</p></solution>
+    </exercise>
+
+    <exercise label="oc-one-dot">
+      <title>The power of one dot</title>
+      <statement><p>Plot (1, 1), (1, 3), (3, 1) and (3, 3). What's the trend? Now add one more dot at (12, 12), and imagine the trend line that a computer would draw. What happened? What would you want to know before you reported a trend?</p></statement>
+      <answer><p>There's no trend at first. The fifth dot creates one all by itself.</p></answer>
+      <solution><p>The first four dots are the corners of a square, so they show no association. With the fifth, the computer's line has a slope of about 0.95. It nearly has to go from the little cluster to the far dot. Before reporting a trend, find out what that dot is. It might be a mistake, or it might be the most interesting thing in the data. Either way, one dot isn't a trend.</p></solution>
+    </exercise>
+
+    <exercise label="oc-pairs">
+      <title>Lucky matches</title>
+      <statement><p>A website records 20 different things about every county: rainfall, bowling alleys, cheese sales and so on. How many <em>pairs</em> of things could it compare? Suppose that none of them have anything to do with each other, but 5% of pairs look related just by luck. About how many surprising headlines could the website write?</p></statement>
+      <hint><p>Each of the 20 things can be paired with 19 others. Then ask whether you've counted anything twice.</p></hint>
+      <answer><p>190 pairs, and about 9 or 10 headlines</p></answer>
+      <solution><p>There are <m>\tfrac{20\times19}{2}=190</m> pairs, and 5% of 190 is 9.5. So a website with no real discoveries at all could publish nine or ten of them. That's why it matters whether someone predicted a pattern <em>before</em> looking, and whether it shows up again in new data.</p></solution>
+    </exercise>
+
+    <exercise label="oc-flip">
+      <title><m>\star</m> Make your own flip</title>
+      <statement><p>(a) Plot six dots, three circles and three squares, so that the circles go down, the squares go down, but all six together go up.</p>
+      <p>(b) Now do the opposite: each group goes up, and all six together go down.</p>
+      <p>(c) Invent a story for one of your graphs. Say what the two axes are and what the circles and squares stand for.</p>
+      <p>(d) What did you have to do with the two groups to make the flip happen?</p></statement>
+      <hint><p>Draw the circles first. Then ask where the squares have to go to drag the whole picture upward.</p></hint>
+      <solution>
+        <p>(a) One way: circles at (1, 3), (2, 2), (3, 1) and squares at (6, 9), (7, 8), (8, 7).</p>
+        <p>(b) One way: circles at (1, 7), (2, 8), (3, 9) and squares at (6, 1), (7, 2), (8, 3).</p>
+        <p>(c) Here's a story for (a). Each dot is a hiking trip. The horizontal axis is the number of breaks, and the vertical axis is how tired you were at the end. Circles are short hikes, and squares are long ones. On a hike of any one length, more breaks means less tired. But long hikes have more breaks <em>and</em> more tired hikers.</p>
+        <p>(d) The squares have to be shifted a long way in <em>both</em> directions, across and up (or across and down). If the hidden variable moved only one of the two measurements, there would be no flip. That's why a lurking variable has to affect both.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="one-cause-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="oc-praxis-read">
+      <statement>
+        <image source="img/ch10b-books.svg" width="95%"><shortdescription>Dots for ten books: (80, 3), (120, 4), (150, 7), (180, 6), (210, 7), (240, 11), (260, 9), (300, 12), (320, 7), (360, 14)</shortdescription></image>
+        <p>The scatterplot shows the length of each of ten books and the number of days a student took to finish it. How many books with more than 200 pages did the student finish in fewer than 8 days?</p>
+      </statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>2</p></statement><feedback><p>Yes. The dots have to be to the right of 200 <em>and</em> below 8.</p></feedback></choice>
+        <choice><statement><p>4</p></statement><feedback><p>Those are the books with <em>fewer</em> than 200 pages, on the left side.</p></feedback></choice>
+        <choice><statement><p>6</p></statement><feedback><p>Six books have more than 200 pages, and six were finished in fewer than 8 days. How many did both?</p></feedback></choice>
+        <choice><statement><p>10</p></statement><feedback><p>That's all of the books. Each one meets at least one of the two conditions, but the question asks for both.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oc-praxis-conclude">
+      <statement><p>A survey of 500 randomly selected adults found that those with more houseplants tended to report less stress. Which conclusion is best supported by the survey?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Buying houseplants reduces an adult's stress.</p></statement><feedback><p>That's a claim about cause. Nobody was assigned any plants.</p></feedback></choice>
+        <choice><statement><p>Stress causes adults to own fewer houseplants.</p></statement><feedback><p>That's possible, but a survey can't tell which way the cause runs, or whether there is one.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Among adults, there is a negative association between number of houseplants and reported stress.</p></statement><feedback><p>Yes. More of one tends to go with less of the other, and that's all a survey like this can show.</p></feedback></choice>
+        <choice><statement><p>Among adults, there is a positive association between number of houseplants and reported stress.</p></statement><feedback><p>Positive means that they rise together. Here one rises as the other falls.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oc-praxis-line">
+      <statement><p>A coach uses the trend line <m>y=2.5x+12</m> to predict <m>y</m>, the number of free throws a player will make out of 50, after <m>x</m> weeks of practice. According to the line, how many free throws will a player make after 8 weeks? <fillin mode="number" answer="32" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>2.5\times8+12=20+12=32</m>.</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>That's how much the player <em>gains</em> in 8 weeks. What was the starting value?</p></feedback></test>
+          <test><numcmp value="116"/><feedback><p>You added 2.5 and 12 before multiplying. Multiply first.</p></feedback></test>
+          <test><numcmp value="22.5"/><feedback><p>It looks as if you added 8 instead of multiplying by it.</p></feedback></test>
+          <feedback><p>Replace <m>x</m> with 8. Multiply first, and then add.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>2.5(8)+12=32</m></p></solution>
+    </exercise>
+
+    <exercise label="oc-praxis-class">
+      <statement><p>A sixth-grade class finds that students with more pairs of shoes know the words to more songs. A student writes, <q>Having more shoes helps you learn songs.</q> Which question would best help the student reconsider?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Did you label both of the axes on your scatterplot?</p></statement><feedback><p>That's worth checking, but labels won't change the student's reasoning about cause.</p></feedback></choice>
+        <choice><statement><p>What is the mean number of pairs of shoes?</p></statement><feedback><p>That describes one variable. The problem is in how the student explains the connection between two.</p></feedback></choice>
+        <choice><statement><p>Can you make the trend line steeper?</p></statement><feedback><p>The steepness of the line has nothing to do with why the two go together.</p></feedback></choice>
+        <choice correct="yes"><statement><p>What else might be true of students who have more of both?</p></statement><feedback><p>Yes. That invites the student to look for a lurking variable, or to see that it might be luck.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

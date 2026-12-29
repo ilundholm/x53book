@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-groups-rows-rectangles">
+  <title>Groups, Rows, Rectangles</title>
+
+  <introduction>
+    <p>Zoom in far enough on any selfie, and your face turns into tiny colored squares. How many squares does it take before a friend would know it's you? A million? A thousand?</p>
+    <p>Here's a game about that. The fewer squares you need, the better.</p>
+  </introduction>
+
+  <subsection xml:id="grr-play">
+    <title>Play</title>
+
+    <exploration xml:id="grr-play-blur" label="grr-play-blur">
+      <title>Name that blur</title>
+      <introduction>
+        <p>Each picture starts out with hardly any pixels. Guess what it is, or press Sharper to see more. A <em>low</em> score wins.</p>
+        <figure xml:id="grr-fig-blur">
+          <caption>Name That Blur</caption>
+          <interactive xml:id="grr-int-blur" label="grr-int-blur" iframe="widgets/groups-rows-rectangles.html" width="100%" aspect="4:5">
+            <shortdescription>A guessing game with eight possible pictures, shown first with 12 pixels and then with more and more</shortdescription>
+            <static>
+              <p>On grid paper, mark off 4 rows of 3 squares. Color each square one solid color to make the best portrait of an everyday object that you can. Ask a friend to guess it. Then try the same object with 8 rows of 6 squares.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play a round of five pictures and write down your total. Then play again and try to beat it. What do you look for when there are only 12 pixels?</p></statement>
+      </task>
+      <task>
+        <statement><p>The second look has 8 rows of 6 pixels. How many pixels is that? Find the number without counting one at a time, and say what you did.</p></statement>
+        <answer><p>48. You might add 6 eight times, or double 4 rows of 6.</p></answer>
+      </task>
+      <task>
+        <statement><p>The first look has 4 rows of 3. The second has 8 rows of 6. Both numbers doubled. Did the number of pixels double, too?</p></statement>
+        <answer><p>No. It went from 12 to 48, which is 4 times as many.</p></answer>
+      </task>
+      <task>
+        <statement><p>Predict the number of pixels in the third look, the fourth and the fifth. Then draw a picture that shows why Sharper always does that.</p></statement>
+        <hint><p>Where would the old picture's rectangle fit inside the new one?</p></hint>
+        <answer><p>192, 768 and 3072. Each is 4 times the one before.</p></answer>
+        <solution>
+          <p>Twice as many rows, with each row twice as long, makes room for 4 copies of the old rectangle.</p>
+          <image source="img/ch03-sharper.svg" width="90%"><shortdescription>A grid with 4 rows of 3, and a grid with 8 rows of 6 split into four copies of the first</shortdescription></image>
+        </solution>
+      </task>
+    </exploration>
+
+    <p>A few dozen pixels can be plenty for a pumpkin. Your phone isn't so thrifty. A common phone camera makes photos with 4032 rows and 3024 pixels in each row. That's more than 12 million. Counting one pixel every second, day and night, would take you more than 4 months.</p>
+
+    <p>The phone doesn't count, either. When every row is the same, two numbers are enough: how many rows, and how many in each. And when both of them double, the total gets 4 times as big, not twice.</p>
+  </subsection>
+
+  <subsection xml:id="grr-meaning">
+    <title>What does the <q>times</q> in 3 times 5 mean?</title>
+
+    <definition xml:id="grr-def-multiply">
+      <title>Multiplication</title>
+      <statement>
+        <p><idx>multiplication</idx><idx>factor</idx><idx>product</idx>If <m>a</m> and <m>b</m> are whole numbers, then <m>a\times b</m> is the total number of things in <m>a</m> groups with <m>b</m> things in each group. The numbers <m>a</m> and <m>b</m> are <term>factors</term>, and the total is their <term>product</term>.</p>
+      </statement>
+    </definition>
+
+    <p>So in this book, <m>3\times 5</m> means 3 groups of 5:
+      <md>3\times 5 = 5+5+5.</md>
+      That order is a choice. Some books, and some countries, read <m>3\times 5</m> as 3 taken 5 times. Neither is wrong, but a class needs to agree on one, so that everybody's pictures match.</p>
+
+    <p>The important words are <em>in each</em>. Three bags with 5, 5 and 5 marbles is a job for multiplication. Three bags with 4, 5 and 6 marbles isn't, at least not until you move a marble.</p>
+
+    <p>Here's <m>3\times 5</m> in five different forms.</p>
+
+    <figure xml:id="grr-fig-ways">
+      <caption>Five pictures of <m>3\times 5</m></caption>
+      <image source="img/ch03-ways.svg" width="92%">
+        <shortdescription>3 circles of 5 dots, 3 rows of 5 dots, a bar and one 3 times as long, 3 jumps of 5, and a 3 by 5 rectangle</shortdescription>
+      </image>
+    </figure>
+
+    <p>Find the 3 groups of 5 in each picture. Three of the pictures have names worth knowing.</p>
+
+    <p><ul>
+      <li><p><idx>array</idx>An <term>array</term> is an arrangement in rows and columns, with the same number in every row. Each row is a group.</p></li>
+      <li><p>Push the array together into squares, and you get a rectangle. Its <em>area</em> is the number of squares that cover it: 3 rows of 5 squares, or <m>3\times 5</m>.</p></li>
+      <li><p><idx>multiplicative comparison</idx>In a <term>multiplicative comparison</term>, one amount is some number of <em>times as many</em> as another. If you've read 5 books and Ada has read 3 times as many, then her total is 3 groups the size of yours.</p></li>
+    </ul></p>
+
+    <p>Comparisons are sneaky, because two questions sound alike. Ada has read 3 times as many books as you, which is 15. That's 10 <em>more</em> than you. <q>How many times as many?</q> calls for multiplying. <q>How many more?</q> calls for adding or subtracting.</p>
+
+    <example xml:id="grr-ex-outfits">
+      <title>What are the groups here?</title>
+      <statement><p>You pack 3 tops and 4 bottoms for a trip, and every top goes with every bottom. How many outfits can you make?</p></statement>
+      <solution>
+        <p>Pick a top, say the green one. It can go with any of the 4 bottoms, so there are 4 green outfits. The same is true of the other tops. That's 3 groups of 4, and <m>3\times 4=12</m>.</p>
+        <image source="img/ch03-outfits.svg" width="92%"><shortdescription>An array of outfits: a row for each of 3 tops, and a column for each of 4 bottoms</shortdescription></image>
+      </solution>
+    </example>
+
+    <p>You packed seven pieces of clothing, not 12 outfits. That's why children often find these problems hard. The things being counted are <em>combinations</em>, and the groups are invisible until you list them in an organized way.</p>
+  </subsection>
+
+  <subsection xml:id="grr-flip">
+    <title>Why should 4 groups of 7 match 7 groups of 4?</title>
+
+    <p>You know that <m>4\times 7=7\times 4</m>. But say it in words. Four bags with 7 cookies in each. Seven bags with 4 cookies in each. Why on earth would those have to come out the same?</p>
+
+    <exploration xml:id="grr-play-deal" label="grr-play-deal">
+      <title>One from each bag</title>
+      <introduction>
+        <p>Start with 4 bags of 7. Each time you press the button, one thing comes out of <em>every</em> old bag, and those things go together into one new bag.</p>
+        <figure xml:id="grr-fig-deal">
+          <caption>One From Each Bag</caption>
+          <interactive xml:id="grr-int-deal" label="grr-int-deal" iframe="widgets/groups-rows-rectangles-deal.html" width="100%" aspect="4:5">
+            <shortdescription>Bags of lettered dots that are emptied by taking one from each to fill new bags, or lined up in rows</shortdescription>
+            <static>
+              <p>Make 4 piles of 7 small things, such as cereal or coins. Take one from every pile and put those together as a new pile. Keep going until the old piles are gone. How many new piles are there, and how many are in each?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you press anything, predict: how many things will be in each new bag? How many new bags will there be when the old ones are empty?</p></statement>
+        <answer><p>Each new bag has 4 things, one from each old bag. You can do this 7 times, so there will be 7 new bags.</p></answer>
+      </task>
+      <task>
+        <statement><p>Press the button until the old bags are empty. Did anything get added or thrown away? What does that tell you about <m>4\times 7</m> and <m>7\times 4</m>?</p></statement>
+        <answer><p>Nothing was added or lost, so 4 groups of 7 and 7 groups of 4 have the same total.</p></answer>
+      </task>
+      <task>
+        <statement><p>Start over, take one from each bag 3 times, and then check <q>Line them up.</q> Where are the old bags now? Where are the new ones?</p></statement>
+        <answer><p>The old bags are rows (with 4 left in each), and the new bags are columns.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="grr-thm-commute">
+      <title>The commutative property of multiplication</title>
+      <statement><p><idx><h>commutative property</h><h>of multiplication</h></idx>For any whole numbers <m>a</m> and <m>b</m>, <m>\;a\times b = b\times a</m>.</p></statement>
+      <proof>
+        <p>Arrange <m>a</m> groups of <m>b</m> things as an array, with a row for each group. There are <m>a</m> rows with <m>b</m> in each. Now look at the columns instead. There are <m>b</m> columns with <m>a</m> in each. We didn't touch a thing, so the total is the same both ways: <m>a\times b=b\times a</m>.</p>
+        <p>(What if one of the numbers is 0? Zero groups of 5 and five groups of zero both hold nothing, so they agree too.)</p>
+      </proof>
+    </theorem>
+
+    <p>With bags, the property is a surprise. With rows, you can see it. It's also why a photo has the same number of pixels when you turn your phone sideways.</p>
+
+    <p>The totals are equal, but the stories aren't. Taking 2 pills 10 times a day is not the same as taking 10 pills twice a day.</p>
+  </subsection>
+
+  <subsection xml:id="grr-facts">
+    <title>What if I forget 9 times 7?</title>
+
+    <p>Children need to know their multiplication facts well enough that harder work isn't a slog. But everybody goes blank sometimes. How many facts could you lose and still get by?</p>
+
+    <exploration xml:id="grr-play-wipe" label="grr-play-wipe">
+      <title>Memory wipe</title>
+      <introduction>
+        <p>You wake up tomorrow, and most of your multiplication facts are gone. All you have left are the ones, twos, fives and tens, such as <m>5\times 7</m> and <m>10\times 7</m>. You can still add and subtract.</p>
+      </introduction>
+      <task>
+        <statement><p>Rebuild <m>9\times 7</m>. Say what you did in words, using <q>sevens.</q></p></statement>
+        <hint><p>Which fact that you still know is close to 9 sevens?</p></hint>
+        <answer><p>One way: 10 sevens, take away 1 seven. Another: 5 sevens and 2 sevens and 2 sevens.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now rebuild <m>6\times 7</m>, <m>8\times 7</m> and <m>4\times 7</m>. Use only <em>two</em> of your facts for each one.</p></statement>
+        <answer><p>5 sevens and 1 seven make 42. 10 sevens take away 2 sevens leave 56. For 28, use 5 sevens take away 1 seven, or 2 sevens and 2 sevens.</p></answer>
+      </task>
+      <task>
+        <statement><p>Pundit Pat says, <q>Two won't always be enough.</q> Find a fact up to <m>10\times 10</m> that needs three, or convince Pat that there isn't one.</p></statement>
+        <hint><p>If you can make 8 sevens, can you make 8 of anything?</p></hint>
+        <solution><p>There isn't one. Only 3, 4, 6, 7, 8 and 9 groups need any work, and each takes two facts: <m>3=2+1</m>, <m>4=5-1</m>, <m>6=5+1</m>, <m>7=5+2</m>, <m>8=10-2</m> and <m>9=10-1</m>. The size of the groups doesn't matter.</p></solution>
+      </task>
+    </exploration>
+
+    <p>So every fact up to <m>10\times 10</m> is at most one adding or subtracting away from the ones, twos, fives and tens. Rows show why.</p>
+
+    <figure xml:id="grr-fig-nine">
+      <caption>9 rows of 7 is one row less than 10 rows of 7: <m>70-7=63</m></caption>
+      <image source="img/ch03-nine.svg" width="85%">
+        <shortdescription>Nine shaded rows of 7 squares, with a tenth row dashed to show that it is taken away</shortdescription>
+      </image>
+    </figure>
+
+    <p>Why take away 7, and not 1 or 9? Because what's leaving is one whole <em>group</em>, and <m>9\times 7</m> is 9 sevens. A child who has only memorized the sound <q>nine sevens are sixty-three</q> has nothing to hold on to when the sound is gone.</p>
+  </subsection>
+
+  <subsection xml:id="grr-lens">
+    <title>Teacher's Lens</title>
+    <p>When a child multiplies, or doesn't, ask about the groups: <q>What are your groups? How many are there? How many in each?</q></p>
+
+    <activity xml:id="grr-lens-groups" label="grr-lens-groups">
+      <title>Where are the groups?</title>
+      <task>
+        <statement>
+          <p>An ice cream stand has 3 kinds of cones and 5 flavors. How many different single-scoop cones can you order?</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo: <q>Three and five. That's 8.</q></p></stack>
+          </sidebyside>
+          <p>What did Theo count? What would you ask him to do?</p>
+        </statement>
+        <solution><p>Theo counted the <em>choices on the menu</em>: 3 cones and 5 flavors are 8 things. The question is about finished orders. Ask him to tell you one order, then another with the same cone, and to keep a list. Once he sees 5 orders with the sugar cone, ask, <q>What about the next cone?</q> The groups come from being organized, so a list or an array will help.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A quiz says, <q>Write <m>4\times 6</m> as repeated addition.</q> The teacher has been using the same meaning as this book.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada writes <m>4+4+4+4+4+4=24</m>. It's marked wrong, and that evening you get an email from her family with the subject line <q>Seriously?</q></p></stack>
+          </sidebyside>
+          <p>What does Ada understand? What would you do about the quiz, and what would you write back?</p>
+        </statement>
+        <solution><p>Ada knows that multiplication is about equal groups, and her total is right. She wrote 6 groups of 4. By the class's agreement, <m>4\times 6</m> is <m>6+6+6+6</m>. It's reasonable to want students to use the agreement, but this is a difference of convention, not a hole in her understanding, so many teachers would give credit and have a conversation. You might write: <q>Ada's math is right. In class we've agreed to read the first number as the number of groups, so that our pictures match our equations. Tomorrow I'll ask her to draw both versions and explain why they come out the same.</q> That last question is worth more than the original one.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat says, <q>If kids have to think about <m>8\times 6</m>, they don't know it. Facts are for memorizing, not for reasoning. Flash cards, every night!</q></p></stack>
+          </sidebyside>
+          <p>What part of this is worth agreeing with? What is Pat missing? Give two different ways that a child could rebuild <m>8\times 6</m>.</p>
+        </statement>
+        <solution><p>Pat is right that quick recall matters. But reasoning is a <em>road</em> to recall, not a detour around it. A child who has worked out <m>8\times 6</m> several times from facts nearby ends up remembering it, and has a way back when memory fails. Two ways: 8 sixes is double 4 sixes, <m>24+24=48</m>. Or turn it around to 6 eights, which is 5 eights and one more: <m>40+8=48</m>.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="grr-check">
+    <title>Check Yourself</title>
+
+    <exercise label="grr-check-story">
+      <title>Which story?</title>
+      <statement><p>With the meaning we use in this book, which story matches <m>6\times 4</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>You have 6 tabs open, and then you open 4 more.</p></statement><feedback><p>Here 4 joins 6. Are there equal groups?</p></feedback></choice>
+        <choice><statement><p>You buy 4 packs of batteries with 6 in each pack.</p></statement><feedback><p>The total is right, but this is 4 groups of 6. We'd write <m>4\times 6</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>You ride 6 buses this week, and each ride takes 4 stops.</p></statement><feedback><p>Yes: 6 groups (the rides) with 4 stops in each.</p></feedback></choice>
+        <choice><statement><p>You split 6 cookies among 4 people.</p></statement><feedback><p>That's sharing, which is division. In <m>6\times 4</m>, you know the size of each group and want the total.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="grr-check-pixels">
+      <title>One more tap</title>
+      <statement><p>A tiny icon has 5 rows of 5 pixels. An app sharpens it by doubling the number of rows <em>and</em> doubling the pixels in each row. How many pixels does it have now? <fillin mode="number" answer="100" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 10 rows of 10, or 4 copies of the old icon.</p></feedback></test>
+          <test><numcmp value="50"/><feedback><p>That would be true if only the number of rows had doubled. What happened to each row?</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>That's how many it had at first.</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>It looks as if you added 10 and 10. How many rows are there, and how many pixels are in each?</p></feedback></test>
+          <feedback><p>Not yet. Sketch the new icon. How many rows? How many in each row?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are now 10 rows with 10 pixels in each, and <m>10\times 10=100</m>.</p></solution>
+    </exercise>
+
+    <exercise label="grr-check-match">
+      <title>Find the groups</title>
+      <statement><p>Match each situation with what it tells you to find.</p></statement>
+      <cardsort>
+        <match><premise>Sam has 7 songs. Kim has 3 times as many.</premise><response order="2"><m>3\times 7</m></response></match>
+        <match><premise>Sam has 7 songs. Kim has 3 more than that.</premise><response order="4"><m>7+3</m></response></match>
+        <match><premise>There are 7 rows with 7 seats in each.</premise><response order="1"><m>7\times 7</m></response></match>
+        <match><premise>There are 7 rows with 3 seats in each.</premise><response order="3"><m>7\times 3</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="grr-check-nine">
+      <title>Lean on a ten</title>
+      <statement><p>You know that <m>10\times 8=80</m>. What do you take away to get <m>9\times 8</m>? <fillin mode="number" answer="8" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Take away one whole group of 8, which leaves 72.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>One <em>group</em> goes away. How many are in it?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That would leave 71. Going from 10 eights to 9 eights, what do you lose?</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>Taking away 10 leaves 70, which is 10 sevens. Here you want 9 <em>eights</em>.</p></feedback></test>
+          <test><numcmp value="72"/><feedback><p>That's what is left, <m>9\times 8</m>. How much did you take away to get there?</p></feedback></test>
+          <feedback><p>Not yet. Picture 10 rows of 8, and cover the last row.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>10 eights take away 1 eight is 9 eights: <m>80-8=72</m>.</p></solution>
+    </exercise>
+
+    <exercise label="grr-check-order">
+      <title>Bags to bags</title>
+      <statement><p>These steps explain why 5 bags of 3 have the same total as 3 bags of 5. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="3"><p>Start with 5 bags that have 3 marbles in each.</p></block>
+        <block order="1"><p>Take one marble from every bag, and put those 5 marbles in a new bag.</p></block>
+        <block order="4"><p>Do the same thing 2 more times, until the old bags are empty.</p></block>
+        <block order="2"><p>Now there are 3 new bags with 5 marbles in each, and no marble was added or lost.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="grr-check-equal">
+      <title>Equal or not?</title>
+      <statement correct="no"><p>True or false: since <m>5\times 2=2\times 5</m>, the stories <q>5 people pay 2 dollars each</q> and <q>2 people pay 5 dollars each</q> are the same story.</p></statement>
+      <feedback><p>It's false. The totals are equal, 10 dollars. But if you're one of the people paying, you'd notice the difference.</p></feedback>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="grr-practice">
+    <title>Practice</title>
+
+    <exercise label="grr-forms">
+      <statement><p>Show <m>4\times 6</m> in four ways: as groups, as an array, as jumps on a number line, and as a repeated addition. In each one, point to the 4 and to the 6.</p></statement>
+      <answer><p>4 circles with 6 dots in each; 4 rows of 6; 4 jumps of 6, landing on 24; and <m>6+6+6+6=24</m>.</p></answer>
+    </exercise>
+
+    <exercise label="grr-napkin">
+      <statement>
+        <p>Somebody dropped a napkin on a tray of buttons that are glued down in rows. How many buttons are on the whole tray? How many are hidden? What did you have to assume?</p>
+        <image source="img/ch03-napkin.svg" width="78%"><shortdescription>A tray of buttons in rows. The top row has 9 and the left column has 7. A napkin covers some in the middle.</shortdescription></image>
+      </statement>
+      <answer><p>63 on the tray and 12 hidden, if the pattern continues under the napkin.</p></answer>
+      <solution><p>There are 7 rows with 9 in each, so <m>7\times 9=63</m>. The napkin hides 3 rows of 4, or 12. (You can also count the 51 that show, and subtract.) We assumed that the hidden rows are filled in like the others. A child who has to lift the napkin and count each button is still thinking in ones. A child who doesn't is thinking in rows.</p></solution>
+    </exercise>
+
+    <exercise label="grr-times-more">
+      <statement><p>Rosa's playlist has 14 songs. Theo's has 3 times as many. Draw a strip diagram. How many songs does Theo have? How many <em>more</em> is that? A friend says the second answer is <q>3 times more, so 42 more.</q> What happened?</p></statement>
+      <answer><p>42 songs, which is 28 more than Rosa.</p></answer>
+      <solution><p>Draw one piece for Rosa, and 3 pieces of the same size for Theo. Theo has <m>3\times 14=42</m>. Theo's strip is longer by 2 pieces, so he has <m>2\times 14=28</m> more. The friend mixed up how many <em>times as many</em> (a comparison by multiplying) and how many <em>more</em> (a comparison by subtracting).</p></solution>
+    </exercise>
+
+    <exercise label="grr-sandwich">
+      <statement><p>A sandwich counter offers 4 breads, 5 fillings and 3 sauces. You choose one of each. How many different sandwiches could you order? Explain what the groups are at each step.</p></statement>
+      <hint><p>Ignore the sauce at first.</p></hint>
+      <solution><p>Each bread can have any of 5 fillings, so without sauce there are 4 groups of 5, or 20 sandwiches. Each of those 20 comes in 3 versions, one for each sauce. That's 20 groups of 3: <m>20\times 3=60</m>.</p></solution>
+    </exercise>
+
+    <exercise label="grr-poster">
+      <statement><p>A club wants a poster that's twice as wide and twice as tall as last year's. The treasurer says, <q>Twice as big, so twice the paper.</q> Draw a picture that would change the treasurer's mind. If the club wants just twice the paper, what could it do?</p></statement>
+      <solution><p>The new poster has room for 4 copies of the old one, 2 rows of 2. It needs 4 times the paper. To use twice as much paper, double <em>only</em> the width or <em>only</em> the height.</p></solution>
+    </exercise>
+
+    <exercise label="grr-two-stories">
+      <statement><p>Write a story for <m>3\times 20</m> and a story for <m>20\times 3</m> with the same setting, in which the people involved would care very much about the difference. Then explain why the totals have to be equal anyway.</p></statement>
+      <solution><p>One answer: 3 friends each move 20 boxes, or 20 friends each move 3 boxes. (Invite the 20.) Either way, 60 boxes get moved. To see why, let each of the 3 friends line up their 20 boxes in a row. Every column has 3 boxes, one from each friend, and there are 20 columns. So 3 groups of 20 can always be regrouped as 20 groups of 3.</p></solution>
+    </exercise>
+
+    <exercise label="grr-how-many-facts">
+      <statement><p>A multiplication table with factors from 1 to 10 has 100 boxes. That looks like a lot for an eight-year-old.</p><p><ol marker="(a)">
+        <li><p>If you know that <m>a\times b=b\times a</m>, how many different facts are left?</p></li>
+        <li><p>Suppose a child is already comfortable with the ones, twos, fives and tens. How many facts are left now?</p></li>
+      </ol></p></statement>
+      <hint><p>For (a), 10 of the boxes, such as <m>3\times 3</m>, don't have a partner. For (b), the only factors left are 3, 4, 6, 7, 8 and 9.</p></hint>
+      <answer><p>(a) 55; (b) 21</p></answer>
+      <solution><p>(a) The 10 boxes with two equal factors stand alone. The other 90 come in pairs, which makes 45 facts, and <m>45+10=55</m>.</p>
+      <p>(b) With 6 factors there are <m>6\times 6=36</m> boxes. Six of them stand alone and the other 30 make 15 pairs: <m>15+6=21</m>. That's a much friendlier number.</p></solution>
+    </exercise>
+
+    <exercise label="grr-classroom-array">
+      <statement><p>A second grader is asked to draw 5 rows of 4 and draws this: a row of 4 dots, a row of 4, a row of 5, a row of 3, and a row of 4. She counts and gets 20, the right answer. Would you say anything? What and why?</p></statement>
+      <solution><p>Yes, though gently. Her total is right only by luck, because the extra dot in one row makes up for the missing one in another. The big idea is that every group has the <em>same</em> number. You might ask, <q>How many are in each row? How could you check without counting them all?</q> Drawing on grid paper, or setting out counters so that the columns line up, lets her see for herself when a row is off.</p></solution>
+    </exercise>
+
+    <exercise label="grr-sprites">
+      <statement><p>A small game keeps its characters in one picture. Each character is 8 rows of 8 pixels, and the characters are arranged in 5 rows with 10 in each row. Find the number of pixels in the whole picture in two different ways.</p></statement>
+      <answer><p>3200</p></answer>
+      <solution><p>By characters: each has <m>8\times 8=64</m> pixels, and there are <m>5\times 10=50</m> of them. Fifty 64s is half of a hundred 64s, so it's 3200. By rows of pixels: the picture has <m>5\times 8=40</m> rows with <m>10\times 8=80</m> pixels in each, and <m>40\times 80=3200</m>.</p></solution>
+    </exercise>
+
+    <exercise label="grr-uneven">
+      <title><m>\star</m> Uneven bags</title>
+      <statement><p>Now the bags aren't fair. They hold 5, 4 and 2 marbles. Play by the same rule: take one marble from every bag that isn't empty, put those together in a new bag, and repeat until the old bags are empty.</p><p><ol marker="(a)">
+        <li><p>What sizes are the new bags?</p></li>
+        <li><p>Do the whole thing again, starting with your new bags. What do you get?</p></li>
+        <li><p>Try other starting bags. Does that always happen? Explain it with a picture of rows.</p></li>
+      </ol></p></statement>
+      <hint><p>Line up each bag as a row, biggest at the top, with the left ends even.</p></hint>
+      <solution><p>(a) 3, 3, 2, 2, 1.</p>
+      <p>(b) 5, 4, 2, right back where you started!</p>
+      <p>(c) It always happens, apart from the order of the bags. Line up the bags as rows, biggest at the top. Taking one from every bag that isn't empty takes a whole column, so the new bags are the columns. Doing it again turns columns back into rows. When all the rows are equal, the picture is a rectangle, and you have the commutative property.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="grr-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="grr-praxis-situation">
+      <statement><p>Which problem can be solved by finding <m>8\times 5</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Lena ran 8 miles. That's 5 miles more than Omar ran. How far did Omar run?</p></statement><feedback><p>This compares by subtracting: <m>8-5</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Omar ran 5 miles. Lena ran 8 times as far. How far did Lena run?</p></statement><feedback><p>Yes. Lena's distance is 8 groups of 5 miles.</p></feedback></choice>
+        <choice><statement><p>Lena ran 8 miles in 5 days. How far did she run in all?</p></statement><feedback><p>Read it again: 8 miles is already the total.</p></feedback></choice>
+        <choice><statement><p>Lena ran 8 miles on Monday and 5 miles on Tuesday. How far did she run in all?</p></statement><feedback><p>These are two parts of different sizes, so add them.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="grr-praxis-model">
+      <statement><p>A teacher wants third graders to <em>see</em> why <m>3\times 8</m> and <m>8\times 3</m> are equal. Which model would help the most?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>3 plates with 8 grapes on each, next to 8 plates with 3 grapes on each</p></statement><feedback><p>Counting shows that both have 24 grapes, but nothing in the picture says why they had to match.</p></feedback></choice>
+        <choice><statement><p>a number line with 3 jumps of 8 above it and 8 jumps of 3 below it</p></statement><feedback><p>Both sets of jumps land on 24. But why? The picture shows that it happened, not that it had to.</p></feedback></choice>
+        <choice><statement><p>flash cards with <m>3\times 8</m> on one side and <m>8\times 3</m> on the other</p></statement><feedback><p>That may help students remember the property, but there's nothing in it to explain the property.</p></feedback></choice>
+        <choice correct="yes"><statement><p>an array of counters with 3 rows and 8 columns</p></statement><feedback><p>Yes. The same counters are 3 rows of 8 and 8 columns of 3, so the totals can't be different.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="grr-praxis-count">
+      <statement><p>A school uniform allows 3 colors of shirt, 2 kinds of pants and 4 colors of socks. How many different combinations of one shirt, one pair of pants and one pair of socks are possible? <fillin mode="number" answer="24" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. There are 6 pairs of shirt and pants, and each goes with 4 colors of socks.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's how many items there are to choose from. How many shirts can go with each kind of pants?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That takes care of shirts and pants. Now, how many choices of socks go with each of those?</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>You found 6 ways to choose a shirt and pants and then added 4. But each of those 6 can go with <em>every</em> color of socks.</p></feedback></test>
+          <feedback><p>Not yet. Start by listing the ways to choose a shirt and pants.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are <m>3\times 2=6</m> ways to choose a shirt and pants. Each of them can go with 4 colors of socks, and <m>6\times 4=24</m>.</p></solution>
+    </exercise>
+
+    <exercise label="grr-praxis-student">
+      <statement><p>To find <m>6\times 8</m>, a student says, <q>I know 5 eights is 40, so 6 eights is 41.</q> Which question would best help the student find the mistake?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>What does the multiplication table say?</q></p></statement><feedback><p>The table would give the answer. It wouldn't show the student what went wrong with a very good idea.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>When you go from 5 eights to 6 eights, what are you adding one more of?</q></p></statement><feedback><p>Yes. The plan is sound. The student added one more thing in place of one more <em>eight</em>.</p></feedback></choice>
+        <choice><statement><p><q>Can you check your addition?</q></p></statement><feedback><p>The addition <m>40+1=41</m> is right. The trouble is what the 1 stands for.</p></feedback></choice>
+        <choice><statement><p><q>What is <m>8\times 6</m>?</q></p></statement><feedback><p>Turning the fact around gives a second way to get 48, but it doesn't point to the reason that 41 is wrong.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-always-one-between">
+  <title>Always One Between</title>
+
+  <introduction>
+    <p>Quick: name a fraction between <m>\frac37</m> and <m>\frac49</m>. Those two are so close together that there might not be room for anything. By the end of this section you'll be able to do it in about five seconds, with no calculator, and nobody will ever be able to stump you.</p>
+  </introduction>
+
+  <subsection xml:id="aob-play">
+    <title>Play</title>
+
+    <exploration xml:id="aob-play-squeeze" label="aob-play-squeeze">
+      <title>Squeeze in</title>
+      <introduction>
+        <p>Two players share a gap on a number line, and it keeps getting smaller. Play the page first, and then find a human.</p>
+        <figure xml:id="fig-aob-squeeze">
+          <caption>Squeeze In</caption>
+          <interactive xml:id="aob-int" label="aob-int" iframe="widgets/always-one-between.html" width="100%" aspect="4:5">
+            <shortdescription>Two players take turns naming a fraction inside a shrinking gap on a number line that zooms in. Low denominators win.</shortdescription>
+            <static>
+              <p>Play with a friend, on paper. Start with the gap from <m>\frac13</m> to <m>\frac12</m>. On your turn, name a fraction inside the gap. You pay its denominator in points, and low score wins. Then choose which side of your fraction the other player has to squeeze into. Take three turns each. (Settle arguments with a common denominator.)</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play a full game. How did you find fractions that fit? Write down one that worked, and one that didn't.</p></statement>
+        <answer><p>A slow way that always works: rename both ends with a big common denominator, and pick something in the middle. It's reliable, but it's expensive.</p></answer>
+      </task>
+      <task>
+        <statement><p>Did either player ever get stuck, with no fraction left to name? If you played ten more turns, could that happen?</p></statement>
+        <answer><p>Nobody ever has to get stuck. We'll prove it below.</p></answer>
+      </task>
+      <task>
+        <statement><p>The page almost always pays less than you do. Watch what it lands on, and compare its fraction with the two ends of the gap. What's it doing?</p></statement>
+        <hint><p>Start with the gap from <m>\frac13</m> to <m>\frac12</m>. The cheapest landing is <m>\frac25</m>. Where could the 2 and the 5 have come from? If you're stuck, ask Pundit Pat how to add fractions.</p></hint>
+        <answer><p>From <m>\frac13</m> and <m>\frac12</m> to <m>\frac25</m>: it looks as if somebody added the tops and added the bottoms. (The page is really hunting for the smallest denominator that fits. When the fractions at the ends are cheap, this is usually how you get it. When they're expensive, the page may find something even cheaper.)</p></answer>
+      </task>
+      <task>
+        <statement><p>Try that trick on the gap from <m>\frac37</m> to <m>\frac49</m>. Does it land inside? Then test it on a pair of your own that has nothing to do with this game.</p></statement>
+        <answer><p>It gives <m>\frac7{16}</m>, and yes, that's inside. It always works. The interesting part is why.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="aob-tools">
+    <title>How can you tell which fraction is bigger?</title>
+
+    <p>To play that game, you have to compare fractions quickly. Most people learned one way to do it. There are four good ones, and each of them has a reason that you can see.</p>
+
+    <p><idx><h>comparing</h><h>fractions</h></idx><em>Same size pieces.</em> Which is more, <m>\frac58</m> or <m>\frac7{12}</m>? Eighths and twelfths are different sizes, so the 5 and the 7 are counting different things. Rename them with a common denominator: <m>\frac{15}{24}</m> and <m>\frac{14}{24}</m>. Now the pieces match, and 15 of them is more than 14. This one always works.</p>
+
+    <p><em>Same number of pieces.</em> Which is more, <m>\frac37</m> or <m>\frac38</m>? You have 3 pieces either way, so the bigger <em>pieces</em> win. Sevenths are bigger than eighths, so <m>\frac37</m> is more.</p>
+
+    <figure xml:id="fig-aob-same-count">
+      <caption>Three pieces each, but not the same pieces</caption>
+      <image source="img/ch05-same-count.svg" width="88%">
+        <shortdescription>Two strips of the same length, one with 3 of 7 pieces shaded and one with 3 of 8. The first is shaded farther.</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>benchmark fraction</idx><em>A landmark in between.</em> Which is more, <m>\frac49</m> or <m>\frac{11}{20}</m>? Half of 9 is <m>4\frac12</m>, so <m>\frac49</m> is a little less than a half. Half of 20 is 10, so <m>\frac{11}{20}</m> is a little more. You're done. A friendly number that you compare things to is called a <term>benchmark</term>. The most useful ones are 0, <m>\frac12</m> and 1.</p>
+
+    <p><em>What's missing?</em> Which is more, <m>\frac78</m> or <m>\frac89</m>? Each one is a single piece away from 1. The missing eighth is bigger than the missing ninth, so <m>\frac78</m> is farther from 1. That makes <m>\frac89</m> more.</p>
+
+    <figure xml:id="fig-aob-gaps">
+      <caption>When both fractions are close to 1, look at the gaps.</caption>
+      <image source="img/ch05-gaps.svg" width="88%">
+        <shortdescription>Two strips of the same length, with 7 of 8 pieces shaded and 8 of 9. The unshaded gap is smaller in the second.</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="ex-aob-order">
+      <title>Five in a row</title>
+      <statement><p>Put these in order from least to greatest, without a calculator: <m>\frac78</m>, <m>\frac37</m>, <m>\frac89</m>, <m>\frac59</m>, <m>\frac38</m>.</p></statement>
+      <solution><p>Start with one half. <m>\frac37</m> and <m>\frac38</m> are below it, and the rest are above it. Below: <m>\frac38</m> is less than <m>\frac37</m>, because 3 eighths is less than 3 sevenths. Above: <m>\frac59</m> is barely over a half, while <m>\frac78</m> and <m>\frac89</m> are each one piece away from 1, and <m>\frac89</m> is closer. So the order is
+        <md>\frac38,\quad \frac37,\quad \frac59,\quad \frac78,\quad \frac89.</md></p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="aob-cross">
+    <title>What are you really doing when you cross-multiply?</title>
+
+    <p>You may know a shortcut. To compare <m>\frac58</m> and <m>\frac7{12}</m>, multiply across the diagonals: <m>5\times12=60</m> and <m>7\times8=56</m>. Since 60 is more, <m>\frac58</m> is more. It's fast, it's correct, and it looks like a magic spell. 60 of <em>what?</em></p>
+
+    <p>Rename both fractions with the denominator <m>8\times12=96</m>:
+      <md>
+        <mrow>\frac58 \amp = \frac{5\times12}{8\times12}=\frac{60}{96}</mrow>
+        <mrow>\frac7{12} \amp = \frac{7\times8}{12\times8}=\frac{56}{96}</mrow>
+      </md></p>
+
+    <p>There they are. Those are 60 <em>ninety-sixths</em> and 56 <em>ninety-sixths</em>. The shortcut is the common denominator method with the denominator left out.</p>
+
+    <theorem xml:id="thm-aob-cross">
+      <title>Comparing by cross products</title>
+      <statement><p><idx>cross products</idx>Let <m>a</m>, <m>b</m>, <m>c</m> and <m>d</m> be whole numbers, where <m>b</m> and <m>d</m> aren't 0. Then <m>\frac ab</m> is less than <m>\frac cd</m> exactly when <m>a\times d</m> is less than <m>c\times b</m>. The fractions are equal exactly when the two products are equal.</p></statement>
+      <proof><p>Rename both fractions with the denominator <m>b\times d</m>. The first is <m>\frac{a\times d}{b\times d}</m>, and the second is <m>\frac{c\times b}{b\times d}</m>. Now all the pieces are the same size, so whichever has more pieces is the larger number.</p></proof>
+    </theorem>
+  </subsection>
+
+  <subsection xml:id="aob-between">
+    <title>Why is there always one between?</title>
+
+    <p>Between 27 and 28, there's no whole number. So here's a reason to worry. Rename <m>\frac37</m> and <m>\frac49</m> with a common denominator, and you get <m>\frac{27}{63}</m> and <m>\frac{28}{63}</m>. They're neighbors! Nothing fits between 27 and 28.</p>
+
+    <p>Nothing fits <em>yet</em>. We can split every piece again.</p>
+
+    <figure xml:id="fig-aob-room">
+      <caption>The same two numbers, before and after splitting</caption>
+      <image source="img/ch05-room.svg" width="88%">
+        <shortdescription>A gap from 27 to 28 sixty-thirds, and the same gap renamed from 54 to 56 one-hundred-twenty-sixths, with 55 in the middle</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-aob-between">
+      <title>Always One Between</title>
+      <statement><p><idx>density of fractions</idx>Between any two different fractions, there's another fraction.</p></statement>
+      <proof><p>Rename both with a common denominator. They're different, so their numerators differ by at least 1. Now split every piece in 2. Both numerators double, so they differ by at least 2, and there's a whole number between them. Put it over the new denominator, and you have a fraction between the two you started with.</p></proof>
+    </theorem>
+
+    <p>Then you can do the same thing to your new gap, and the one after that. So there isn't just one fraction between <m>\frac37</m> and <m>\frac49</m>. There's no end to them. It also means that no fraction has a next-door neighbor. If somebody claims to know the very next number after <m>\frac37</m>, you can name one that's closer.</p>
+
+    <p>Now for the shortcut. Back in <xref ref="sec-the-better-shooter" text="title"/>, Pat <q>added</q> <m>\frac15</m> and <m>\frac68</m> by adding the tops and adding the bottoms. It isn't addition, but it's good for something after all. Let's call it <em>combining</em>, since it's what happens when you combine two records.</p>
+
+    <p><idx>combining two records</idx>If two fractions are different, combining them always lands in between. Say that you make 3 of 7 free throws one day and 4 of 9 the next, which is a little better. Altogether, that's <m>\frac{3+4}{7+9}=\frac7{16}</m>. Your overall record has to beat your worse day, because the other day pulled it up. And it can't be as good as your better day, because the other day pulled it down. So <m>\frac7{16}</m> is between <m>\frac37</m> and <m>\frac49</m>, and there are your five seconds.</p>
+
+    <p>(The shortcut is about records, so it depends on the names you use. Combining <m>\frac13</m> with <m>\frac24</m> gives <m>\frac37</m>, not <m>\frac25</m>. But both of those are between, so you can't lose.)</p>
+  </subsection>
+
+  <subsection xml:id="aob-tree">
+    <title>Can you grow every fraction?</title>
+
+    <p><em>Extra.</em> You can skip this part and still follow everything after it. But if you want to see combining build a list of every fraction from 0 to 1, read on.</p>
+
+    <exploration xml:id="aob-play-tree" label="aob-play-tree">
+      <title>Grow a tree of fractions</title>
+      <introduction>
+        <p>Start with just <m>\frac01</m> and <m>\frac11</m>. To make each new row, copy the row above, and then put the combination between every two neighbors.</p>
+        <figure xml:id="fig-aob-tree">
+          <caption>New fractions are shaded. The last row needs four more.</caption>
+          <image source="img/ch05-tree.svg" width="100%">
+            <shortdescription>Rows: 0/1, 1/1; then 1/2 between; then 1/3 and 2/3; then a row with four empty boxes between the old fractions</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Fill in the four empty boxes. Then make the next row. (It adds eight fractions.)</p></statement>
+        <solution>
+          <image source="img/ch05-tree-full.svg" width="100%"><shortdescription>The same rows, with 1/4, 2/5, 3/5 and 3/4 filled in</shortdescription></image>
+          <p>The next row adds <m>\frac15, \frac27, \frac38, \frac37, \frac47, \frac58, \frac57</m> and <m>\frac45</m>.</p>
+        </solution>
+      </task>
+      <task>
+        <statement><p>Write down everything you notice about your rows. Look at the order, at the forms of the fractions, and at what happens if you read a row backward.</p></statement>
+        <answer><p>Every row is in order from least to greatest. Every fraction is in simplest form. And the rows are symmetric: if you're the same distance from the two ends, the two fractions add up to 1, such as <m>\frac25</m> and <m>\frac35</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Will <m>\frac24</m> ever show up? Will <m>\frac5{12}</m>? If you think so, find the row.</p></statement>
+        <hint><p><m>\frac5{12}</m> is between <m>\frac13</m> and <m>\frac12</m>. Follow the gap that it's in, down through the rows.</p></hint>
+        <solution><p><m>\frac24</m> never shows up. It's the same number as <m>\frac12</m>, and each new fraction is between its neighbors, so no number can appear twice. But <m>\frac5{12}</m> does. It's between <m>\frac25</m> and <m>\frac12</m>, and then between <m>\frac25</m> and <m>\frac37</m>, and combining those gives <m>\frac{2+3}{5+7}=\frac5{12}</m>. That's in the sixth row, if <m>\frac01, \frac11</m> is the first.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Here's the astonishing part, which we won't prove: if you keep going, <em>every</em> number between 0 and 1 that can be written as a fraction joins this tree exactly once, already in simplest form. A child who can add small whole numbers can grow a complete list of them. In the Boss Level, combining will fix a mistake that kept growing for more than 1,600 years.</p>
+  </subsection>
+
+  <subsection xml:id="aob-lens">
+    <title>Teacher's Lens</title>
+    <p>When a child compares two fractions correctly, you still don't know much. Wrong reasons give right answers surprisingly often. Always ask, <q>How did you decide?</q></p>
+
+    <activity xml:id="aob-lens-act" label="aob-lens-act">
+      <title>Right answers, wrong reasons</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Which is more, <m>\frac79</m> or <m>\frac58</m>? <q>Seven ninths,</q> says Theo right away. <q>7 is more than 5, and 9 is more than 8. Both numbers are bigger.</q></p></stack>
+          </sidebyside>
+          <p>Is his answer right? Is his reason? Find a pair of fractions that would show him the problem.</p>
+        </statement>
+        <solution><p><m>\frac79</m> is more. In seventy-seconds, it's <m>\frac{56}{72}</m> against <m>\frac{45}{72}</m>. So Theo's answer is right, but his reason isn't. A bigger numerator helps a fraction, and a bigger denominator hurts it. Ask Theo about <m>\frac7{12}</m> and <m>\frac58</m>. Both numbers in <m>\frac7{12}</m> are bigger, but <m>\frac{14}{24}</m> is less than <m>\frac{15}{24}</m>. Or use an extreme pair, such as <m>\frac2{100}</m> and <m>\frac12</m>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa compares <m>\frac{98}{99}</m> and <m>\frac{99}{100}</m> by finding a common denominator of 9,900. She fills half a page, and she gets it right.</p></stack>
+          </sidebyside>
+          <p>What do you praise? What do you want her to see next, and what could you ask so that she finds it herself?</p>
+        </statement>
+        <solution><p>Praise the method. It's correct, it always works, and she carried it out accurately. But she's treating every comparison alike. Ask, <q>How far is each one from 1?</q> The gaps are <m>\frac1{99}</m> and <m>\frac1{100}</m>, and the smaller gap belongs to <m>\frac{99}{100}</m>, so that one is more. Good practice for Rosa isn't more comparing. It's <em>sorting</em>: give her eight pairs, and ask only which tool she'd use for each.</p></solution>
+      </task>
+      <task>
+        <statement><p>A fifth grader asks a chatbot, <q>What fraction comes right after <m>\frac12</m>?</q> The chatbot answers, <q>Great question! The next fraction after <m>\frac12</m> is <m>\frac{51}{100}</m>.</q> The child asks you whether that's true. What would you say?</p></statement>
+        <hint><p>You don't have to say anything. You could ask for a fraction between them.</p></hint>
+        <solution><p>Ask the child to name a fraction between <m>\frac12</m> and <m>\frac{51}{100}</m>. Combining gives <m>\frac{52}{102}</m>. Or rename them as <m>\frac{100}{200}</m> and <m>\frac{102}{200}</m>, and <m>\frac{101}{200}</m> is right in the middle. So <m>\frac{51}{100}</m> isn't next. Then ask the bigger question: <q>Could the chatbot fix its answer by choosing a different fraction?</q> No, because the same trick beats any answer. There's no next fraction. The chatbot was thinking of the next <em>hundredth</em>, the way that 3 comes right after 2 when you count.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="aob-check">
+    <title>Check Yourself</title>
+
+    <exercise label="aob-check-tool">
+      <title>Pick your tool</title>
+      <statement><p>Match each pair with the quickest good reason for telling which one is larger.</p></statement>
+      <cardsort>
+        <match><premise><m>\frac{4}{11}</m> and <m>\frac{4}{13}</m></premise><response order="4"><p>The same number of pieces, but different sizes</p></response></match>
+        <match><premise><m>\frac{6}{13}</m> and <m>\frac{8}{15}</m></premise><response order="3"><p>They're on opposite sides of <m>\frac12</m>.</p></response></match>
+        <match><premise><m>\frac{14}{15}</m> and <m>\frac{17}{18}</m></premise><response order="1"><p>Each one is a single piece away from 1.</p></response></match>
+        <match><premise><m>\frac{5}{17}</m> and <m>\frac{8}{17}</m></premise><response order="2"><p>The pieces are already the same size.</p></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="aob-check-order">
+      <title>Line them up</title>
+      <statement><p>Put these in order from least to greatest.</p></statement>
+      <blocks>
+        <block order="3"><p><m>{\frac29}</m></p></block>
+        <block order="5"><p><m>{\frac27}</m></p></block>
+        <block order="1"><p><m>{\frac7{15}}</m></p></block>
+        <block order="4"><p><m>{\frac{9}{16}}</m></p></block>
+        <block order="2"><p><m>{\frac{10}{11}}</m></p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="aob-check-inside">
+      <title>Who's in the gap?</title>
+      <statement><p>Which of these are between <m>\frac25</m> and <m>\frac12</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p><m>\frac38</m></p></statement><feedback><p><m>\frac38</m> is too small. Compare it with <m>\frac25</m>: <m>3\times5=15</m>, and <m>2\times8=16</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac37</m></p></statement><feedback><p><m>\frac37</m> is in the gap. It's what you get when you combine the two ends.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac9{20}</m></p></statement><feedback><p><m>\frac9{20}</m> is in the gap, since <m>\frac25=\frac8{20}</m> and <m>\frac12=\frac{10}{20}</m>.</p></feedback></choice>
+        <choice><statement><p><m>\frac59</m></p></statement><feedback><p><m>\frac59</m> is more than a half, because half of 9 is only <m>4\frac12</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac5{12}</m></p></statement><feedback><p><m>\frac5{12}</m> is in the gap. It's less than <m>\frac6{12}</m>. And in sixtieths, it's 25 against 24 for <m>\frac25</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="aob-check-elevenths">
+      <title>True or false?</title>
+      <statement correct="no"><p>There are no fractions between <m>\frac5{11}</m> and <m>\frac6{11}</m>.</p></statement>
+      <feedback><p>False. There are no <em>elevenths</em> between them. But split every eleventh in two, and <m>\frac{11}{22}</m> is sitting right in the middle. (You might know it as <m>\frac12</m>.)</p></feedback>
+    </exercise>
+
+    <exercise label="aob-check-count">
+      <title>Counting guests</title>
+      <statement><p>How many fractions with a denominator of 24 are between <m>\frac13</m> and <m>\frac12</m>, not counting the ends? <fillin mode="number" answer="3" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>\frac9{24}</m>, <m>\frac{10}{24}</m> and <m>\frac{11}{24}</m>.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>You counted the two ends. The question leaves them out.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>The ends are 4 twenty-fourths apart. How many marks are between them?</p></feedback></test>
+          <test><numcmp value="0"/><feedback><p>Rename <m>\frac13</m> and <m>\frac12</m> with a denominator of 24. Which numerators are between them?</p></feedback></test>
+          <feedback><p>Not yet. First rename <m>\frac13</m> and <m>\frac12</m> as twenty-fourths.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\frac13=\frac8{24}</m> and <m>\frac12=\frac{12}{24}</m>. The numerators between 8 and 12 are 9, 10 and 11.</p></solution>
+    </exercise>
+
+    <exercise label="aob-check-spell">
+      <title>91 whats?</title>
+      <statement><p>To compare <m>\frac79</m> and <m>\frac{10}{13}</m>, a friend cross-multiplies and gets 91 and 90. What do the 91 and the 90 count?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>91 ninths and 90 thirteenths</p></statement><feedback><p>If the pieces had different sizes, comparing 91 with 90 wouldn't settle anything.</p></feedback></choice>
+        <choice><statement><p>The denominators of the two new fractions</p></statement><feedback><p>The new denominators are both <m>9\times13</m>. What are the new numerators?</p></feedback></choice>
+        <choice><statement><p>Nothing. It's only a trick.</p></statement><feedback><p>It works for a reason. Rename both fractions with the denominator <m>9\times13</m>, and look at the tops.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Pieces of size <m>\frac1{117}</m></p></statement><feedback><p>Yes. <m>\frac79=\frac{91}{117}</m> and <m>\frac{10}{13}=\frac{90}{117}</m>, so <m>\frac79</m> is ahead by a single tiny piece.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="aob-practice">
+    <title>Practice</title>
+
+    <exercise label="aob-pairs">
+      <title>Four quick fights</title>
+      <statement><p>Which one is larger? Use a different reason each time. (a) <m>\frac49</m> or <m>\frac4{11}</m> (b) <m>\frac56</m> or <m>\frac67</m> (c) <m>\frac5{12}</m> or <m>\frac7{13}</m> (d) <m>\frac7{10}</m> or <m>\frac{11}{15}</m></p></statement>
+      <answer><p>(a) <m>\frac49</m> (b) <m>\frac67</m> (c) <m>\frac7{13}</m> (d) <m>\frac{11}{15}</m></p></answer>
+      <solution><p>(a) Both have 4 pieces, and ninths are bigger than elevenths.</p>
+      <p>(b) Each one is a single piece from 1, and a missing seventh is a smaller gap than a missing sixth.</p>
+      <p>(c) <m>\frac5{12}</m> is less than <m>\frac6{12}</m>, and <m>\frac7{13}</m> is more than a half.</p>
+      <p>(d) In thirtieths, it's 21 against 22.</p></solution>
+    </exercise>
+
+    <exercise label="aob-line-read">
+      <title>Who's who?</title>
+      <statement>
+        <p>The points A, B, C and D are at <m>\frac{11}{12}</m>, <m>\frac49</m>, <m>\frac85</m> and <m>\frac3{10}</m>, but not in that order. Match them up. For each one, say what gave it away.</p>
+        <image source="img/ch05-line-read.svg" width="96%"><shortdescription>A number line with 0 and 1 marked. A is at about 0.3, B is just under halfway, C is just under 1, and D is past 1.</shortdescription></image>
+      </statement>
+      <answer><p>A is <m>\frac3{10}</m>, B is <m>\frac49</m>, C is <m>\frac{11}{12}</m> and D is <m>\frac85</m>.</p></answer>
+      <solution><p>D is the only point past 1, and <m>\frac85</m> is the only fraction whose numerator is bigger than its denominator. C is one small piece away from 1, like <m>\frac{11}{12}</m>. B is just under halfway, like <m>\frac49</m>. That leaves <m>\frac3{10}</m>, well below a half.</p></solution>
+    </exercise>
+
+    <exercise label="aob-order-five">
+      <title>In order</title>
+      <statement><p>Order these from least to greatest without a calculator, and explain each step: <m>\frac23, \frac56, \frac3{10}, \frac47, \frac6{13}</m>.</p></statement>
+      <answer><p><m>\frac3{10}, \frac6{13}, \frac47, \frac23, \frac56</m></p></answer>
+      <solution><p><m>\frac3{10}</m> and <m>\frac6{13}</m> are below a half. Since <m>\frac3{10}=\frac6{20}</m>, it's less than <m>\frac6{13}</m>. The others are above a half. <m>\frac23=\frac46</m>, which is more than <m>\frac47</m> and less than <m>\frac56</m>.</p></solution>
+    </exercise>
+
+    <exercise label="aob-two-ways">
+      <title>Two ways in</title>
+      <statement><p>Find a fraction between <m>\frac35</m> and <m>\frac23</m> by combining. Then find a different one by using a common denominator.</p></statement>
+      <answer><p><m>\frac58</m>, and (for example) <m>\frac{19}{30}</m></p></answer>
+      <solution><p>Combining gives <m>\frac{3+2}{5+3}=\frac58</m>. With fifteenths, they're <m>\frac9{15}</m> and <m>\frac{10}{15}</m>, and nothing fits yet. Split again: <m>\frac{18}{30}</m> and <m>\frac{20}{30}</m>, with <m>\frac{19}{30}</m> in the middle.</p></solution>
+    </exercise>
+
+    <exercise label="aob-downloads">
+      <title>Race to finish</title>
+      <statement><p>Two episodes of the same size are downloading at the same speed. One shows 17 of 20 parts done, and the other shows 22 of 25 parts done. Which one will finish first? Compare the fractions in two different ways.</p></statement>
+      <answer><p>The one that's <m>\frac{22}{25}</m> done</p></answer>
+      <solution><p>In hundredths, it's <m>\frac{85}{100}</m> against <m>\frac{88}{100}</m>. Or look at what's left. Both have 3 parts to go, but twenty-fifths are smaller than twentieths, so the second one has less left to do.</p></solution>
+    </exercise>
+
+    <exercise label="aob-smallest">
+      <title>Explain why</title>
+      <statement><p>A friend claims to have found the smallest fraction that's greater than 0. It's <m>\frac1{1{,}000{,}000}</m>, says the friend, and there's nothing smaller. Beat it. Then explain why <em>nobody</em> will ever win this contest.</p></statement>
+      <solution><p>One way to beat it is <m>\frac1{1{,}000{,}001}</m>, since the same whole is cut into more parts. Another is <m>\frac1{2{,}000{,}000}</m>. Whatever fraction somebody names, there's another fraction between 0 and that one, because there's always one between. So there's no smallest.</p></solution>
+    </exercise>
+
+    <exercise label="aob-class-pairs">
+      <title>In the classroom</title>
+      <statement><p>Some of your students believe that the fraction with the bigger numbers is always the bigger fraction. Make up one pair of fractions where their rule gives the <em>right</em> answer, and one pair where it gives the <em>wrong</em> answer. Which pair would you put on a quiz if you wanted to find out who believes it? Why?</p></statement>
+      <answer><p>For example, right: <m>\frac12</m> and <m>\frac34</m>. Wrong: <m>\frac12</m> and <m>\frac38</m>.</p></answer>
+      <solution><p>The rule says that <m>\frac34</m> beats <m>\frac12</m>, which is true, and that <m>\frac38</m> beats <m>\frac12</m>, which is false. Use the second pair on the quiz. On the first pair, the students who believe the rule and the students who understand fractions give the same answer, so you wouldn't learn anything. A good question makes different thinking give different answers.</p></solution>
+    </exercise>
+
+    <exercise label="aob-hundredths">
+      <title>A crowded gap</title>
+      <statement><p>How many fractions with a denominator of 100 are between <m>\frac14</m> and <m>\frac13</m>? How many with a denominator of 1,000? What do you think happens with a denominator of 10,000?</p></statement>
+      <hint><p><m>\frac13</m> of 100 isn't a whole number, but you can still tell which hundredths are less than <m>\frac13</m>.</p></hint>
+      <answer><p>8; 83; there are 833, about ten times as many again.</p></answer>
+      <solution><p><m>\frac14=\frac{25}{100}</m>, and <m>\frac13</m> is a little more than <m>\frac{33}{100}</m>. So 26 through 33 work, and that's 8 of them. In thousandths, 251 through 333 work, for 83. In ten-thousandths, it's 2,501 through 3,333, for 833.</p></solution>
+    </exercise>
+
+    <exercise label="aob-star-gap">
+      <title><m>\star</m> The cheapest landing</title>
+      <statement><p>In the game, the gap from <m>\frac25</m> to <m>\frac37</m> costs at least 12 points, because no fraction in it has a denominator less than 12. Explain why. (No checking of every fraction, please.)</p></statement>
+      <hint><p>Suppose that <m>\frac pq</m> is in the gap. Use the denominator <m>5\times7\times q</m> for all three fractions. How far apart are the two ends? How close can <m>\frac pq</m> be to each of them?</p></hint>
+      <solution>
+        <p>Rename everything with the denominator <m>35q</m>. The ends are <m>\frac25=\frac{14q}{35q}</m> and <m>\frac37=\frac{15q}{35q}</m>, so they're exactly <m>q</m> tiny pieces apart. In between is <m>\frac pq=\frac{35p}{35q}</m>.</p>
+        <p>How far is it from <m>\frac25</m>? It's <m>35p-14q</m> pieces, and that's a multiple of 7, because both parts are. It isn't 0, so it's at least 7. How far is it from <m>\frac37</m>? It's <m>15q-35p</m> pieces, a multiple of 5, so it's at least 5.</p>
+        <p>Those two distances fill the whole gap. So <m>q</m> is at least <m>7+5=12</m>. And 12 can be done, by combining: <m>\frac{2+3}{5+7}=\frac5{12}</m>. (Notice where the 12 came from. It's the sum of the denominators.)</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="aob-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="aob-praxis-order">
+      <statement><p>Which list is in order from least to greatest?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac12, \frac35, \frac38, \frac9{10}</m></p></statement><feedback><p>The denominators and numerators look orderly, but <m>\frac38</m> is less than a half.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac38, \frac12, \frac35, \frac9{10}</m></p></statement><feedback><p>Yes. <m>\frac38</m> is below a half, <m>\frac35</m> is a little above it, and <m>\frac9{10}</m> is close to 1.</p></feedback></choice>
+        <choice><statement><p><m>\frac9{10}, \frac38, \frac35, \frac12</m></p></statement><feedback><p>That's in order of the denominators, from largest to smallest. It works only when the numerators match.</p></feedback></choice>
+        <choice><statement><p><m>\frac38, \frac35, \frac12, \frac9{10}</m></p></statement><feedback><p>Check <m>\frac35</m> and <m>\frac12</m>. In tenths, that's 6 against 5.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="aob-praxis-half">
+      <statement><p>Which fraction is closest to <m>\frac12</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac37</m></p></statement><feedback><p>It's half of a seventh away from <m>\frac12</m>, or <m>\frac1{14}</m>. One of the others is closer.</p></feedback></choice>
+        <choice><statement><p><m>\frac59</m></p></statement><feedback><p>It's half of a ninth away, or <m>\frac1{18}</m>. That's close, but somebody's closer.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac6{11}</m></p></statement><feedback><p>Yes. Half of 11 is <m>5\frac12</m>, so it's half of an eleventh away. The other three are half of a seventh, half of a ninth and half of a fifth away.</p></feedback></choice>
+        <choice><statement><p><m>\frac25</m></p></statement><feedback><p>It's half of a fifth away, or <m>\frac1{10}</m>. That's the farthest of the four.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="aob-praxis-least">
+      <statement><p>What's the smallest whole number that can go in the numerator to make this true? <m>\frac{?}{12}\gt\frac35</m> <fillin mode="number" answer="8" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>\frac8{12}=\frac{40}{60}</m>, and <m>\frac35=\frac{36}{60}</m>.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>Close, but <m>\frac7{12}=\frac{35}{60}</m> is just short of <m>\frac{36}{60}</m>.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That has a bigger numerator than <m>\frac35</m>, but <m>\frac4{12}</m> is only a third.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's big enough, and it's also what you'd get by adding 7 to both numbers. Can you go lower?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's big enough, but it isn't the smallest.</p></feedback></test>
+          <feedback><p>Not yet. Rename <m>\frac35</m> with a denominator of 60, and then try twelfths.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>In sixtieths, <m>\frac35</m> is 36, and each twelfth is 5. Seven twelfths is 35, which is too small. Eight is 40.</p></solution>
+    </exercise>
+
+    <exercise label="aob-praxis-reason">
+      <statement><p>Four students explain why <m>\frac67</m> is greater than <m>\frac45</m>. Whose reasoning is correct?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><q>Each one is 1 piece less than a whole, and a seventh is less than a fifth.</q></p></statement><feedback><p>Yes. The smaller the missing piece, the closer the fraction is to 1. This would work for <em>any</em> two fractions that are one piece short.</p></feedback></choice>
+        <choice><statement><p><q>6 is greater than 4, and 7 is greater than 5.</q></p></statement><feedback><p>By that reasoning, <m>\frac5{100}</m> would be greater than <m>\frac45</m>.</p></feedback></choice>
+        <choice><statement><p><q>Sevenths are greater than fifths, because 7 is greater than 5.</q></p></statement><feedback><p>It's the other way around. The more parts there are, the smaller each one is.</p></feedback></choice>
+        <choice><statement><p><q>If you add 2 to the top and the bottom, a fraction always gets bigger.</q></p></statement><feedback><p>That's true for fractions less than 1, but not always. Try <m>\frac31</m>, which becomes <m>\frac53</m>. The student would also have to explain why it happens.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

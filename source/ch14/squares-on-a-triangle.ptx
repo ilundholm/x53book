@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-squares-on-a-triangle">
+  <title>Squares on a Triangle</title>
+
+  <introduction>
+    <p>You're late. The sidewalk goes 80 yards along the lawn, turns a corner, and goes 60 more. Or you could cut across the grass. Everybody knows that's shorter. But how much shorter? Is it 10 yards? 25? 40?</p>
+    <p>Write down a guess. We're going to work it out exactly, without a tape measure, by sliding some triangles around in a tray.</p>
+  </introduction>
+
+  <subsection xml:id="squares-on-a-triangle-play">
+    <title>Play</title>
+
+    <exploration xml:id="st-play-tray" label="st-play-tray">
+      <title>Four triangles, one tray</title>
+      <introduction>
+        <p>The four triangles are copies of each other, and each has a right angle. They slide, but they don't turn. Arrange them with no overlaps so that the empty space is <em>one</em> square. Then find a way to make the empty space <em>two</em> squares.</p>
+        <figure xml:id="st-fig-tray">
+          <caption>Four Triangles in a Tray</caption>
+          <interactive xml:id="st-int-tray" label="st-int-tray" iframe="widgets/squares-on-a-triangle.html" width="100%" aspect="4:5">
+            <shortdescription>Four matching right triangles that slide in a square tray with grid lines, and a check for when the empty space is one square or two</shortdescription>
+            <static>
+              <p>Draw a 7 by 7 square on grid paper. Cut out four right triangles with short sides of 3 and 4. Lay them in the big square with no overlaps, so that the uncovered part is one square. Then slide them (no turning needed) until the uncovered part is two squares. Try it again with short sides of 2 and 5.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with short sides of 3 and 4. Find both arrangements. When the empty space is two squares, how many grid squares are in each one?</p></statement>
+        <hint><p>For one square, put a triangle in each corner of the tray. For two, pair up the triangles to make rectangles.</p></hint>
+        <answer><p>9 and 16.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now go back to the one tilted square. Its edges slice right through the grid squares, so it's hard to count. How many grid squares' worth of space is inside? How can you be sure without counting?</p></statement>
+        <hint><p>Did the tray change? Did the triangles?</p></hint>
+        <answer><p>25, the same as the two squares together.</p></answer>
+        <solution><p>It's the same tray and the same four triangles, and nothing overlaps. So the amount of empty space can't change, however you slide them. If it's <m>9+16=25</m> one way, it's 25 the other way.</p></solution>
+      </task>
+      <task>
+        <statement><p>Switch to short sides of 2 and 5. Before you move anything, predict the area of the tilted square. Then do the same for 1 and 6.</p></statement>
+        <answer><p><m>4+25=29</m> and <m>1+36=37</m></p></answer>
+      </task>
+      <task>
+        <statement><p>Look at the triangle with short sides of 3 and 4 again. The tilted square is built on its longest side. How long is that side?</p></statement>
+        <answer><p>5, because a square with an area of 25 has a side of 5.</p></answer>
+      </task>
+    </exploration>
+
+    <p>You found the length of a slanted line without measuring it. That's a strange thing to be able to do. Let's pin down what happened.</p>
+  </subsection>
+
+  <subsection xml:id="squares-why">
+    <title>Where did the two squares go?</title>
+
+    <p><idx>leg</idx><idx>hypotenuse</idx>In a right triangle, the two sides that make the right angle are the <term>legs</term>. The side across from the right angle is the <term>hypotenuse</term>. It's always the longest one.</p>
+
+    <figure xml:id="st-fig-squares">
+      <caption>A square on each side of a right triangle. The two smaller ones together have the same area as the largest.</caption>
+      <image source="img/ch14b-squares.svg" width="85%">
+        <shortdescription>A right triangle with squares of area a squared and b squared on its legs, and c squared on its hypotenuse</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="st-thm-pythagoras">
+      <title>The Pythagorean theorem</title>
+      <statement><p><idx>Pythagorean theorem</idx>If a right triangle has legs <m>a</m> and <m>b</m> and hypotenuse <m>c</m>, then
+      <md>a^2+b^2=c^2.</md></p></statement>
+      <proof>
+        <p>Make four copies of the triangle and a square tray that's <m>a+b</m> on each side. Lay the triangles in the tray in the two ways shown below.</p>
+        <p>In the first tray, the empty space has four sides, and each one is a hypotenuse, so they're all <m>c</m>. Its corners are square, too. At each corner, three angles make a straight line along the edge of the tray: the corner itself, and the two sharp angles of the triangle. Those two sharp angles add up to <m>90^\circ</m>, since all three angles of the triangle make <m>180^\circ</m>. That leaves <m>90^\circ</m> for the corner. So the empty space is a square with an area of <m>c^2</m>.</p>
+        <p>In the second tray, the triangles pair up into two rectangles that are <m>a</m> by <m>b</m>. The empty space is a square with side <m>a</m> and a square with side <m>b</m>, so its area is <m>a^2+b^2</m>.</p>
+        <p>Same tray, same four triangles, same empty space. So <m>a^2+b^2=c^2</m>.</p>
+      </proof>
+    </theorem>
+
+    <figure xml:id="st-fig-trays">
+      <caption>Slide the triangles, and one gap becomes two</caption>
+      <image source="img/ch14b-trays.svg" width="95%">
+        <shortdescription>Two trays with the same four triangles. One leaves a tilted square, c squared. The other leaves a squared and b squared.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Nothing in that argument cared whether the legs were 3 and 4. Any right triangle will do. The theorem is named for Pythagoras, but Babylonian scribes were using it more than a thousand years before he was born.</p>
+
+    <p>Now you can settle the matter of the grass.</p>
+
+    <example xml:id="st-ex-lawn">
+      <title>Cutting across</title>
+      <statement>
+        <p>How much walking do you save by cutting across an 80-yard by 60-yard lawn?</p>
+        <image source="img/ch14b-lawn.svg" width="80%"><shortdescription>A lawn 80 yards by 60 yards, with a path along two sides and a dashed path straight across</shortdescription></image>
+      </statement>
+      <solution><p>The shortcut is the hypotenuse, so
+      <md>
+        <mrow>c^2 \amp = 80^2+60^2</mrow>
+        <mrow>\amp = 6400+3600=10{,}000.</mrow>
+      </md>
+      The number that makes 10,000 when you multiply it by itself is 100. The sidewalk is 140 yards and the shortcut is 100, so you save 40 yards.</p></solution>
+    </example>
+
+    <p>Forty yards is a lot, and that's why campuses have dirt paths worn across their lawns.</p>
+  </subsection>
+
+  <subsection xml:id="squares-roots">
+    <title>What if the numbers don't come out even?</title>
+
+    <p>Most don't. Suppose the lawn is 70 yards by 40. Then <m>c^2=4900+1600=6500</m>, so <m>c=\sqrt{6500}</m>. That's an exact answer, and an irrational number. To get a feel for its size, trap it. Since <m>80^2=6400</m> and <m>81^2=6561</m>, it's between 80 and 81. Then <m>80.6^2=6496.36</m> and <m>80.7^2=6512.49</m>, so it's between 80.6 and 80.7. Call it about 80.6 yards.</p>
+
+    <p>You can also run the theorem backward to find a leg. Just keep track of which square is the big one.</p>
+
+    <example xml:id="st-ex-screen">
+      <title>Measured from corner to corner</title>
+      <statement><p>Screens are sold by their diagonal. A pull-down classroom screen is sold as 50 inches, and it's 30 inches tall. How wide is it?</p></statement>
+      <solution><p>The diagonal is the hypotenuse, so 50 goes by itself: <m>30^2+b^2=50^2</m>. Then <m>b^2=2500-900=1600</m>, and <m>b=40</m>. The screen is 40 inches wide. (If you add <m>900+2500</m> by mistake, you get a width of about 58 inches, which is longer than the diagonal. That can't happen.)</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="squares-backward">
+    <title>Can a rope find a right angle?</title>
+
+    <p>Tie a rope into a loop with 12 equal spaces between knots. Have three friends pull it tight into a triangle with sides of 3, 4 and 5 spaces. Nobody brought a protractor. Is the corner between the 3 and the 4 a right angle?</p>
+
+    <figure xml:id="st-fig-rope">
+      <caption>Twelve spaces, three friends</caption>
+      <image source="img/ch14b-rope.svg" width="80%">
+        <shortdescription>A loop of rope with 12 equal spaces pulled into a triangle with sides of 3, 4 and 5 spaces</shortdescription>
+      </image>
+    </figure>
+
+    <p>The numbers fit, since <m>9+16=25</m>. But the theorem says that right triangles make the numbers fit. It doesn't say that if the numbers fit, you must have a right triangle. That's a different claim, called the <term>converse</term>, and it needs its own reason.</p>
+
+    <theorem xml:id="st-thm-converse">
+      <title>The theorem works backward</title>
+      <statement><p><idx>converse</idx>If the sides of a triangle satisfy <m>a^2+b^2=c^2</m>, then the angle between sides <m>a</m> and <m>b</m> is a right angle.</p></statement>
+      <proof>
+        <p>Build a second triangle on purpose. Draw a right angle, and mark off <m>a</m> on one side of it and <m>b</m> on the other. By the Pythagorean theorem, the square on its hypotenuse is <m>a^2+b^2</m>, which is <m>c^2</m>. So its hypotenuse is <m>c</m>.</p>
+        <p>Now both triangles have sides <m>a</m>, <m>b</m> and <m>c</m>. You saw in <xref ref="sec-will-it-close" text="title"/> that three side lengths allow only one triangle. So the two triangles match, and the first one has a right angle, too.</p>
+      </proof>
+    </theorem>
+
+    <p>So yes, the rope finds a right angle. Builders still use this. Mark 3 feet along one wall and 4 feet along the other, and measure across. If it's exactly 5 feet, the corner is square. If it's longer, the corner is open too wide. If it's shorter, the corner is pinched.</p>
+  </subsection>
+
+  <subsection xml:id="squares-distance">
+    <title>How far apart are two dots?</title>
+
+    <p>In <xref ref="sec-treasure-map" text="title"/>, you could find a distance only along the grid lines. Here's the missing piece. To find a slanted distance, go across and then up, and you've made a right triangle.</p>
+
+    <example xml:id="st-ex-distance">
+      <title>From P to Q</title>
+      <statement>
+        <p>Find the distance from <m>P(-3, -1)</m> to <m>Q(4, 2)</m>.</p>
+        <image source="img/ch14b-distance.svg" width="92%"><shortdescription>Points P (-3, -1) and Q (4, 2) with a right triangle drawn under the segment between them</shortdescription></image>
+      </statement>
+      <solution><p>Going across is <m>4-(-3)=7</m> units. Going up is <m>2-(-1)=3</m> units. Those are the legs, so the distance is <m>\sqrt{7^2+3^2}=\sqrt{58}</m>. Since <m>7.6^2=57.76</m>, that's about 7.6 units.</p></solution>
+    </example>
+
+    <p><idx>distance between two points</idx>There's a formula for this in many books, with a lot of small letters in it. If you can draw the triangle, you don't need to memorize it. The distance between two points is
+    <md>\sqrt{(\text{across})^2+(\text{up})^2}.</md></p>
+  </subsection>
+
+  <subsection xml:id="squares-lens">
+    <title>Teacher's Lens</title>
+    <p>Most students can say <q>a squared plus b squared.</q> Far fewer can tell you what the squares are. Once they see that the squares are real ones, with area inside, many of the usual mistakes start to look odd to them.</p>
+
+    <activity xml:id="st-lens-ideas" label="st-lens-ideas">
+      <title>Close, but not quite</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa writes <m>\sqrt{9+16}=3+4=7</m>. She says, <q>I took the square root of each part.</q></p></stack>
+          </sidebyside>
+          <p>What does her answer say about the shortcut across a 3 by 4 lawn? What would you show her?</p>
+        </statement>
+        <solution><p>It says that the shortcut is exactly as long as going around, so it isn't a shortcut. Have her draw the triangle and measure the long side. Then ask what a square with a side of 7 looks like: it holds 49 little squares, and the two squares on the legs have only 25 between them. She's used to rules that work part by part, such as <m>2\times(9+16)</m>, and she's assuming that square roots behave that way, too. This is a good place to say out loud that they don't. Add first, and then find the root.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo has a theory about the lawn. <q>If I zigzag, over a little and up a little, with tiny steps, I'm basically on the diagonal. So walking 80 and 60 is really 100, not 140.</q></p></stack>
+          </sidebyside>
+          <image source="img/ch14b-zigzag.svg" width="95%"><shortdescription>Three copies of the lawn with zigzag walks of 2, 4 and 8 steps that get closer to the diagonal</shortdescription></image>
+          <p>Is he right that the zigzag gets close to the diagonal? How long is it? And why did a <q>get closer and closer</q> argument work for the circle in <xref ref="sec-unrolling-a-circle" text="title"/> but not here?</p>
+        </statement>
+        <solution><p>He's right that the path hugs the diagonal as closely as you like. But add up the steps to the right. They always total 80, however small they are. The steps up always total 60. So the zigzag is 140 yards with 2 steps, with 8 steps and with a million. The numbers 140, 140, 140 aren't closing in on 100.</p>
+        <p>With the circle, we didn't stop at <q>it looks like a rectangle.</q> We checked the number we cared about. The leftover area was trapped in a thin ring that shrank to nothing. Here, the number Theo cares about is the length, and it never moves. Looking close isn't enough. Tell him it's a great question, because it is. It has fooled a lot of adults.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You're planning the first examples for a lesson on finding the hypotenuse. Which set of legs would you choose, and why?</p>
+          <p><ul>
+            <li><p>Set 1: 3 and 4, then 6 and 8, then 9 and 12</p></li>
+            <li><p>Set 2: 3 and 4, then 2 and 5, then 5 and 12</p></li>
+          </ul></p>
+        </statement>
+        <solution><p>In Set 1, every answer is a whole number, which feels friendly. But every triangle is a copy of the first, so a student could get them all by spotting a pattern in the numbers (5, 10, 15) without thinking about squares. Set 2 has two friendly ones that aren't copies of each other. And 2 and 5 give an area of 29, so everyone has to talk about what <m>\sqrt{29}</m> means and trap it between 5 and 6. Set 2 is the better start, and Set 1 makes a nice follow-up about zooming in on a triangle.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="squares-check">
+    <title>Check Yourself</title>
+
+    <exercise label="st-check-hypotenuse">
+      <title>Long and skinny</title>
+      <statement><p>A right triangle has legs of 9 and 40. How long is the hypotenuse? <fillin mode="number" answer="41" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>81+1600=1681</m>, and <m>41^2=1681</m>. It's barely longer than the long leg.</p></feedback></test>
+          <test><numcmp value="49"/><feedback><p>That's 9 plus 40, the long way around. The shortcut has to be shorter.</p></feedback></test>
+          <test><numcmp value="1681"/><feedback><p>That's the area of the square on the hypotenuse. How long is its side?</p></feedback></test>
+          <test><numcmp value="840.5"/><feedback><p>You took half of 1681. Which number times <em>itself</em> makes 1681?</p></feedback></test>
+          <feedback><p>Not yet. Find the area of the square on each leg, and put them together.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p><m>40^2=1600</m>, so the answer is a little more than 40.</p></hint>
+      <solution><p><m>9^2+40^2=81+1600=1681=41^2</m></p></solution>
+    </exercise>
+
+    <exercise label="st-check-leg">
+      <title>Find the other leg</title>
+      <statement><p>A right triangle has a hypotenuse of 17 and one leg of 8. How long is the other leg? <fillin mode="number" answer="15" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>289-64=225</m>, and <m>15^2=225</m>.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>You subtracted the lengths. It's the <em>squares</em> that add up, so subtract the areas.</p></feedback></test>
+          <test><numcmp value="225"/><feedback><p>That's the area of the square on the missing leg. How long is its side?</p></feedback></test>
+          <test><numcmp value="18.8" tolerance="0.06"/><feedback><p>You added the two squares. But 17 is the hypotenuse already, so nothing can be longer.</p></feedback></test>
+          <feedback><p>Not yet. Which of the three squares is the big one?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>17^2-8^2=289-64=225=15^2</m></p></solution>
+    </exercise>
+
+    <exercise label="st-check-between">
+      <title>Trap it</title>
+      <statement><p>A right triangle has legs of 3 and 9. Between which two whole numbers is the length of its hypotenuse?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>9 and 10</p></statement><feedback><p>Yes. The square on it has an area of 90, which is between 81 and 100.</p></feedback></choice>
+        <choice><statement><p>11 and 13</p></statement><feedback><p>It looks as if you added the legs to get 12. The hypotenuse is shorter than that.</p></feedback></choice>
+        <choice><statement><p>44 and 46</p></statement><feedback><p>That's around half of 90. You want the number whose square is 90.</p></feedback></choice>
+        <choice><statement><p>8 and 9</p></statement><feedback><p>The hypotenuse is the longest side, so it has to be more than 9.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="st-check-triples">
+      <title>Which ones are square?</title>
+      <statement><p>You have sticks with these lengths. Which sets make a triangle with a right angle? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>7, 24, 25</p></statement><feedback><p>Yes: <m>49+576=625</m>.</p></feedback></choice>
+        <choice><statement><p>4, 5, 6</p></statement><feedback><p><m>16+25=41</m>, but <m>6^2=36</m>. Numbers in a row work only for 3, 4 and 5.</p></feedback></choice>
+        <choice correct="yes"><statement><p>20, 21, 29</p></statement><feedback><p>Yes: <m>400+441=841</m>, which is <m>29^2</m>.</p></feedback></choice>
+        <choice><statement><p>5, 5, 7</p></statement><feedback><p>So close. <m>25+25=50</m>, and <m>7^2=49</m>. You'd never see it by eye, but it isn't a right angle.</p></feedback></choice>
+        <choice correct="yes"><statement><p>1, 1, <m>\sqrt2</m></p></statement><feedback><p>Yes: <m>1+1=2</m>. It's half of a unit square, cut along the diagonal.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="st-check-points">
+      <title>As the crow flies</title>
+      <statement><p>Match each pair of points with the distance between them.</p></statement>
+      <cardsort>
+        <match><premise><m>(0,0)</m> and <m>(3,4)</m></premise><response order="4">5</response></match>
+        <match><premise><m>(1,1)</m> and <m>(3,3)</m></premise><response order="5"><m>\sqrt8</m></response></match>
+        <match><premise><m>(2,3)</m> and <m>(2,-4)</m></premise><response order="1">7</response></match>
+        <match><premise><m>(-1,0)</m> and <m>(2,1)</m></premise><response order="3"><m>\sqrt{10}</m></response></match>
+        <match><premise><m>(-6,-2)</m> and <m>(6,3)</m></premise><response order="2">13</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="st-check-every">
+      <title>Every triangle?</title>
+      <statement correct="no"><p>True or false: in every triangle, the squares of the two shorter sides add up to the square of the longest side.</p></statement>
+      <feedback><p>It's false. It's true for right triangles, and <em>only</em> for right triangles. In an equilateral triangle with sides of 2, you'd be claiming that <m>4+4=4</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="st-check-proof">
+      <title>Put the proof in order</title>
+      <statement><p>These steps explain the Pythagorean theorem. Drag them into order.</p></statement>
+      <blocks>
+        <block order="4"><p>Put four copies of a right triangle in the corners of a square tray that's <m>a+b</m> on each side.</p></block>
+        <block order="2"><p>The space left in the middle is a tilted square with an area of <m>c^2</m>.</p></block>
+        <block order="1"><p>Now slide those triangles together in pairs, to make two <m>a</m> by <m>b</m> rectangles.</p></block>
+        <block order="3"><p>After the slide, the empty space is two squares, with a total area of <m>a^2+b^2</m>.</p></block>
+        <block order="5"><p>Sliding didn't change how much space was empty, so <m>a^2+b^2=c^2</m>.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="squares-practice">
+    <title>Practice</title>
+
+    <exercise label="st-routine">
+      <statement><p>Find the missing side of each right triangle. If it isn't a whole number, give the exact length and round to the nearest tenth.</p><p><ol marker="(a)">
+        <li><p>legs of 5 and 12</p></li>
+        <li><p>legs of 4 and 6</p></li>
+        <li><p>a leg of 7 and a hypotenuse of 25</p></li>
+        <li><p>a leg of 5 and a hypotenuse of 9</p></li>
+      </ol></p></statement>
+      <answer><p>(a) 13; (b) <m>\sqrt{52}\approx 7.2</m>; (c) 24; (d) <m>\sqrt{56}\approx 7.5</m></p></answer>
+    </exercise>
+
+    <exercise label="st-chain">
+      <statement>
+        <p>These two right triangles share a side.</p>
+        <p>(a) Find <m>m</m> and <m>n</m>.</p>
+        <p>(b) Find the perimeter and the area of the whole four-sided shape.</p>
+        <image source="img/ch14b-chain.svg" width="82%"><shortdescription>A right triangle with legs 9 and 12 and long side m. A second right triangle on m has a leg of 8 and long side n.</shortdescription></image>
+      </statement>
+      <hint><p>For the area, use the two right triangles. Does <m>m</m> count in the perimeter?</p></hint>
+      <answer><p>(a) <m>m=15</m>, <m>n=17</m>; (b) perimeter 46, area 114</p></answer>
+      <solution><p>(a) <m>81+144=225</m>, so <m>m=15</m>. That's a leg of the next triangle: <m>225+64=289</m>, so <m>n=17</m>.</p>
+      <p>(b) The perimeter is <m>9+12+8+17=46</m>. The side <m>m</m> is inside the shape, so it isn't part of the perimeter. The area is <m>\frac12(9)(12)+\frac12(15)(8)=54+60=114</m>.</p></solution>
+    </exercise>
+
+    <exercise label="st-iso">
+      <statement><p>Plot <m>(-2,-1)</m>, <m>(4,-1)</m> and <m>(1,3)</m>, and connect them. Find the three side lengths, the perimeter and the area. What kind of triangle is it?</p></statement>
+      <answer><p>Sides 6, 5 and 5; perimeter 16; area 12; isosceles</p></answer>
+      <solution><p>The bottom is level, so it's <m>4-(-2)=6</m> units. Each slanted side goes 3 across and 4 up, so each is <m>\sqrt{9+16}=5</m>. The perimeter is <m>6+5+5=16</m>. The height is 4, so the area is <m>\frac12\times 6\times 4=12</m>. Two sides match, so it's isosceles.</p></solution>
+    </exercise>
+
+    <exercise label="st-tilted">
+      <statement><p>Plot <m>(1,0)</m>, <m>(4,1)</m>, <m>(3,4)</m> and <m>(0,3)</m> on grid paper, and join them in order. A friend says that it <q>looks like a square.</q> Prove it, and then find its area.</p></statement>
+      <hint><p>Equal sides aren't enough, because a rhombus has those, too. How could you test a corner?</p></hint>
+      <solution><p>Each side goes 3 one way and 1 the other, so all four are <m>\sqrt{10}</m>. To test the corner at <m>(4,1)</m>, look at the triangle it makes with <m>(1,0)</m> and <m>(3,4)</m>. The distance between those two points is <m>\sqrt{2^2+4^2}=\sqrt{20}</m>. Since <m>10+10=20</m>, the corner is a right angle, by the converse. A rhombus with a right angle is a square. Its area is <m>\sqrt{10}\times\sqrt{10}=10</m> square units.</p></solution>
+    </exercise>
+
+    <exercise label="st-why-not-add">
+      <statement><p>If a right triangle has legs <m>a</m> and <m>b</m>, then <m>c</m> is always less than <m>a+b</m>. Explain why, using the picture of the tray. How much bigger is the square with side <m>a+b</m> than the square with side <m>c</m>?</p></statement>
+      <solution><p>The whole tray is a square with side <m>a+b</m>. The tilted square, with side <m>c</m>, sits inside it with four triangles left over. So <m>c^2</m> is less than <m>(a+b)^2</m>, and <m>c</m> is less than <m>a+b</m>. The difference is exactly the four triangles. Each is <m>\frac12ab</m>, so together they're <m>2ab</m>. For legs of 3 and 4, that's <m>49-25=24</m>.</p></solution>
+    </exercise>
+
+    <exercise label="st-frame">
+      <statement><p>You're building a wooden frame for a raised garden bed, 36 inches by 77 inches. To see whether the corners are square, you measure from corner to corner and get 85 inches. Are they square? The next frame has the same side lengths, but the same diagonal is 86 inches. What does that tell you? What will you find when you measure its <em>other</em> diagonal?</p></statement>
+      <answer><p>The first is square. The second isn't.</p></answer>
+      <solution><p>For the first frame, <m>36^2+77^2=1296+5929=7225</m>, and <m>85^2=7225</m>. The corner is a right angle, by the converse. In the second frame, the diagonal is too long, so the corner across from it is open wider than <m>90^\circ</m>. The frame has equal opposite sides, so it's a parallelogram, and it's leaning. The other two corners are pinched, so the other diagonal will be <em>shorter</em> than 85 inches. That's why builders often just check that the two diagonals match.</p></solution>
+    </exercise>
+
+    <exercise label="st-twelve">
+      <statement><p>Draw a coordinate plane from <m>-5</m> to 5. Mark every grid point that's <em>exactly</em> 5 units from the origin. How many are there? What shape do you see them on?</p></statement>
+      <hint><p>Four of them are on the axes. For the others, think of 3 and 4.</p></hint>
+      <answer><p>12 points, all on the circle with a radius of 5</p></answer>
+      <solution><p>On the axes: <m>(5,0)</m>, <m>(0,5)</m>, <m>(-5,0)</m> and <m>(0,-5)</m>. The rest have legs of 3 and 4 in some order: <m>(\pm3,\pm4)</m> and <m>(\pm4,\pm3)</m>, which is 8 more. No other whole-number legs work. (With a leg of 1, the other square would have to be 24, and with 2, it would have to be 21.) A circle is all the points at the same distance from its center, so they're on a circle.</p></solution>
+    </exercise>
+
+    <exercise label="st-class-leg">
+      <statement><p>A student is asked for the missing leg of a right triangle with a leg of 6 and a hypotenuse of 10. The student writes <m>6^2+10^2=136</m>, so <m>c\approx 11.7</m>. What does the student understand? What one question might help them catch the error on their own?</p></statement>
+      <solution><p>They know that the squares of the lengths are what add up, and they know how to use a square root to get back to a length. They've also found the root correctly. What they haven't done is ask which side is missing. They may think that the answer is always <m>c</m>. Good questions are <q>Which side is the longest? Point to it,</q> or <q>Can you sketch the triangle and label your answer?</q> Once 11.7 is written on a leg, next to a hypotenuse of 10, something looks wrong. The missing leg is 8, since <m>100-36=64</m>.</p></solution>
+    </exercise>
+
+    <exercise label="st-garfield">
+      <statement>
+        <p>James Garfield published a proof of the Pythagorean theorem in 1876, a few years before he became president. He used this trapezoid.</p>
+        <p>(a) Find its area with the trapezoid formula.</p>
+        <p>(b) Find it again by adding up the three triangles.</p>
+        <p>(c) Put the two answers together.</p>
+        <p>(d) How is this picture related to the tray?</p>
+        <image source="img/ch14b-garfield.svg" width="70%"><shortdescription>A trapezoid on a base of a plus b, cut into two right triangles and a third triangle with two sides of length c</shortdescription></image>
+      </statement>
+      <hint><p>The two parallel sides are the upright ones, <m>b</m> and <m>a</m>. The distance between them is <m>a+b</m>.</p></hint>
+      <solution><p>(a) The parallel sides average <m>\frac{a+b}2</m>, and they're <m>a+b</m> apart, so the area is <m>\frac12(a+b)^2</m>.</p>
+      <p>(b) The two right triangles are <m>\frac12ab</m> each. The third triangle has a right angle between its two sides of length <m>c</m>, for the same reason as in the tray, so it's <m>\frac12c^2</m>. The total is <m>ab+\frac12c^2</m>.</p>
+      <p>(c) Double both: <m>(a+b)^2=2ab+c^2</m>. A square with side <m>a+b</m> is also <m>a^2+b^2+2ab</m>, as in the second tray. Take <m>2ab</m> away from each, and <m>a^2+b^2=c^2</m>.</p>
+      <p>(d) It's half of the first tray, cut along a diagonal of the tilted square.</p></solution>
+    </exercise>
+
+    <exercise label="st-halves">
+      <title><m>\star</m> The pizza corner test</title>
+      <statement>
+        <p>(a) Here are half circles on the sides of a right triangle, instead of squares. Show that S and M together have exactly the same area as L.</p>
+        <p>(b) You have three pizzas, one of them bigger than the others. Cut each one in half, and use one half of each. Lay the three straight edges out as a triangle. Explain how the corner across from the biggest pizza tells you whether the biggest one is more or less than the other two together.</p>
+        <p>(c) Try it on two 12-inch pizzas and one 18-inch pizza.</p>
+        <p>(d) What size of pizza would be exactly the same as two 12-inch pizzas?</p>
+        <image source="img/ch14b-halves.svg" width="72%"><shortdescription>A right triangle with half circles S and M on its legs and a larger half circle L on its hypotenuse</shortdescription></image>
+      </statement>
+      <hint><p>A half circle fills the same fraction of the square on its straight edge, whatever its size.</p></hint>
+      <solution><p>(a) A half circle on a side of length <m>s</m> has a radius of <m>\frac s2</m>, so its area is <m>\frac12\pi\left(\frac s2\right)^2=\frac{\pi}8s^2</m>. That's always <m>\frac{\pi}8</m> of the square on that side. The squares on the legs add up to the square on the hypotenuse, so <m>\frac{\pi}8</m> of each does, too.</p>
+      <p>(b) If the corner is a right angle, it's a tie. If it's wider than <m>90^\circ</m>, the biggest side is longer than it would be in a tie, so the biggest pizza wins. If it's narrower, the other two win. (If the biggest edge is so long that the three won't close into a triangle, the biggest pizza wins easily.)</p>
+      <p>(c) For a tie, <m>12^2+12^2=288</m> would have to be <m>18^2=324</m>. The 18-inch side is too long, so the corner is wider than <m>90^\circ</m>, and the 18-inch pizza wins, as you found in <xref ref="sec-unrolling-a-circle" text="title"/>.</p>
+      <p>(d) <m>\sqrt{288}\approx 17.0</m>, almost exactly a 17-inch pizza.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="squares-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="st-praxis-area">
+      <statement><p>A right triangle has vertices at <m>(-3,-2)</m>, <m>(5,-2)</m> and <m>(5,4)</m>. What is its area, in square units? <fillin mode="number" answer="24" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The legs are 8 and 6, and half of 48 is 24.</p></feedback></test>
+          <test><numcmp value="48"/><feedback><p>That's the whole 8 by 6 rectangle. The triangle is half of it.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>You added the legs. Area counts the squares inside.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>Check the lengths. From <m>-3</m> to 5 is more than 2, because you cross 0.</p></feedback></test>
+          <feedback><p>Not yet. How long is the level side? How long is the upright side?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The level side is <m>5-(-3)=8</m> and the upright side is <m>4-(-2)=6</m>. They meet at a right angle, so the area is <m>\frac12\times 8\times 6=24</m>.</p></solution>
+    </exercise>
+
+    <exercise label="st-praxis-five">
+      <statement><p>Which point is exactly 5 units from the point <m>(2,-1)</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>(7,4)</m></p></statement><feedback><p>That's 5 to the right <em>and</em> 5 up, so it's farther than 5.</p></feedback></choice>
+        <choice><statement><p><m>(2,-4)</m></p></statement><feedback><p>This is directly below, but only 3 units away.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(2,4)</m></p></statement><feedback><p>Yes. It's directly above: 1 up to the axis and 4 more.</p></feedback></choice>
+        <choice><statement><p><m>(5,-1)</m></p></statement><feedback><p>The <m>x</m>-coordinate is 5, but you started at 2, so it's only 3 units away.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="st-praxis-class">
+      <statement><p>A student says that the distance from <m>(0,0)</m> to <m>(3,3)</m> is 3 units, because the segment goes through 3 grid squares. Which response would best help the student?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>Count the squares again, and be sure to include the first one.</q></p></statement><feedback><p>The count is right. The trouble is that a trip across a square from corner to corner isn't 1 unit.</p></feedback></choice>
+        <choice><statement><p><q>You need to add: 3 and 3 makes 6 units.</q></p></statement><feedback><p>That's the distance along the grid lines. The segment is shorter than that.</p></feedback></choice>
+        <choice><statement><p><q>You can't find the length of a slanted segment on a grid.</q></p></statement><feedback><p>You can. And telling students that something can't be done tends to end the conversation.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>Look at one square. Is its diagonal the same length as its side?</q></p></statement><feedback><p>Yes. This goes straight to the student's idea, and lets them see that each diagonal is longer than 1 unit.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="st-praxis-slide">
+      <statement><p>A point starts at <m>(1,-2)</m>. It moves 4 units to the left and then 3 units up. Where does it end?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>(4,-6)</m></p></statement><feedback><p>That uses the 4 for up and down, and the 3 for left and right. Left changes <m>x</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(-3,1)</m></p></statement><feedback><p>Yes: <m>1-4=-3</m> and <m>-2+3=1</m>.</p></feedback></choice>
+        <choice><statement><p><m>(5,1)</m></p></statement><feedback><p>That's 4 to the <em>right</em>. Left makes <m>x</m> smaller.</p></feedback></choice>
+        <choice><statement><p><m>(-3,-5)</m></p></statement><feedback><p>That's 3 <em>down</em>. Up makes <m>y</m> larger.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-mind-reader">
+  <title>The Mind Reader</title>
+
+  <introduction>
+    <p>Let's start with a trick. You'll need a pencil and some paper. This page can't see what you write, so don't worry about it peeking.</p>
+  </introduction>
+
+  <subsection xml:id="mind-reader-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-mind-reader" label="play-mind-reader">
+      <title>Can a book read your mind?</title>
+      <introduction>
+        <figure xml:id="fig-mind-reader">
+          <caption>The Mind Reader</caption>
+          <interactive xml:id="int-mind-reader" label="int-mind-reader" iframe="widgets/mind-reader.html" width="100%" aspect="16:11">
+            <shortdescription>Asks you to scramble and subtract a four-digit number on paper, then names the digit you circled</shortdescription>
+            <static>
+              <p>Write any four-digit number (the digits can't all be the same). Scramble its digits to make a second number. Subtract the smaller from the larger. Circle one digit of the answer, but not a 0. Read the other digits out loud, and a friend who knows the secret will name the one you circled.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play at least three rounds. For each one, write down your number, your scramble, and the difference.</p></statement>
+      </task>
+      <task>
+        <statement><p>Compare your differences with a friend's. Add up the digits of each one. What do all of them have in common?</p></statement>
+        <hint><p>Try dividing each difference by 9.</p></hint>
+        <answer><p>Every difference is a multiple of 9, and so is the sum of its digits.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now you be the mind reader. Your friend reads you the digits 3, 5 and 4. What did they circle? How do you know?</p></statement>
+        <hint><p>The four digits have to add up to a multiple of 9.</p></hint>
+        <answer><p>They circled 6.</p></answer>
+        <solution><p>The digits you heard add up to <m>3+5+4=12</m>. The next multiple of 9 is 18, and <m>18-12=6</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>Why is circling a 0 against the rules?</p></statement>
+        <solution><p>Suppose you hear 2, 3 and 4. They add up to 9 already, so the missing digit could be 0 or 9, and there's no way to tell which. Banning 0 settles it.</p></solution>
+      </task>
+    </exploration>
+
+    <p>So the page can't read minds. It can add, and it knows a secret about 9. The rest of this section is about where that 9 comes from, and it turns out to be hiding in the way we write every number.</p>
+  </subsection>
+
+  <subsection xml:id="mind-reader-digits">
+    <title>What is a digit worth?</title>
+
+    <p>Imagine counting a big pile of craft sticks. You could count them one at a time, but you'd lose your place. So you make <em>bundles</em>. Put a rubber band around every ten sticks. When you have ten bundles, tie those together into a bigger bundle of one hundred. Keep going as long as you like.</p>
+
+    <figure xml:id="fig-243">
+      <caption>243 sticks: 2 hundreds, 4 tens and 3 ones</caption>
+      <image source="img/bundles-243.svg" width="78%">
+        <shortdescription>Two ten-by-ten squares, four columns of ten, and three single squares</shortdescription>
+      </image>
+    </figure>
+
+    <p>The number 243 is a report on those bundles. The 2 tells how many hundreds, the 4 tells how many tens, and the 3 tells how many loose ones. That's a clever system: with just ten symbols, we can write any whole number at all, because <em>where</em> a digit sits tells us what size bundle it's counting.</p>
+
+    <definition xml:id="def-base-ten">
+      <title>Base-ten place value</title>
+      <statement>
+        <p><idx>place value</idx><idx>base ten</idx><idx>expanded form</idx>In the <term>base-ten system</term>, each place is worth ten times as much as the place to its right. Starting from the right, the places of a whole number are worth 1, 10, 100, 1000, and so on. The <term>value of a digit</term> is the digit times the value of its place.</p>
+        <p>Writing a number as the sum of the values of its digits is called <term>expanded form</term>:
+          <md>5238 = 5000 + 200 + 30 + 8.</md></p>
+      </statement>
+    </definition>
+
+    <p>Read that definition in both directions. Moving one place to the <em>left</em> makes a digit worth ten times as much. Moving one place to the <em>right</em> makes it worth one tenth as much.</p>
+
+    <example xml:id="ex-66">
+      <title>Two 6s</title>
+      <statement><p>In the number 6,262, how does the value of the first 6 compare with the value of the second 6?</p></statement>
+      <solution><p>The first 6 is worth 6000 and the second is worth 60. The first one is two places to the left, so it's worth <m>10\times 10 = 100</m> times as much. Check: <m>100\times 60 = 6000</m>.</p></solution>
+    </example>
+
+    <p>Now watch what happens to the values when we scramble. <xref ref="table-scramble"/> follows each digit of 5238 as it moves to its new place in 2385.</p>
+
+    <table xml:id="table-scramble">
+      <title>What each digit is worth in 5238 and in 2385, and how much it loses</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Digit</cell><cell>5</cell><cell>2</cell><cell>3</cell><cell>8</cell><cell>Total</cell></row>
+        <row><cell>In 5238</cell><cell>5000</cell><cell>200</cell><cell>30</cell><cell>8</cell><cell>5238</cell></row>
+        <row bottom="minor"><cell>In 2385</cell><cell>5</cell><cell>2000</cell><cell>300</cell><cell>80</cell><cell>2385</cell></row>
+        <row><cell>Change</cell><cell>4995</cell><cell>−1800</cell><cell>−270</cell><cell>−72</cell><cell>2853</cell></row>
+      </tabular>
+    </table>
+
+    <p>Look along the bottom row. (A negative number means the digit gained.) The changes are 4995, 1800, 270 and 72. Every one of them is a <em>multiple of 9</em>, a whole number of 9s. When the 5 slides from the thousands place to the ones place, each of the five thousands turns into a single one. Each time, 999 disappears. So the change is <m>5\times 999</m>. (Below, a <em>theorem</em> is a claim that's always true, and its <em>proof</em> is the reason why.)</p>
+
+    <theorem xml:id="thm-scramble">
+      <title>The Scramble Theorem</title>
+      <statement><p>If two whole numbers are made from the same digits in a different order, then their difference is a multiple of 9.</p></statement>
+      <proof>
+        <p>Follow one digit at a time. When a digit moves to a new place, its value changes by the digit times the difference between the two places. The places are worth 1, 10, 100, 1000 and so on, so the difference between two of them is a number like 9, 90, 99, 900, 990 or 999: some 9s, perhaps followed by some 0s. Every one of those is a multiple of 9, so each digit's change is a multiple of 9.</p>
+        <p>The difference between the two numbers is the total of all those changes. When you add or subtract multiples of 9, you get a multiple of 9.</p>
+      </proof>
+    </theorem>
+  </subsection>
+
+  <subsection xml:id="mind-reader-nines">
+    <title>Why do the digits add up to a multiple of 9, too?</title>
+
+    <p>We know the difference is a multiple of 9. But the mind reader never sees the difference. It only hears some digits. Why would <em>they</em> have to add up to a multiple of 9?</p>
+
+    <exploration xml:id="play-mark" label="play-mark">
+      <title>Take one from every bundle</title>
+      <introduction>
+        <p>The Bundle Machine draws any number of sticks, already bundled. Check the box to mark one stick in every bundle, along with every loose stick.</p>
+        <figure xml:id="fig-machine-ten">
+          <caption>The Bundle Machine</caption>
+          <interactive xml:id="int-machine-ten" label="int-machine-ten" iframe="widgets/bundle-machine.html?base=10&amp;n=243" width="100%" aspect="4:3">
+            <shortdescription>Shows up to 400 sticks bundled by any number from two to ten, with the numeral that describes them</shortdescription>
+            <static><image source="img/machine-ten.png" width="80%"><shortdescription>The Bundle Machine showing 243 sticks as two hundreds, four tens and three ones</shortdescription></image></static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with 243 sticks. How many get marked? How does that number connect to the digits?</p></statement>
+        <answer><p>9 sticks, because <m>2+4+3=9</m>. The digits count the bundles, and we marked one stick for each.</p></answer>
+      </task>
+      <task>
+        <statement><p>After you mark one stick in a bundle of ten, how many are left in it? What about a bundle of one hundred? What can you say about <em>all</em> the unmarked sticks together?</p></statement>
+        <answer><p>9 are left in each ten and 99 in each hundred, so the unmarked sticks always make a multiple of 9.</p></answer>
+      </task>
+      <task>
+        <statement><p>Use the picture to explain why 243 is a multiple of 9 but 245 isn't.</p></statement>
+        <solution><p>In both numbers, the unmarked sticks make a multiple of 9. For 243, the 9 marked sticks are a multiple of 9 too, so all 243 can be put into groups of nine. For 245, there are <m>2+4+5=11</m> marked sticks, and 11 isn't a multiple of 9. Two are left over.</p></solution>
+      </task>
+    </exploration>
+
+    <theorem xml:id="thm-nines">
+      <title>The Rule for 9</title>
+      <statement><p><idx><h>divisibility test</h><h>for 9</h></idx>A whole number is a multiple of 9 exactly when the sum of its digits is a multiple of 9.</p></statement>
+      <proof>
+        <p>Bundle the number in base ten and mark one stick in every bundle, along with every loose stick. The number of marked sticks is the sum of the digits. The unmarked sticks come in groups of 9, 99, 999 and so on, so together they're a multiple of 9:
+        <md>\text{number} = \text{multiple of }9 + \text{digit sum}.</md>
+        So the number is a multiple of 9 exactly when the sum of its digits is.</p>
+      </proof>
+    </theorem>
+
+    <p>That's the whole trick. Your difference is a multiple of 9 (<xref ref="thm-scramble"/>), so its digits add up to a multiple of 9 (<xref ref="thm-nines"/>). The page adds up the digits it hears and names whatever is missing.</p>
+  </subsection>
+
+  <subsection xml:id="mind-reader-base">
+    <title>Is nine magic?</title>
+
+    <p>Nine seems special. But who decided to bundle by <em>tens</em>? Probably our fingers. Let's see what happens on a planet where everybody has four. (If it feels strange, that's normal. We'll move in for a while in <xref ref="sec-the-planet-of-four-fingers" text="title"/>.)</p>
+
+    <exploration xml:id="play-base-four" label="play-base-four">
+      <title>Mind reading with four fingers</title>
+      <introduction>
+        <p>Set the machine to bundle by fours. Now the places are worth 1, 4, 16 and 64, and the only digits anyone needs are 0, 1, 2 and 3. We write <m>123\four</m> to mean 1 sixteen, 2 fours and 3 ones.</p>
+        <figure xml:id="fig-machine-four">
+          <caption>The Bundle Machine, bundling by fours</caption>
+          <interactive xml:id="int-machine-four" label="int-machine-four" iframe="widgets/bundle-machine.html?base=4&amp;n=27" width="100%" aspect="4:3">
+            <shortdescription>Shows 27 sticks bundled by fours</shortdescription>
+            <static><image source="img/machine-four.png" width="80%"><shortdescription>The Bundle Machine showing 27 sticks as one sixteen, two fours and three ones</shortdescription></image></static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Predict how 28 sticks will look before you press +1. What about 32? What's the first number that needs four digits?</p></statement>
+        <answer><p><m>28 = 130\four</m> and <m>32 = 200\four</m>. The first number that needs four digits is <m>64 = 1000\four</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>A mind reader with four fingers scrambles <m>321\four</m> into <m>123\four</m>. How many sticks are in the difference? Write the difference in base four, and add its digits.</p></statement>
+        <hint><p>Use the machine, or the places, to find out how many sticks each number stands for.</p></hint>
+        <solution><p><m>321\four</m> is <m>3\times 16+2\times 4+1 = 57</m> sticks and <m>123\four</m> is 27 sticks. The difference is 30 sticks, which is <m>132\four</m>. The digits add up to 6.</p></solution>
+      </task>
+      <task>
+        <statement><p>What number plays the part of 9 on this planet? Why?</p></statement>
+        <answer><p>3. It's one less than the bundle.</p></answer>
+        <solution><p>The places are worth 1, 4, 16 and 64, and the differences between them are 3, 12, 15, 48, 60 and 63, all multiples of 3. Marking one stick in a bundle of four leaves 3, and marking one in a bundle of sixteen leaves 15. So 3 does everything that 9 did for us.</p></solution>
+      </task>
+    </exploration>
+
+    <p>So 9 isn't magic. It's just <em>one less than ten</em>. If you bundle by <m>b</m>, the magic number is <m>b-1</m>. Changing the size of the bundle is a good way to see which facts are about <em>numbers</em> and which are only about the way we <em>write</em> them.</p>
+  </subsection>
+
+  <subsection xml:id="mind-reader-lens">
+    <title>Teacher's Lens</title>
+    <p>Children are building this system for the first time, and their mistakes usually make sense. Before you correct one, work out the thinking behind it.</p>
+
+    <activity xml:id="lens-place-value" label="lens-place-value">
+      <title>What are they thinking?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo hears <q>four hundred seven</q> and writes <c>4007</c>.</p></stack>
+          </sidebyside>
+          <p>What is Milo doing right? What would you show Milo?</p>
+        </statement>
+        <solution><p>Milo is writing just what he hears: 400, then 7. He knows how to write four hundred. What he hasn't seen yet is that the 7 goes <em>inside</em> the 400, in the place where the 0 ones were. Bundles help, and so do place-value cards: lay a 7 card on top of the last 0 of a 400 card and read what you see.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q>In 352, the 5 means five.</q></p></stack>
+          </sidebyside>
+          <p>What question would help Rosa?</p>
+        </statement>
+        <solution><p>Rosa reads each digit by itself. Try <q>Five of what?</q> Have her build 352 with bundles and hand you the part that goes with the 5. She'll be holding fifty sticks.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat announces, <q>If you move a digit one place to the left, the number gets ten times as big!</q></p></stack>
+          </sidebyside>
+          <p>Is Pat right? Find an example that settles it.</p>
+        </statement>
+        <solution><p>The <em>digit's value</em> gets ten times as big, but the number doesn't. In 25, move the 5 one place to the left to make 52. The 5 went from being worth 5 to being worth 50, but 52 is only about twice 25. The number is ten times as big only when <em>every</em> digit moves over, as in 25 and 250.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="mind-reader-check">
+    <title>Check Yourself</title>
+
+    <exercise label="mr-check-regroup">
+      <title>Extra bundles</title>
+      <statement><p>What number has 3 hundreds, 14 tens and 2 ones? <fillin mode="number" answer="442" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes! Ten of the tens make a fourth hundred.</p></feedback></test>
+          <test><numcmp value="3142"/><feedback><p>That says 3 thousands. Each place has room for only one digit, so what should you do with 14 tens?</p></feedback></test>
+          <test><numcmp value="342"/><feedback><p>That uses only 4 of the tens. What happened to the other ten?</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>You added the digits. How many sticks is each bundle worth?</p></feedback></test>
+          <feedback><p>Not yet. Try building it with bundles.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>What can you do with ten of those tens?</p></hint>
+      <solution><p>Ten of the tens make another hundred, so there are 4 hundreds, 4 tens and 2 ones: 442.</p></solution>
+    </exercise>
+
+    <exercise label="mr-check-times">
+      <title>How many times?</title>
+      <statement><p>In 58,581, the value of the 5 on the left is how many times the value of the other 5?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>10</p></statement><feedback><p>That would be true if they were next to each other. How many places apart are they?</p></feedback></choice>
+        <choice correct="yes"><statement><p>100</p></statement><feedback><p>Yes! 50,000 is 100 times 500.</p></feedback></choice>
+        <choice><statement><p>1000</p></statement><feedback><p>Count the places again, or write out the value of each 5.</p></feedback></choice>
+        <choice><statement><p>They have the same value.</p></statement><feedback><p>They're the same digit, but they count different size bundles.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="mr-check-read">
+      <title>Read a mind</title>
+      <statement><p>A friend does the trick and reads you 8, 2 and 4. What digit did they circle? <fillin mode="number" answer="4" width="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>You read their mind!</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That's the sum of the digits you heard. What has to be added to reach a multiple of 9?</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>5 is what's left over after 9. How far is it <em>up</em> to the next multiple of 9?</p></feedback></test>
+          <feedback><p>Not yet. All four digits together add up to a multiple of 9.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>What's the next multiple of 9 after <m>8+2+4</m>?</p></hint>
+      <solution><p><m>8+2+4=14</m>, and the next multiple of 9 is 18. They circled 4.</p></solution>
+    </exercise>
+
+    <exercise label="mr-check-impossible">
+      <title>Something went wrong</title>
+      <statement><p>Four friends did the trick. One of them made a subtraction mistake. Which answer can't be right?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1,089</p></statement><feedback><p>The digits add up to 18, so this is a multiple of 9.</p></feedback></choice>
+        <choice><statement><p>2,718</p></statement><feedback><p>The digits add up to 18, so this is a multiple of 9.</p></feedback></choice>
+        <choice correct="yes"><statement><p>3,415</p></statement><feedback><p>Right. The digits add up to 13, so this isn't a multiple of 9, and it can't be the difference of a number and its scramble.</p></feedback></choice>
+        <choice><statement><p>4,536</p></statement><feedback><p>The digits add up to 18, so this is a multiple of 9.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="mr-check-match">
+      <title>Zeros matter</title>
+      <statement><p>Match each number with its expanded form.</p></statement>
+      <cardsort>
+        <match><premise><m>4070</m></premise><response order="3"><m>4\times 1000 + 7\times 10</m></response></match>
+        <match><premise><m>4700</m></premise><response order="4"><m>4\times 1000 + 7\times 100</m></response></match>
+        <match><premise><m>4007</m></premise><response order="2"><m>4\times 1000 + 7\times 1</m></response></match>
+        <match><premise><m>40{,}700</m></premise><response order="1"><m>4\times 10{,}000 + 7\times 100</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="mr-check-proof">
+      <title>Put the proof in order</title>
+      <statement><p>These steps explain why 5238 minus 2385 is a multiple of 9. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="1"><p>The two numbers are made of the same four digits.</p></block>
+        <block order="3"><p>Each digit moves to a new place, so its value changes by the digit times the difference of the two places.</p></block>
+        <block order="4"><p>Differences of places, such as <m>1000-1</m> and <m>100-10</m>, are multiples of 9, so each digit's change is too.</p></block>
+        <block order="2"><p>The total of all four changes is the difference of the two numbers, so it's a multiple of 9.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="mind-reader-practice">
+    <title>Practice</title>
+
+    <exercise label="mr-forms">
+      <statement><p>Write 52,806 in words and in expanded form. Then finish this sentence in a way that uses every stick: <q>52,806 is <fillin characters="8"/> tens and <fillin characters="4"/> ones.</q></p></statement>
+      <answer><p>Fifty-two thousand, eight hundred six; <m>5\times 10{,}000+2\times 1000+8\times 100+6</m>; 5,280 tens and 6 ones.</p></answer>
+    </exercise>
+
+    <exercise label="mr-hundreds">
+      <statement><p>What digit is in the hundreds place of 34,500? How many hundreds are there in 34,500? Why are those two different questions?</p></statement>
+      <answer><p>The digit is 5, but there are 345 hundreds.</p></answer>
+      <solution><p>The digit 5 counts only the hundreds that aren't already inside a bigger bundle. If you cut open the 34 thousands, you get 340 more hundreds, for 345 in all.</p></solution>
+    </exercise>
+
+    <exercise label="mr-extremes">
+      <statement><p>Use the digits 0, 2, 5 and 8 once each. Make the largest four-digit number you can, and the smallest. Without subtracting, how do you know that the difference is a multiple of 9? Then subtract and check.</p></statement>
+      <answer><p><m>8520-2058=6462</m></p></answer>
+      <solution><p>Both numbers use the same digits, so the Scramble Theorem applies. The difference is <m>8520-2058=6462</m>, and <m>6+4+6+2=18</m>. (A four-digit number can't start with 0, so the smallest one starts with 2.)</p></solution>
+    </exercise>
+
+    <exercise label="mr-which-digit">
+      <statement><p>A digit moved from the tens place to the thousands place, and its value went up by 5940. Which digit was it?</p></statement>
+      <hint><p>How much would a 1 gain by making that move?</p></hint>
+      <answer><p>6</p></answer>
+      <solution><p>Each ten turns into a thousand, a gain of 990. Since <m>6\times 990 = 5940</m>, the digit is 6.</p></solution>
+    </exercise>
+
+    <exercise label="mr-zero-end">
+      <statement><p>A student says, <q>To multiply by 10, just put a 0 on the end.</q> Explain with bundles why that works for 37. Then try it with 3.7. What would be a better way to say it?</p></statement>
+      <solution><p>Multiplying 37 by 10 turns every one into a ten and every ten into a hundred, so each digit moves one place to the left. The 0 shows that there are no loose ones now. But 3.70 is the same number as 3.7, because the new 0 doesn't move anything. A better way to say it: when you multiply by 10, every digit moves one place to the left.</p></solution>
+    </exercise>
+
+    <exercise label="mr-digit-sum">
+      <statement><p>Choose any two-digit number and subtract the sum of its digits. Try a few. What do you notice, and why does it happen? Does it work for three-digit numbers?</p></statement>
+      <hint><p>Think about marked and unmarked sticks.</p></hint>
+      <solution><p>You always get a multiple of 9. The sum of the digits is the number of marked sticks, so subtracting it leaves the unmarked ones: 9 from every ten and 99 from every hundred. It works for any number of digits.</p></solution>
+    </exercise>
+
+    <exercise label="mr-eight">
+      <statement><p>An octopus counts in base eight. How many sticks are in <m>205\eight</m>? If the octopus does the mind reading trick, what do the digits of the difference add up to a multiple of?</p></statement>
+      <answer><p>133 sticks; a multiple of 7.</p></answer>
+      <solution><p>The places are worth 1, 8 and 64, so <m>205\eight</m> is <m>2\times 64 + 0\times 8 + 5 = 133</m> sticks. One less than the bundle is 7, so the digits add up to a multiple of 7.</p></solution>
+    </exercise>
+
+    <exercise label="mr-elevens">
+      <title><m>\star</m> Forward and backward</title>
+      <statement><p>Write a two-digit number, reverse it, and <em>add</em> the two numbers. What do all of your answers have in common? Does it still work for three-digit numbers? For four-digit numbers? Decide which lengths always work, and explain.</p></statement>
+      <hint><p>In a two-digit number, each digit gets one turn in the ones place and one turn in the tens place.</p></hint>
+      <solution><p>For two digits, you always get a multiple of 11. Each digit is worth itself once and ten times itself once, for 11 times itself in all. For three digits it can fail: <m>100+001=101</m>, which isn't a multiple of 11. For four digits it always works. The outside digits are each counted <m>1000+1=1001=11\times 91</m> times, and the inside digits <m>100+10=110=11\times 10</m> times. It always works when the number of digits is even. When it's odd, the middle digit lands on itself.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="mind-reader-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="mr-praxis-expanded">
+      <statement><p>Which number is equal to <m>40{,}000 + 300 + 7</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>4,307</p></statement><feedback><p>This has 4 thousands, not 4 ten-thousands.</p></feedback></choice>
+        <choice correct="yes"><statement><p>40,307</p></statement><feedback><p>Yes: 4 ten-thousands, 0 thousands, 3 hundreds, 0 tens and 7 ones.</p></feedback></choice>
+        <choice><statement><p>40,370</p></statement><feedback><p>Here the 7 counts tens. It should count ones.</p></feedback></choice>
+        <choice><statement><p>43,007</p></statement><feedback><p>Here the 3 counts thousands. It should count hundreds.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="mr-praxis-student">
+      <statement><p>When a teacher says <q>five thousand sixty,</q> a student writes 500060. Which statement best describes the student's thinking?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student reversed two of the digits.</p></statement><feedback><p>The 5 and the 6 are in the right order.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student wrote each part of the number the way it sounds, 5000 and then 60.</p></statement><feedback><p>Yes. The student knows how to write 5000 and 60, but not yet that the 60 fits inside the zeros of 5000.</p></feedback></choice>
+        <choice><statement><p>The student doesn't know how to write 5000.</p></statement><feedback><p>Look at the first four digits: 5000 is right there.</p></feedback></choice>
+        <choice><statement><p>The student added 5000 and 60 incorrectly.</p></statement><feedback><p>There's no sign of adding. Look at how the two parts are placed side by side.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="mr-praxis-blocks">
+      <statement><p>Which set of base-ten blocks does <em>not</em> represent 230?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2 hundreds and 3 tens</p></statement><feedback><p>This is <m>200+30=230</m>.</p></feedback></choice>
+        <choice><statement><p>23 tens</p></statement><feedback><p>This is <m>23\times 10=230</m>.</p></feedback></choice>
+        <choice><statement><p>1 hundred and 13 tens</p></statement><feedback><p>This is <m>100+130=230</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>2 hundreds and 30 tens</p></statement><feedback><p>Right. This is <m>200+300=500</m>. The 30 in 230 is 3 tens, not 30 tens.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<docinfo>
+  <directories external="../assets"/>
+  <macros>
+    \newcommand{\four}{_{\text{four}}}
+    \newcommand{\ten}{_{\text{ten}}}
+    \newcommand{\eight}{_{\text{eight}}}
+  </macros>
+  <rename element="exploration">Play</rename>
+  <rename element="activity">Teacher's Lens</rename>
+  <rename element="investigation">Teach It</rename>
+</docinfo>

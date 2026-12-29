@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-below-zero">
+  <title>Below Zero</title>
+
+  <introduction>
+    <p>Your account says <m>-12</m> dollars. Then a 20-dollar refund lands. You know what the account says now, and nobody had to teach you a rule about signs.</p>
+    <p>Here's a stranger one. The bank finds out that one of the fees it charged you was a mistake, so it <em>takes the fee away</em>. Does your balance go up or down? Hold on to that answer. It's the hardest idea in this section, and you already have it.</p>
+  </introduction>
+
+  <subsection xml:id="below-zero-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-below-zero" label="play-below-zero">
+      <title>Make it worth more by taking things away</title>
+      <introduction>
+        <p><idx>zero pair</idx>A yellow chip is worth 1. A red chip is worth <m>-1</m>. One of each is a <term>zero pair</term>, and together they're worth nothing at all. There are six puzzles, and each one allows only certain moves. The last three look impossible.</p>
+        <figure xml:id="fig-bz-chips">
+          <caption>Chips Below Zero</caption>
+          <interactive xml:id="int-below-zero" label="int-below-zero" iframe="widgets/below-zero.html" width="100%" aspect="4:5">
+            <shortdescription>Yellow chips worth 1 and red chips worth negative 1; reach a goal with limited moves while an equation is recorded</shortdescription>
+            <static>
+              <p>Use two colors of coins or paper scraps. One color is worth 1 and the other is worth <m>-1</m>. Start with three positive chips. Make the board worth 7, but you're not allowed to put down any chips except in pairs, one of each color. You may take away any chips you like.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Solve Puzzles 1 through 3. What does one yellow chip do to one red chip?</p></statement>
+        <answer><p>They cancel. Together they're worth 0.</p></answer>
+      </task>
+      <task>
+        <statement><p>In Puzzle 4, you have 3 and you want 7, but you can't add single chips. How did you do it? What did you take away?</p></statement>
+        <hint><p>What happens to the board's value when you add a zero pair? What can you do afterward that you couldn't do before?</p></hint>
+        <solution><p>Add 4 zero pairs. The board is still worth 3, but now it has red chips on it. Take away the 4 red ones, and 7 yellow chips are left. The equation is <m>3-(-4)=7</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>Puzzle 6 starts with an empty board. Is it really empty? What does your solution say about 0?</p></statement>
+        <solution><p>You can bring in as many zero pairs as you like without changing the value, so an empty board might as well be full of them. Take away 5 negatives and you're left with 5. That says <m>0-(-5)=5</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>What part does a zero pair play in Puzzles 4 through 6? Say it in a way that would help someone who is stuck.</p></statement>
+        <answer><p>One way to say it: it gives you something to take away, without changing what you have.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="below-zero-other-side">
+    <title>What's on the other side of zero?</title>
+
+    <p>Counting starts at 1, and for a long time zero looks like the end of the line. But plenty of things keep going. Temperatures drop below zero, floors go down past the lobby, and accounts get overdrawn. So we extend the number line to the left, using the same steps.</p>
+
+    <definition xml:id="def-bz-integers">
+      <title>Integers, opposites and absolute value</title>
+      <statement>
+        <p><idx>integer</idx><idx>opposite</idx><idx>absolute value</idx><idx>negative number</idx>The <term>integers</term> are the numbers <m>\ldots,-3,-2,-1,0,1,2,3,\ldots</m></p>
+        <p>Two numbers are <term>opposites</term> if they add up to 0. On the number line, they're the same distance from 0, on different sides. The opposite of 8 is <m>-8</m>, and the opposite of <m>-8</m> is 8. (0 is its own opposite.)</p>
+        <p>The <term>absolute value</term> of a number is its distance from 0. We write <m>|{-8}|=8</m> and <m>|8|=8</m>.</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="fig-bz-opposites">
+      <caption>8 and <m>-8</m> are opposites, and they have the same absolute value</caption>
+      <image source="img/ch02-opposites.svg" width="92%">
+        <shortdescription>A number line with negative 8 and 8 each marked 8 units from zero</shortdescription>
+      </image>
+    </figure>
+
+    <p>If an account is at <m>-12</m>, the absolute value 12 is how much is owed. The sign tells you which side of zero you're on, and the absolute value tells you how far away you are.</p>
+
+    <p>That makes comparing negatives a little strange. Which is greater, <m>-12</m> or <m>-5</m>? Would you rather see <m>-12</m> or <m>-5</m> in your account? Greater means farther to the <em>right</em> on the number line, so <m>-5>-12</m>, even though <m>|{-5}|</m> is less than <m>|{-12}|</m>.</p>
+  </subsection>
+
+  <subsection xml:id="below-zero-adding">
+    <title>Where did the 12 dollars go?</title>
+
+    <p>When the 20 dollars arrived, the first 12 had a job to do. They paid off what you owed. The rest was yours:
+      <md>
+        <mrow>-12+20 \amp= -12+(12+8)</mrow>
+        <mrow>\amp= (-12+12)+8</mrow>
+        <mrow>\amp= 0+8=8.</mrow>
+      </md>
+      The associative property still works down here. It lets <m>-12</m> meet its opposite.</p>
+
+    <figure xml:id="fig-bz-refund">
+      <caption>12 to get back to zero, and then 8 more</caption>
+      <image source="img/ch02-refund.svg" width="92%">
+        <shortdescription>Jumps on a number line from negative 12 to 0, labeled 12, and from 0 to 8, labeled 8</shortdescription>
+      </image>
+    </figure>
+
+    <p>Every sum of a positive and a negative goes that way. Opposites cancel until one kind runs out, and you count what's left. You don't need to memorize when to add and when to subtract. Just ask, <q>Which kind is there more of, and how many more?</q></p>
+
+    <example xml:id="ex-bz-adding">
+      <title>Two sums</title>
+      <statement><p>Find (a) <m>9+(-14)</m> and (b) <m>-9+(-14)</m>.</p></statement>
+      <solution>
+        <p>(a) The 9 positives cancel 9 of the 14 negatives. Five negatives are left, so the sum is <m>-5</m>.</p>
+        <p>(b) There's nothing to cancel. It's 9 negatives and 14 more of them: <m>-23</m>. If you owe one friend 9 dollars and another friend 14, you owe 23 in all.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="below-zero-taking">
+    <title>What does it mean to take away a negative?</title>
+
+    <p>Back to the bank and its mistake. Suppose you have 3 dollars in the account, and that's <em>after</em> a 4-dollar fee you shouldn't have paid. The bank takes away the fee. Your balance is now 7. Taking away something negative left you with <em>more</em>:
+      <md>3-(-4)=7.</md></p>
+
+    <p>The chips show why it had to be that way.</p>
+
+    <figure xml:id="fig-bz-take">
+      <caption>Puzzle 4: <m>3-(-4)=3+4</m></caption>
+      <image source="img/ch02-take-negatives.svg" width="75%">
+        <shortdescription>Three positive chips; then four zero pairs are added; then the four negative chips are removed, leaving seven</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-bz-subtract">
+      <title>Subtracting a Negative</title>
+      <statement><p>Taking away a negative does the same thing as adding its opposite: <m>a-(-b)=a+b</m>.</p></statement>
+      <proof>
+        <p>Start with a board worth <m>a</m>. There may not be <m>b</m> negative chips on it to take away, so put on <m>b</m> zero pairs. The board is still worth <m>a</m>, because each pair is worth 0.</p>
+        <p>Now take away the <m>b</m> negatives. Their partners, <m>b</m> positives, are still there, and they have nothing to cancel anymore. So the board holds what you started with and <m>b</m> positives more. That's <m>a+b</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>The same argument with the colors switched handles taking away a positive that you don't have. For <m>-2-4</m>, put on 4 zero pairs and take away the 4 positives. Their 4 partners stay behind, for a total of <m>-6</m>. In every case, <em>subtracting a number is the same as adding its opposite</em>.</p>
+
+    <p>So the student in <xref ref="sec-why-the-algorithms-work" text="title"/> who wrote <m>300-60-4</m> was doing integer arithmetic. In the tens, <m>0-6</m> is <m>-6</m>, and in the ones, <m>3-7</m> is <m>-4</m>.</p>
+  </subsection>
+
+  <subsection xml:id="below-zero-distance">
+    <title>Can you see it without chips?</title>
+
+    <exploration xml:id="play-bz-apart" label="play-bz-apart">
+      <title>How far apart?</title>
+      <introduction>
+        <p>Subtraction also finds the gap between two numbers. Let's see whether that idea survives below zero.</p>
+      </introduction>
+      <task>
+        <statement><p>On a number line, find the distance between each pair: 9 and 4, 9 and <m>-4</m>, <m>-9</m> and 4, <m>-9</m> and <m>-4</m>.</p></statement>
+        <answer><p>5, 13, 13 and 5</p></answer>
+      </task>
+      <task>
+        <statement><p>For each pair, subtract in both orders. For instance, find <m>9-(-4)</m> and <m>-4-9</m>. How is the distance related to the two answers?</p></statement>
+        <solution><p>The two answers are always opposites. For 9 and <m>-4</m> they're 13 and <m>-13</m>. The distance is the absolute value of either one.</p></solution>
+      </task>
+    </exploration>
+
+    <p><idx><h>distance</h><h>as absolute value of a difference</h></idx>So the distance between <m>a</m> and <m>b</m> is <m>|a-b|</m>, on either side of zero. That gives us one more way to see <m>3-(-4)</m>: how far is it from <m>-4</m> up to 3?</p>
+
+    <figure xml:id="fig-bz-distance">
+      <caption>From <m>-4</m> to 3 is 4 units to reach zero, and 3 more</caption>
+      <image source="img/ch02-distance.svg" width="92%">
+        <shortdescription>An arrow from negative 4 to 3 on a number line, labeled 7 units</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="ex-bz-california">
+      <title>Top and bottom of California</title>
+      <statement><p>The top of Mount Whitney is 14,505 feet above sea level. Badwater Basin in Death Valley is 282 feet below sea level. How much higher is the mountaintop?</p></statement>
+      <solution><p>It's <m>14{,}505-(-282)=14{,}787</m> feet. Going from the bottom to the top, you climb 282 feet to reach sea level, and 14,505 more. Once you picture it, there's no doubt about whether to add.</p></solution>
+    </example>
+
+    <p>One warning. People like to say, <q>Two negatives make a positive.</q> The trouble with that slogan is that it doesn't say two negative <em>whats</em>. Owing 9 dollars and owing 14 more doesn't make you rich: <m>-9+(-14)=-23</m>. Say what you mean, such as <q>taking away a negative is like adding.</q> (There's a true version about multiplying, and it's in <xref ref="sec-the-movie-runs-backward" text="title"/>.)</p>
+  </subsection>
+
+  <subsection xml:id="below-zero-lens">
+    <title>Teacher's Lens</title>
+    <p>Children run into negative numbers long before the official lesson: in weather, in games, and in that moment when somebody asks what comes before zero. What they say about them is worth listening to.</p>
+
+    <activity xml:id="lens-below-zero" label="lens-below-zero">
+      <title>Overheard below zero</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa, a second grader, says, <q>You can't do <m>3-7</m>. My teacher said you can't take a bigger number from a smaller one.</q></p></stack>
+          </sidebyside>
+          <p>Is Rosa right? What could her teacher have said that would still be true in sixth grade?</p>
+        </statement>
+        <solution><p>If numbers mean piles of blocks, she's right: you can't hand over 7 blocks when you have 3. But the sentence <q>you can't</q> has an expiration date, and nobody told her. Something like <q>You don't have enough ones to do that with these blocks</q> stays true. For a child who's curious, <q>There are numbers for that, and you'll meet them</q> is even better. You can peek at a thermometer together: it's 3 degrees, and it gets 7 degrees colder.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo puts these in order from least to greatest: <m>-2</m>, <m>-6</m>, <m>-9</m>, 0, 4.</p></stack>
+          </sidebyside>
+          <p>What does Milo know, and what is he mixing up? Name a context that would help, and a question to ask in it.</p>
+        </statement>
+        <solution><p>He knows that negatives go before 0 and positives go after it. He's ordering the negatives by their absolute values, as if they were 2, 6 and 9. There's sense in that: <m>-9</m> really is the <q>most negative.</q> Temperature works well. Ask, <q>One town is at <m>-9</m> degrees and another is at <m>-2</m>. Which one is colder?</q> Then have him put the numbers on a vertical number line, like a thermometer. Lower means less.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo writes <m>-6+(-2)=8</m>. He says, <q>Two negatives make a positive.</q></p></stack>
+          </sidebyside>
+          <p>Where did this come from? What would you have him do?</p>
+        </statement>
+        <solution><p>He's using a slogan without its story. He may have heard it about <m>6-(-2)</m>, or about multiplying. Don't answer with another slogan. Put out 6 red chips and 2 more red chips, and ask what the board is worth. Then ask him to build one where a negative really does get <em>taken away</em>, such as <m>-6-(-2)</m>, and compare. He'll have two pictures and two answers, <m>-8</m> and <m>-4</m>, and neither one is 8.</p></solution>
+      </task>
+      <task>
+        <statement><p>You're about to teach <m>-2-(-6)</m>. Would you use chips, a number line, or an account balance? Try it all three ways. Then choose, and say what your choice shows well and where it gets awkward.</p></statement>
+        <solution><p>The answer is 4. With <em>chips</em>, you have 2 negatives and need to take away 6, so you add 4 zero pairs first. That shows exactly why the answer is positive, but the zero pairs feel like a trick until children have played with them. On a <em>number line</em>, you ask how far it is from <m>-6</m> to <m>-2</m>. It's 4 to the right, which is quick, but you have to keep track of direction. For an <em>account</em>, you're at <m>-2</m>, and 6 dollars in fees get taken away, so you're at 4. That's a believable story, though younger children may never have seen an account. There's no single winner. Many teachers use two of them side by side.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="below-zero-check">
+    <title>Check Yourself</title>
+
+    <exercise label="bz-check-add">
+      <title>Partial refund</title>
+      <statement><p>Your account is at <m>-15</m> dollars, and a 9-dollar refund arrives. What is the balance now? <fillin mode="number" answer="-6" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The refund pays off 9 of the 15 dollars you owe, and you still owe 6.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>The 6 is right. Was the refund big enough to get you above zero?</p></feedback></test>
+          <test><numcmp value="-24"/><feedback><p>That would be another 9-dollar charge. A refund moves the balance which way?</p></feedback></test>
+          <test><numcmp value="24"/><feedback><p>You'd need 15 dollars just to get back to zero.</p></feedback></test>
+          <feedback><p>Not yet. Start at <m>-15</m> on a number line, and move 9 to the right.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>How much of the 15 can the 9 pay off?</p></hint>
+      <solution><p><m>-15+9=-6</m>. Nine positives cancel nine of the negatives, and 6 negatives are left.</p></solution>
+    </exercise>
+
+    <exercise label="bz-check-match">
+      <title>It started at 8 below</title>
+      <statement><p>An account is at <m>-8</m> dollars. Match each event with an expression for the new balance.</p></statement>
+      <cardsort>
+        <match><premise>A 5-dollar deposit arrives.</premise><response order="3"><m>-8+5</m></response></match>
+        <match><premise>The bank takes away a 5-dollar fee that it charged by mistake.</premise><response order="1"><m>-8-(-5)</m></response></match>
+        <match><premise>You buy something for 5 dollars.</premise><response order="4"><m>-8-5</m></response></match>
+        <match><premise>Two new 5-dollar charges show up.</premise><response order="2"><m>-8+(-5)+(-5)</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="bz-check-order">
+      <title>Left to right</title>
+      <statement><p>Put these in order from least to greatest.</p></statement>
+      <blocks>
+        <block order="3"><p><m>{-14}</m></p></block>
+        <block order="5"><p><m>{-9}</m></p></block>
+        <block order="1"><p><m>{0}</m></p></block>
+        <block order="4"><p><m>{|{-5}|}</m></p></block>
+        <block order="2"><p><m>{8}</m></p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="bz-check-tf">
+      <title>True or false?</title>
+      <statement correct="no"><p>When you subtract, the answer is always less than the number you started with.</p></statement>
+      <feedback><p>It's false. Subtracting a negative gives you more: <m>3-(-4)=7</m>. And subtracting 0 leaves you where you were. The statement is true only when you subtract a positive number, and that's the only kind most children see for years.</p></feedback>
+    </exercise>
+
+    <exercise label="bz-check-sub">
+      <title>Take it away</title>
+      <statement><p><m>6-(-9)=</m> <fillin mode="number" answer="15" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The distance from <m>-9</m> up to 6 is 15.</p></feedback></test>
+          <test><numcmp value="-3"/><feedback><p>That's <m>6-9</m>. Here the 9 chips you take away are negative ones.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>How far is it from <m>-9</m> to 6? You have to cross zero.</p></feedback></test>
+          <test><numcmp value="-15"/><feedback><p>The size is right. If negatives are taken away, do you end up with more or less?</p></feedback></test>
+          <feedback><p>Not yet. Put 6 yellow chips on the board, bring in 9 zero pairs, and take away 9 reds.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>A 9-dollar charge gets removed from an account that has 6 dollars in it.</p></hint>
+      <solution><p>Taking away 9 negatives is the same as adding 9: <m>6+9=15</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bz-check-abs">
+      <title>Without the sign</title>
+      <statement><p>A submarine's position is <m>-340</m> feet. What does <m>|{-340}|</m> tell you?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>That the submarine is going down</p></statement><feedback><p>Neither number says anything about motion. They tell you where the submarine is.</p></feedback></choice>
+        <choice><statement><p>How far the submarine is above the sea floor</p></statement><feedback><p>The distance is measured from 0. What's at 0 here?</p></feedback></choice>
+        <choice correct="yes"><statement><p>How far the submarine is from the surface</p></statement><feedback><p>Yes. The surface is 0, and the absolute value is the distance from 0. It leaves out the direction.</p></feedback></choice>
+        <choice><statement><p>That the submarine is 340 feet above the surface</p></statement><feedback><p>The absolute value is a distance, not a new position. The submarine didn't move.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="below-zero-practice">
+    <title>Practice</title>
+
+    <exercise label="bz-six">
+      <statement><p>Find each one. For two of them, draw chips or a number line.</p>
+        <p>(a) <m>-7+12</m></p>
+        <p>(b) <m>-7+(-12)</m></p>
+        <p>(c) <m>7-12</m></p>
+        <p>(d) <m>-7-12</m></p>
+        <p>(e) <m>-7-(-12)</m></p>
+        <p>(f) <m>7-(-12)</m></p></statement>
+      <answer><p>(a) 5 (b) <m>-19</m> (c) <m>-5</m> (d) <m>-19</m> (e) 5 (f) 19</p></answer>
+      <solution><p>Notice the partners. (a) and (e) match, because taking away <m>-12</m> is the same as adding 12. (b) and (d) match, because taking away 12 is the same as adding <m>-12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bz-read">
+      <statement>
+        <p>A student drew this. What was the board worth at first? What was taken away? Write the equation.</p>
+        <image source="img/ch02-read-chips.svg" width="62%"><shortdescription>Two positive chips and seven negative chips, with three of the negative chips crossed out</shortdescription></image>
+      </statement>
+      <answer><p><m>-5-(-3)=-2</m></p></answer>
+      <solution><p>There were 2 positives and 7 negatives. Two pairs cancel, so the board was worth <m>-5</m>. Three negatives were taken away. What's left is 2 positives and 4 negatives, worth <m>-2</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bz-weather">
+      <statement><p>At 6 a.m. it was <m>-7</m> degrees. By noon it was 5 degrees, and by midnight it was <m>-11</m>. How much did the temperature change from 6 a.m. to noon? From noon to midnight? From 6 a.m. to midnight? Check that the first two changes add up to the third.</p></statement>
+      <answer><p>12, <m>-16</m> and <m>-4</m></p></answer>
+      <solution><p>Change is the end minus the start. From 6 to noon, <m>5-(-7)=12</m>. From noon to midnight, <m>-11-5=-16</m>. Overall, <m>-11-(-7)=-4</m>. And <m>12+(-16)=-4</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bz-plus-minus">
+      <title>Plus and minus</title>
+      <statement><p>In basketball, a player's plus-minus says how the score changed while they were on the court. If their team outscores the other team by 6 during that time, it's <m>+6</m>. In four quarters, Imani's numbers were <m>+6</m>, <m>-9</m>, <m>-4</m> and <m>+3</m>.</p>
+        <p>(a) What was Imani's plus-minus for the game?</p>
+        <p>(b) A scorekeeper finds that the <m>-9</m> belonged to somebody else and removes it. What happens to the total? Write it as a subtraction.</p></statement>
+      <answer><p>(a) <m>-4</m> (b) It goes up to 5: <m>-4-(-9)=5</m></p></answer>
+      <solution><p>(a) The positives make 9 and the negatives make <m>-13</m>, so the total is <m>-4</m>.</p>
+      <p>(b) Without the <m>-9</m>, the numbers are 6, <m>-4</m> and 3, which add up to 5. Taking away a <m>-9</m> raised the total by 9.</p></solution>
+    </exercise>
+
+    <exercise label="bz-explain-sub">
+      <title>Explain why</title>
+      <statement><p>A cousin in seventh grade says, <q>I know that <m>5-(-2)</m> is 7. You keep the 5, change the sign, and flip the 2. But why?</q> Explain it in two different ways. Don't use the words <q>keep,</q> <q>change</q> or <q>flip.</q></p></statement>
+      <solution><p>One way: you have 5 dollars in an account, and that's after a 2-dollar charge. The charge gets canceled. Now you have 7. Another way: <m>5-(-2)</m> is the distance from <m>-2</m> up to 5. It takes 2 to get to zero, and 5 more to get to 5. You could also use chips: bring in 2 zero pairs, and take away their negatives.</p></solution>
+    </exercise>
+
+    <exercise label="bz-explain-opposite">
+      <title>Explain why</title>
+      <statement><p>Someone says, <q><m>-n</m> is a negative number. You can see the negative sign.</q> Is <m>-n</m> always negative? Explain.</p></statement>
+      <solution><p>No. <m>-n</m> means the opposite of <m>n</m>, and it depends on what <m>n</m> is. If <m>n</m> is 8, then <m>-n</m> is <m>-8</m>, which is negative. If <m>n</m> is <m>-8</m>, then <m>-n</m> is 8, which is positive. If <m>n</m> is 0, then <m>-n</m> is 0, which is neither. It's safer to read <m>-n</m> as <q>the opposite of <m>n</m>.</q></p></solution>
+    </exercise>
+
+    <exercise label="bz-classroom">
+      <title>In a sixth-grade classroom</title>
+      <statement><p>A student wants the distance from <m>-2</m> to 3. The student points to each mark on the number line and counts, <q><m>-2</m> is one, <m>-1</m> is two, 0 is three, 1 is four, 2 is five, 3 is six,</q> and writes 6. What is the student counting? What would you do next?</p></statement>
+      <solution><p>The student is counting <em>marks</em>, and distance is the number of <em>jumps</em> between them. There are always one fewer jumps than marks. Have the student trace each jump with a finger, starting at <m>-2</m>, and say <q>one</q> only upon landing on <m>-1</m>. Then try a distance that they're sure about, such as from 0 to 3, using both ways of counting. (It isn't a mistake about negatives at all. The same thing happens from 4 to 9, and with rulers.)</p></solution>
+    </exercise>
+
+    <exercise label="bz-apart">
+      <statement><p>Two numbers are 9 units apart, and one of them is <m>-4</m>. What could the other one be? Write an equation with absolute value that says what you know.</p></statement>
+      <answer><p>5 or <m>-13</m></p></answer>
+      <solution><p>Go 9 to the right of <m>-4</m> to reach 5, or 9 to the left to reach <m>-13</m>. If the other number is <m>x</m>, then <m>|x-(-4)|=9</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bz-augustus">
+      <title><m>\star</m> The year that never happened</title>
+      <statement><p>Treat years as numbers on a line, with AD years positive and BC years negative. Augustus, the first Roman emperor, was born in September of 63 BC and died in August of AD 14.</p>
+        <p>(a) Find <m>14-(-63)</m>. If the number line worked perfectly, how many years would lie between the two?</p>
+        <p>(b) Our calendar goes straight from 1 BC to AD 1. There's no year 0. What does that do to your answer?</p>
+        <p>(c) Now use the months. How old was Augustus when he died?</p></statement>
+      <hint><p>Try a smaller case. How many years is it from September of 2 BC to September of AD 2? List the birthdays.</p></hint>
+      <answer><p>(a) 77 (b) It's 1 too many, so 76. (c) 75</p></answer>
+      <solution><p>(a) <m>14+63=77</m>.</p>
+        <p>(b) The number line has a mark at 0, and the calendar doesn't. So any trip across the gap is 1 year shorter than the subtraction says. For example, someone born in September of 2 BC turns 1 in 1 BC, 2 in AD 1, and 3 in AD 2. That's 3 years, though <m>2-(-2)</m> is 4. From September of 63 BC to September of AD 14 is 76 years.</p>
+        <p>(c) Augustus died in August, about a month before turning 76. He was 75.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="below-zero-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="bz-praxis-number">
+      <statement><p><m>-7-(-12)=</m> <fillin mode="number" answer="5" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Taking away <m>-12</m> is the same as adding 12.</p></feedback></test>
+          <test><numcmp value="-19"/><feedback><p>That's <m>-7-12</m>. The number being taken away here is negative.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>You added 7 and 12, but the 7 is negative, so it cancels part of the 12.</p></feedback></test>
+          <test><numcmp value="-5"/><feedback><p>The size is right. After 7 of the positives cancel, which kind is left?</p></feedback></test>
+          <feedback><p>Not yet. Rewrite it as <m>-7+12</m>.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>-7-(-12)=-7+12=5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bz-praxis-model">
+      <statement><p>A teacher wants to use a number line to show <m>-3+5</m>. Which description is correct?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Start at <m>-3</m> and move 5 units to the left.</p></statement><feedback><p>That lands on <m>-8</m>, which is <m>-3-5</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Start at <m>-3</m> and move 5 units to the right.</p></statement><feedback><p>Yes. Adding a positive number moves to the right, and this lands on 2.</p></feedback></choice>
+        <choice><statement><p>Start at 3 and move 5 units to the right.</p></statement><feedback><p>That shows <m>3+5</m>. The first number is on the other side of zero.</p></feedback></choice>
+        <choice><statement><p>Mark <m>-3</m> and 5, and find the distance between them.</p></statement><feedback><p>That distance is 8. It shows <m>5-(-3)</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bz-praxis-student">
+      <statement><p>A student claims that <m>-6</m> is greater than <m>-2</m> because 6 is greater than 2. Which activity would best help the student rethink the claim?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Practicing more comparisons of positive whole numbers</p></statement><feedback><p>The student can already do those. Relying on them caused the trouble.</p></feedback></choice>
+        <choice><statement><p>Finding the absolute values of <m>-6</m> and <m>-2</m></p></statement><feedback><p>The absolute values are 6 and 2, so this could make the student more sure of the mistake.</p></feedback></choice>
+        <choice><statement><p>Memorizing that the comparison sign turns around for negatives</p></statement><feedback><p>That may fix this answer, but it gives no reason, and it's easy to misremember.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Placing both numbers on a thermometer and deciding which is warmer</p></statement><feedback><p>Yes. The student sees that <m>-2</m> is higher, and connects <q>greater</q> to position and not to the size of the digit.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bz-praxis-dive">
+      <statement><p>A diver is at <m>-18</m> meters. A bird is flying straight above at 25 meters. Which expression gives the distance, in meters, between them?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>25-(-18)</m></p></statement><feedback><p>Yes. The distance is 43 meters: 18 up to the surface, and 25 more.</p></feedback></choice>
+        <choice><statement><p><m>25+(-18)</m></p></statement><feedback><p>This is 7. Could they be only 7 meters apart?</p></feedback></choice>
+        <choice><statement><p><m>-18-25</m></p></statement><feedback><p>This is <m>-43</m>, and a distance can't be negative. Its absolute value would work.</p></feedback></choice>
+        <choice><statement><p><m>|25|-|{-18}|</m></p></statement><feedback><p>This is 7. It tells how much farther the bird is from the surface than the diver is.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

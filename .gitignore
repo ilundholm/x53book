@@ -1,0 +1,10 @@
+output/
+work/
+generated-assets/
+logs/
+.cache/
+__pycache__/
+.error_schema.log
+source/main*.ptx
+source/printed-main*.ptx
+source/backmatter-print.ptx

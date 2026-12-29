@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lineup</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.pick{display:grid;gap:7px;margin:.4rem 0;grid-template-columns:4.4em repeat(4,1fr);align-items:center}.pick.s{grid-template-columns:4.4em repeat(3,1fr)}
+.pick button,#choices button{padding:.2rem 0}.pick button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+svg{width:100%;max-width:520px;height:auto;display:block;margin:.35rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:.3rem 0}
+#say{min-height:4.2em;margin:.3rem 0}#ask{font-weight:600}
+table{width:100%;max-width:520px;margin:.3rem auto}th,td{padding:.12rem .3rem;height:27px}td{font-weight:700;font-variant-numeric:tabular-nums}td.on{background:#F8C9A8}th{font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="pick s" id="sticks" role="group" aria-label="Stick"></div>
+  <div class="pick" id="rulers" role="group" aria-label="Ruler"></div>
+  <svg id="full" viewBox="0 0 320 62" role="img"></svg>
+  <svg id="lens" viewBox="0 0 320 92" role="img"></svg>
+  <p id="ask">Which mark is closest to the end of the stick?</p>
+  <div id="choices"></div>
+  <p id="say" class="dim" aria-live="polite"></p>
+  <table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
+  <button id="new">New sticks</button>
+</main>
+<script>
+// Three sticks, four rulers. Read each stick to the nearest mark, and see every length that would have given the same reading. MIT License.
+// Lengths are whole thousandths of a unit.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color;
+var RULERS = [{ s: 1000, name: '1' }, { s: 500, name: '\u00bd' }, { s: 100, name: '0.1' }, { s: 10, name: '0.01' }], LET = 'ABC';
+var rng = Kit.rng(11), len, st, ru, read;
+function deal() {                                                      // all three read the same with the first two rulers; two of them still match with the third
+  var n = rng.int(4, 8) * 1000, side = rng.pick([-200, 200]), o = [-3, -2, -1, 1, 2, 3], a = rng.pick(o), b, d;
+  do { b = rng.pick(o); } while (b === a);
+  d = function () { return rng.pick([-4, -3, -2, 2, 3, 4]); };
+  len = rng.shuffle([n + side + 10 * a + d(), n + side + 10 * b + d(), n + 10 * rng.pick(o) + d()]);
+  st = 0; ru = 0; read = [{}, {}, {}]; draw();
+}
+function nearest(L, s) { return Math.round(L / s) * s; }
+function num(v, r) {
+  var w = Math.floor(v / 1000);
+  if (r === 0) return String(w); if (r === 1) return w + (v % 1000 ? '\u00bd' : '');
+  return (v / 1000).toFixed(r === 2 ? 1 : 2);
+}
+function dec(v) { return String(v / 1000); }
+function pick(host, word, list, on, go) {
+  Kit.clear($(host)); Kit.html('span', { 'class': 'dim' }, $(host), word);
+  list.forEach(function (t, i) { Kit.html('button', { 'aria-pressed': String(i === on), 'aria-label': word + ' ' + t, onclick: function () { go(i); } }, $(host), t); });
+}
+function draw() {
+  var L = len[st], s = RULERS[ru].s, r = nearest(L, s), got = read[st][ru] !== undefined, mid = r + s * ((L * 7 + ru * 5 + st) % 3 - 1), g, i, v, x;
+  pick('sticks', 'Stick', LET.split(''), st, function (i) { st = i; $('say').textContent = ''; draw(); });
+  pick('rulers', 'Marks every', RULERS.map(function (q) { return q.name; }), ru, function (i) { ru = i; $('say').textContent = ''; draw(); });
+  g = Kit.clear($('full')); var X = function (t) { return 12 + t * 296 / 9000; };
+  Kit.svg('rect', { x: 12, y: 8, width: X(L) - 12, height: 16, fill: c.peach, stroke: c.orange, 'stroke-width': 1.3 }, g);
+  Kit.svg('rect', { x: 5, y: 24, width: 310, height: 32, fill: '#F3D690', stroke: c.ink, 'stroke-width': 1.2 }, g);
+  for (v = 0; v <= 9000; v += Math.max(s, 100)) Kit.svg('line', { x1: X(v), x2: X(v), y1: 24, y2: 24 + (v % 1000 ? v % 500 ? 5 : 8 : 12), stroke: c.ink, 'stroke-width': v % 1000 ? .7 : 1.4 }, g);
+  for (i = 0; i <= 9; i++) Kit.svg('text', { x: X(i * 1000), y: 51, 'text-anchor': 'middle', 'font-size': 14, fill: c.ink }, g, i);
+  Kit.svg('circle', { cx: X(L), cy: 21, r: 11, fill: 'none', stroke: c.teal, 'stroke-width': 2.4 }, g);
+  $('full').setAttribute('aria-label', 'Stick ' + LET[st] + ' on a ruler with marks every ' + RULERS[ru].name + ' unit. A circle shows where the close-up is.');
+  g = Kit.clear($('lens')); var Z = function (t) { return 160 + (t - mid) * 78 / s; };
+  if (got) { Kit.svg('rect', { id: 'band', x: Z(r - s / 2), y: 4, width: 78, height: 84, fill: c.mint, opacity: .75 }, g); }
+  Kit.svg('path', { d: 'M0 10H' + Z(L) + 'V44H0', fill: c.peach, stroke: c.orange, 'stroke-width': 1.8 }, g);
+  Kit.svg('path', { d: 'M0 44H320', stroke: c.ink, 'stroke-width': 1.8 }, g);
+  for (i = -2; i <= 2; i++) { x = Z(mid + i * s); Kit.svg('line', { x1: x, x2: x, y1: 44, y2: 64, stroke: c.ink, 'stroke-width': 1.8 }, g); Kit.svg('text', { x: x, y: 83, 'text-anchor': Math.abs(i) < 2 ? 'middle' : i < 0 ? 'start' : 'end', dx: Math.abs(i) < 2 ? 0 : i < 0 ? 5 : -5, 'font-size': 17, 'font-weight': 700, fill: c.ink }, g, num(mid + i * s, ru)); }
+  Kit.svg('rect', { x: 1.5, y: 1.5, width: 317, height: 89, rx: 9, fill: 'none', stroke: c.teal, 'stroke-width': 3 }, g);
+  $('lens').setAttribute('aria-label', 'Close-up. The stick ends between ' + num(Math.floor(L / s) * s, ru) + ' and ' + num(Math.floor(L / s) * s + s, ru) + ', about ' + Math.round(L % s / s * 100) + ' percent of the way.');
+  Kit.clear($('choices')); [-1, 0, 1].forEach(function (k) { var v = mid + k * s; Kit.html('button', { onclick: function () { answer(v); } }, $('choices'), num(v, ru)); });
+  Kit.clear($('head')); ['Marks'].concat(LET.split('')).forEach(function (t) { Kit.html('th', { scope: 'col' }, $('head'), t); });
+  Kit.clear($('rows')); RULERS.forEach(function (q, i) { var tr = Kit.html('tr', {}, $('rows')); Kit.html('th', { scope: 'row' }, tr, q.name); for (var j = 0; j < 3; j++) Kit.html('td', { 'class': i === ru && j === st ? 'on' : null }, tr, read[j][i] === undefined ? '\u00b7' : num(read[j][i], i)); });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function answer(v) {
+  var s = RULERS[ru].s, r = nearest(len[st], s);
+  if (v === r) { read[st][ru] = r; draw(); $('say').textContent = 'You write ' + num(r, ru) + '. Any stick that ends in the shaded part, from ' + dec(r - s / 2) + ' to ' + dec(r + s / 2) + ', gets that answer.'; }
+  else $('say').textContent = 'Look at the close-up again. Is the end closer to ' + num(v, ru) + ' or to the mark ' + (v < r ? 'after' : 'before') + ' it?';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('new').onclick = function () { $('say').textContent = ''; deal(); };
+deal();
+
+window.selfTest = function () {
+  var bad = [];
+  for (var k = 0; k < 40; k++) {
+    $('new').click(); var L = len.slice();
+    for (var j = 0; j < 3; j++) for (var i = 0; i < 4; i++) {
+      $('sticks').querySelectorAll('button')[j].click(); $('rulers').querySelectorAll('button')[i].click();
+      var s = [1000, 500, 100, 10][i], hits = 0, bs = $('choices').querySelectorAll('button'), txt = [].map.call(bs, function (b) { return b.textContent; }), vals = txt.map(function (t) { return Math.round(1000 * parseFloat(t.replace('\u00bd', '.5'))); });
+      vals.forEach(function (v, n) { if (vals[n + 1] && vals[n + 1] - v !== s) bad.push(['spacing', txt]); });
+      for (var n = 0; n < 3; n++) { $('choices').querySelectorAll('button')[n].click(); var ok = Math.abs(vals[n] - L[j]) < s / 2; if (/^You write/.test($('say').textContent)) { hits++; if (!ok) bad.push(['wrong answer accepted', L[j], txt[n]]); } else if (ok) bad.push(['right answer refused', L[j], txt[n]]); }
+      if (hits !== 1) bad.push(['one of the three should be right', L[j], txt]);
+      var b = $('band'), right = vals.filter(function (v) { return Math.abs(v - L[j]) < s / 2; })[0], a = +b.getAttribute('x'), end = +$('lens').querySelectorAll('path')[0].getAttribute('d').match(/H([-\d.]+)V/)[1];
+      if (!(end > a && end < a + 78) || Math.abs((end - a) / 78 - (L[j] - right + s / 2) / s) > 1e-6) bad.push(['band', L[j], i]);
+      if (Math.abs(+$('full').querySelector('rect').getAttribute('width') - L[j] * 296 / 9000) > 1e-6) bad.push('stick drawn wrong');
+      if (/\.\d{5}|\de-|NaN/.test($('say').textContent)) bad.push(['odd number', $('say').textContent]);
+    }
+    var row = function (i) { return [].map.call($('rows').children[i].querySelectorAll('td'), function (t) { return t.textContent; }); }, kinds = [0, 1, 2, 3].map(function (i) { return Object.keys(row(i).reduce(function (o, t) { o[t] = 1; return o; }, {})).length; });
+    if (kinds.join() !== '1,1,2,3') bad.push(['lineup should split 1, 1, 2, 3', kinds, L]);
+    if (!row(2).some(function (t) { return /\.0$/.test(t); })) bad.push('one stick should read n.0');
+  }
+  rng = Kit.rng(11); $('say').textContent = ''; deal(); return bad;
+};
+</script>
+</body>
+</html>

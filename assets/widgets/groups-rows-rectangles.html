@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name That Blur</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.both{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:flex-start}
+#pic{width:216px;height:288px;display:block;border:1px solid #E8C9B2;border-radius:6px;background:#fff}
+.side{flex:1 1 220px;max-width:260px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#opts button{padding:.2rem .3rem;font-size:.95rem}
+#opts button.out{text-decoration:line-through;opacity:.45}
+#opts button.yes{background:#1F6670;color:#fff;border-color:#1F6670;opacity:1}
+.top{display:flex;justify-content:space-between;gap:10px;margin:0 0 .4rem;font-size:.97rem}
+#msg{min-height:3rem;margin:.4rem 0}
+.row{margin:.4rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="top"><span id="where"></span><span>Pixels used: <strong id="score"></strong></span></p>
+  <div class="both">
+    <div><canvas id="pic" width="432" height="576" role="img"></canvas><p id="size" style="text-align:center"></p></div>
+    <div class="side"><div id="opts" role="group" aria-label="What is it?"></div>
+      <p id="msg" aria-live="polite"></p>
+      <div class="row"><button id="sharp">Sharper</button><button id="next" class="main">Next picture</button></div></div>
+  </div>
+</main>
+<script>
+// A mystery picture shown with very few pixels. Each "Sharper" doubles the rows and doubles the pixels in each row. MIT License.
+// Pictures are drawn by the functions below on a 192 by 256 canvas, and each big pixel is the average color of its block.
+var $ = function (i) { return document.getElementById(i); }, W = 192, H = 256, COLS = [3, 6, 12, 24, 48], ROUNDS = 5, SEA = '#2C7C89';
+var paper = document.createElement('canvas'); paper.width = W; paper.height = H;
+var g = paper.getContext('2d', { willReadFrequently: true });
+function oval(x, y, a, b, c, turn) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, turn || 0, 0, 2 * Math.PI); g.fill(); }
+function shape(p, c) { g.fillStyle = c; g.beginPath(); p.forEach(function (q, i) { g[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.closePath(); g.fill(); }
+function curve(d, c, w) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.stroke(new Path2D(d)); }
+var DRAW = {
+  'a selfie': function () {
+    oval(96, 104, 62, 74, '#2A1D18'); g.fillStyle = '#2A1D18'; g.fillRect(34, 104, 124, 70);
+    oval(96, 262, 88, 62, '#E0A526'); g.fillStyle = '#A9683F'; g.fillRect(80, 165, 32, 50); oval(96, 118, 46, 60, '#BC7B4E');
+    shape([[50, 100], [60, 62], [96, 50], [132, 62], [142, 100], [112, 74], [80, 76]], '#2A1D18');
+    [75, 117].forEach(function (x) { oval(x, 114, 16, 14, '#1C1C1C'); oval(x, 114, 12, 10, '#EAD9CC'); oval(x, 115, 5, 6, '#1C1C1C'); });
+    curve('M91 113L101 113', '#1C1C1C', 4); curve('M76 148Q96 166 116 148', '#7E2E22', 6);
+  },
+  'an orange cat': function () {
+    shape([[30, 40], [86, 76], [36, 118]], '#E07B22'); shape([[162, 40], [106, 76], [156, 118]], '#E07B22');
+    shape([[42, 60], [72, 80], [46, 100]], '#F2B7A0'); shape([[150, 60], [120, 80], [146, 100]], '#F2B7A0');
+    oval(96, 136, 72, 66, '#E98A2E'); oval(96, 236, 60, 44, '#E07B22');
+    ['M96 74L96 98', 'M78 78L82 98', 'M114 78L110 98', 'M28 130L50 134', 'M164 130L142 134', 'M30 150L52 148', 'M162 150L140 148'].forEach(function (d) { curve(d, '#A84E10', 7); });
+    oval(78, 166, 22, 18, '#FBE7D2'); oval(114, 166, 22, 18, '#FBE7D2');
+    [68, 124].forEach(function (x) { oval(x, 128, 13, 14, '#CFE07A'); oval(x, 128, 5, 13, '#1C1C1C'); });
+    shape([[87, 150], [105, 150], [96, 161]], '#C9505A'); curve('M96 161L96 170', '#7E2E22', 3);
+  },
+  'a basketball': function () {
+    oval(96, 128, 78, 78, '#DD7426'); g.save(); g.beginPath(); g.arc(96, 128, 78, 0, 2 * Math.PI); g.clip();
+    ['M96 40L96 216', 'M10 128L182 128', 'M36 60Q84 128 36 196', 'M156 60Q108 128 156 196'].forEach(function (d) { curve(d, '#33201A', 6); }); g.restore();
+  },
+  'a pumpkin': function () {
+    g.fillStyle = '#4F6B2A'; g.fillRect(86, 44, 20, 42); oval(44, 146, 34, 58, '#C95F14'); oval(148, 146, 34, 58, '#C95F14');
+    oval(68, 146, 34, 66, '#DE741C'); oval(124, 146, 34, 66, '#DE741C'); oval(96, 146, 26, 70, '#EE8A2C');
+    curve('M70 84Q54 146 70 206', '#A94A0D', 4); curve('M122 84Q138 146 122 206', '#A94A0D', 4);
+  },
+  'a sunflower': function () {
+    g.fillStyle = '#4F7D35'; g.fillRect(89, 150, 14, 106); oval(124, 218, 32, 12, '#4F7D35', -0.5);
+    for (var i = 0; i < 16; i++) { var a = i * Math.PI / 8; oval(96 + 56 * Math.cos(a), 104 + 56 * Math.sin(a), 30, 12, i % 2 ? '#F2B01E' : '#E89A12', a); }
+    oval(96, 104, 38, 38, '#5B3420'); oval(96, 104, 22, 22, '#7A4A2B');
+  },
+  'a fried egg': function () {
+    oval(96, 130, 78, 60, '#FBF8F1'); oval(62, 160, 44, 40, '#FBF8F1'); oval(134, 104, 44, 46, '#FBF8F1'); oval(120, 168, 42, 34, '#FBF8F1');
+    oval(98, 130, 32, 32, '#F0A21C'); oval(88, 120, 9, 7, '#FBD98A');
+  },
+  'a slice of pizza': function () {
+    shape([[22, 66], [170, 66], [96, 238]], '#F1BC4A'); g.fillStyle = '#B8702F'; g.beginPath(); g.roundRect(12, 42, 168, 34, 17); g.fill();
+    [[62, 104], [118, 98], [94, 150], [98, 200]].forEach(function (p, i) { oval(p[0], p[1], i === 3 ? 10 : 17, i === 3 ? 10 : 17, '#B23A24'); });
+    [[92, 92], [130, 130], [72, 138]].forEach(function (p) { oval(p[0], p[1], 8, 5, '#4F7D35', 0.6); });
+  },
+  'a goldfish': function () {
+    shape([[118, 128], [178, 76], [166, 128], [178, 180]], '#F2A63C'); shape([[60, 84], [98, 52], [116, 90]], '#F2A63C'); shape([[70, 172], [92, 204], [108, 166]], '#F2A63C');
+    oval(76, 128, 64, 46, '#EC7F1E'); oval(74, 146, 44, 24, '#F8C07A'); oval(40, 116, 11, 11, '#fff'); oval(38, 116, 5, 5, '#1C1C1C');
+    curve('M62 94Q76 128 62 162', '#B8560E', 4); curve('M14 138L26 142', '#7E2E22', 4);
+  }
+};
+var NAMES = Object.keys(DRAW), PIX = {};
+NAMES.forEach(function (n) { g.fillStyle = SEA; g.fillRect(0, 0, W, H); DRAW[n](); PIX[n] = g.getImageData(0, 0, W, H).data; });
+function average(name, x0, y0, s) {
+  var d = PIX[name], t = [0, 0, 0];
+  for (var y = y0; y < y0 + s; y++) for (var x = x0; x < x0 + s; x++) for (var k = 0; k < 3; k++) t[k] += d[4 * (y * W + x) + k];
+  return t.map(function (v) { return Math.round(v / (s * s)); });
+}
+var rng = Kit.rng(), order, at, level, used, done, wrong, cells = [], seeSharp;
+function start() { order = rng.shuffle(NAMES).slice(0, ROUNDS); at = 0; used = 0; begin(); }
+function begin() { level = 0; done = false; seeSharp = false; wrong = {}; $('msg').textContent = 'What is it? A wrong guess costs you: the picture gets sharper.'; draw(); }
+function rows() { return COLS[level] * 4 / 3; }
+function drawPic() {
+  var c = $('pic').getContext('2d'), name = order[at], n = seeSharp ? W : COLS[level], s = W / n, big = 432 / n;
+  cells = [];
+  for (var j = 0; j < H / s; j++) for (var i = 0; i < n; i++) {
+    var a = average(name, i * s, j * s, s); if (!seeSharp) cells.push([i, j, a]);
+    c.fillStyle = 'rgb(' + a.join(',') + ')'; c.fillRect(i * big, j * big, big + .5, big + .5);
+  }
+  if (!seeSharp && n <= 24) {
+    c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = n > 12 ? 1 : 2; c.beginPath();
+    for (i = 1; i < n; i++) { c.moveTo(i * big, 0); c.lineTo(i * big, 576); }
+    for (j = 1; j < H / s; j++) { c.moveTo(0, j * big); c.lineTo(432, j * big); }
+    c.stroke();
+  }
+  $('pic').setAttribute('aria-label', done ? 'The picture: ' + name : 'A mystery picture made of ' + rows() + ' rows of ' + COLS[level] + ' colored squares');
+}
+function draw() {
+  drawPic();
+  $('where').textContent = 'Picture ' + (at + 1) + ' of ' + ROUNDS; $('score').textContent = used;
+  $('size').innerHTML = '<strong>' + rows() + '</strong> rows of <strong>' + COLS[level] + '</strong> pixels';
+  Kit.clear($('opts'));
+  NAMES.forEach(function (n) {
+    Kit.html('button', { 'data-n': n, disabled: done || !!wrong[n], 'class': wrong[n] ? 'out' : done && n === order[at] ? 'yes' : null, onclick: function () { guess(n); } }, $('opts'), n);
+  });
+  $('sharp').textContent = done ? (seeSharp ? 'Blurry again' : 'See it sharp') : 'Sharper'; $('sharp').disabled = !done && level === COLS.length - 1;
+  $('next').disabled = !done; $('next').textContent = at === ROUNDS - 1 ? 'Play again' : 'Next picture';
+}
+function guess(n) {
+  if (done || wrong[n]) return;
+  if (n === order[at]) {
+    done = true; var c = COLS[level] * rows(); used += c;
+    $('msg').textContent = 'Yes, it\u2019s ' + n + '. You needed ' + c.toLocaleString('en-US') + ' pixels.' + (at === ROUNDS - 1 ? ' Your total for five pictures is ' + used.toLocaleString('en-US') + '.' : '');
+  } else {
+    wrong[n] = 1; var more = level < COLS.length - 1; if (more) level++;
+    $('msg').textContent = 'It isn\u2019t ' + n + '.' + (more ? ' Here\u2019s a sharper look.' : ' That\u2019s as sharp as it gets.');
+  }
+  draw();
+}
+$('sharp').onclick = function () { if (done) seeSharp = !seeSharp; else if (level < COLS.length - 1) level++; draw(); };
+$('next').onclick = function () { if (!done) return; if (at === ROUNDS - 1) start(); else { at++; begin(); } };
+start();
+window.selfTest = function () {
+  var bad = [], want = [12, 48, 192, 768, 3072], press = function (n) { [].filter.call(document.querySelectorAll('#opts button'), function (b) { return b.getAttribute('data-n') === n; })[0].click(); };
+  for (var game = 0; game < 3; game++) {
+    start(); var sum = 0;
+    if (new Set(order).size !== ROUNDS) bad.push('repeated picture');
+    for (var r = 0; r < ROUNDS; r++) {
+      var ans = order[at], misses = (game * 2 + r) % 5, others = NAMES.filter(function (n) { return n !== ans; });
+      if (!$('next').disabled) bad.push('next is open too soon');
+      for (var m = 0; m <= misses; m++) {
+        var seen = {}; cells.forEach(function (c) { seen[c[0] + ',' + c[1]] = 1; });              // count the squares one by one
+        if (Object.keys(seen).length !== want[m] || cells.length !== want[m]) bad.push('level ' + m + ' has ' + cells.length + ' pixels');
+        var t = $('size').textContent.match(/\d+/g).map(Number), n = 0; for (var i = 0; i < t[0]; i++) n += t[1];
+        if (n !== want[m]) bad.push('label says ' + t.join(' rows of '));
+        if (m < misses) { if (m % 2) $('sharp').click(); else press(others[m]); }
+      }
+      press(ans); sum += want[misses];
+      if (!done || used !== sum) bad.push('score ' + used + ', expected ' + sum);
+      if (+$('score').textContent !== sum) bad.push('score shown wrong');
+      $('sharp').click(); if (!seeSharp) bad.push('no sharp view'); $('sharp').click(); $('next').click();
+    }
+  }
+  NAMES.forEach(function (n) {                                          // the average of the 12 big pixels is the average of the whole picture
+    var all = [0, 0, 0], d = PIX[n], few = [0, 0, 0];
+    for (var i = 0; i < d.length; i++) if (i % 4 < 3) all[i % 4] += d[i] / (W * H);
+    for (i = 0; i < 12; i++) average(n, (i % 3) * 64, Math.floor(i / 3) * 64, 64).forEach(function (v, k) { few[k] += v / 12; });
+    all.forEach(function (v, k) { if (Math.abs(v - few[k]) > 1) bad.push('wrong average for ' + n); });
+  });
+  start();
+  return bad;
+};
+</script>
+</body>
+</html>

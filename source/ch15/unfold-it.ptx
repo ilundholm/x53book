@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-unfold-it">
+  <title>Unfold It</title>
+
+  <introduction>
+    <p>There are exactly 35 ways to join six squares along their sides. Some of them fold up into a cube. The rest look as if they will, right up until the last fold.</p>
+    <p>Think you can tell which is which? You'll probably feel sure of yourself for about three shapes.</p>
+  </introduction>
+
+  <subsection xml:id="unfold-play">
+    <title>Play</title>
+
+    <exploration xml:id="uf-play-fold" label="uf-play-fold">
+      <title>Will it fold?</title>
+      <introduction>
+        <p>Make your call first. Then watch it fold. You can drag the picture to look around it, and use the slider to unfold it again.</p>
+        <figure xml:id="uf-fig-fold">
+          <caption>Will It Fold?</caption>
+          <interactive xml:id="uf-int-fold" label="uf-int-fold" iframe="widgets/unfold-it.html" width="100%" aspect="3:4">
+            <shortdescription>Predict whether six joined squares will fold into a cube, then watch them fold in three dimensions</shortdescription>
+            <static>
+              <p>Copy these shapes onto grid paper with squares about an inch wide, and draw several of your own with six squares each. Predict which ones will fold up into a cube. Then cut them out and fold along the lines.</p>
+              <image source="img/ch15-suspects.svg" width="80%"><shortdescription>Four shapes, each made of six squares joined along their sides</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Call at least eight shapes. How many did you get right? Which one surprised you?</p></statement>
+      </task>
+      <task>
+        <statement><p>Press <q>Draw my own</q> and design a shape that you think would fool your roommate. Try it on them.</p></statement>
+        <hint><p>The good ones are long and lopsided. A plus sign fools nobody.</p></hint>
+      </task>
+      <task>
+        <statement><p>Pick three shapes that didn't close, and look at the outlined squares. What goes wrong every time? Why does that always leave a side of the cube open?</p></statement>
+        <answer><p>Two squares land on the same side. A cube has six sides, and you have only six squares, so there are none to waste. If one side gets two squares, some other side gets none.</p></answer>
+      </task>
+      <task>
+        <statement><p>Suppose a shape has five squares in a straight row. Without folding it, how do you know it can't work? What about a shape that has four squares in a 2 by 2 block?</p></statement>
+        <hint><p>Follow the row around the cube. How many sides can you visit before you're back where you began?</p></hint>
+        <solution><p>Four squares in a row wrap all the way around the cube, like a belt. A fifth one lands on top of the first. In a 2 by 2 block, four squares meet at one point. But only three sides of a cube meet at a corner, so there's no room for the fourth. The paper won't even bend until you cut a slit, and then two of the four squares land on the same side.</p></solution>
+      </task>
+      <task>
+        <statement><p>How many of the 35 close? Take a guess, and then find out. (It's a good job to split with friends.)</p></statement>
+        <answer><p>11 of them</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>net</idx>A flat pattern that folds up to make a solid, with no gaps and no overlaps, is called a <term>net</term> of the solid. A cube has exactly 11 different nets. The other 24 shapes are impostors, and they all fail for the same reason: a square goes to waste.</p>
+  </subsection>
+
+  <subsection xml:id="unfold-parts">
+    <title>What do you call that corner thing?</title>
+
+    <p>To talk about solids, we need names for their parts. A child who says <q>pointy bit</q> is thinking fine, but <em>vertex</em> is quicker.</p>
+
+    <figure xml:id="uf-fig-parts">
+      <caption>The parts of a box</caption>
+      <image source="img/ch15-parts.svg" width="85%">
+        <shortdescription>A box with one face, one edge and one vertex labeled. Hidden edges are dashed.</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="uf-def-parts">
+      <title>Faces, edges and vertices</title>
+      <statement>
+        <p><idx>face</idx><idx>edge</idx><idx>vertex</idx><idx>polyhedron</idx>A solid whose sides are all flat polygons is called a <term>polyhedron</term>. Each flat side is a <term>face</term>. Two faces meet along an <term>edge</term>, and edges meet at a <term>vertex</term>. (More than one vertex? They're <em>vertices</em>.)</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="uf-fig-solids">
+      <caption>Six solids worth knowing by name</caption>
+      <image source="img/ch15-solids.svg" width="100%">
+        <shortdescription>A pentagonal prism, a square pyramid, a triangular prism lying on its side, a cylinder, a cone and a sphere</shortdescription>
+      </image>
+    </figure>
+
+    <p><ul>
+      <li><p><idx>prism</idx>A <term>prism</term> has two congruent, parallel <term>bases</term>, connected by parallelograms. In this book the connecting faces will be rectangles. Slide a triangle straight up and it sweeps out a triangular prism.</p></li>
+      <li><p><idx>pyramid</idx>A <term>pyramid</term> has one base, and every other face is a triangle. The triangles meet at a point.</p></li>
+      <li><p><idx>cylinder</idx><idx>cone</idx><idx>sphere</idx>A <term>cylinder</term> is like a prism with circles for bases. A <term>cone</term> is like a pyramid with a circle for a base. A <term>sphere</term> is a perfectly round ball, with every point the same distance from the center. These three have curved surfaces, so they aren't polyhedra.</p></li>
+    </ul></p>
+
+    <p>Prisms and pyramids get their first names from their bases, and <q>base</q> doesn't mean <q>bottom.</q> The triangular prism in the picture is resting on a rectangle. It's still a triangular prism, for the same reason that you're still you when you're lying down.</p>
+  </subsection>
+
+  <subsection xml:id="unfold-euler">
+    <title>Every edge is a cut or a fold</title>
+
+    <exploration xml:id="uf-play-count" label="uf-play-count">
+      <title>Count everything</title>
+      <introduction><p>Find a small box you don't need, such as a tea box or a toothpaste box. (Ignore any flaps that are there only for glue.)</p></introduction>
+      <task>
+        <statement><p>Count the vertices, edges and faces of a box, a triangular prism, a square pyramid and a pentagonal prism. Then, for each solid, work out vertices minus edges plus faces. What do you notice?</p></statement>
+        <answer><p>Box: 8, 12, 6. Triangular prism: 6, 9, 5. Square pyramid: 5, 8, 5. Pentagonal prism: 10, 15, 7. Vertices minus edges plus faces is 2 every time.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now cut your box apart. Cut along whole edges only, and make as few cuts as you can so that it lies flat in one piece. How many edges did you cut? How many are still folds? Compare with a friend whose net looks different.</p></statement>
+        <answer><p>7 cuts and 5 folds, for both of you</p></answer>
+      </task>
+      <task>
+        <statement>
+          <p>Somebody made only 6 cuts, three around the top and three around the bottom. Every corner has been cut. So why won't this box open out flat? Where could the last cut go?</p>
+          <figure xml:id="uf-fig-band">
+            <caption>Six cuts (thick lines), and both lids are open</caption>
+            <image source="img/ch15-band.svg" width="100%">
+              <shortdescription>A cube with three top edges and three bottom edges cut, then the same cube with both lids open and four walls still joined</shortdescription>
+            </image>
+          </figure>
+        </statement>
+        <answer><p>The four walls are still a closed band, like a bracelet. Cut down any one of the four upright edges, and the bracelet opens. That cut also joins the top cuts to the bottom cuts, and it's number 7.</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="uf-fig-cuts">
+      <caption>Seven cuts (thick lines) open a cube. The other five edges become the folds of the net.</caption>
+      <image source="img/ch15-cuts.svg" width="95%">
+        <shortdescription>A cube with 7 of its 12 edges drawn thick, and the cross-shaped net it opens into, with 5 dashed folds</shortdescription>
+      </image>
+    </figure>
+
+    <p>It doesn't matter who cuts the box, or how: 7 cuts, 5 folds. That's the key to the mysterious 2.</p>
+
+    <theorem xml:id="uf-thm-euler">
+      <title>Euler's formula</title>
+      <statement>
+        <p><idx>Euler's formula</idx>Suppose a polyhedron has <m>V</m> vertices, <m>E</m> edges and <m>F</m> faces, no holes going through it, and no hollow space sealed up inside. (Each face has to be an ordinary polygon, too, not a polygon with a window cut out of it.) Then
+        <md>V - E + F = 2.</md></p>
+      </statement>
+      <proof>
+        <p>We'll picture a solid with no dents. (Dents take more care, but the count comes out the same.) Cut it open so that it lies flat in one piece, with as few cuts as possible. (It's fine if parts of it land on top of each other.) Now every edge is either a fold or a cut.</p>
+        <p><em>Count the folds.</em> Put down one face. Each new face gets attached with one fold. A box has 6 faces, so it has 5 folds. A solid with <m>F</m> faces has <m>F-1</m>.</p>
+        <p><em>Count the cuts.</em> Think of the vertices as towns and the cuts as roads.</p>
+        <p><ul>
+          <li><p>The roads reach every town, because a corner won't lie flat until you cut into it.</p></li>
+          <li><p>The roads are all connected. If they came in two separate parts, a closed band of paper would be left between them, like the four walls in <xref ref="uf-fig-band"/>.</p></li>
+          <li><p>The roads make no loops, because cutting all the way around a loop would make a piece fall off.</p></li>
+        </ul></p>
+        <p>So start in one town and build. Each new road reaches exactly one new town. A box has 8 towns, so it takes 7 roads. A solid with <m>V</m> vertices takes <m>V-1</m>.</p>
+        <p><em>Add.</em> For the box, <m>7+5=12</m> edges. For any solid,
+        <md>E = (V-1) + (F-1) = V + F - 2.</md>
+        That's Euler's formula, with the letters moved around.</p>
+      </proof>
+    </theorem>
+
+    <p>Leonhard Euler wrote about this pattern in the 1750s. You could have found it with a toothpaste box.</p>
+
+    <p>And here's a question that stayed open for about 50 years. Take any polyhedron with no dents. Can you always choose cuts along its edges so that it opens into one flat piece <em>without overlapping itself</em>? Solid after solid worked, and many people expected the answer to be yes. Then, in November of 2026, Robert Barish announced a solid with 276 vertices, squashed almost flat, that overlaps no matter which edges you cut. A computer has checked the proof, and as we write this, other mathematicians are still going over it. A thousand examples that work can't promise you the next one.</p>
+  </subsection>
+
+  <subsection xml:id="unfold-area">
+    <title>How much does it take to cover it?</title>
+
+    <p><idx>surface area</idx>The <term>surface area</term> of a solid is the total area of its outside. For a polyhedron, add up the areas of the faces. A net helps because it lays every face out where you can see it. It's hard to forget the back of something when the back is lying right there on the table.</p>
+
+    <example xml:id="uf-ex-wedge">
+      <title>The gym wedge</title>
+      <statement>
+        <p>A gymnastics club is sewing a cover for a foam wedge. The wedge is 4 feet long, 3 feet high and 6 feet wide, and its slanted side is 5 feet long. How much fabric does the cover take, not counting seams?</p>
+        <image source="img/ch15-ramp.svg" width="95%"><shortdescription>A triangular prism with a 3-4-5 triangle base, 6 deep, beside its net of three rectangles and two triangles</shortdescription></image>
+      </statement>
+      <solution>
+        <p>The three rectangles are 4 by 6, 5 by 6 and 3 by 6. The two triangles are each half of a 4 by 3 rectangle.
+        <md>
+          <mrow>24+30+18 \amp= 72</mrow>
+          <mrow>2\times\left(\tfrac12\times 4\times 3\right) \amp= 12</mrow>
+        </md>
+        The cover takes <m>72+12=84</m> square feet of fabric.</p>
+        <p>There's a shortcut hiding in the net. The three rectangles make one long rectangle, 6 feet wide and <m>4+5+3=12</m> feet long.</p>
+      </solution>
+    </example>
+
+    <p>Look at the net of the wedge again. Its three rectangles join into one long strip, and the strip is exactly as long as the perimeter of the triangle, because it wraps around once. That works for every prism whose side faces are rectangles. It even works for a cylinder. Peel the label off a can, and it's a rectangle.</p>
+
+    <example xml:id="uf-ex-can">
+      <title>Peel the can</title>
+      <statement>
+        <p>A can has a radius of 1.5 inches and is 4 inches tall. Find the area of its label, and then its whole surface area.</p>
+        <image source="img/ch15-can.svg" width="92%"><shortdescription>A can with radius 1.5 and height 4, beside its net: a rectangle for the label with a circle above and below</shortdescription></image>
+      </statement>
+      <solution>
+        <p>The label is 4 inches tall. How long is it? It goes around the lid exactly once, so its length is the circumference, <m>2\pi\times 1.5=3\pi</m>. Its area is <m>3\pi\times 4=12\pi</m>, or about 37.7 square inches.</p>
+        <p>Each circle has area <m>\pi\times 1.5^2=2.25\pi</m>. Altogether the surface area is
+        <md>12\pi+2\times 2.25\pi=16.5\pi,</md>
+        or about 51.8 square inches.</p>
+      </solution>
+    </example>
+
+    <p>A cone unrolls, too. Its side opens into a wedge of a circle, like a slice of pie. A sphere is the stubborn one. No matter how you cut it, it won't lie flat without stretching or tearing. That's why every flat map of the world has to get something wrong.</p>
+  </subsection>
+
+  <subsection xml:id="unfold-lens">
+    <title>Teacher's Lens</title>
+    <p>Children meet solids as things to stack and roll long before they meet the words. The trouble usually starts when a solid turns into a drawing. Hand them the real thing whenever you can.</p>
+
+    <activity xml:id="uf-lens-solids" label="uf-lens-solids">
+      <title>What are they thinking?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo says, <q>A cube has 24 edges. Six squares, four sides each, six times four.</q></p></stack>
+          </sidebyside>
+          <p>What's smart about Theo's method? What would you ask next?</p>
+        </statement>
+        <solution><p>He has a plan instead of a guess, and 24 is the right number of <em>square sides</em>. What he hasn't noticed is that on the cube they come in pairs. Hand him a cube and ask him to put a finger on one edge: <q>Which squares does this edge belong to?</q> Every edge gets counted twice, once from each side, so there are <m>24\div 2=12</m>. That's worth more than being told <q>12.</q> The same idea works for any polyhedron.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo draws a net for a triangular prism. <q>Three rectangles and two triangles. I counted!</q></p></stack>
+          </sidebyside>
+          <p><image source="img/ch15-milo.svg" width="70%"><shortdescription>Three rectangles in a row, with one triangle above the first rectangle and one above the third</shortdescription></image></p>
+          <p>What does Milo understand? What should happen before you say anything about it?</p>
+        </statement>
+        <solution><p>Milo knows exactly which faces a triangular prism has, and that's the first half of the job. The other half is where they go. Before you say anything, let him cut it out and fold it. Both triangles will land on the same end, and the other end will be open. Ask, <q>Which piece would you move? Where could it go?</q> Any spot along the bottom of the strip will do.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa looks at a camping tent shaped like a triangular prism. <q>It's a pyramid, because it's pointy on top.</q></p></stack>
+          </sidebyside>
+          <p>What picture is Rosa carrying in her head? What two things would you put in front of her?</p>
+        </statement>
+        <solution><p>For Rosa, <q>pyramid</q> means <q>triangles going up.</q> Put a square pyramid and a triangular prism side by side and ask her to run a finger along the very top of each one. One top is a single point, and the other is a whole edge. Then stand the prism on its triangle: <q>Did it turn into a different solid?</q> Sorting solids in several positions helps children look past which way is up.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A student asks a chatbot about Euler's formula and gets this reply: <q>Euler's formula is false. A cylinder has 3 faces, 2 edges and 0 vertices, and <m>0-2+3=1</m>, not 2.</q> How would you answer?</p>
+        </statement>
+        <solution><p>The arithmetic is fine, but the formula never made a promise about cylinders. It's about polyhedra, where every face is a flat polygon. Reading what a theorem is <em>about</em> is half of reading a theorem.</p>
+        <p>The student may also have noticed that books disagree about cylinders. Some say a cylinder has 2 faces, since only two are flat. Some say 3. Some don't use <q>edge</q> for a curved rim at all. Check which definition your school's materials use, and let children say <q>two flat faces and one curved surface.</q> Nobody can argue with that.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="unfold-check">
+    <title>Check Yourself</title>
+
+    <exercise label="uf-check-suspects">
+      <title>Four suspects</title>
+      <statement>
+        <p>Only one of these is a net of a cube. Which one?</p>
+        <image source="img/ch15-suspects.svg" width="85%"><shortdescription>A: five in a row and one above. B: a staircase of pairs. C: four in a row, two above. D: four in a row, two below.</shortdescription></image>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p>A</p></statement><feedback><p>It has five squares in a row. Four are enough to go all the way around, so where does the fifth one land?</p></feedback></choice>
+        <choice correct="yes"><statement><p>B</p></statement><feedback><p>Yes. The staircase looks hopeless, but every square lands on its own side.</p></feedback></choice>
+        <choice><statement><p>C</p></statement><feedback><p>Look for a place where four squares meet at one point. How many faces of a cube meet at a corner?</p></feedback></choice>
+        <choice><statement><p>D</p></statement><feedback><p>The row of four makes a belt around the cube. The belt needs one square to close it on each side, and both extra squares are on the same side.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="uf-check-seven">
+      <title>A pyramid you've never met</title>
+      <statement><p>The base of a pyramid has 7 sides. How many edges does the pyramid have? <fillin mode="number" answer="14" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 7 around the base, and 7 going up to the point.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's one set of edges. Count the ones around the base, and also the ones that go up to the point.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>It has 8 faces and 8 vertices. How many edges?</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>That's the prism with a 7-sided base. A pyramid has only one base.</p></feedback></test>
+          <feedback><p>Not yet. Sketch the base, put a dot above it, and connect.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are 7 edges around the base, and one from each corner of the base up to the point: <m>7+7=14</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uf-check-pieces">
+      <title>Name it from its pieces</title>
+      <statement><p>Someone took a net apart. Match each set of pieces with its solid.</p></statement>
+      <cardsort>
+        <match><premise>2 triangles and 3 rectangles</premise><response order="3">triangular prism</response></match>
+        <match><premise>1 square and 4 triangles</premise><response order="5">square pyramid</response></match>
+        <match><premise>4 triangles and nothing else</premise><response order="4">triangular pyramid</response></match>
+        <match><premise>2 circles and 1 rectangle</premise><response order="2">cylinder</response></match>
+        <match><premise>1 circle and 1 wedge of a larger circle</premise><response order="1">cone</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="uf-check-opposite">
+      <title>Across from P</title>
+      <statement>
+        <p>This net gets folded into a cube, with the letters on the outside. Which letter is on the side opposite P?</p>
+        <image source="img/ch15-letters.svg" width="62%"><shortdescription>A net in three steps. Bottom row: P, Q. Middle row: R above Q, then S, T. Top row: U above T.</shortdescription></image>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p>Q</p></statement><feedback><p>P and Q share an edge, so they're next to each other.</p></feedback></choice>
+        <choice><statement><p>R</p></statement><feedback><p>R is opposite T. When three squares are in a straight row, the two ends fold up to face each other.</p></feedback></choice>
+        <choice correct="yes"><statement><p>S</p></statement><feedback><p>Yes. R and T face each other, Q and U face each other, and that leaves P and S.</p></feedback></choice>
+        <choice><statement><p>U</p></statement><feedback><p>They're the farthest apart on paper, but folding changes that. Start with R, S and T. Which two of those face each other?</p></feedback></choice>
+      </choices>
+      <hint><p>In any row of three, the squares at the ends fold up to face each other.</p></hint>
+    </exercise>
+
+    <exercise label="uf-check-cuts">
+      <title>Open the tent</title>
+      <statement><p>You want to open a triangular prism into a net. How many edges do you have to cut? <fillin mode="number" answer="5" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. That's one less than its 6 vertices.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's how many folds are left, one less than the number of faces. What happens to the other edges?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's every edge. If you cut them all, you'd have five loose pieces.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>It has 6 vertices, but a network with no loops needs one fewer cut than that.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's the number for a cube. This solid has fewer vertices.</p></feedback></test>
+          <feedback><p>Not yet. How many edges are there in all, and how many have to stay as folds to hold the 5 faces together?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>It has 9 edges. Holding 5 faces together takes 4 folds, so 5 edges get cut.</p></solution>
+    </exercise>
+
+    <exercise label="uf-check-same">
+      <title>Two nets, one box</title>
+      <statement correct="no"><p>True or false: if you cut the same box open in two different ways, you can get nets with different areas.</p></statement>
+      <feedback><p>It's false. Either way, the net is made of the same faces, so the area is the surface area of the box. The <em>shapes</em> can be very different. (For a box that isn't a cube, even the perimeters can be different.)</p></feedback>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="unfold-practice">
+    <title>Practice</title>
+
+    <exercise label="uf-name-nets">
+      <statement>
+        <p>Name the solid that each net makes. Then give its numbers of faces, vertices and edges.</p>
+        <image source="img/ch15-name-nets.svg" width="98%"><shortdescription>1: a square, 4 triangles. 2: 6 rectangles, 2 hexagons. 3: 3 rectangles, 2 triangles. 4: a pentagon, 5 triangles.</shortdescription></image>
+      </statement>
+      <answer><p>1: square pyramid (5, 5, 8). 2: hexagonal prism (8, 12, 18). 3: triangular prism (5, 6, 9). 4: pentagonal pyramid (6, 6, 10).</p></answer>
+    </exercise>
+
+    <exercise label="uf-any-prism">
+      <statement><p>A prism has bases with 20 sides. How many faces, vertices and edges does it have? Explain how you know without drawing it, and check with Euler's formula. Then do the same for a prism whose bases have <m>n</m> sides.</p></statement>
+      <answer><p>22 faces, 40 vertices and 60 edges. For <m>n</m> sides: <m>n+2</m>, <m>2n</m> and <m>3n</m>.</p></answer>
+      <solution><p>Each side of the base gets its own rectangle, plus there are 2 bases: 22 faces. Each base has 20 vertices: 40. There are 20 edges around each base and 20 connecting them: 60. Check: <m>40-60+22=2</m>. With <m>n</m> in place of 20, <m>2n-3n+(n+2)=2</m>, whatever <m>n</m> is.</p></solution>
+    </exercise>
+
+    <exercise label="uf-lantern">
+      <statement><p>A paper lantern is a square pyramid. The base is a square with sides of 6 inches. Each triangle is 5 inches tall, measured along the slanted face. Sketch a net and find the surface area. Is the whole lantern 5 inches tall, or shorter, or taller? Why?</p></statement>
+      <answer><p>96 square inches</p></answer>
+      <solution><p>The base is <m>6\times 6=36</m>. Each triangle is <m>\tfrac12\times 6\times 5=15</m>, and there are four: 60. In all, 96 square inches. The lantern itself is shorter than 5 inches, because the 5 is measured along a slant, and a slanted path to the tip is longer than going straight up. (By the Pythagorean theorem, the height is 4 inches.)</p></solution>
+    </exercise>
+
+    <exercise label="uf-draw-box">
+      <statement><p>On grid paper, draw a net for a box that's 1 by 2 by 3. Then draw a second net for the same box that isn't a slide, turn or flip of the first. What's the area of each one?</p></statement>
+      <answer><p>22 square units each</p></answer>
+      <solution><p>Start with a strip that wraps around the box, such as rectangles that are 3 tall and 1, 2, 1 and 2 wide. Add a 1 by 2 rectangle to the top edge and another to the bottom edge. For a second net, move one of those to a different place along its edge. The faces are <m>1\times 2</m>, <m>1\times 3</m> and <m>2\times 3</m>, two of each: <m>2(2+3+6)=22</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uf-perimeter">
+      <statement><p>The 11 nets of a cube look nothing alike, but if each square is 1 inch wide, all 11 have the same perimeter. What is it? Explain why it has to be the same for all of them.</p></statement>
+      <hint><p>What did each cut turn into?</p></hint>
+      <answer><p>14 inches</p></answer>
+      <solution><p>Opening a cube always takes 7 cuts. Each cut edge leaves two sides on the outline of the net, one on each side of the scissors. That's <m>7\times 2=14</m> sides, each 1 inch long. (You can also start from six separate squares, with 24 sides. Each of the 5 folds hides two of them: <m>24-10=14</m>.)</p></solution>
+    </exercise>
+
+    <exercise label="uf-flaps">
+      <statement><p>Your third graders are cutting food boxes open to find nets. One group counts the pieces of their cracker box and announces, <q>It has 10 faces.</q> The box has glue flaps at both ends. What would you say? What would you tell the class before they start next time?</p></statement>
+      <solution><p>They counted carefully, and the cardboard really does come in extra pieces. Bring back the question of what a face is: <q>Fold it up again. How many flat sides could you put a sticker on?</q> Then have them color each side of the closed box before they open it. The flaps that aren't colored are the ones that were hiding. Next time, have them color (or number) the faces first and predict how many they'll find. It's also a nice moment to ask why a real box needs more cardboard than its surface area.</p></solution>
+    </exercise>
+
+    <exercise label="uf-soccer">
+      <statement><p>The classic soccer ball is sewn from 12 pentagons and 20 hexagons. How many seams does it have between pieces? How many corners where the pieces meet? Don't count on a ball. Figure it out.</p></statement>
+      <hint><p>Use Theo's idea. How many sides do all the pieces have altogether, and how many sides make one seam?</p></hint>
+      <answer><p>90 seams and 60 corners</p></answer>
+      <solution><p>The pieces have <m>12\times 5+20\times 6=180</m> sides. Each seam joins two of them, so there are 90 seams. That's 90 edges and <m>12+20=32</m> faces, and Euler's formula gives <m>V-90+32=2</m>, so <m>V=60</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uf-tin">
+      <statement><p>A popcorn tin has a radius of 5 inches and a height of 12 inches. You want to wrap the side and the lid in paper, but not the bottom. How much paper do you need, with no overlap? Leave <m>\pi</m> in your answer, and then give a decimal.</p></statement>
+      <answer><p><m>145\pi</m>, or about 455.5 square inches</p></answer>
+      <solution><p>The side unrolls into a rectangle that's 12 inches tall and <m>2\pi\times 5=10\pi</m> inches long: <m>120\pi</m>. The lid is <m>\pi\times 5^2=25\pi</m>. Together, <m>145\pi\approx 455.5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uf-four-triangles">
+      <title><m>\star</m> Four triangles</title>
+      <statement>
+        <p>There are three ways to join four equilateral triangles along their sides. Which ones fold into a triangular pyramid? For any that don't, explain exactly what goes wrong. Then explain why nobody needs to look for a fourth way.</p>
+        <image source="img/ch15-four-triangles.svg" width="98%"><shortdescription>P is a large triangle made of four. Q is a strip that makes a parallelogram. R has four triangles around one point.</shortdescription></image>
+      </statement>
+      <hint><p>How many faces of the pyramid meet at each corner? For the last part, start with three triangles in a row.</p></hint>
+      <solution><p>P and Q work. R doesn't. All four of its triangles meet at one point, but only three faces meet at each corner of the pyramid, so the fourth triangle lands on top of the first.</p>
+      <p>Why are there only three? Three joined triangles always make the same trapezoid, and it has five places on its outside for a fourth. Put it on the short side, against the middle triangle, and you get P. Put it on either slanted side and you get Q. The three triangles meet at the middle of the long side, so putting the fourth on either half of the long side gives R, the fan.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="unfold-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="uf-praxis-box">
+      <statement><p>What is the surface area, in square centimeters, of a closed box that's 2 cm by 3 cm by 7 cm? <fillin mode="number" answer="82" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>2(6+14+21)=82</m>.</p></feedback></test>
+          <test><numcmp value="41"/><feedback><p>That's three of the faces. Each one has a twin on the opposite side.</p></feedback></test>
+          <test><numcmp value="42"/><feedback><p>That's <m>2\times 3\times 7</m>, which counts the cubes inside. This question is about the outside.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>You added the lengths. Find the area of each face.</p></feedback></test>
+          <feedback><p>Not yet. List the three different rectangles, and remember that there are two of each.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The faces are 2 by 3, 2 by 7 and 3 by 7, two of each: <m>2(6+14+21)=2\times 41=82</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uf-praxis-words">
+      <statement><p>Which of these describes a net of a cube?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Two rows of three squares, one directly above the other</p></statement><feedback><p>That has four squares meeting at a point, and only three faces of a cube meet at a corner.</p></feedback></choice>
+        <choice><statement><p>Six squares in a row</p></statement><feedback><p>Four squares go all the way around. The last two land on top of the first two.</p></feedback></choice>
+        <choice><statement><p>Four squares in a row, with one square above the first and one above the last</p></statement><feedback><p>Both extra squares land on the same side, so the opposite side stays open.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Four squares in a row, with one square above the first and one below the third</p></statement><feedback><p>Yes. The row makes a belt, and the other two close the top and the bottom. It doesn't matter where along the row they go.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="uf-praxis-student">
+      <statement><p>A can has a radius of 3 inches and a height of 10 inches. To find its surface area, a student draws a net and writes <m>2\times\pi\times 3^2+6\times 10</m>. Which statement best describes the student's work?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student forgot one of the circles.</p></statement><feedback><p>The <m>2\times\pi\times 3^2</m> counts both circles.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student used the diameter for the length of the rectangle, instead of the circumference.</p></statement><feedback><p>Yes. The rectangle wraps all the way around the can, so its length is <m>6\pi</m>, about 18.8 inches, and not 6.</p></feedback></choice>
+        <choice><statement><p>The student found the volume instead of the surface area.</p></statement><feedback><p>The volume would be <m>\pi\times 3^2\times 10</m>. This student is adding the areas of flat pieces, which is a good plan.</p></feedback></choice>
+        <choice><statement><p>The student's work is correct.</p></statement><feedback><p>Picture the rectangle wrapped around the can. Would a strip 6 inches long reach?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="uf-praxis-prism">
+      <statement><p>The bases of a prism are right triangles with sides of 5, 12 and 13 inches. The prism is 10 inches long. What is its surface area in square inches? <fillin mode="number" answer="360" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: two triangles of 30, and a strip that's 30 by 10.</p></feedback></test>
+          <test><numcmp value="300"/><feedback><p>That's the three rectangles. What about the two ends?</p></feedback></test>
+          <test><numcmp value="330"/><feedback><p>You have the three rectangles and one triangle. How many ends does a prism have?</p></feedback></test>
+          <test><numcmp value="420"/><feedback><p>It looks as if you used <m>5\times 12</m> for each end. The ends are triangles, so each is half of that.</p></feedback></test>
+          <feedback><p>Not yet. The net has three rectangles, all 10 inches long, and two triangles.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The rectangles make a strip that's 10 by <m>5+12+13=30</m>, for 300. Each triangle is <m>\tfrac12\times 5\times 12=30</m>, for 60 more. The total is 360.</p></solution>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-numbers-that-are-not-fractions">
+  <title>Numbers That Are Not Fractions</title>
+
+  <introduction>
+    <p>Here's a number that hasn't repeated yet: 0.05882352941176. That's fourteen digits with no pattern in sight. Will it ever repeat? You could keep going for a week and still not know. Maybe it repeats after a thousand digits. Maybe it never does.</p>
+    <p>There's a way to be sure, and it has nothing to do with staring at the digits.</p>
+  </introduction>
+
+  <subsection xml:id="not-fractions-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-wheel" label="play-wheel">
+      <title>Watch the leftovers</title>
+      <introduction>
+        <p>Four mystery numbers, fourteen decimal places each:
+          <md>
+            <mrow>A \amp = 0.05882352941176\ldots</mrow>
+            <mrow>B \amp = 1.41421356237309\ldots</mrow>
+            <mrow>C \amp = 0.41666666666666\ldots</mrow>
+            <mrow>D \amp = 0.10110111011110\ldots</mrow>
+          </md>
+          Before you do anything else, vote. Which ones will eventually repeat the same block of digits forever? Write your votes down. We'll settle all four by the end of this section.</p>
+        <p>Now meet a machine that does long division. It keeps track of what's <em>left over</em> after each digit.</p>
+        <figure xml:id="fig-wheel">
+          <caption>The Leftover Wheel. The small number under each digit is what was left over.</caption>
+          <interactive xml:id="int-wheel" label="int-wheel" iframe="widgets/numbers-that-are-not-fractions.html?n=1&amp;d=7" width="100%" aspect="4:5">
+            <shortdescription>Divides one whole number by another, a digit at a time, and draws an arrow from each leftover to the next</shortdescription>
+            <static>
+              <p>Divide 1 by 7 with long division, and circle the leftover after each digit. Here is the path that the leftovers take.</p>
+              <image source="img/ch08b-wheel-7.svg" width="55%"><shortdescription>Leftovers 0 to 6 in a circle, with arrows from 1 to 3 to 2 to 6 to 4 to 5 and back to 1</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Divide 1 by 7, one digit at a time. When you've pressed <em>Next digit</em> six times, stop. What will the next digit be? How do you know without pressing?</p></statement>
+        <answer><p>It will be 1, because the leftover is 1, and that's what we started with. Everything after that has to happen again.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now divide 3 by 7, and then 2 by 7. Compare all three answers and all three wheels. What do you notice?</p></statement>
+        <answer><p>All three use the digits 1, 4, 2, 8, 5, 7 in the same circular order. They go around the same wheel, but they get on at different places.</p></answer>
+      </task>
+      <task>
+        <statement><p>Divide 1 by each number from 2 to 16. (<q>Skip ahead</q> runs until something repeats.) Sort the numbers into two groups: the ones that stop, and the ones that go around forever. Leave your list where you can find it.</p></statement>
+        <answer><p>The ones that stop: 2, 4, 5, 8, 10 and 16. The rest go around forever.</p></answer>
+      </task>
+      <task>
+        <statement><p>Could you divide 1 by some whole number and have it go on forever <em>without</em> repeating? Try 17, 19 or 23, and argue with someone about it.</p></statement>
+        <hint><p>If you divide by 17, how many different leftovers can there be?</p></hint>
+        <solution><p>No. When you divide by 17, the only possible leftovers are 0 through 16. There are only so many spots on the wheel. Sooner or later you land on one you've already visited, and then you have to do everything again.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="not-fractions-repeat">
+    <title>Why does every fraction have to stop or repeat?</title>
+
+    <p>Think about what long division is doing. To find <m>\frac17</m>, trade 1 whole for 10 tenths and share them among 7. Each share gets 1 tenth, and 3 tenths are left over. Trade those for 30 hundredths. Each share gets 4, and 2 are left over. Trade, share, repeat.</p>
+
+    <p>The next step depends on just one thing: how much is left over now. The machine doesn't remember how it got there.</p>
+
+    <definition xml:id="def-repeating">
+      <title>Terminating and repeating decimals</title>
+      <statement>
+        <p><idx>terminating decimal</idx><idx>repeating decimal</idx>A decimal that stops, such as <m>0.375</m>, is a <term>terminating decimal</term>. A decimal that goes on forever by repeating the same block of digits is a <term>repeating decimal</term>. We put a bar over the block:
+          <md>\frac17=0.\overline{142857}\qquad \frac5{12}=0.41\overline{6}.</md></p>
+        <p>As the second one shows, a few digits may come before the repeating starts.</p>
+      </statement>
+    </definition>
+
+    <theorem xml:id="thm-stop-or-repeat">
+      <title>Stop or repeat</title>
+      <statement><p>If you write a fraction of whole numbers as a decimal, it either terminates or repeats.</p></statement>
+      <proof>
+        <p>Say you're dividing by <m>d</m>. Each leftover is smaller than <m>d</m>, so it's one of the numbers <m>0, 1, 2, \ldots, d-1</m>.</p>
+        <p>If you ever get 0, the decimal stops. If you never get 0, there are only <m>d-1</m> other leftovers to choose from. So by the time you've had <m>d</m> leftovers, one of them has come up twice. From that moment on, each step is the same as it was the first time. The digits repeat.</p>
+      </proof>
+    </theorem>
+
+    <p>The proof even says how long you'd have to wait. When you divide by 17, the repeating block can't be longer than 16 digits.</p>
+
+    <p>That's how mystery number <m>A</m> was fooling us. It's <m>\frac1{17}</m>, and its block uses all 16 digits it's allowed:
+      <md>\frac{1}{17}=0.\overline{0588235294117647}.</md>
+      We showed you fourteen of them. Two more, and it would have started over.</p>
+  </subsection>
+
+  <subsection xml:id="not-fractions-stop">
+    <title>Which fractions stop?</title>
+
+    <p>Get out your two lists. The numbers that stopped were 2, 4, 5, 8, 10 and 16. Factor them:
+      <md>2,\;\; 2^2,\;\; 5,\;\; 2^3,\;\; 2\times 5,\;\; 2^4.</md>
+      Nothing but 2s and 5s. Every number on the other list has some other prime in it. And 2 and 5 are exactly the primes in 10.</p>
+
+    <theorem xml:id="thm-terminating">
+      <title>Which fractions terminate</title>
+      <statement><p>Write a fraction in simplest form. Its decimal terminates exactly when the denominator has no prime factors except 2 and 5.</p></statement>
+      <proof>
+        <p>Suppose the denominator is made of 2s and 5s. Multiply the top and bottom by extra 2s or 5s until there are equally many of each. Then the denominator is a power of 10 (10, 100, 1000 and so on), and you can write the decimal right down. For instance, 40 has three 2s and only one 5, so give it two more 5s:
+          <md>\frac{3}{40}=\frac{3\times 25}{40\times 25}=\frac{75}{1000}=0.075.</md></p>
+        <p>Now go the other way. Suppose a decimal terminates. Then it's a whole number over 10, 100, 1000 or some other power of 10. The only primes in that denominator are 2s and 5s. Simplifying the fraction can remove primes from the bottom, but it can't put new ones in. So in simplest form, there's still nothing but 2s and 5s.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-simplify-first">
+      <title>Simplify first</title>
+      <statement><p>Without dividing, decide whether <m>\frac{9}{12}</m> and <m>\frac{7}{12}</m> terminate.</p></statement>
+      <solution><p><m>\frac{9}{12}=\frac34</m>, and <m>4=2^2</m>, so it terminates. It's 0.75. But <m>\frac7{12}</m> is already in simplest form, and 12 has a 3 in it, so it repeats. It's <m>0.58\overline{3}</m>. The 3 in the bottom matters only if it can't be canceled.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="not-fractions-back">
+    <title>Can you turn a repeating decimal back into a fraction?</title>
+
+    <p>What fraction is <m>0.\overline{27}</m>? The trouble is that it has infinitely many digits. The trick is to get rid of them all at once.</p>
+
+    <p>Call the number <m>x</m>. The block has two digits, so multiply by 100 to slide it over by one whole block:
+      <md>
+        <mrow>100x \amp = 27.272727\ldots</mrow>
+        <mrow>x \amp = \phantom{2}0.272727\ldots</mrow>
+      </md>
+      Now subtract. The endless parts are the same, so they cancel, every last digit:
+      <md>99x=27,\qquad x=\frac{27}{99}=\frac{3}{11}.</md></p>
+
+    <p>It works every time. A block of one digit goes over 9, a block of two digits goes over 99, a block of three goes over 999. So <m>0.\overline{4}=\frac49</m>, and <m>0.\overline{123}=\frac{123}{999}</m>. There are those nines again.</p>
+
+    <p>Even if some digits come before the block, you can line up the tails and subtract. For mystery number <m>C=0.41\overline6</m>, the tail starts after two digits:
+      <md>
+        <mrow>1000C \amp = 416.666\ldots</mrow>
+        <mrow>100C \amp = \phantom{4}41.666\ldots</mrow>
+        <mrow>900C \amp = 375</mrow>
+      </md>
+      So <m>C=\frac{375}{900}=\frac5{12}</m>.</p>
+
+    <p>Put the two directions together. Fractions give decimals that stop or repeat, and decimals that stop or repeat give fractions. They're the same collection of numbers, and it has a name. (The integers are the whole numbers along with <m>{-}1</m>, <m>{-}2</m>, <m>{-}3</m> and so on.)</p>
+
+    <definition xml:id="def-rational">
+      <title>Rational and irrational numbers</title>
+      <statement><p><idx>rational number</idx><idx>irrational number</idx>A <term>rational number</term> is a number that can be written as a fraction of two integers (with a denominator that isn't 0). A number on the number line that can't be written that way is <term>irrational</term>.</p></statement>
+    </definition>
+
+    <p><q>Rational</q> comes from <q>ratio.</q> It has nothing to do with being sensible.</p>
+  </subsection>
+
+  <subsection xml:id="not-fractions-irrational">
+    <title>So is anything left?</title>
+
+    <p>Look at mystery number <m>D=0.10110111011110\ldots</m>. We made it by writing one 1, then a 0, then two 1s, then a 0, then three 1s, and so on forever. There's a pattern. But is there a block that repeats?</p>
+
+    <p>There can't be. The runs of 1s keep getting longer. Whatever length you choose for the block, there's a run of 1s out there more than twice as long, so a whole block would have to be all 1s. But then every digit from there on would be 1, and there's always another 0 coming. So <m>D</m> isn't a fraction. We just built an irrational number.</p>
+
+    <p>That may feel like cheating. Here's one you've known for years.</p>
+
+    <figure xml:id="fig-diagonal">
+      <caption>Four squares, each 1 by 1, with a tilted square inside</caption>
+      <image source="img/ch08b-diagonal.svg" width="60%">
+        <shortdescription>A 2 by 2 square cut into four unit squares. A shaded tilted square joins the midpoints of the four sides.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Each small square is cut in half by its diagonal, and the shaded square gets one half from each. So its area is <m>4\times\frac12=2</m>. Its side is a number that you multiply by itself to get 2. That's <m>\sqrt2</m>, which is mystery number <m>B</m>, and it's as real as the diagonal of a floor tile.</p>
+
+    <p>Since <m>1.4\times 1.4=1.96</m> and <m>1.5\times 1.5=2.25</m>, it's between 1.4 and 1.5. Closer in, <m>1.41^2=1.9881</m> and <m>1.42^2=2.0164</m>. But no fraction ever hits it. So <m>\sqrt2</m> is irrational, and so is the square root of any whole number that isn't a perfect square.</p>
+
+    <p><idx>pi</idx>And <m>\pi</m>? It's irrational too. In the 1760s Johann Lambert proved it, and his proof is a lot harder than anything in this chapter. So the fraction <m>\frac{22}7</m> can't be <m>\pi</m>. It's a handy approximation that agrees only for a while:
+      <md>
+        <mrow>\pi \amp = 3.14159\ldots</mrow>
+        <mrow>\tfrac{22}{7} \amp = 3.142857142857\ldots</mrow>
+      </md></p>
+
+    <figure xml:id="fig-map">
+      <caption>Where some numbers live. Every number is either rational or irrational, never both.</caption>
+      <image source="img/ch08b-map.svg" width="95%">
+        <shortdescription>Whole numbers sit inside the integers, which sit inside the rational numbers. Irrational numbers are outside of those.</shortdescription>
+      </image>
+    </figure>
+  </subsection>
+
+  <subsection xml:id="not-fractions-root-two">
+    <title>How can anyone be sure about <m>\sqrt2</m>?</title>
+
+    <p><em>Extra.</em> You can skip this part and still follow the rest. But if you want to see one short argument rule out every fraction at once, read on.</p>
+
+    <theorem xml:id="thm-root-two">
+      <title>The square root of 2 is irrational</title>
+      <statement><p>No fraction of whole numbers, multiplied by itself, gives 2.</p></statement>
+      <proof>
+        <p>Suppose some fraction <m>\frac ab</m> did. Then <m>\frac{a^2}{b^2}=2</m>, which means
+          <md>a^2 = 2\times b^2.</md></p>
+        <p>Now count the 2s in the prime factorization of each side. When you square a number, you get two copies of its recipe, so a square always has an <em>even</em> number of 2s. (Zero counts as even.) That goes for <m>a^2</m>, and it goes for <m>b^2</m>. But the right side has one <em>extra</em> 2 in front, so it has an <em>odd</em> number of 2s.</p>
+        <p>One number can't have an even number of 2s and an odd number of 2s. Its prime factorization is the only one it gets. So there's no such fraction.</p>
+      </proof>
+    </theorem>
+
+    <p>That proof used necklaces, odd and even, squares, and the fact that every number has just one recipe. That's most of this chapter.</p>
+  </subsection>
+
+  <subsection xml:id="not-fractions-lens">
+    <title>Teacher's Lens</title>
+    <p>Children turn fractions into decimals from fourth grade on, and they meet numbers that won't stop. How we talk about the three dots matters. They don't mean <q>and so on, I got tired.</q></p>
+
+    <activity xml:id="lens-not-fractions" label="lens-not-fractions">
+      <title>The three dots</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q><m>\frac13</m> is 0.3 and <m>\frac23</m> is 0.6, so when you add them you get 0.9. But <m>\frac13+\frac23</m> is 1. Math is broken.</q></p></stack>
+          </sidebyside>
+          <p>What has Milo noticed? What small change would fix it?</p>
+        </statement>
+        <solution><p>He's checking one kind of number against another, which is just what we'd want. The trouble is that 0.3 is only <em>close</em> to <m>\frac13</m>. Ask him for three copies of 0.3, and compare that with a whole. Then have him do the division until he's sure that a 1 will always be left over. A third is <m>0.\overline3</m>, with 3s that never stop. That leads right to the next question, which is Ada's.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>If <m>\frac13</m> is 0.333... and you times it by 3, you get 0.999... forever. So is that 1, or a tiny bit less than 1?</q></p></stack>
+          </sidebyside>
+          <p>Decide what you think. Then look for two different reasons that would convince a doubtful friend.</p>
+        </statement>
+        <solution><p>It's exactly 1. Ada's own reason is a good one: <m>3\times\frac13</m> is 1. Here's another. If <m>x=0.\overline9</m>, then <m>10x=9.\overline9</m>, and subtracting gives <m>9x=9</m>, so <m>x=1</m>. Or ask, <q>If they were different numbers, what number would be between them?</q> There's no room for one. If it still feels wrong, that's fair. People are picturing the 9s being written one at a time, and the number isn't a process. All of the 9s are already there.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat writes, <q>My calculator says <m>\sqrt2</m> is 1.414213562. That's 1,414,213,562 over a billion. It's a fraction, folks!</q></p></stack>
+          </sidebyside>
+          <p>Without any theorem, show that Pat's number can't be exactly <m>\sqrt2</m>. (What would the last digit of its square be?)</p>
+        </statement>
+        <solution><p>Pat's decimal ends in 2. Multiply it by itself, and the last digit comes from <m>2\times 2=4</m>. So the square is a decimal that ends in a 4, eighteen places out, and it can't be exactly 2. (It's about 1.99999999894.) The calculator ran out of room, but the number didn't. In the same way, a calculator that shows 0.6666666667 for <m>\frac23</m> is rounding, not reporting that the 6s end in a 7.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="not-fractions-check">
+    <title>Check Yourself</title>
+
+    <exercise label="nf-check-stop">
+      <title>Who stops?</title>
+      <statement><p>Which of these fractions have terminating decimals? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p><m>\frac{5}{6}</m></p></statement><feedback><p><m>\frac56</m> has a 3 in its denominator that won't cancel, so it repeats.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{7}{8}</m></p></statement><feedback><p><m>8=2^3</m>, so <m>\frac78</m> terminates.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{6}{15}</m></p></statement><feedback><p><m>\frac6{15}=\frac25</m>, so it terminates. The 3 cancels.</p></feedback></choice>
+        <choice><statement><p><m>\frac{3}{14}</m></p></statement><feedback><p>14 has a 7 in it, and the 3 can't cancel that.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{11}{50}</m></p></statement><feedback><p><m>50=2\times 5^2</m>, so <m>\frac{11}{50}</m> terminates.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nf-check-twentieth">
+      <title>The twentieth digit</title>
+      <statement><p>You know that <m>\frac17=0.\overline{142857}</m>. What's the 20th digit after the decimal point? <fillin mode="number" answer="4" width="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Three full blocks use up 18 digits, and the 20th is the second digit of the next block.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>7 is the last digit of each block, so it's 6th, 12th and 18th. Go two more.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>Two digits into the block is the right place. What digit is there?</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>That's the 19th digit. You're one away.</p></feedback></test>
+          <feedback><p>Not yet. How many full blocks of 6 fit into 20 digits?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>20=3\times 6+2</m>. After three full blocks, you need the second digit of the block, which is 4.</p></solution>
+    </exercise>
+
+    <exercise label="nf-check-pattern">
+      <title>A pattern is a pattern</title>
+      <statement correct="no"><p>True or false: the number <m>0.12112111211112\ldots</m>, where each run of 1s is one longer than the last, is rational because it follows a pattern.</p></statement>
+      <feedback><p>It's false. A pattern isn't enough. To be rational, the decimal has to stop, or repeat <em>the same block</em> forever. Here the runs of 1s keep growing, so no block ever repeats.</p></feedback>
+    </exercise>
+
+    <exercise label="nf-check-order">
+      <title>Where does the bar go?</title>
+      <statement><p>Put these numbers in order from smallest (at the top) to largest.</p></statement>
+      <blocks>
+        <block order="3"><p><m>{0.35}</m></p></block>
+        <block order="1"><p><m>{0.\overline{35}}</m></p></block>
+        <block order="4"><p><m>{0.3\overline{5}}</m></p></block>
+        <block order="2"><p><m>{0.36}</m></p></block>
+      </blocks>
+      <hint><p>Write each one out to four decimal places.</p></hint>
+    </exercise>
+
+    <exercise label="nf-check-back">
+      <title>Back to a fraction</title>
+      <statement><p>Which fraction equals <m>0.\overline{45}</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac{9}{20}</m></p></statement><feedback><p>That's 0.45 exactly, with nothing after it.</p></feedback></choice>
+        <choice><statement><p><m>\frac{45}{90}</m></p></statement><feedback><p>That's one half. When you subtract <m>x</m> from <m>100x</m>, how many <m>x</m>s are left?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{5}{11}</m></p></statement><feedback><p>Yes. It's <m>\frac{45}{99}</m>, and both numbers are multiples of 9.</p></feedback></choice>
+        <choice><statement><p><m>\frac{4}{9}</m></p></statement><feedback><p>That's <m>0.\overline4</m>. The block here has two digits.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nf-check-kinds">
+      <title>Match the behavior</title>
+      <statement><p>Match each number with what its decimal does.</p></statement>
+      <cardsort>
+        <match><premise><m>\frac{3}{8}</m></premise><response order="2">stops</response></match>
+        <match><premise><m>\frac{2}{9}</m></premise><response order="1">repeats, starting with the first decimal place</response></match>
+        <match><premise><m>\frac{1}{6}</m></premise><response order="4">repeats, but not from the first decimal place</response></match>
+        <match><premise><m>\sqrt{5}</m></premise><response order="3">never stops and never repeats</response></match>
+      </cardsort>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="not-fractions-practice">
+    <title>Practice</title>
+
+    <exercise label="nf-convert">
+      <statement><p>Write each fraction as a decimal. Use a bar if it repeats. For the ones that stop, try it without long division.</p><p><ol marker="(a)">
+        <li><p><m>\frac{7}{20}</m></p></li>
+        <li><p><m>\frac{5}{8}</m></p></li>
+        <li><p><m>\frac{4}{11}</m></p></li>
+        <li><p><m>\frac{7}{15}</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) 0.35; (b) 0.625; (c) <m>0.\overline{36}</m>; (d) <m>0.4\overline6</m></p></answer>
+      <solution><p>(a) <m>\frac{7\times 5}{20\times 5}=\frac{35}{100}</m>.</p>
+      <p>(b) <m>\frac{5\times 125}{8\times 125}=\frac{625}{1000}</m>.</p>
+      <p>(c) <m>\frac{4}{11}=\frac{36}{99}</m>, so the block is 36.</p>
+      <p>(d) Dividing 7 by 15 leaves 10, and then 10 again, so the 6s go on forever.</p></solution>
+    </exercise>
+
+    <exercise label="nf-three-thirty-sixes">
+      <statement><p>Write each of these as a fraction in simplest form: <m>0.36</m>, <m>0.\overline{36}</m> and <m>0.3\overline{6}</m>. Which is the largest?</p></statement>
+      <hint><p>For the last one, line up the tails: compare 100 times the number with 10 times the number.</p></hint>
+      <answer><p><m>\frac{9}{25}</m>, <m>\frac{4}{11}</m> and <m>\frac{11}{30}</m>. The largest is <m>0.3\overline6</m>.</p></answer>
+      <solution><p><m>0.36=\frac{36}{100}=\frac9{25}</m>. For the second, <m>99x=36</m>, so <m>x=\frac{36}{99}=\frac4{11}</m>. For the third, <m>100x=36.666\ldots</m> and <m>10x=3.666\ldots</m>, so <m>90x=33</m> and <m>x=\frac{33}{90}=\frac{11}{30}</m>. Written out, they're 0.36, 0.3636... and 0.3666..., so the third is the largest.</p></solution>
+    </exercise>
+
+    <exercise label="nf-predict">
+      <statement><p>Without dividing, decide whether each decimal terminates. If it does, say how many decimal places it needs.</p><p><ol marker="(a)">
+        <li><p><m>\frac{9}{24}</m></p></li>
+        <li><p><m>\frac{7}{30}</m></p></li>
+        <li><p><m>\frac{21}{75}</m></p></li>
+        <li><p><m>\frac{13}{160}</m></p></li>
+      </ol></p></statement>
+      <hint><p>To reach a power of 10, you need as many 2s as 5s.</p></hint>
+      <answer><p>(a) terminates, 3 places; (b) repeats; (c) terminates, 2 places; (d) terminates, 5 places</p></answer>
+      <solution><p>(a) It's <m>\frac38</m>. Three 2s need three 5s, so the denominator can be 1000.</p>
+      <p>(b) 30 has a 3 that doesn't cancel.</p>
+      <p>(c) It's <m>\frac7{25}</m>, and two 5s need two 2s, so the denominator can be 100.</p>
+      <p>(d) <m>160=2^5\times 5</m>, so you need five of each, for 100,000. It's 0.08125.</p></solution>
+    </exercise>
+
+    <exercise label="nf-wheel-thirteen">
+      <statement>
+        <p>Here's the leftover wheel for dividing by 13. It splits into two separate loops, one solid and one dashed. Follow the solid loop from 1 to find <m>\frac1{13}</m>. (At each leftover, multiply by 10 and see how many times 13 goes in.) Then use it to write <m>\frac3{13}</m> and <m>\frac{10}{13}</m> without doing any more division. Name a fraction with denominator 13 whose decimal uses different digits.</p>
+        <image source="img/ch08b-wheel-13.svg" width="65%"><shortdescription>Solid loop: 1, 10, 9, 12, 3, 4, back to 1. Dashed loop: 2, 7, 5, 11, 6, 8, back to 2.</shortdescription></image>
+      </statement>
+      <answer><p><m>\frac1{13}=0.\overline{076923}</m>, <m>\frac3{13}=0.\overline{230769}</m>, <m>\frac{10}{13}=0.\overline{769230}</m>. Any fraction that starts on the dashed loop, such as <m>\frac2{13}=0.\overline{153846}</m>, uses a different block.</p></answer>
+      <solution><p>From 1 you get 10, and 13 goes into 10 zero times. From 10 you get 100, and 13 goes in 7 times with 9 left. Going on, the digits are 0, 7, 6, 9, 2, 3. For <m>\frac3{13}</m>, get on the loop at 3: the digits from there are 2, 3, 0, 7, 6, 9. For <m>\frac{10}{13}</m>, get on at 10: 7, 6, 9, 2, 3, 0.</p></solution>
+    </exercise>
+
+    <exercise label="nf-compare">
+      <statement><p>Four friends each ran part of a mile before class: Kofi ran <m>\frac58</m>, Elena ran <m>0.6</m>, Sam ran <m>\frac23</m>, and Noor ran <m>0.66</m>. Put them in order from shortest to longest. How far apart are Sam and Noor, as a fraction of a mile?</p></statement>
+      <answer><p>Elena, Kofi, Noor, Sam. Sam ran <m>\frac1{150}</m> of a mile farther than Noor.</p></answer>
+      <solution><p>As decimals they're 0.6, 0.625, 0.66 and <m>0.\overline6</m>. The difference between Sam and Noor is <m>\frac23-\frac{66}{100}=\frac{200}{300}-\frac{198}{300}=\frac2{300}=\frac1{150}</m>, which is about 35 feet.</p></solution>
+    </exercise>
+
+    <exercise label="nf-root-three">
+      <statement><p>(For the Extra part.) Rewrite the proof for <m>\sqrt2</m> to show that <m>\sqrt3</m> is irrational. Then try the same argument on <m>\sqrt4</m>, which is 2. Where does it break down, as it should?</p></statement>
+      <hint><p>For <m>\sqrt3</m>, which prime should you count?</p></hint>
+      <solution><p>If <m>\frac ab</m> squared were 3, then <m>a^2=3b^2</m>. A square has an even number of 3s in its prime factorization, so the left side has an even number, and the right side has one more than an even number. That's impossible. For <m>\sqrt4</m>, you'd get <m>a^2=4b^2=2^2\times b^2</m>. Now there are <em>two</em> extra 2s on the right, so both sides have an even number, and there's no contradiction. That's good, since <m>a=2</m> and <m>b=1</m> works.</p></solution>
+    </exercise>
+
+    <exercise label="nf-tiles-root">
+      <statement><p>Find two whole numbers in a row that <m>\sqrt{30}</m> is between, and then two tenths. Explain how you know without using a square root key. Is <m>\sqrt{30}</m> rational?</p></statement>
+      <answer><p>Between 5 and 6; between 5.4 and 5.5. It's irrational.</p></answer>
+      <solution><p>25 is less than 30, and 36 is more, so <m>\sqrt{30}</m> is between 5 and 6. Then <m>5.4^2=29.16</m> and <m>5.5^2=30.25</m>, so it's between 5.4 and 5.5, and closer to 5.5. Since 30 isn't a perfect square, its square root is irrational.</p></solution>
+    </exercise>
+
+    <exercise label="nf-class-pi">
+      <statement><p>A seventh grader says, <q>We used 3.14 for <m>\pi</m> in class, and 3.14 is <m>\frac{314}{100}</m>. So <m>\pi</m> is rational.</q> What's right in the student's reasoning, and what's the gap? What could you change about how the class writes its answers?</p></statement>
+      <solution><p>The student is right that 3.14 is rational, and has used the definition correctly. The gap is that 3.14 isn't <m>\pi</m>. It's a number close to <m>\pi</m>. Classrooms often blur this by writing <m>\pi=3.14</m>. Write <m>\pi\approx 3.14</m> instead, say <q>about,</q> and leave some answers as <m>5\pi</m> so that children see <m>\pi</m> as a number of its own.</p></solution>
+    </exercise>
+
+    <exercise label="nf-halves-nines">
+      <title><m>\star</m> Fold the block in half</title>
+      <statement><p>Take the repeating block of <m>\frac17</m>, cut it in half, and add: <m>142+857</m>. Do the same with the blocks of <m>\frac1{13}</m> and <m>\frac1{17}</m>. What do you notice? Then use the leftover wheel for 7 to explain it. (What's the leftover when you're halfway around?)</p></statement>
+      <hint><p>Halfway around, the leftover is 6. So from that point on, the machine is working out <m>\frac67</m>. What's <m>\frac17+\frac67</m>?</p></hint>
+      <solution>
+        <p>You get all nines: <m>142+857=999</m>, <m>076+923=999</m>, and <m>05882352+94117647=99999999</m>.</p>
+        <p>On the wheel for 7, three steps take you from 1 to 6. From there, the digits are the digits of <m>\frac67</m>, so <m>\frac67=0.\overline{857142}</m>. Now add:
+          <md>
+            <mrow>\tfrac17 \amp = 0.142857\ldots</mrow>
+            <mrow>\tfrac67 \amp = 0.857142\ldots</mrow>
+          </md>
+          The total is 1, which is <m>0.\overline9</m>. Neither number ends, so there's no carrying: each pair of digits has to add up to 9 on the spot. The first three digits of <m>\frac67</m> are the second half of the block for <m>\frac17</m>, so the two halves add up to 999. The same thing happens for 13 and 17, because halfway around, the leftovers are 12 and 16: one less than what you're dividing by.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="not-fractions-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="nf-praxis-irrational">
+      <statement><p>Which of these numbers is irrational?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\sqrt{49}</m></p></statement><feedback><p>A square root sign doesn't make a number irrational. This one is 7.</p></feedback></choice>
+        <choice><statement><p><m>0.\overline{7}</m></p></statement><feedback><p>It goes on forever, but it repeats. It's <m>\frac79</m>.</p></feedback></choice>
+        <choice><statement><p><m>\frac{22}{7}</m></p></statement><feedback><p>It's close to <m>\pi</m>, but it's a fraction of two integers.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\sqrt{50}</m></p></statement><feedback><p>Yes. 50 is one more than a perfect square, but it isn't one itself.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nf-praxis-order">
+      <statement><p>Which list is in order from least to greatest?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac38,\; 0.4,\; \frac13,\; 0.42</m></p></statement><feedback><p><m>\frac13</m> is about 0.333, so it should come before <m>\frac38</m>, which is 0.375.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac13,\; \frac38,\; 0.4,\; 0.42</m></p></statement><feedback><p>Yes: about 0.333, then 0.375, 0.4 and 0.42.</p></feedback></choice>
+        <choice><statement><p><m>0.4,\; 0.42,\; \frac13,\; \frac38</m></p></statement><feedback><p>Decimals don't come before fractions. Write all four the same way, and then compare.</p></feedback></choice>
+        <choice><statement><p><m>\frac13,\; 0.4,\; \frac38,\; 0.42</m></p></statement><feedback><p>Close. Is <m>\frac38</m> more or less than 0.4?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nf-praxis-student">
+      <statement><p>A student claims, <q>If the denominator of a fraction is a multiple of 3, then its decimal repeats.</q> Which fraction shows that the claim is false?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac{5}{12}</m></p></statement><feedback><p>12 is a multiple of 3, and this one does repeat. It agrees with the student.</p></feedback></choice>
+        <choice><statement><p><m>\frac{3}{5}</m></p></statement><feedback><p>It terminates, but 5 isn't a multiple of 3, so the claim says nothing about it.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{9}{15}</m></p></statement><feedback><p>Yes. 15 is a multiple of 3, but the fraction equals <m>\frac35</m>, or 0.6. The student's idea works for fractions in simplest form.</p></feedback></choice>
+        <choice><statement><p><m>\frac{2}{7}</m></p></statement><feedback><p>It repeats, but 7 isn't a multiple of 3, so the claim says nothing about it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nf-praxis-between">
+      <statement><p>The point for <m>\sqrt{70}</m> on a number line lies between two whole numbers in a row. What is the smaller of the two? <fillin mode="number" answer="8" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>8^2=64</m> and <m>9^2=81</m>, so it's between 8 and 9.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's the larger of the two. <m>9\times 9</m> is already more than 70.</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>That's half of 70. A square root is a number you multiply by <em>itself</em> to get 70.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p><m>7\times 7=49</m>, which is well below 70. Can you go up one?</p></feedback></test>
+          <feedback><p>Not yet. Which perfect squares are on either side of 70?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>70 is between <m>64=8^2</m> and <m>81=9^2</m>, so <m>\sqrt{70}</m> is between 8 and 9. The smaller is 8.</p></solution>
+    </exercise>
+  </exercises>
+</section>

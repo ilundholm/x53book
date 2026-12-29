@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-movie-runs-backward">
+  <title>The Movie Runs Backward</title>
+
+  <introduction>
+    <p>Put a rubber duck in a full bathtub, pull the plug, and film it. Now play the video in reverse. Which way does the duck go? You didn't need a rule to answer that. But you've probably been told to memorize one that says exactly the same thing, and it may be the most famous <q>because I said so</q> in all of school math.</p>
+  </introduction>
+
+  <subsection xml:id="movie-play">
+    <title>Play</title>
+
+    <exploration xml:id="movie-play-tub" label="movie-play-tub">
+      <title>The bathtub film</title>
+      <introduction>
+        <p>The dashed line marks the water level <em>right now</em>, and we'll call that 0. The Water slider opens the faucet (positive) or the drain (negative). The Time slider moves the film. You can also tap any square in the table to jump to that moment.</p>
+        <figure xml:id="fig-movie-tub">
+          <caption>The Bathtub Film. Each square in the table is one moment.</caption>
+          <interactive xml:id="int-movie" label="int-movie" iframe="widgets/the-movie-runs-backward.html" width="100%" aspect="3:5">
+            <shortdescription>A tub with a duck in it, sliders for the flow of water and for time before or after now, a table that fills in, and mystery clips</shortdescription>
+            <static>
+              <p>Draw a tub with a scale from <m>-9</m> to 9 on its side, and put a button on 0 for the duck. One person calls out a flow, such as <q>drain, 2 liters a minute.</q> Another calls out a time, such as <q>3 minutes from now</q> or <q>3 minutes ago.</q> Move the duck to where it is at that time. Record each answer in a table, with times from <m>-3</m> to 3 across the top and flows from 3 down to <m>-3</m> along the side.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>The drain is letting out 2 liters a minute. Predict where the duck will be 3 minutes from now, and where it <em>was</em> 3 minutes ago. Then press Play, and press Rewind. What two equations does the page write?</p></statement>
+        <answer><p>It'll be 6 liters below the mark, and it was 6 liters above. The equations are <m>3\times(-2)=-6</m> and <m>(-3)\times(-2)=6</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Fill in the right half of the table, for the times from now on. Then read across a row, from right to left. How do the numbers change from one square to the next? Use that to predict the left half <em>before</em> you tap it.</p></statement>
+        <answer><p>In the row for <m>-2</m>, the numbers go <m>-6,\ {-}4,\ {-}2,\ 0</m>. They go up by 2 at every step, so the next ones are 2, 4 and 6.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now try the mystery clips. Name at least eight of them. How many did you get right? Could someone with sharper eyes than yours do any better?</p></statement>
+        <hint><p>You can always rule out two of the four answers. What about the other two?</p></hint>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="movie-mean">
+    <title>How can you have negative three minutes?</title>
+
+    <p>You can't tell a faucet from a drain running backward. Nobody can. Water that rises 2 liters a minute looks the same either way, so on the mystery clips, you'll be right about half of the time. That isn't a flaw in the game. It's the whole idea. Two different kinds of <q>negative</q> have canceled each other out.</p>
+
+    <p>Let's say it carefully. <m>3\times(-2)</m> means 3 groups of <m>-2</m>. In the film, it's 3 minutes, and each one changes the water by <m>-2</m> liters. So the change is <m>-6</m>. There's nothing new there.</p>
+
+    <p>For the first number to be negative, we have to go the other way in time. If <m>3</m> is <q>3 minutes from now,</q> then <m>-3</m> is <q>3 minutes ago.</q> Instead of putting in three of those minutes, you take them back.</p>
+
+    <figure xml:id="fig-movie-film">
+      <caption>One film of a tub that drains 2 liters a minute. The numbers under each frame are the time and the level.</caption>
+      <image source="img/ch06b-film.svg" width="98%">
+        <shortdescription>Seven frames of a draining tub, from time negative 3 to 3. The level falls steadily from 6 to negative 6.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Of course the tub was fuller 3 minutes ago. It's been draining ever since! That's all that <m>(-3)\times(-2)=6</m> is saying.</p>
+
+    <p>You could also tell it with money, as in <xref ref="sec-below-zero" text="title"/>. Suppose that the bank charged you three 2-dollar fees by mistake. When it takes away 3 groups of <m>-2</m>, you're 6 dollars better off.</p>
+  </subsection>
+
+  <subsection xml:id="movie-must">
+    <title>Did it have to be positive?</title>
+
+    <p>A stubborn friend says, <q>Nice story. But it's only a story. Why couldn't mathematicians have decided that <m>(-2)\times(-3)</m> is <m>-6</m>?</q> Fair question. Let's ask a fact that your friend already believes.</p>
+
+    <exploration xml:id="movie-play-corner" label="movie-play-corner">
+      <title>What 7 times 8 has to say</title>
+      <introduction>
+        <p>You know that <m>7\times8=56</m>. Pretend that you've forgotten, and that you'd rather use tens. So think of 7 as <m>10-3</m>, and think of 8 as <m>10-2</m>.</p>
+        <figure xml:id="fig-movie-corner">
+          <caption>A 10-by-10 square with 3 rows and 2 columns taken away</caption>
+          <image source="img/ch06b-corner.svg" width="66%">
+            <shortdescription>A 10 by 10 grid. The bottom 3 rows and the last 2 columns are striped, and they cross in a corner of 6 squares.</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with 100 squares. Take away 3 rows of 10. Then take away 2 columns of 10. How many does that leave, if you just subtract? How far off is it from 56?</p></statement>
+        <answer><p><m>100-30-20=50</m>. It's 6 too few.</p></answer>
+      </task>
+      <task>
+        <statement><p>What went wrong in the corner, where the stripes cross? What do you have to do to fix it?</p></statement>
+        <answer><p>Those 6 squares got taken away twice, once with the rows and once with the columns. You have to put them back once: <m>50+6=56</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now cut it into four products, as in <xref ref="sec-cut-the-rectangle" text="title"/>:
+          <md>
+            <mrow>\amp(10+(-3))\times(10+(-2))</mrow>
+            <mrow>\amp{}=100+(-20)+(-30)+{}?</mrow>
+          </md>
+          Which product goes with the question mark? What does it have to be?</p></statement>
+        <answer><p>It's <m>(-3)\times(-2)</m>, and it has to be 6. If it were <m>-6</m>, then <m>7\times8</m> would be 44.</p></answer>
+      </task>
+    </exploration>
+
+    <p>So your friend can have <m>(-3)\times(-2)=-6</m>, but only by giving up <m>7\times8=56</m> or giving up cutting rectangles. The rule wasn't anybody's decision. It's the only answer that gets along with the arithmetic we already had. Here's the same argument for any numbers at all.</p>
+
+    <theorem xml:id="thm-movie-signs">
+      <title>The sign rules for multiplying</title>
+      <statement><p><idx><h>negative number</h><h>multiplying</h></idx>If <m>a</m> and <m>b</m> are any numbers, then
+        <md>
+          <mrow>a\times(-b)\amp=-(a\times b),</mrow>
+          <mrow>(-a)\times b\amp=-(a\times b),</mrow>
+          <mrow>(-a)\times(-b)\amp=a\times b.</mrow>
+        </md></p></statement>
+      <proof>
+        <p>Remember that two numbers are opposites if they add up to 0. By the distributive property,
+          <md>
+            <mrow>a\times b+a\times(-b)\amp=a\times(b+(-b))</mrow>
+            <mrow>\amp=a\times0=0.</mrow>
+          </md>
+          So <m>a\times(-b)</m> is the opposite of <m>a\times b</m>. That's the first rule. The second is the first one with the numbers in the other order.</p>
+        <p>Do it once more, starting with <m>-a</m>:
+          <md>
+            <mrow>(-a)\times b+(-a)\times(-b)\amp=(-a)\times0</mrow>
+            <mrow>\amp=0.</mrow>
+          </md>
+          So <m>(-a)\times(-b)</m> is the opposite of <m>(-a)\times b</m>. By the second rule, that's the opposite of <m>-(a\times b)</m>. And the opposite of the opposite is what you started with.</p>
+      </proof>
+    </theorem>
+
+    <p>Notice that the proof never asks whether the numbers are whole. The tub can drain 0.4 of a liter a minute, and a minute and a half ago it held <m>(-1.5)\times(-0.4)=0.6</m> of a liter more. Find the size the way you did in <xref ref="sec-where-does-the-point-go" text="title"/>, and then find the sign.</p>
+  </subsection>
+
+  <subsection xml:id="movie-divide">
+    <title>What about dividing?</title>
+
+    <p>You don't need any new rules. <m>12\div(-3)</m> asks for a missing number: <m>{?}\times(-3)=12</m>. In the film, it's a real question. The drain takes out 3 liters a minute. When was the water 12 liters <em>above</em> the mark? It must have been 4 minutes ago. So <m>12\div(-3)=-4</m>.</p>
+
+    <example xml:id="ex-movie-divide">
+      <title>When was that?</title>
+      <statement><p>The water is falling by 3 liters a minute. When is it 12 liters below the mark? What if the faucet is adding 3 liters a minute instead? Write a division equation for each one.</p></statement>
+      <solution>
+        <p>If the tub is draining, it will get to 12 below in 4 minutes: <m>(-12)\div(-3)=4</m>.</p>
+        <p>If it's filling, it was at 12 below 4 minutes <em>ago</em>: <m>(-12)\div3=-4</m>.</p>
+        <p>Check them both by multiplying: <m>4\times(-3)=-12</m>, and <m>(-4)\times3=-12</m>.</p>
+      </solution>
+    </example>
+
+    <p>So dividing follows the same pattern as multiplying. If the two signs match, the answer is positive. If they don't, it's negative. It has to be that way, because every division is a multiplication that's missing a piece.</p>
+  </subsection>
+
+  <subsection xml:id="movie-slogan">
+    <title>Two negative whats?</title>
+
+    <p>Now you've earned a slogan, and you should be suspicious of it. <q>Two negatives make a positive</q> is about <em>multiplying and dividing</em>. When you add, there's nothing to reverse. If the tub loses 3 liters and then loses 5 more, it's lost 8: <m>-3+(-5)=-8</m>.</p>
+
+    <p>Here's a better way to think about it. Multiplying by a negative number <em>reverses</em> the sign. Reverse twice, and you're back where you were. Reverse three times, and you're facing the other way again. So in a long string of factors (none of them 0), you only need to know whether the number of negative factors is even or odd:
+      <md>
+        <mrow>(-1)\times(-2)\times(-5)\amp=-10,</mrow>
+        <mrow>(-1)\times(-2)\times(-5)\times(-1)\amp=10.</mrow>
+      </md></p>
+
+    <p>A drain is one reversal, and a rewind is another. That's why the duck goes up.</p>
+  </subsection>
+
+  <subsection xml:id="movie-lens">
+    <title>Teacher's Lens</title>
+    <p>The sign rules are quick to memorize. The trouble tends to come later, when students use the right rule for the wrong operation. A story or a picture gives them something to check it with.</p>
+
+    <activity xml:id="movie-lens-act" label="movie-lens-act">
+      <title>Rules without reasons</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo gets <m>(-4)\times(-5)=20</m>, and he's right. Then he writes <m>-4+(-5)=9</m>. <q>Same rule.</q></p></stack>
+          </sidebyside>
+          <p>What does Theo think the rule is about? What two stories would you ask him to tell?</p>
+        </statement>
+        <solution><p>He thinks that it's about seeing two minus signs, whatever is between them. Ask for a story about each one, with the same drain. For adding: the tub loses 4 liters, and then it loses 5 more. Is it fuller than when it started? For multiplying: the tub loses 5 liters a minute, and you go back 4 minutes. In the second story, one of the negatives <em>reverses</em> the other. In the first, they pile up. Let him say that in his own words. It'll last longer than a corrected paper.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q>I get <m>2\times(-3)</m>. It's two groups of negative three. But <m>(-2)\times3</m> is negative two groups of three, and that's not a thing.</q></p></stack>
+          </sidebyside>
+          <p>Is Milo stuck on something silly, or on something real? Give him two ways to think about it.</p>
+        </statement>
+        <solution><p>It's real. <q>Groups of</q> only made sense when the number of groups was at least 0, and he noticed that the meaning ran out. One way forward is to take groups <em>away</em>: <m>(-2)\times3</m> is what happens to your total when 2 groups of 3 get removed, so it's <m>-6</m>. Another way is to trade the order. We want <m>(-2)\times3</m> to equal <m>3\times(-2)</m>, and he already knows what that is. You can also use the pattern <m>2\times3,\ 1\times3,\ 0\times3</m>, and ask him what comes next.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat explains, <q>It's like people. The enemy of my enemy is my friend! So two negatives make a positive.</q></p></stack>
+          </sidebyside>
+          <p>What does Pat's saying get right? Would you use it with a class?</p>
+        </statement>
+        <solution><p>It does have a reversal inside a reversal, so it matches the pattern of signs. But it isn't a reason. It has no numbers in it, so it can't tell you why <m>(-3)\times(-2)</m> is 6 and not some other positive number, and it doesn't say why you'd be <em>multiplying</em>. It's also not reliably true about people. A memory trick is fine after children know why. If it comes first, they'll think that <q>why</q> means a catchy sentence.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You're looking for a story for <m>(-5)\times(-4)</m>. Which of these fits? What expression does each of the others show?</p>
+          <p>(1) It was 4 degrees below zero, and then it dropped 5 degrees.</p>
+          <p>(2) The temperature has been dropping 4 degrees an hour. It's 0 now. What was it 5 hours ago?</p>
+          <p>(3) Five friends each owe you 4 dollars. How much will you get?</p>
+        </statement>
+        <solution><p>Story 2 fits: the time is <m>-5</m>, the rate is <m>-4</m>, and 5 hours ago it was 20 degrees. Story 1 is <m>-4-5</m>, or <m>-4+(-5)</m>, which is <m>-9</m>. Story 3 is <m>5\times4</m>. It has debts in it, but they're all coming <em>to</em> you, so nothing is negative from where you stand. (For the friends, it's 5 groups of <m>-4</m>.) Good stories for two negatives need two separate reversals, and that's why they're hard to write.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="movie-check">
+    <title>Check Yourself</title>
+
+    <exercise label="movie-check-product">
+      <title>Rewind</title>
+      <statement><p>A tub is draining at 6 liters a minute. Compared with now, what was the level 4 minutes ago? Find <m>(-4)\times(-6)</m>. <fillin mode="number" answer="24" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's been losing water, so it had 24 liters more.</p></feedback></test>
+          <test><numcmp value="-24"/><feedback><p>That's where it will be 4 minutes <em>from now</em>. Was there more water before, or less?</p></feedback></test>
+          <test><numcmp value="-10"/><feedback><p>That's <m>-4+(-6)</m>. Four minutes, with 6 liters in each one: what operation is that?</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>It was higher, but each of the 4 minutes changed it by 6 liters.</p></feedback></test>
+          <feedback><p>Not yet. How much water went out in those 4 minutes? So was the level higher or lower before that?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Picture the film playing in reverse.</p></hint>
+      <solution><p>24 liters went out in the last 4 minutes, so the level was 24 liters above where it is now.</p></solution>
+    </exercise>
+
+    <exercise label="movie-check-elevator">
+      <title>Going down</title>
+      <statement><p>A diver is sinking 3 meters every minute. Call the diver's present depth 0. Which expression tells where the diver was 5 minutes ago?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>5\times(-3)</m></p></statement><feedback><p>That's 5 minutes from <em>now</em>. How do you write 5 minutes ago?</p></feedback></choice>
+        <choice><statement><p><m>-5+(-3)</m></p></statement><feedback><p>This adds a time to a rate. There are 3 meters for <em>each</em> minute.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(-5)\times(-3)</m></p></statement><feedback><p>Yes. The time is <m>-5</m> and the rate is <m>-3</m>, so the diver was 15 meters higher.</p></feedback></choice>
+        <choice><statement><p><m>(-5)\times3</m></p></statement><feedback><p>This would be a diver who's <em>rising</em> 3 meters a minute.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="movie-check-match">
+      <title>Same numbers, four operations</title>
+      <statement><p>Match each expression with its value.</p></statement>
+      <cardsort>
+        <match><premise><m>(-12)\div3</m></premise><response order="3"><m>-4</m></response></match>
+        <match><premise><m>(-12)\div(-3)</m></premise><response order="4"><m>4</m></response></match>
+        <match><premise><m>(-12)\times(-3)</m></premise><response order="5"><m>36</m></response></match>
+        <match><premise><m>(-12)+(-3)</m></premise><response order="2"><m>-15</m></response></match>
+        <match><premise><m>(-12)-(-3)</m></premise><response order="1"><m>-9</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="movie-check-three">
+      <title>Three of them</title>
+      <statement correct="yes"><p>True or false? If you multiply three negative numbers, the product is always negative.</p></statement>
+      <feedback><p>It's true. The first two make a positive number, and the third one reverses it.</p></feedback>
+    </exercise>
+
+    <exercise label="movie-check-positive">
+      <title>Which are positive?</title>
+      <statement><p>Don't calculate more than you have to. Which of these are positive? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p><m>-7+(-2)</m></p></statement><feedback><p><m>-7+(-2)</m> starts below zero and goes lower.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(-7)\times(-2)</m></p></statement><feedback><p><m>(-7)\times(-2)</m> is positive: a reversal of a reversal.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>-7-(-9)</m></p></statement><feedback><p><m>-7-(-9)</m> is positive. It takes away more negatives than you had, so it's the same as <m>-7+9</m>.</p></feedback></choice>
+        <choice><statement><p><m>(-14)\div7</m></p></statement><feedback><p><m>(-14)\div7</m> shares a debt among 7 people. Each one still owes.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="movie-check-order">
+      <title>Convince the stubborn friend</title>
+      <statement><p>Put these steps in order to show that <m>(-4)\times(-5)</m> has to be 20.</p></statement>
+      <blocks>
+        <block order="2"><p>5 and negative 5 add up to 0.</p></block>
+        <block order="4"><p>So negative 4 groups of that sum must be 0, too.</p></block>
+        <block order="1"><p>Split that up with the distributive property: negative 4 times 5, plus negative 4 times negative 5, is 0.</p></block>
+        <block order="3"><p>The first part is negative 20, so the second part has to be 20 to bring the total to 0.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="movie-practice">
+    <title>Practice</title>
+
+    <exercise label="movie-pr-compute">
+      <title>Sign first</title>
+      <statement><p>For each one, decide on the sign before you find the size.</p>
+        <p>(a) <m>(-9)\times6</m></p>
+        <p>(b) <m>(-8)\times(-7)</m></p>
+        <p>(c) <m>45\div(-5)</m></p>
+        <p>(d) <m>(-63)\div(-9)</m></p>
+        <p>(e) <m>(-\frac23)\times\frac34</m></p>
+        <p>(f) <m>(-0.6)\times(-0.5)</m></p>
+        <p>(g) <m>(-3)\times(-2)\times(-7)</m></p></statement>
+      <answer><p>(a) <m>-54</m>; (b) 56; (c) <m>-9</m>; (d) 7; (e) <m>-\frac12</m>; (f) 0.3; (g) <m>-42</m></p></answer>
+    </exercise>
+
+    <exercise label="movie-pr-read">
+      <title>Three frames</title>
+      <statement>
+        <p>These frames are from one film, with water moving at a steady rate. What's happening in the tub? How fast? Write a multiplication equation for the first frame and one for the last. Where will the water be 3 minutes from now?</p>
+        <image source="img/ch06b-read-film.svg" width="96%"><shortdescription>Three frames. One minute ago, the level is 3. Now, it's 0. Two minutes from now, it's negative 6.</shortdescription></image>
+      </statement>
+      <answer><p>It's draining 3 liters a minute. <m>(-1)\times(-3)=3</m> and <m>2\times(-3)=-6</m>. In 3 minutes, it'll be at <m>-9</m>.</p></answer>
+    </exercise>
+
+    <exercise label="movie-pr-pattern">
+      <title>Explain why</title>
+      <statement><p>Copy this list, and write four more lines: <m>(-4)\times3=-12</m>, then <m>(-4)\times2=-8</m>, then <m>(-4)\times1=-4</m>. What's happening on the left? On the right? A classmate says, <q>A pattern doesn't prove anything.</q> What would you say?</p></statement>
+      <solution><p>The next lines are <m>(-4)\times0=0</m>, <m>(-4)\times(-1)=4</m>, <m>(-4)\times(-2)=8</m> and <m>(-4)\times(-3)=12</m>. On the left, the second number goes down by 1. On the right, the product goes <em>up</em> by 4. The classmate is right that a few examples don't prove that a pattern will go on. But this one has a reason behind it. Going from 3 groups to 2 groups removes one <m>-4</m>, and removing a <m>-4</m> always raises the total by 4. If the distributive property holds, that doesn't stop at 0.</p></solution>
+    </exercise>
+
+    <exercise label="movie-pr-drone">
+      <title>The drone</title>
+      <statement><p>A drone is coming down at a steady 1.5 meters per second. Call its height right now 0.</p>
+        <p>(a) Where was it 4 seconds ago?</p>
+        <p>(b) When was it 9 meters higher than it is now?</p>
+        <p>(c) When will it be 6 meters lower?</p>
+        <p>Write an equation with negative numbers for each one.</p></statement>
+      <answer><p>(a) <m>(-4)\times(-1.5)=6</m>, so 6 meters higher.</p>
+      <p>(b) <m>9\div(-1.5)=-6</m>, so 6 seconds ago.</p>
+      <p>(c) <m>(-6)\div(-1.5)=4</m>, so in 4 seconds.</p></answer>
+    </exercise>
+
+    <exercise label="movie-pr-corner">
+      <title>Another corner</title>
+      <statement><p>Find <m>19\times16</m> by thinking of it as <m>(20-1)\times(20-4)</m>. Write all four products, and draw the picture. Which piece of the picture gets taken away twice?</p></statement>
+      <solution><p>The products are <m>20\times20=400</m>, <m>20\times(-4)=-80</m>, <m>(-1)\times20=-20</m> and <m>(-1)\times(-4)=4</m>. The total is <m>400-80-20+4=304</m>. In a 20-by-20 square, one row and four columns get taken away. The 4 squares where they cross are taken away twice, so you put them back once.</p></solution>
+    </exercise>
+
+    <exercise label="movie-pr-average">
+      <title>A cold week</title>
+      <statement><p>The low temperatures on four January nights were <m>-6</m>, 3, <m>-4</m> and <m>-1</m> degrees. What was the average low? Then find a fifth night's low that would bring the average up to exactly 0. Explain how you found it.</p></statement>
+      <hint><p>If the average is 0, what's the sum?</p></hint>
+      <solution><p>The sum is <m>-8</m>, and <m>-8\div4=-2</m> degrees. For the average of five nights to be 0, the sum has to be 0, so the fifth night's low has to be 8 degrees.</p></solution>
+    </exercise>
+
+    <exercise label="movie-pr-fees">
+      <title>Explain why, with money</title>
+      <statement><p>A streaming service charged you 6 dollars a month for 4 months after you canceled. Now it's fixing the mistake. Write an equation with two negative factors that tells what happens to your balance. What does each factor mean? Then change the story so that the equation is <m>4\times(-6)=-24</m>.</p></statement>
+      <solution><p><m>(-4)\times(-6)=24</m>. Each charge is <m>-6</m>, and the <m>-4</m> says that 4 of those charges are being taken away. Your balance goes up 24 dollars. For the other one, the service hasn't noticed the mistake, and 4 charges of <m>-6</m> are being <em>added</em> to your account.</p></solution>
+    </exercise>
+
+    <exercise label="movie-pr-pairs">
+      <title>Two clues</title>
+      <statement><p>Find two integers with</p>
+        <p>(a) a product of 24 and a sum of <m>-10</m></p>
+        <p>(b) a product of <m>-24</m> and a sum of 5</p>
+        <p>(c) a product of <m>-24</m> and a sum of <m>-5</m></p>
+        <p>What does the sign of the product tell you before you start?</p></statement>
+      <answer><p>(a) <m>-4</m> and <m>-6</m>; (b) 8 and <m>-3</m>; (c) <m>-8</m> and 3</p></answer>
+      <solution><p>If the product is positive, the two numbers have the same sign. Since the sum in (a) is negative, both are negative. If the product is negative, the signs are different, and the sum has the sign of the one that's farther from 0. So in (b), the positive number is the bigger one, and in (c), it's the other way around.</p></solution>
+    </exercise>
+
+    <exercise label="movie-pr-class">
+      <title>In a seventh-grade classroom</title>
+      <statement><p>A student writes <m>(-20)\div(-4)=-5</m> and explains, <q>You're splitting up something negative, so you get something negative.</q> When would that thinking be right? How could the student check this answer without asking you?</p></statement>
+      <solution><p>It's right when you split a negative amount into a <em>positive</em> number of groups. If 4 people share a debt of 20 dollars, each one is at <m>-5</m>, and that's <m>(-20)\div4</m>. But here you're dividing by <m>-4</m>, and there can't be <m>-4</m> people. Have the student check by multiplying. <m>(-5)\times(-4)</m> is 20, not <m>-20</m>. Another way to read it is <q>How many <m>-4</m>s are in <m>-20</m>?</q> There are 5.</p></solution>
+    </exercise>
+
+    <exercise label="movie-pr-grid">
+      <title><m>\star</m> The grid of signs</title>
+      <statement><p>Draw a grid with 3 rows and 3 columns. Put a 1 or a <m>-1</m> in every box, so that the product of each row is negative and the product of each column is positive. Can it be done? If it can't, prove it.</p>
+        <p>Then change the rule: make <em>every</em> row and <em>every</em> column negative. Is that possible with 3 rows and 3 columns? With 3 rows and 4 columns?</p></statement>
+      <hint><p>Multiply all nine numbers together. Do it once by rows, and once by columns.</p></hint>
+      <solution>
+        <p>It can't be done. Think about the product of all nine numbers. If you go row by row, it's the product of 3 negative numbers, which is negative. If you go column by column, it's the product of 3 positive numbers, which is positive. But it's the same nine numbers, so that's impossible.</p>
+        <p>With every row and column negative, 3 by 3 works. Put <m>-1</m> in every box, or put it along one diagonal and 1 everywhere else. But 3 rows and 4 columns can't work. The rows would make the whole product negative (3 negatives), and the columns would make it positive (4 negatives).</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="movie-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="movie-px-temperature">
+      <statement><p>The temperature has been falling at a steady rate of 2 degrees per hour. Which question can be answered by finding <m>(-6)\times(-2)</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>How much will the temperature change over the next 6 hours?</p></statement><feedback><p>That's <m>6\times(-2)</m>. The time is positive.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Compared with now, what was the temperature 6 hours ago?</p></statement><feedback><p>Yes. The time is <m>-6</m> and the rate is <m>-2</m>. It was 12 degrees warmer.</p></feedback></choice>
+        <choice><statement><p>What is the temperature if it was 6 below zero and fell 2 degrees?</p></statement><feedback><p>That's <m>-6-2</m>.</p></feedback></choice>
+        <choice><statement><p>How many hours will it take for the temperature to fall 6 degrees?</p></statement><feedback><p>That's <m>(-6)\div(-2)</m>, or 3 hours.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="movie-px-letters">
+      <statement><p>If <m>a</m> is negative and <m>b</m> is positive, which of these must be positive?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>a+b</m></p></statement><feedback><p>That depends on which one is farther from 0. Try <m>a=-5</m> and <m>b=2</m>.</p></feedback></choice>
+        <choice><statement><p><m>a-b</m></p></statement><feedback><p>This starts below 0 and goes lower, so it's always negative.</p></feedback></choice>
+        <choice><statement><p><m>b\div a</m></p></statement><feedback><p>The signs are different, so the quotient is negative.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>-a\times b</m></p></statement><feedback><p>Yes. The opposite of a negative number is positive, so <m>-a</m> and <m>b</m> are both positive.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="movie-px-value">
+      <statement><p>What is the value of <m>(-48)\div(-6)+(-10)</m>? <fillin mode="number" answer="-2" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>8+(-10)=-2</m>.</p></feedback></test>
+          <test><numcmp value="-18"/><feedback><p>That uses <m>-8</m> for the quotient. What times <m>-6</m> is <m>-48</m>?</p></feedback></test>
+          <test><numcmp value="18"/><feedback><p>The quotient is 8. Then you're adding a <em>negative</em> 10.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That adds <m>-6</m> and <m>-10</m> first. Division comes before addition here.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>The size is right. Are there more positives or more negatives in <m>8+(-10)</m>?</p></feedback></test>
+          <feedback><p>Not yet. Do the division first. What's its sign?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>(-48)\div(-6)=8</m>, and <m>8+(-10)=-2</m>.</p></solution>
+    </exercise>
+
+    <exercise label="movie-px-error">
+      <statement><p>A student's work shows <m>(-3)\times(-8)=24</m>, <m>-6+(-2)=8</m> and <m>(-5)\times4=-20</m>. Which statement best describes the student's error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student doesn't know how to multiply integers.</p></statement><feedback><p>Both of the products are right.</p></feedback></choice>
+        <choice><statement><p>The student ignores all of the negative signs.</p></statement><feedback><p>Then the last answer would be 20.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student uses a sign rule for multiplying when adding two negative numbers.</p></statement><feedback><p>Yes. <m>-6+(-2)</m> is <m>-8</m>. Two losses make a bigger loss.</p></feedback></choice>
+        <choice><statement><p>The student subtracts when the signs are the same.</p></statement><feedback><p>That would give 4 or <m>-4</m> in the second problem. The size of the 8 is right.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

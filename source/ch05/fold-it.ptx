@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-fold-it">
+  <title>Fold It</title>
+
+  <introduction>
+    <p>Fold a strip of paper in half, and open it up. The crease in the middle is at <m>\frac12</m>. Now fold the strip in half <em>twice</em>. The same crease is at <m>\frac24</m>. Fold it three times, and that crease is at <m>\frac48</m>. You haven't moved it or touched it, and it keeps getting a new name. How many names does it have?</p>
+  </introduction>
+
+  <subsection xml:id="foldit-play">
+    <title>Play</title>
+
+    <exploration xml:id="foldit-play-rename" label="foldit-play-rename">
+      <title>Same strip, new name</title>
+      <introduction>
+        <p>Here's a strip with part of it shaded. You can split every piece, or you can group the pieces together. Some of these puzzles can't be done, and it's your job to catch them.</p>
+        <figure xml:id="fig-fold-rename">
+          <caption>Same Crease, New Name</caption>
+          <interactive xml:id="foldit-int" label="foldit-int" iframe="widgets/fold-it.html" width="100%" aspect="4:5">
+            <shortdescription>Split or group the pieces of a shaded strip until its fraction has a new name, or decide that it's impossible</shortdescription>
+            <static>
+              <p>On paper, draw a strip and shade <m>\frac68</m> of it. You may split <em>every</em> piece into 2, 3, 4 or 5 equal pieces, or erase lines to put <em>all</em> the pieces into equal groups. (Each group has to be all shaded or all unshaded.) Find a way to turn the name into <m>\frac9{12}</m>. Then try to turn <m>\frac34</m> into <m>\frac56</m>.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Solve the first three puzzles. When you split every piece into 4, what happens to the numerator? What happens to the denominator?</p></statement>
+        <answer><p>Both get multiplied by 4. There are 4 times as many shaded pieces, and 4 times as many pieces in the whole strip.</p></answer>
+      </task>
+      <task>
+        <statement><p>In Puzzle 4, you want to turn <m>\frac68</m> into <m>\frac9{12}</m>. No single move will do it. What does?</p></statement>
+        <hint><p>What if you made the pieces as big as you can first?</p></hint>
+        <answer><p>Group by 2 to get <m>\frac34</m>, and then split by 3. You can also split by 3 first and then group by 2, so that you pass through <m>\frac{18}{24}</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>What's wrong with Puzzle 5? The top is one less than the bottom in both of those fractions. Why isn't that enough?</p></statement>
+        <answer><p>Splitting and grouping never change how much is shaded, and <m>\frac56</m> is more than <m>\frac34</m>. In both strips, one piece isn't shaded, but a sixth is smaller than a fourth.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do a few more. How can you tell whether a puzzle is possible <em>before</em> you press anything? Describe a method that always works.</p></statement>
+        <solution><p>Here's one: group each fraction until its pieces are as big as possible. If both fractions end up with the same name, the puzzle can be done. Group the first one all the way down, and then split it back up. If they end up with different names, it can't be done.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="foldit-why">
+    <title>Why does multiplying the top and bottom work?</title>
+
+    <p>You probably learned this rule at some point: multiply the top and the bottom by the same number, and the fraction stays the same. That should bother you a little. How can you multiply things by 4 and have <em>nothing</em> get bigger?</p>
+
+    <figure xml:id="fig-fold-split">
+      <caption>One amount, three names. The dashed line never moves.</caption>
+      <image source="img/ch05-split.svg" width="92%">
+        <shortdescription>Three strips of the same length shaded to the same place: 2 of 3 pieces, 4 of 6 pieces and 8 of 12 pieces</shortdescription>
+      </image>
+    </figure>
+
+    <p>Look at the top strip and the bottom one. To get from thirds to twelfths, we split every third into 4 smaller pieces. That gives us 4 times as many pieces, and each piece is <m>\frac14</m> as big. More pieces, smaller pieces, same amount of paper.</p>
+
+    <definition xml:id="def-fold-equivalent">
+      <title>Equivalent fractions</title>
+      <statement><p><idx>equivalent fractions</idx><idx><h>fraction</h><h>equivalent</h></idx>Two fractions are <term>equivalent</term> if they name the same number. That means that they're the same amount of the same whole, and that they land on the same spot on the number line. We write an equals sign between them, because they <em>are</em> equal: <md>\frac23=\frac46=\frac8{12}.</md></p></statement>
+    </definition>
+
+    <theorem xml:id="thm-fold-rename">
+      <title>The Renaming Rule</title>
+      <statement><p>If you multiply the numerator and the denominator of a fraction by the same counting number <m>n</m>, you get an equivalent fraction: <md>\frac ab=\frac{n\times a}{n\times b}.</md></p></statement>
+      <proof>
+        <p>Start with a whole that's cut into <m>b</m> equal parts, with <m>a</m> of those parts taken. (If <m>a</m> is more than <m>b</m>, use several wholes.) Now split every part into <m>n</m> equal pieces.</p>
+        <p>The whole had <m>b</m> parts, so now it has <m>n\times b</m> pieces, all the same size. Each piece is <m>\frac1{n\times b}</m> of the whole. The amount we took had <m>a</m> parts, so now it has <m>n\times a</m> of these pieces. Its name is <m>\frac{n\times a}{n\times b}</m>.</p>
+        <p>But we didn't add any paper or take any away. We only drew more lines. So the amount is the same as it was before, when we called it <m>\frac ab</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>That answers the question about the crease, too. It's at <m>\frac12</m>, and also <m>\frac24</m>, <m>\frac36</m>, <m>\frac{50}{100}</m> and <m>\frac{4000}{8000}</m>. Every counting number gives it another name, so the names never run out.</p>
+
+    <exploration xml:id="foldit-play-creases" label="foldit-play-creases">
+      <title>Which creases are new?</title>
+      <introduction>
+        <p>Use a real strip of paper for this one. (Cut it the long way from any sheet.) Fold it in half, then in half again, always in the same direction. After each fold, open it up and look at the creases before you fold it back.</p>
+      </introduction>
+      <task>
+        <statement><p>Before you open the strip, predict: how many creases are there after 1 fold? 2 folds? 3 folds? 4 folds?</p></statement>
+        <answer><p>1, 3, 7 and 15. The number of equal parts is 2, 4, 8 and 16, and there's one less crease than there are parts.</p></answer>
+      </task>
+      <task>
+        <statement><p>After 3 folds, label every crease in eighths, starting from the left. Some of those creases were there after 2 folds, and they already had a name. Which labels belong to the brand-new creases? What do their numerators have in common?</p></statement>
+        <solution>
+          <p>The new ones are <m>\frac18</m>, <m>\frac38</m>, <m>\frac58</m> and <m>\frac78</m>. Their numerators are odd. If the numerator is even, as in <m>\frac68</m>, you can group the pieces by 2, and you get a crease that was there before: <m>\frac68=\frac34</m>.</p>
+          <image source="img/ch05-creases.svg" width="100%"><shortdescription>A strip after 1, 2, 3 and 4 folds. New creases are at odd numbers of halves, fourths, eighths and sixteenths.</shortdescription></image>
+        </solution>
+      </task>
+      <task>
+        <statement><p>How many of the creases after the fourth fold are new? Could you ever get a crease at exactly <m>\frac13</m> by folding in half again and again?</p></statement>
+        <hint><p>What denominators can you make this way? Could a third be a whole number of eighths, or sixteenths?</p></hint>
+        <solution><p>Eight are new: <m>\frac1{16}, \frac3{16}, \frac5{16}</m> and so on, up to <m>\frac{15}{16}</m>. You never hit <m>\frac13</m>. The strip always has 2, 4, 8, 16, ... parts, and none of those can be shared equally into 3 groups. You can get as close as you like, but <m>\frac13</m> always falls inside a part, never on a crease.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="foldit-group">
+    <title>Does simplifying make a fraction smaller?</title>
+
+    <p>Splitting makes more pieces. Grouping runs the movie backward, and makes fewer.</p>
+
+    <figure xml:id="fig-fold-group">
+      <caption>Grouping 24 pieces by sixes</caption>
+      <image source="img/ch05-group.svg" width="92%">
+        <shortdescription>A strip with 18 of 24 pieces shaded, bracketed into 4 groups of 6, above a strip with 3 of 4 pieces shaded</shortdescription>
+      </image>
+    </figure>
+
+    <p>We can group by 6 because 6 is a factor of <em>both</em> numbers. Six goes into 24, so the whole strip makes even groups. Six goes into 18, so no group is half shaded. The result is <md>\frac{18}{24}=\frac{18\div6}{24\div6}=\frac34.</md></p>
+
+    <definition xml:id="def-fold-simplest">
+      <title>Simplest form</title>
+      <statement><p><idx>simplest form</idx><idx><h>fraction</h><h>simplest form</h></idx>A fraction of whole numbers is in <term>simplest form</term> if no counting number except 1 divides both its numerator and its denominator. In other words, the pieces can't be grouped any further.</p></statement>
+    </definition>
+
+    <p>Some books call this <q>reducing</q> a fraction. It's an unfortunate word, because a child will reasonably think that the fraction got smaller. The <em>numbers</em> got smaller. The amount didn't. The pieces are bigger, and there are fewer of them.</p>
+
+    <p>You don't have to spot the biggest group right away. If you notice only that 18 and 24 are even, you get <m>\frac9{12}</m>, and then grouping by 3 gives you <m>\frac34</m>. You can take the stairs or the elevator. Every fraction has just one simplest form, so everybody ends up on the same floor.</p>
+  </subsection>
+
+  <subsection xml:id="foldit-common">
+    <title>How do you make two fractions match?</title>
+
+    <p>Thirds and fourths are different sizes, so <m>\frac23</m> and <m>\frac34</m> are hard to compare or combine. But we're free to rename them. Can we split the thirds and split the fourths so that all the pieces come out the same size?</p>
+
+    <figure xml:id="fig-fold-common">
+      <caption>Thirds and fourths can both become twelfths.</caption>
+      <image source="img/ch05-common.svg" width="92%">
+        <shortdescription>Two thirds redrawn as 8 of 12 pieces, and three fourths redrawn as 9 of 12 pieces</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>common denominator</idx>Split every third into 4, and you get twelfths. Split every fourth into 3, and you get twelfths, too. Now both fractions have a <term>common denominator</term>, and they're finally counting the same thing: 8 twelfths and 9 twelfths.</p>
+
+    <p>Any number that's a multiple of both denominators will work. For thirds and fourths, that could be 12, 24, 36 or 120. If nothing comes to mind, multiply the two denominators, because their product is always a multiple of both. A smaller common denominator only keeps the numbers friendlier. (How to find the smallest one is part of a story about cicadas, in <xref ref="sec-when-will-we-meet-again" text="title"/>.)</p>
+
+    <example xml:id="ex-fold-common">
+      <title>Tenths and fourths</title>
+      <statement><p>Rename <m>\frac7{10}</m> and <m>\frac34</m> with a common denominator.</p></statement>
+      <solution><p>We could use 40, but 20 is also a multiple of both. Split every tenth into 2, and every fourth into 5:
+        <md>
+          <mrow>\frac7{10} \amp = \frac{2\times7}{2\times10}=\frac{14}{20}</mrow>
+          <mrow>\frac34 \amp = \frac{5\times3}{5\times4}=\frac{15}{20}</mrow>
+        </md>
+        Notice that each fraction got its own number. The top and the bottom of <em>one</em> fraction have to be multiplied by the same thing, but the two fractions don't have to match.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="foldit-lens">
+    <title>Teacher's Lens</title>
+    <p>The Renaming Rule is quick to teach and quick to garble. When a child changes a fraction in a new way, ask yourself what would have to happen to the <em>paper</em>.</p>
+
+    <activity xml:id="foldit-lens-act" label="foldit-lens-act">
+      <title>What happened to the paper?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo writes <m>\frac34=\frac56</m>. <q>I did the same thing to the top and the bottom,</q> he says. <q>I added 2.</q></p></stack>
+          </sidebyside>
+          <image source="img/ch05-add-two.svg" width="86%"><shortdescription>Strips showing 3 of 4 and 5 of 6 pieces shaded. The unshaded gap in the second strip is narrower.</shortdescription></image>
+          <p>What part of the rule did Theo remember? Use the picture to explain what goes wrong. Then tell the story of adding 2 and 2 with free throws.</p>
+        </statement>
+        <solution><p>He remembered <q>do the same thing to both.</q> That's only half of the rule, because the thing has to be multiplying (or dividing). When you split every piece, you make more shaded pieces and more pieces in all, <em>at the same rate</em>. Adding 2 to each just draws a different strip. Both strips have one piece missing, but the missing sixth is smaller than the missing fourth, so <m>\frac56</m> is more.</p>
+        <p>With free throws, you've made 3 out of 4, and then you make your next two. Now you're 5 for 6. Of course your record changed. You got better!</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>The directions say <q>simplify <m>\frac68</m>.</q> Milo writes <m>\frac34</m>, and says, <q>I cut it in half, so now it's half as much.</q></p></stack>
+          </sidebyside>
+          <p>His answer is right. Why shouldn't you move on to the next child yet? What would you show him?</p>
+        </statement>
+        <solution><p>Milo has a correct procedure and a wrong idea about what it does. It will catch up with him when he compares fractions, or checks whether an answer makes sense. Have him shade <m>\frac68</m> of a strip, and then erase every other line. <q>What got cut in half?</q> (The number of pieces.) <q>What got twice as big?</q> (Each piece.) <q>What stayed the same?</q> (The shaded part.) And watch your own words: <q>rename</q> is a better verb than <q>reduce.</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada wants to group the 5 shaded pieces of <m>\frac58</m> by twos. <q>That's two and a half groups,</q> she says, and she writes <m>\dfrac{2\frac12}4</m>.</p></stack>
+          </sidebyside>
+          <p>Is that nonsense, or is Ada on to something?</p>
+        </statement>
+        <solution><p>Ada is right. Group the eighths by twos, and the whole strip makes 4 groups. The shaded part covers two and a half of them, so it's two and a half <em>fourths</em>. We usually keep whole numbers on the top and bottom, so it isn't the form you'd hand in, but the amount is correct. It's also handy. If you're reading a tape measure marked in fourths, <q>two and a half fourths</q> tells you exactly where to look for <m>\frac58</m>. Praise the reasoning, and then ask her why people might prefer <m>\frac58</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>You want fourth graders to see <em>why</em> <m>\frac23=\frac8{12}</m>. Which would you choose, and what's wrong with the others?</p>
+        <p><ol marker="A">
+          <li><p>Draw two circles on the board by hand, one cut into thirds and the other into twelfths.</p></li>
+          <li><p>Shade <m>\frac23</m> of a strip of paper, and then have children split each third into 4 parts.</p></li>
+          <li><p>Write <m>\frac{2\times4}{3\times4}=\frac8{12}</m>, and have children practice on ten more.</p></li>
+        </ol></p></statement>
+        <solution><p>Choose B. There's one strip and one shaded amount, and children watch the name change while the paper stays put. With A, there are two separate wholes. If the circles or the slices are a little uneven (and thirds of a circle are hard to draw), the picture may even argue against you. C is useful later on, but it shows only <em>that</em> the rule gives <m>\frac8{12}</m>, not why the amounts are equal.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="foldit-check">
+    <title>Check Yourself</title>
+
+    <exercise label="foldit-check-twenty">
+      <title>Fill in the numerator</title>
+      <statement><p>A strip is <m>\frac35</m> shaded. You split the pieces until there are 20 in the whole strip. How many are shaded? <fillin mode="number" answer="12" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Every fifth was split into 4, so there are <m>4\times3</m> shaded pieces.</p></feedback></test>
+          <test><numcmp value="18"/><feedback><p>It looks like you added 15 to the top, because <m>5+15=20</m>. But the pieces were <em>split</em>. Into how many each?</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>If the shaded pieces were split, there must be more of them now.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>Each fifth was split into 4 pieces. How many fifths are shaded?</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>That's more than the 20 pieces in the whole strip.</p></feedback></test>
+          <feedback><p>Not yet. How many pieces was each fifth split into?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Going from 5 pieces to 20 means that every piece was split into 4. The 3 shaded pieces became 12.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-check-bigger">
+      <title>True or false?</title>
+      <statement correct="no"><p>If you multiply the numerator and the denominator of a fraction by 3, the fraction becomes 3 times as big.</p></statement>
+      <feedback><p>False. There are 3 times as many pieces, but each one is only a third as big. The amount stays the same.</p></feedback>
+    </exercise>
+
+    <exercise label="foldit-check-all">
+      <title>Skip the impostors</title>
+      <statement><p>Which fractions are equal to <m>\frac69</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>\frac23</m></p></statement><feedback><p><m>\frac23</m> belongs. Group the 9 pieces by threes.</p></feedback></choice>
+        <choice><statement><p><m>\frac36</m></p></statement><feedback><p><m>\frac36</m> is a half, and 6 out of 9 is more than half. Did you subtract 3 from the top and bottom?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{10}{15}</m></p></statement><feedback><p><m>\frac{10}{15}</m> belongs. You can't split ninths into fifteenths, but both fractions group down to <m>\frac23</m>.</p></feedback></choice>
+        <choice><statement><p><m>\frac8{11}</m></p></statement><feedback><p><m>\frac8{11}</m> comes from adding 2 to the top and the bottom. That changes the amount.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{60}{90}</m></p></statement><feedback><p><m>\frac{60}{90}</m> belongs. Every piece was split into 10.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="foldit-check-simplest">
+      <title>As simple as it gets</title>
+      <statement><p>Write <m>\frac{42}{56}</m> in simplest form. The numerator is <fillin mode="number" answer="3" width="4"/> and the denominator is <fillin mode="number" answer="4" width="4"/>.</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Numerator: yes, three groups of 14.</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>Numerator: you grouped by 2. That's a good start, and there's more you can do.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>Numerator: you grouped by 7. Can you group again?</p></feedback></test>
+          <feedback><p>Numerator: find a number that divides both 42 and 56, and keep going until you can't.</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Denominator: yes, four groups of 14.</p></feedback></test>
+          <test><numcmp value="28"/><feedback><p>Denominator: that's from grouping by 2. What else divides both numbers now?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>Denominator: that's from grouping by 7. Can you group again?</p></feedback></test>
+          <feedback><p>Denominator: do to it exactly what you did to the numerator.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Group by 7 to get <m>\frac68</m>, and then by 2 to get <m>\frac34</m>. Or group by 14 in one step.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-check-denominator">
+      <title>A size that fits both</title>
+      <statement><p>You want to rename <m>\frac56</m> and <m>\frac38</m> so that they have the same denominator. Which one <em>can't</em> you use?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>24</p></statement><feedback><p>24 works. Split sixths by 4 and eighths by 3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>32</p></statement><feedback><p>Right. You can split eighths into 32 pieces, but 32 isn't a multiple of 6.</p></feedback></choice>
+        <choice><statement><p>48</p></statement><feedback><p>48 works. It's <m>6\times8</m>, and that product is always a multiple of both.</p></feedback></choice>
+        <choice><statement><p>240</p></statement><feedback><p>240 is bigger than you need, but it's a multiple of both 6 and 8, so it works.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="foldit-check-proof">
+      <title>Tell the story in order</title>
+      <statement><p>These steps explain why <m>\frac25=\frac6{15}</m>. Put them in an order that makes sense.</p></statement>
+      <blocks>
+        <block order="2"><p>Cut a strip into 5 equal parts, and shade 2 of them.</p></block>
+        <block order="4"><p>Split each of the 5 parts into 3 equal pieces.</p></block>
+        <block order="1"><p>Now the strip has 15 equal pieces, and 6 of them are shaded.</p></block>
+        <block order="3"><p>No shading was added or erased along the way, so the two names describe the same amount.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="foldit-practice">
+    <title>Practice</title>
+
+    <exercise label="foldit-three-names">
+      <title>Aliases</title>
+      <statement><p>Give three other names for <m>\frac57</m>. Then describe <em>every</em> fraction that you could have chosen.</p></statement>
+      <answer><p>For example, <m>\frac{10}{14}</m>, <m>\frac{15}{21}</m> and <m>\frac{50}{70}</m>.</p></answer>
+      <solution><p>Split every seventh into <m>n</m> pieces, and the name is <m>\frac{5n}{7n}</m>. Since <m>\frac57</m> is in simplest form, choosing <m>n=2, 3, 4,\ldots</m> gives every other name with whole numbers on the top and bottom.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-panes">
+      <title>One window, several names</title>
+      <statement>
+        <p>What fraction of this window is shaded? Find at least four different names for it. For each one, say which pieces or groups of pieces you counted.</p>
+        <image source="img/ch05-panes.svg" width="60%"><shortdescription>A window with 4 rows of 6 panes. The first 4 columns are shaded.</shortdescription></image>
+      </statement>
+      <answer><p><m>\frac{16}{24}</m>, <m>\frac8{12}</m>, <m>\frac46</m> and <m>\frac23</m>, among others.</p></answer>
+      <solution><p>Counting single panes gives <m>\frac{16}{24}</m>. Counting the 6 columns gives <m>\frac46</m>. Counting pairs of panes gives <m>\frac8{12}</m>. Counting pairs of columns gives <m>\frac23</m>. If you split each pane in half, you'd get <m>\frac{32}{48}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-stairs">
+      <title>Stairs or elevator</title>
+      <statement><p>Write <m>\frac{36}{48}</m> in simplest form in one step. Then do it in several smaller steps. Did you end up in the same place? What do the numbers in your small steps have to do with the number in your big step?</p></statement>
+      <answer><p><m>\frac34</m> both ways</p></answer>
+      <solution><p>In one step, divide both numbers by 12. In small steps, you might divide by 2, then 2, then 3: <m>\frac{36}{48}=\frac{18}{24}=\frac9{12}=\frac34</m>. The small steps multiply to the big one: <m>2\times2\times3=12</m>. Making groups of 2, and groups of 2 of those, and then groups of 3 of those, is the same as making groups of 12.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-three-way">
+      <title>Three at once</title>
+      <statement><p>Find a common denominator for <m>\frac34</m>, <m>\frac56</m> and <m>\frac7{10}</m>, and rename all three.</p></statement>
+      <answer><p>With 60: <m>\frac{45}{60}</m>, <m>\frac{50}{60}</m> and <m>\frac{42}{60}</m></p></answer>
+      <solution><p>We need a multiple of 4, 6 and 10. Count by tens until you hit one that works: 10, 20, 30, 40 and 50 all fail for 4 or 6, and 60 works for everybody. (So does <m>4\times6\times10=240</m>, with bigger numbers.)</p></solution>
+    </exercise>
+
+    <exercise label="foldit-explain-ninths">
+      <title>Explain why</title>
+      <statement><p>A classmate says, <q><m>\frac46</m> can't be equal to <m>\frac69</m>, because there's no whole number you can multiply 4 and 6 by to get 6 and 9.</q> The part about whole numbers is true. Explain why the two fractions are equal anyway.</p></statement>
+      <solution><p>One equal fraction doesn't have to be a split-up version of the other. Both of these are split-up versions of <m>\frac23</m>: split each third into 2 to get <m>\frac46</m>, and into 3 to get <m>\frac69</m>. Or split both into eighteenths. They're each <m>\frac{12}{18}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-drops">
+      <title>Rare drops</title>
+      <statement><p>Two friends argue about a made-up game. Ivy opened 600 treasure chests and found the rare helmet in 15 of them. Omar says that the game's help page lists the chance as <q>1 out of 40.</q> Does Ivy's record match? What would you expect after 200 chests, if they went at the same rate?</p></statement>
+      <answer><p>Yes, it matches exactly. About 5 helmets.</p></answer>
+      <solution><p>Group the 600 chests by fifteens: <m>\frac{15}{600}=\frac1{40}</m>. For 200 chests, split up the other way: <m>\frac1{40}=\frac5{200}</m>. (Real drops don't come out this evenly. <xref ref="sec-in-the-long-run" text="title"/> is about how far off they tend to be.)</p></solution>
+    </exercise>
+
+    <exercise label="foldit-missing">
+      <title>No whole number of splits</title>
+      <statement><p>Find the missing number: <m>\frac{15}{?}=\frac68</m>. What makes this one harder than <m>\frac{12}{?}=\frac68</m>?</p></statement>
+      <hint><p>Find a simpler name first.</p></hint>
+      <answer><p>20</p></answer>
+      <solution><p>To get from 6 to 12, split every piece in 2. But 15 isn't a multiple of 6. So group first: <m>\frac68=\frac34</m>. Then split each fourth into 5 to get <m>\frac{15}{20}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-class-pattern">
+      <title>In the classroom</title>
+      <statement><p>You've written <m>\frac35=\frac6{10}=\frac9{15}=\frac{12}{20}</m> on the board. A student says, <q>So adding <em>does</em> work! The tops go up by 3, and the bottoms go up by 5.</q> Is the student right? How does this fit with what you told Theo about adding 2 and 2?</p></statement>
+      <solution><p>The student is right, and it's a sharp observation. Adding 3 to the top and 5 to the bottom puts another <q>3 out of 5</q> next to the ones you have, so it's still 3 out of every 5. If you make 3 of every 5 free throws, your record stays at <m>\frac35</m>. Theo added 2 and 2, which is like going 2 for 2. That's better than 3 out of 4, so it pulled the fraction up. You may add to the top and the bottom if you add <em>in the same proportion</em>. Ask the student what to add to <m>\frac27</m>.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-sum-forty">
+      <title>Detective work</title>
+      <statement><p>I'm thinking of a fraction that's equal to <m>\frac23</m>. When you add my numerator and my denominator, you get 40. What's my fraction? Now make up a puzzle like this for a friend, and be sure that it has an answer.</p></statement>
+      <hint><p>Make a list of names for <m>\frac23</m>, and add the top and bottom of each one. What do you notice about the sums?</p></hint>
+      <answer><p><m>\frac{16}{24}</m></p></answer>
+      <solution><p>The names are <m>\frac23, \frac46, \frac69, \ldots</m>, and the sums are 5, 10, 15 and so on. Each time you split into one more piece, the sum grows by 5. Since <m>40=8\times5</m>, split each third into 8 pieces: <m>\frac{16}{24}</m>. For your own puzzle with <m>\frac23</m>, choose a sum that's a multiple of 5.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-chase">
+      <title><m>\star</m> Chasing 1</title>
+      <statement><p>Start with <m>\frac14</m>. You may add the same counting number to the top and the bottom. What do you have to add to reach a fraction equal to <m>\frac12</m>? To <m>\frac23</m>? To <m>\frac9{10}</m>? Can you ever reach 1? Explain what's happening with a strip.</p></statement>
+      <hint><p>Pay attention to the pieces that <em>aren't</em> shaded.</p></hint>
+      <answer><p>2; 5; 26; never.</p></answer>
+      <solution><p><m>\frac{1+2}{4+2}=\frac36=\frac12</m>, and <m>\frac{1+5}{4+5}=\frac69=\frac23</m>. No matter what you add, the denominator is 3 more than the numerator, so exactly 3 pieces are left unshaded. To reach <m>\frac9{10}</m>, those 3 pieces have to be <m>\frac1{10}</m> of the strip. That makes 30 pieces in all, so add 26: <m>\frac{27}{30}=\frac9{10}</m>. You never reach 1, because 3 pieces are always missing. But the more pieces there are, the smaller those 3 get, so you can come as close to 1 as you like.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="foldit-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="foldit-praxis-equal">
+      <statement><p>Which fraction is equivalent to <m>\frac{18}{30}</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac8{20}</m></p></statement><feedback><p>That comes from subtracting 10 from both numbers. Subtracting the same number changes the amount.</p></feedback></choice>
+        <choice><statement><p><m>\frac9{20}</m></p></statement><feedback><p>The numerator was divided by 2, but the denominator wasn't.</p></feedback></choice>
+        <choice><statement><p><m>\frac6{15}</m></p></statement><feedback><p>The numerator was divided by 3 and the denominator by 2. They have to be divided by the same number.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{21}{35}</m></p></statement><feedback><p>Yes. Both are equal to <m>\frac35</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="foldit-praxis-simplest">
+      <statement><p>What's the <em>denominator</em> when <m>\frac{35}{84}</m> is written in simplest form? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Divide both numbers by 7 to get <m>\frac5{12}</m>.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's the numerator. What happens to 84?</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>7 is the number that divides both of them. What do you get when you divide 84 by it?</p></feedback></test>
+          <test><numcmp value="84"/><feedback><p>It can be simplified. What number divides both 35 and 84?</p></feedback></test>
+          <feedback><p>Not yet. The factors of 35 are 1, 5, 7 and 35. Which of those divide 84?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>35=5\times7</m> and <m>84=12\times7</m>, so the fraction is <m>\frac5{12}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="foldit-praxis-error">
+      <statement><p>A student writes <m>\frac25=\frac58</m> and <m>\frac17=\frac4{10}</m>. If the student keeps using the same method, what might they write for <m>\frac38</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac9{24}</m></p></statement><feedback><p>That one is correct, and it comes from multiplying by 3. Look at what happened between 2 and 5, and between 5 and 8.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac6{11}</m></p></statement><feedback><p>Yes. The student is adding 3 to the top and the bottom.</p></feedback></choice>
+        <choice><statement><p><m>\frac68</m></p></statement><feedback><p>Here only the numerator changed. In the student's work, both numbers changed.</p></feedback></choice>
+        <choice><statement><p><m>\frac83</m></p></statement><feedback><p>That's flipping the fraction upside down, and the student didn't flip the first two.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="foldit-praxis-model">
+      <statement><p>A teacher has students shade 3 of the 4 columns of a 4-column grid, and then draw 1 horizontal line that cuts the grid into 2 equal rows. Which equation does this show?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac34=\frac{3+2}{4+2}</m></p></statement><feedback><p>The line splits <em>every</em> column in two. That multiplies the number of pieces.</p></feedback></choice>
+        <choice><statement><p><m>\frac34=\frac{3\times1}{4\times1}</m></p></statement><feedback><p>There's 1 line, but how many pieces does it make out of each column?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac34=\frac{3\times2}{4\times2}</m></p></statement><feedback><p>Yes. Each column becomes 2 pieces, so 6 of the 8 pieces are shaded.</p></feedback></choice>
+        <choice><statement><p><m>\frac34=\frac{3\times2}{4}</m></p></statement><feedback><p>The unshaded column gets cut, too, so the total number of pieces doubles as well.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

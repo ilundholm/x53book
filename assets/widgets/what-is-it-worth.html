@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the Carnival</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}.top>svg{width:166px;height:166px;margin:0 auto}.top>div{flex:1 1 262px}
+.row{margin:.35rem 0;gap:7px}select{padding:0 .1rem;min-height:40px}
+#plot{display:block;width:100%;height:auto;max-width:480px;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.3rem 0}
+#say{font-weight:600;min-height:1.5em}output{font-weight:700;color:#1F6670}
+input[type=range]{accent-color:#1F6670;flex-basis:150px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top"><svg id="wheel" viewBox="0 0 200 200" role="img"></svg><div>
+    <div class="row"><label>A spin costs <select id="price"></select></label></div>
+    <div class="row"><label>Big prize <select id="bigV"></select></label><label>on <select id="bigN"></select> of 20</label></div>
+    <div class="row"><label>Small prize <select id="smallV"></select></label><label>on <select id="smallN"></select> of 20</label></div>
+  </div></div>
+  <div class="row"><label for="guess">My guess for one night:</label><output id="gout"></output><input type="range" id="guess" min="-1000" max="2000" step="25" value="0"></div>
+  <div class="row"><button class="main" id="run">Run one night</button><button id="more">20 more</button></div>
+  <svg id="plot" viewBox="0 0 320 190" role="img"></svg>
+  <p id="say" aria-live="polite"></p><p id="nights" class="dim" aria-live="polite"></p>
+</main>
+<script>
+// A wheel with 20 equal slots. Choose the price and the prizes, guess what the school makes from 500 customers, then run the night. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, rnd = Kit.rng(), CROWD = 500;
+var OPT = { price: [1, 2, 3, 4, 5], bigV: [10, 20, 50, 100], bigN: [0, 1, 2, 3, 4], smallV: [1, 2, 3, 5], smallN: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+var G = { price: 2, bigV: 20, bigN: 1, smallV: 3, smallN: 8 }, slots, nights = [], paths = [];
+function usd(v) { return (v < 0 ? '\u2212$' : '$') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function said(v) { return v < 0 ? 'the school loses $' + usd(-v).slice(1) : v > 0 ? 'the school keeps ' + usd(v) : 'the school breaks even'; }
+Object.keys(OPT).forEach(function (k) {
+  OPT[k].forEach(function (v) { Kit.html('option', { value: v }, $(k), /N$/.test(k) ? v : '$' + v); });
+  $(k).value = G[k]; $(k).onchange = function () { G[k] = +this.value; change(); };
+});
+function build() {                                                        // spread the prizes around the wheel
+  slots = Array(20).fill(0); var i, rest = [];
+  for (i = 0; i < G.bigN; i++) slots[Math.floor(20 * i / G.bigN)] = G.bigV;
+  slots.forEach(function (v, j) { if (!v) rest.push(j); });
+  for (i = 0; i < G.smallN; i++) slots[rest[Math.floor((i + .5) * rest.length / G.smallN)]] = G.smallV;
+}
+function wheel() {
+  var svg = Kit.clear($('wheel'));
+  slots.forEach(function (v, i) {
+    var a = (18 * i - 90) * Math.PI / 180, b = (18 * i - 72) * Math.PI / 180, big = v === G.bigV && v > 0, R = 96, m = 18 * i - 81;
+    Kit.svg('path', { d: 'M100 100L' + (100 + R * Math.cos(a)) + ' ' + (100 + R * Math.sin(a)) + 'A' + R + ' ' + R + ' 0 0 1 ' + (100 + R * Math.cos(b)) + ' ' + (100 + R * Math.sin(b)) + 'Z',
+      fill: big ? c.gold : v ? c.mint : c.white, stroke: c.ink, 'stroke-width': 1 }, svg);
+    Kit.svg('text', { transform: 'rotate(' + (i > 9 ? m + 180 : m) + ' 100 100) translate(' + (i > 9 ? 10 : 190) + ' 105)', 'text-anchor': i > 9 ? 'start' : 'end', 'font-size': 15, 'font-weight': v ? 700 : 400, fill: v ? c.ink : c.gray, class: 'slot' }, svg, '$' + v);
+  });
+  Kit.svg('circle', { cx: 100, cy: 100, r: 13, fill: c.orange }, svg);
+  svg.setAttribute('aria-label', 'A wheel with 20 equal slots: ' + G.bigN + ' slots pay $' + G.bigV + ', ' + G.smallN + ' pay $' + G.smallV + ', and the rest pay nothing');
+}
+function night() {
+  var money = 0, win = 0, big = 0, p = [0];
+  for (var i = 1; i <= CROWD; i++) { var j = rnd.int(0, 19), v = slots[j]; money += G.price - v; win += v > 0; big += v === G.bigV; if (i % 5 === 0) p.push(money); }
+  nights.push({ money: money, win: win, big: big }); paths.push(p); if (paths.length > 40) paths.shift();
+}
+function draw() {
+  var svg = Kit.clear($('plot')), g = +$('guess').value, all = [0, g], X = function (i) { return 56 + 236 * i / 100; };
+  paths.forEach(function (p) { p.forEach(function (v) { all.push(v); }); });
+  var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), step = [100, 200, 250, 500, 1000, 2000, 5000].filter(function (s) { return (hi - lo) / s <= 4; })[0] || 10000;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) { hi = step * 2; lo = -step; }
+  var Y = function (v) { return 158 - 146 * (v - lo) / (hi - lo); };
+  for (var v = lo; v <= hi; v += step) {
+    Kit.svg('line', { x1: 56, x2: 292, y1: Y(v), y2: Y(v), stroke: v ? c.light : c.ink, 'stroke-width': v ? 1 : 1.5 }, svg);
+    Kit.svg('text', { x: 51, y: Y(v) + 5, 'font-size': 13.5, 'text-anchor': 'end', fill: c.ink }, svg, usd(v));
+  }
+  Kit.svg('text', { x: 174, y: 182, 'font-size': 13.5, 'text-anchor': 'middle', fill: c.ink }, svg, 'money for the school, 0 to 500 customers');
+  paths.forEach(function (p, k) {
+    var now = k === paths.length - 1;
+    Kit.svg('polyline', { points: p.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' '), fill: 'none', stroke: now ? c.orange : '#B4B8BD', 'stroke-width': now ? 2.6 : 1.1 }, svg);
+  });
+  Kit.svg('path', { d: 'M294 ' + Y(g) + 'l12 -7v14Z', fill: c.teal }, svg);
+  Kit.svg('line', { x1: 56, x2: 296, y1: Y(g), y2: Y(g), stroke: c.teal, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  $('gout').textContent = said(g);
+  var n = nights.length, L = nights[n - 1];
+  $('say').textContent = n ? 'Tonight ' + said(L.money) + '. Winners: ' + L.win + ' of ' + CROWD + '. Big prizes: ' + L.big + '.' : '500 customers come each night. The triangle marks your guess.';
+  if (n) {
+    var m = nights.map(function (q) { return q.money; });
+    $('nights').textContent = 'Nights so far: ' + n + '. Average: ' + usd(Math.round(m.reduce(function (a, b) { return a + b; }, 0) / n)) + '. Worst: ' + usd(Math.min.apply(null, m)) + '. Best: ' + usd(Math.max.apply(null, m)) + '.';
+  } else $('nights').textContent = '';
+  svg.setAttribute('aria-label', n ? $('say').textContent + ' ' + $('nights').textContent : 'Graph of the school\u2019s money. No nights yet.');
+}
+function change() { nights = []; paths = []; build(); wheel(); draw(); }
+$('guess').oninput = draw;
+$('run').onclick = function () { night(); draw(); };
+$('more').onclick = function () { for (var i = 0; i < 20; i++) night(); draw(); };
+change();
+window.selfTest = function () {
+  var bad = [], keep = rnd, saved = JSON.stringify(G); rnd = Kit.rng(7);
+  function set(o) { Object.keys(o).forEach(function (k) { $(k).value = o[k]; $(k).onchange(); }); }
+  for (var t = 0; t < 60; t++) {
+    var o = {}; Object.keys(OPT).forEach(function (k) { o[k] = rnd.pick(OPT[k]); }); set(o);
+    var shown = [].map.call(document.querySelectorAll('.slot'), function (e) { return +e.textContent.slice(1); }), pay = shown.reduce(function (a, b) { return a + b; }, 0);
+    var want = o.bigN * o.bigV + o.smallN * o.smallV;                     // what 20 customers win if every slot comes up once
+    if (shown.length !== 20 || pay !== want) bad.push('the slots pay ' + pay + ', wanted ' + want);
+    for (var k = 0; k < 5; k++) $('more').click(); $('run').click();
+    var m = nights.map(function (q) { return q.money; }), mean = m.reduce(function (a, b) { return a + b; }, 0) / m.length;
+    var each = o.price - want / 20, sq = (o.bigN * o.bigV * o.bigV + o.smallN * o.smallV * o.smallV) / 20 - want * want / 400, se = Math.sqrt(sq * CROWD / m.length);
+    if (m.length !== 101 || Math.abs(mean - CROWD * each) > 5 * se + .01) bad.push(JSON.stringify(o) + ': mean ' + mean + ', wanted ' + CROWD * each);
+    var p = paths[paths.length - 1]; if (p.length !== 101 || p[100] !== m[100]) bad.push('path ends at ' + p[100] + ', not ' + m[100]);
+    if (nights.some(function (q) { return q.win > CROWD || (o.bigN + o.smallN === 0 && q.win) || q.big > q.win; })) bad.push('winner count');
+  }
+  $('guess').value = -100; $('guess').oninput(); if ($('gout').textContent !== 'the school loses $100') bad.push('guess says ' + $('gout').textContent);
+  $('guess').value = 0; set(JSON.parse(saved)); rnd = keep; return bad;
+};
+</script>
+</body>
+</html>

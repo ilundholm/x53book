@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-03">
+  <title>Boss Level: Every Picture There Is</title>
+
+  <introduction>
+    <p>Take a screen so small that it has only 25 pixels, and each one is either on or off. Your first initial is on that screen somewhere. So is a heart, a tiny ghost, and the worst drawing of a dog you've ever seen. Suppose you sat down to watch a slideshow of <em>every</em> picture it could show, one per second. When would your initial come up? Could you stay until the end?</p>
+    <p>Set aside 30 to 45 minutes. You'll use groups, rectangles, exponents, parentheses and powers of ten. Bring paper.</p>
+  </introduction>
+
+  <exploration xml:id="boss03-play" label="boss03-play">
+    <title>The longest slideshow</title>
+    <introduction>
+      <p>The slideshow never repeats a picture and never skips one. It starts with a blank screen. Tap or drag across the pixels to draw, and the page tells you when your picture will come up.</p>
+      <figure xml:id="boss03-fig-screen">
+        <caption>Every Picture There Is</caption>
+        <interactive xml:id="boss03-int-screen" label="boss03-int-screen" iframe="widgets/every-picture.html" width="100%" aspect="4:5">
+          <shortdescription>Draw on a tiny black-and-white screen and find out when your picture comes up in a slideshow of every possible picture</shortdescription>
+          <static>
+            <p>Draw a 5 by 5 grid and color some of the squares to make a picture. Each square is worth the power of 2 shown here. Add up the powers of 2 for your dark squares. (Remember that <m>2^0</m> is 1.) The total is your picture's number, and it's also how many seconds you'd wait to see it. This heart is picture number 4,685,802, and it comes up after about 54 days.</p>
+            <image source="img/ch03b-heart.svg" width="50%"><shortdescription>A 5 by 5 grid with a heart in dark squares. The squares are labeled with powers of 2, from 0 to 24.</shortdescription></image>
+          </static>
+        </interactive>
+      </figure>
+    </introduction>
+    <task>
+      <title>Find yourself</title>
+      <statement><p>Draw your first initial. When does it come up? Then press Clear and Play, and watch for half a minute at 60 pictures per second. Which part of the screen is busy? Which part hasn't moved?</p></statement>
+      <answer><p>Initials vary. The top row flickers, the second row changes slowly, and at that speed the bottom rows look frozen. Even after half a minute, you've seen only 1800 pictures.</p></answer>
+    </task>
+    <task>
+      <title>Start small</title>
+      <statement><p>Switch to a 2 by 2 screen, press Clear, and step through the whole show with <q>Next picture.</q> How many pictures are there, counting the blank one? Now explain why adding <em>one</em> more pixel to a screen always doubles the number of pictures.</p></statement>
+      <hint><p>Take every picture you already have. What are the two things the new pixel could be doing?</p></hint>
+      <solution>
+        <p>There are 16. When a new pixel arrives, every old picture can be shown twice: once with the new pixel off, and once with it on. That makes 2 groups, each the size of the old list.</p>
+        <image source="img/ch03b-doubling.svg" width="95%"><shortdescription>The four pictures on 2 pixels, each followed by its two versions on 3 pixels, with the new pixel off and on, for 8 in all</shortdescription></image>
+        <p>One pixel has 2 pictures, so four pixels have <m>2\times 2\times 2\times 2=2^4=16</m>. For any screen, it's one factor of 2 for each pixel.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Count them without counting</title>
+      <statement><p>So a 5 by 5 screen has <m>2^{25}</m> pictures. Find that number using paper and only friendly multiplications. You may start from <m>2^5=32</m> and <m>2^{10}=1024</m>. Say which property of multiplication lets you regroup, and draw a rectangle for the hardest product.</p></statement>
+      <hint><p><m>2^{25}</m> is 25 factors of 2. Put ten in one group, ten in another, and five in a third. To find <m>1024\times 1024</m>, cut 1024 into 1000 and 24.</p></hint>
+      <solution>
+        <p>The associative property lets us group the 2s however we like:
+          <md>2^{25}=2^{10}\times 2^{10}\times 2^5.</md></p>
+        <p>For <m>1024\times 1024</m>, cut both sides into 1000 and 24. The four pieces are 1,000,000, then 24,000 twice, then <m>24\times 24=576</m>. They add up to 1,048,576.</p>
+        <p>Now multiply by 32. Cut 32 into 30 and 2:
+          <md>
+            <mrow>\amp 1{,}048{,}576\times 30=31{,}457{,}280</mrow>
+            <mrow>\amp 1{,}048{,}576\times 2=2{,}097{,}152</mrow>
+          </md>
+          The total is 33,554,432 pictures.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Could you watch it all?</title>
+      <statement><p>At one picture per second, day and night, about how long is the 5 by 5 show? (A million seconds is about 11.6 days.) Then make a real guess, and write it down: how long is the show for a 6 by 6 screen? Only after that, work it out.</p></statement>
+      <hint><p>How many pixels does the bigger screen add? What does each one do to the length of the show?</p></hint>
+      <solution>
+        <p>The 5 by 5 show has about 33.6 million pictures, and <m>33.6\times 11.6</m> is about 390 days. That's a little more than a year. (The exact time is closer to 388 days.)</p>
+        <p>A 6 by 6 screen has 36 pixels, which is 11 more. Each one doubles the show, so it's <m>2^{11}=2048</m> times as long. That's about <m>388\times 2048=794{,}624</m> days, or nearly 2200 years. If you guessed <q>a year and a half</q> because 36 isn't much more than 25, you were thinking about adding. The pixels add. The pictures multiply.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Where do the parentheses go?</title>
+      <statement><p>Theo wants the number of pictures on a 5 by 5 screen. He types <c>2^5*5</c> into a calculator and gets 160. What did the calculator think he meant? What should he type? Then find a way to get the right answer that starts with <m>2^5</m>, the number of pictures on one <em>row</em>.</p></statement>
+      <hint><p>An exponent belongs only to what it's attached to.</p></hint>
+      <solution>
+        <p>The calculator read <m>(2^5)\times 5</m>, since the exponent is attached only to the first 5. Theo wanted all 25 pixels in the exponent, so he should type <c>2^(5*5)</c>.</p>
+        <p>One row has <m>2^5=32</m> pictures. Every picture on the first row goes with every picture on the second, and so on. It's like putting together an outfit out of five pieces of clothing. So the rows <em>multiply</em>: <m>32\times 32\times 32\times 32\times 32=32^5</m>, which is <m>(2^5)^5=2^{25}</m>. Theo's 160 is <m>32+32+32+32+32</m>. He added the rows.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Ten by ten</title>
+      <statement>
+        <p>A 10 by 10 black-and-white screen has <m>2^{100}</m> pictures. Since <m>2^{10}</m> is about <m>10^3</m>, estimate <m>2^{100}</m> as a power of ten. Is your estimate too high or too low? About how many years is the show? (A year is about <m>3\times 10^7</m> seconds.) Compare that with the age of the universe, about <m>1.4\times 10^{10}</m> years.</p>
+        <p>Then get some help: a <em>billion</em> screens, each showing a <em>billion</em> pictures per second. How long does it take now?</p>
+      </statement>
+      <hint><p><m>2^{100}</m> is ten groups of ten 2s. Trade each group for a <m>10^3</m>.</p></hint>
+      <solution>
+        <p>Ten groups of <m>2^{10}</m> is about ten factors of <m>10^3</m>, so <m>2^{100}</m> is about <m>10^{30}</m>. That's too low, because 1024 is more than 1000 every time. (The actual number is about <m>1.27\times 10^{30}</m>.)</p>
+        <p>Dividing <m>10^{30}</m> by <m>3\times 10^7</m> gives about <m>3\times 10^{22}</m> years. The universe is about <m>10^{10}</m> years old. So the show is <em>trillions</em> of times as long as the universe has been here.</p>
+        <p>With help, you'd get through <m>10^9\times 10^9=10^{18}</m> pictures every second. You'd still need <m>10^{30}\div 10^{18}=10^{12}</m> seconds. You met that number in <xref ref="sec-really-big-really-small" text="title"/>. A trillion seconds is about 32,000 years.</p>
+      </solution>
+    </task>
+    <task>
+      <title><m>\star</m> Your opposite</title>
+      <statement><p>Go back to 5 by 5 and draw something. Write down its picture number. Now press <q>Flip every pixel,</q> and write down that number, too. Add them. Try it with two more pictures. What do you notice, and why does it happen? If your picture comes up early in the show, where is its opposite?</p></statement>
+      <hint><p>Turn on <q>Show what each pixel is worth.</q> A picture's number is the total worth of its dark pixels. When you put a picture and its opposite together, which pixels are dark?</p></hint>
+      <solution>
+        <p>The two numbers always add up to 33,554,431. Each pixel is worth a power of 2, and a picture's number is the total for its dark pixels. Every pixel is dark in the picture or in its opposite, and never in both. So together, the two totals count every pixel exactly once. That's the number of the all-dark picture, the last one in the show.</p>
+        <p>So a picture and its opposite are the same distance from the two ends. If yours comes up 10 minutes after the start, its opposite comes up 10 minutes before the last picture. And the show is its own mirror image: played backward, it's the same show with every pixel flipped.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>Think about what's in that 10 by 10 show. Every letter you know how to write, tilted a dozen ways. A blurry portrait of each person you've ever met, and of everyone you never will. Each one has its own number and its own exact time. It would all fit on a screen the size of your fingernail, and no one will ever see even a sliver of it. All it took was a 2, multiplied by itself a hundred times.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-03-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-03-teach-it" label="boss-03-teach-it">
+      <title>Ten minutes of multiplying</title>
+      <introduction>
+        <p>Plan a 10-minute activity about multiplication for a third-grade class. Third graders are just finding out that <m>4\times 6</m> means 4 groups of 6. Some skip count, some add, and a few have facts memorized without a picture to go with them. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Secret signals.</em> Give each group three paper circles, dark on one side and light on the other. Laid out in a row, how many different signals can they send? Can they prove they have them all?</p></li>
+          <li><p><em>Fold and find.</em> Every child gets a 7 by 8 array of dots and folds it once along a straight line. What two facts did your fold make? Do everybody's facts add up to the same thing?</p></li>
+          <li><p><em>Which bag is worth more?</em> Show 3 bags with 8 pennies in each, and then 8 bags with 3 pennies in each. Vote first. Then find a way to convince the people who voted the other way, without counting all of the pennies.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will every child predict or decide? What will be in their hands? What question will you end with?</p></statement>
+        <solution><p>Plans vary. A strong one asks for a prediction or a vote before any work starts, and gives every child something to move, fold or flip. The numbers are small enough that children can check by counting, and large enough that they'd rather not. It ends with a question about structure, such as <q>How do you know you didn't miss one?</q> or <q>Where are the groups?</q> Leave out the word <q>exponent.</q> The doubling is already interesting.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A group that lists signals in no special order and stops at 6 or 7. Ask, <q>Which ones start with dark? Could you list those first?</q></p></li>
+            <li><p>A child who says that three circles make 6 signals, because <m>3\times 2=6</m>. That counts circle sides, not signals. Try it with two circles, where 4 signals are quick to list, and then add the third circle.</p></li>
+            <li><p>A child who counts every dot by ones. Cover all but one row and ask how many. Uncover another row and ask again.</p></li>
+            <li><p>A child who finishes in a minute. Ask what a fourth circle would do, before they get to touch one.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-03-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss03-sandwich">
+      <title>Lunch every day</title>
+      <statement><p>A sandwich shop has 4 breads, 6 fillings and 3 sauces. You pick one of each. How many different sandwiches are there? If you ate a new one every weekday, about how many weeks would it take? Then explain the first multiplication in words: groups of what?</p></statement>
+      <answer><p>72 sandwiches; a little over 14 weeks</p></answer>
+      <solution><p>Each of the 4 breads makes a group of 6, one for each filling, so there are <m>4\times 6=24</m> plain sandwiches. Each of those comes with 3 sauces: <m>24\times 3=72</m>. At 5 per week, that takes 14 weeks and 2 days.</p></solution>
+    </exercise>
+
+    <exercise label="boss03-area">
+      <title>Fill in the rectangle</title>
+      <statement>
+        <p>Someone cut a rectangle to find a product and spilled something on the notes. Find the missing side and the missing pieces. What product was it, and what is the answer?</p>
+        <image source="img/ch03b-area.svg" width="85%"><shortdescription>A rectangle cut into four. The top is 30 and unknown, the side is 20 and 4. Pieces are 600, unknown, unknown and 24.</shortdescription></image>
+      </statement>
+      <answer><p>The missing side is 6, and the pieces are 120 and 120. It's <m>24\times 36=864</m>.</p></answer>
+      <solution><p>The small corner is 4 tall and holds 24, so it's <m>24\div 4=6</m> wide. Then the other pieces are <m>20\times 6=120</m> and <m>4\times 30=120</m>. The sum is <m>600+120+120+24=864</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss03-two-ways">
+      <title>Two roads to 25 times 36</title>
+      <statement><p>Find <m>25\times 36</m> in your head in two ways: once using only the associative property (think of 36 as <m>4\times 9</m>), and once using the distributive property. Which did you like better? Give a product where you'd choose the other one.</p></statement>
+      <answer><p>900</p></answer>
+      <solution><p>Associative: <m>25\times(4\times 9)=(25\times 4)\times 9=100\times 9=900</m>. Distributive: <m>25\times 30+25\times 6=750+150=900</m>. The first is quick because 36 has a 4 inside it. For <m>25\times 31</m>, breaking 31 into factors doesn't help (it's only <m>1\times 31</m>), but <m>25\times 30+25=775</m> does.</p></solution>
+    </exercise>
+
+    <exercise label="boss03-parentheses">
+      <title>One line, four numbers</title>
+      <statement><p>What is <m>2\times 3+4\times 5</m>, the way it's written? Now put in one or two pairs of parentheses to make it equal 46. Then make it equal 50, and then 70.</p></statement>
+      <answer><p>It's 26. <m>2\times(3+4\times 5)=46</m>; <m>(2\times 3+4)\times 5=50</m>; <m>2\times(3+4)\times 5=70</m></p></answer>
+      <solution><p>As written, it's <m>6+20=26</m>. Then <m>2\times(3+20)=46</m>, <m>(6+4)\times 5=50</m> and <m>2\times 7\times 5=70</m>. The numbers and signs never change. Only what belongs with what does.</p></solution>
+    </exercise>
+
+    <exercise label="boss03-almost">
+      <title>Almost a thousand</title>
+      <statement><p>A student finds <m>999\times 47</m> in about four seconds and says, <q>47 thousand minus 1. It's 46,999.</q> What's excellent about the student's thinking? What's the correct answer, and what would you ask?</p></statement>
+      <answer><p>46,953</p></answer>
+      <solution><p>Seeing 999 as almost 1000 is a great idea. But 999 groups of 47 is one <em>group</em> less than 1000 groups, so you take away 47, not 1: <m>47{,}000-47=46{,}953</m>. Ask, <q>One less what?</q> or try a smaller version: <m>9\times 47</m> is how much less than <m>10\times 47</m>?</p></solution>
+    </exercise>
+
+    <exercise label="boss03-stack">
+      <title>A stack of paper</title>
+      <statement><p>A sheet of paper is about <m>10^{-4}</m> meter thick. How tall is a stack of a million sheets? How tall is a stack of a billion? Compare each one with something in <xref ref="sec-really-big-really-small" text="title"/>.</p></statement>
+      <answer><p>About <m>10^2</m> meters, and about <m>10^5</m> meters</p></answer>
+      <solution><p><m>10^6\times 10^{-4}=10^2</m>, so a million sheets is 100 meters tall, less than a third of the Eiffel Tower. A billion sheets is <m>10^9\times 10^{-4}=10^5</m> meters, or 100 kilometers. That's more than 11 Mount Everests.</p></solution>
+    </exercise>
+
+    <exercise label="boss03-passcode">
+      <title>Two more digits</title>
+      <statement><p>A phone passcode has 4 digits, and each digit can be 0 to 9. How many passcodes are there? How many are there with 6 digits? Someone says, <q>Six digits is only one and a half times as good as four.</q> What would you say? If a very patient robot tried one code each second, how long could each kind hold out?</p></statement>
+      <answer><p><m>10^4</m> and <m>10^6</m>, which is 100 times as many; about 2 hours 47 minutes, and about 11 and a half days</p></answer>
+      <solution><p>Each digit multiplies the number of codes by 10. So 4 digits give <m>10^4=10{,}000</m>, and 6 digits give <m>10^6</m>. The number of <em>digits</em> is one and a half times as large, but the number of <em>codes</em> is <m>10^2=100</m> times as large. It's the pixels all over again. Trying 10,000 codes takes <m>10{,}000</m> seconds, or 2 hours, 46 minutes and 40 seconds. A million takes about 11 and a half days.</p></solution>
+    </exercise>
+
+    <exercise label="boss03-forty-sixty">
+      <title>Which zeros?</title>
+      <statement><p>For <m>40\times 60</m>, one student writes 240 and says, <q>4 times 6 is 24, and then you put the zero.</q> Another writes 2400 and says, <q>You put two zeros.</q> Neither one can say why. Give a reason that uses the properties of multiplication, and a quick way to see that 240 can't be right.</p></statement>
+      <solution><p>40 is <m>4\times 10</m>, and 60 is <m>6\times 10</m>. Reorder and regroup: <m>(4\times 6)\times(10\times 10)=24\times 100</m>. Ten tens make a hundred, so the answer is 24 <em>hundreds</em>. As a check, just 10 rows of 60 is already 600, so 40 rows has to be a lot more than 240.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-03-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss03-praxis-story">
+      <statement><p>Which situation can be solved with <m>6\times 4</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Six students share 4 yards of ribbon equally. How much does each one get?</p></statement><feedback><p>Sharing 4 yards among 6 students is <m>4\div 6</m>.</p></feedback></choice>
+        <choice><statement><p>A shelf has 6 plants, and 4 more are added. How many plants are there?</p></statement><feedback><p>This joins two groups of different sizes: <m>6+4</m>.</p></feedback></choice>
+        <choice><statement><p>Rosa has 6 stickers, which is 4 more than Milo has. How many does Milo have?</p></statement><feedback><p>This compares by subtracting: <m>6-4</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A T-shirt comes in 6 colors, and there are 4 designs to print on it. How many different shirts could you order?</p></statement><feedback><p>Yes. Each of the 6 colors goes with 4 designs, which makes 6 groups of 4.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss03-praxis-eight">
+      <statement><p>To find <m>6\times 8</m>, a student says, <q>5 eights are 40, and one more 8 is 48.</q> Which equation best shows the student's reasoning?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>6\times 8=8\times 6</m></p></statement><feedback><p>That's true, but the student didn't switch the factors. What did the student do with the 6?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>6\times 8=(5\times 8)+(1\times 8)</m></p></statement><feedback><p>Yes. The student broke 6 into 5 and 1 and used the distributive property.</p></feedback></choice>
+        <choice><statement><p><m>6\times 8=(6\times 5)+(6\times 3)</m></p></statement><feedback><p>That breaks up the 8. The student counted eights, so the 8 stayed whole.</p></feedback></choice>
+        <choice><statement><p><m>6\times 8=(3\times 2)\times 8</m></p></statement><feedback><p>That breaks 6 into factors. The student broke it into 5 <em>and</em> 1, which add to 6.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss03-praxis-row">
+      <statement><p>A student finds <m>36\times 47</m> with the standard algorithm. The first row is 282, which is <m>6\times 47</m>. What number does the second row stand for?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>141</p></statement><feedback><p>That's <m>3\times 47</m>. But the 3 in 36 is worth more than 3.</p></feedback></choice>
+        <choice><statement><p>1200</p></statement><feedback><p>That's <m>30\times 40</m>, only part of the row. The 30 has to multiply the 7 as well.</p></feedback></choice>
+        <choice correct="yes"><statement><p>1410</p></statement><feedback><p>Yes. It's <m>30\times 47</m>, and the total is <m>282+1410=1692</m>.</p></feedback></choice>
+        <choice><statement><p>1692</p></statement><feedback><p>That's the final answer, both rows together.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss03-praxis-order">
+      <statement><p>What is the value of <m>6+2\times(5-2)^2</m>? <fillin mode="number" answer="24" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>6+2\times 9=6+18</m>.</p></feedback></test>
+          <test><numcmp value="72"/><feedback><p>You added 6 and 2 first. The multiplication makes its group before the adding.</p></feedback></test>
+          <test><numcmp value="42"/><feedback><p>You multiplied by 2 before squaring. The exponent is attached only to the parentheses.</p></feedback></test>
+          <test><numcmp value="18"/><feedback><p>Check two things: <m>3^2</m> is <m>3\times 3</m>, and don't lose the 6 in front.</p></feedback></test>
+          <feedback><p>Not yet. Parentheses, then the exponent, then multiply, then add.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>6+2\times 3^2=6+2\times 9=6+18=24</m></p></solution>
+    </exercise>
+
+    <exercise label="boss03-praxis-sci">
+      <statement><p>Which of these is 0.0308 in scientific notation?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>3.08\times 10^{-2}</m></p></statement><feedback><p>Yes. The 3 is in the hundredths place, which is <m>10^{-2}</m>.</p></feedback></choice>
+        <choice><statement><p><m>3.8\times 10^{-2}</m></p></statement><feedback><p>That's 0.038. The 0 between the 3 and the 8 holds a place.</p></feedback></choice>
+        <choice><statement><p><m>30.8\times 10^{-3}</m></p></statement><feedback><p>That does equal 0.0308, but the first part has to be less than 10.</p></feedback></choice>
+        <choice><statement><p><m>3.08\times 10^{2}</m></p></statement><feedback><p>That's 308. A positive exponent goes up from 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss03-praxis-claim">
+      <statement><p>A student says, <q>If you double both numbers in a multiplication problem, the answer doubles, too.</q> The teacher wants an example that shows the error and helps the student see <em>why</em>. Which is best?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Show that <m>0\times 5=0</m> and <m>0\times 10=0</m>.</p></statement><feedback><p>With a 0, the answer does double (0 is twice 0), so this doesn't show an error.</p></feedback></choice>
+        <choice><statement><p>Have the student use a calculator to find <m>38\times 56</m> and <m>76\times 112</m>.</p></statement><feedback><p>That shows the claim is false, but the numbers are too large to show a reason.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Have the student draw a 2 by 3 array and a 4 by 6 array, and look for copies of the small one inside the large one.</p></statement><feedback><p>Yes. The student can see four copies: twice as many rows, each twice as long.</p></feedback></choice>
+        <choice><statement><p>Show that <m>2\times 3=6</m> and <m>4\times 3=12</m>.</p></statement><feedback><p>Only one of the numbers doubled here, so the answer did double. This would seem to support the claim.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

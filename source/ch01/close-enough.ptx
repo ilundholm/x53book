@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-close-enough">
+  <title>Close Enough</title>
+
+  <introduction>
+    <p>If you streamed music from the day you started college until the day you graduate, and never once turned it off, how many songs would that be? Don't look anything up. Write down a guess, even a silly one. By the end of this section you'll be able to answer that in your head, and know about how far off you might be.</p>
+  </introduction>
+
+  <subsection xml:id="close-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-close" label="play-close">
+      <title>Two seconds</title>
+      <introduction>
+        <figure xml:id="fig-close-crowd">
+          <caption>How many people?</caption>
+          <interactive xml:id="int-close" label="int-close" iframe="widgets/close-enough.html" width="100%" aspect="4:5">
+            <shortdescription>See a crowd for two seconds, guess its size, then uncover a few of twenty equal squares to improve the estimate</shortdescription>
+            <static>
+              <p>Have a friend scatter a big handful of dry beans or cereal on a sheet of paper that has been folded into 16 equal boxes. Look for two seconds, cover it, and guess how many there are. Then count what's in just one box, and make a better estimate. Then count three more boxes, and make a third one. Last, count them all.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play one round. Lock in a guess after two seconds, another after you've uncovered one square, and another after four or five squares. Then show everybody. Which estimate was closest?</p></statement>
+      </task>
+      <task>
+        <statement><p>How did you turn a few squares into an estimate for the whole crowd?</p></statement>
+        <hint><p>If every square held 15 people, how many would there be in all 20?</p></hint>
+        <answer><p>Find about how many people are in a typical square, and multiply by 20.</p></answer>
+      </task>
+      <task>
+        <statement><p>Play a new crowd. This time, try to fool yourself: which squares would you uncover to get an estimate that's much too high?</p></statement>
+        <answer><p>Squares from the most crowded part. The crowd isn't spread out evenly, so one square, or five squares side by side, can mislead you badly. Squares from all over do better.</p></answer>
+      </task>
+      <task>
+        <statement><p>A reporter needs one number for a news story by tonight. Would you count everybody? How close would be close enough?</p></statement>
+        <answer><p>There's no single right answer. For a news story, <q>about 300</q> is probably fine. For ordering a seat for each person, or making sure everybody got out of a building, it isn't.</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>estimate</idx>An <term>estimate</term> isn't a wrong answer, and it isn't a wild guess. It's an answer that's close enough for the job, found with a lot less work. It takes three skills: rounding, choosing friendly numbers, and knowing which way you're likely to be off.</p>
+  </subsection>
+
+  <subsection xml:id="close-round">
+    <title>What is rounding really asking?</title>
+
+    <p>You may have learned a rule: look at the next digit, and if it's 5 or more, go up. But rounding really asks one question: <em>which one is closer?</em></p>
+
+    <figure xml:id="fig-close-round">
+      <caption>Is 3,728 closer to 3,700 or to 3,800? The shaded half of the line is closer to 3,700.</caption>
+      <image source="img/ch01-round.svg" width="92%">
+        <shortdescription>A number line from 3,700 to 3,800 with 3,750 in the middle and 3,728 marked in the left half</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="def-close-round">
+      <title>Rounding</title>
+      <statement><p><idx>rounding</idx>To <term>round</term> a number to the nearest hundred is to find the multiple of 100 that's closest to it. The same goes for the nearest ten, tenth, or any other place. If the number is exactly in the middle, the usual custom in school is to round up.</p></statement>
+    </definition>
+
+    <p>Now the old rule makes sense. Halfway between 3,700 and 3,800 is 3,750. So the tens digit tells you which half you're in: 0 to 4 is the left half, and 5 to 9 is the right half (or exactly the middle). That's why you look at just one digit. The ones digit can't matter, as you know from the First Difference Rule in <xref ref="sec-photo-finish" text="title"/>.</p>
+
+    <example xml:id="ex-close-carry">
+      <title>When rounding changes everything</title>
+      <statement><p>Round 2.997 to the nearest hundredth.</p></statement>
+      <solution><p>It's between 2.99 and 3.00. The middle is 2.995, and 2.997 is past it, so the answer is 3.00. The zeros show that we rounded to hundredths. If the digit you're raising is a 9, don't fight with it. Ask what the next hundredth <em>is</em>.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="close-twice">
+    <title>Can you round your way to the wrong answer?</title>
+
+    <p>It's Field Day again. Every runner whose 50-meter time, to the <em>nearest</em> tenth, is 8.3 seconds or less gets a ribbon. (The Olympics always round up. Field Day doesn't.) Cam ran it in 8.3467 seconds. Pundit Pat is at the ribbon desk.</p>
+
+    <blockquote>
+      <p><q>I go one step at a time. 8.3467 becomes 8.347. That becomes 8.35. And that becomes 8.4. So sorry, Cam. No ribbon.</q></p>
+    </blockquote>
+
+    <p>Does Cam get a ribbon? Decide before you look at the picture.</p>
+
+    <figure xml:id="fig-close-twice">
+      <caption>Cam is on the left side of the middle. Pat's second step lands exactly on the middle, and the third step goes the wrong way.</caption>
+      <image source="img/ch01-twice.svg" width="92%">
+        <shortdescription>A line from 8.3 to 8.4. Cam is just left of 8.35. One small arrow goes to 8.35, and a long one goes on to 8.4.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-close-once">
+      <title>Round Once</title>
+      <statement><p>Rounding a number in several steps can give a different answer than rounding it once. To get the closest value, always round the original number.</p></statement>
+      <proof><p>Cam's time shows that it can happen. The middle is 8.35, and 8.3467 is less than that, so 8.3 is closer. Each time Pat rounds, the number gets a small nudge. Two nudges pushed it up onto the middle, and the last rounding sent it to 8.4. By then, Pat was rounding Pat's own numbers, not Cam's time.</p></proof>
+    </theorem>
+
+    <p>Cam gets the ribbon. The same thing can happen in the middle of any long calculation. Keep the extra digits until the end, and round once.</p>
+  </subsection>
+
+  <subsection xml:id="close-friendly">
+    <title>How do you choose friendly numbers?</title>
+
+    <p>To estimate, you trade the numbers you have for numbers you like better. Which ones? You decide.</p>
+
+    <exploration xml:id="close-play-pay" label="close-play-pay">
+      <title>Can you pay?</title>
+      <introduction>
+        <p>You're at the front of a long line. Your three things cost $23.95, $24.50 and $13.75, with tax. You have three 20-dollar bills.</p>
+      </introduction>
+      <task>
+        <statement><p>Take five seconds, with no pencil. Do you have enough? Write down the friendly numbers you used.</p></statement>
+        <answer><p>No. The exact total is $62.20.</p></answer>
+      </task>
+      <task>
+        <statement><p>Three friends in line estimated, too. Dev got 50, Priya got 63, and Wen got 64. How do you think each of them did it?</p></statement>
+        <hint><p>Dev used only multiples of 10. Priya began with the tens digits, and then went back for the rest. Wen noticed something about the first two prices.</p></hint>
+      </task>
+      <task>
+        <statement><p>Dev says you can pay. What made Dev's estimate miss by so much? Make up three prices for which Dev's way works well.</p></statement>
+        <answer><p>All three prices went <em>down</em>, so the misses piled up to more than 12 dollars. Dev's way works better when some go up and some go down. For $38.95, $21.49 and $8.25, it gives 70, and the exact total is $68.69.</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>front-end estimation</idx><idx>compatible numbers</idx>Dev <em>rounded</em> to the nearest ten: <m>20+20+10=50</m>. Priya used <term>front-end estimation</term>. The front digits give 50, the parts that got skipped are about <m>4+5+4=13</m>, and that makes 63. Wen used <term>compatible numbers</term>, which are numbers that fit together: two 25s are 50, and 14 more is 64.</p>
+
+    <p>No method wins every time, so look at the numbers before you choose. What would you change 358 to in <m>358\div 7</m>? The nearest ten is 360, and that doesn't help much. But <m>350\div 7=50</m> is instant.</p>
+
+    <example xml:id="ex-close-songs">
+      <title>How many songs before you graduate?</title>
+      <statement><p>Music plays day and night for four years, and a song lasts about 3 minutes. Estimate the number of songs.</p></statement>
+      <solution>
+        <p>At 3 minutes each, there are 20 songs in an hour. There are 24 hours in a day, and <m>20\times24</m> is about <m>20\times25=500</m> songs a day. Four years is about 1,500 days:
+          <md>1500\times 500 = 750{,}000.</md></p>
+        <p>We rounded up twice, so this is probably too high. With 480 songs a day for 1,461 days, we'd get 701,280. But songs aren't exactly 3 minutes long, so <q>about 700,000</q> is the more honest answer.</p>
+      </solution>
+    </example>
+
+    <p><idx>overestimate</idx><idx>underestimate</idx>An estimate that's too high is an <term>overestimate</term>, and one that's too low, like Dev's, is an <term>underestimate</term>. When you add or multiply, making all of the numbers larger makes the answer larger. And sometimes you want to be wrong in a particular direction. For money to bring to the store, guess high. For how far you can drive on the gas you have left, guess low.</p>
+  </subsection>
+
+  <subsection xml:id="close-lens">
+    <title>Teacher's Lens</title>
+    <p>Many children don't trust estimates. They've learned that math has one right answer, and an estimate looks like a wrong one. Watch for that feeling behind the work.</p>
+
+    <activity xml:id="lens-close" label="lens-close">
+      <title>What does <q>about</q> mean to them?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Asked to estimate <m>512+289</m>, Theo writes, <q>801, so about 800.</q></p></stack>
+          </sidebyside>
+          <p>His estimate is excellent. What's the problem? How would you change the question?</p>
+        </statement>
+        <solution><p>Theo added first and then rounded, so he did more work than an exact answer takes, not less. He's giving you what he thinks you want. The question is partly to blame, since the exact answer was within easy reach. Give him one where estimating pays off: show the numbers for just a few seconds, or ask, <q>Is 900 dollars enough to buy both?</q> or, <q>Which of these four answers can't be right?</q> Then estimating is the quickest way to finish, and Theo likes quick.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo rounds 62 to the nearest ten and gets 70. <q>First I rounded down and got 50,</q> he says, <q>but that seemed too low.</q></p></stack>
+          </sidebyside>
+          <p>What does Milo think <q>round up</q> and <q>round down</q> mean? What picture would help?</p>
+        </statement>
+        <solution><p>He thinks that the tens digit has to change: up means 6 becomes 7, and down means 6 becomes 5. That makes sense if you've only heard <q>up</q> and <q>down.</q> But his last remark is great. He checked whether 50 was reasonable. Draw a number line from 60 to 70, and ask him to put a dot at 62. Which end is closer? Saying <q>rounds <em>to</em> 60</q> instead of <q>rounds down</q> avoids the whole problem.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>The bulletin board needs 27 feet of border, and it comes in rolls of 8 feet. Rosa finds that <m>27\div8</m> is 3.375. <q>That rounds to 3,</q> she says. <q>We need 3 rolls.</q></p></stack>
+          </sidebyside>
+          <p>Rosa followed the rounding rule perfectly. What would you ask?</p>
+        </statement>
+        <solution><p>Ask her to put up the border. Three rolls make 24 feet, so the last 3 feet of the board are bare. The rule for the <em>closest</em> whole number isn't the right tool here, because a little too much is fine and a little too little isn't. They need 4 rolls. Then ask for a story where 27 and 8 should give 3, such as 27 dollars and tickets that cost 8 dollars each.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A chatbot helped a fourth-grade teacher plan a fundraiser. It wrote: <q>If all 24 students sell 6 cards at $3.75 each, your class will raise $5,400!</q></p>
+          <p>Use an estimate to decide whether that's reasonable. What do you think went wrong? How could you use this with the class?</p>
+        </statement>
+        <solution><p>Each student sells 6 cards at about $4, which is less than $24. With about 25 students, that's at most <m>25\times24=600</m> dollars. So $5,400 is about ten times too much. The exact amount is $540, so it looks as if a place got lost along the way. For a class, cover the $5,400 and ask everybody for an estimate first. Then uncover it. Children love catching a computer in a mistake, and they'll remember how they did it.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="close-check">
+    <title>Check Yourself</title>
+
+    <exercise label="close-check-thousand">
+      <title>Nearest thousand</title>
+      <statement><p>Round 6,512 to the nearest thousand. (Leave out the comma.) <fillin mode="number" answer="7000" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The middle is 6,500, and 6,512 is just past it.</p></feedback></test>
+          <test><numcmp value="6000"/><feedback><p>What's halfway between 6,000 and 7,000? Which side of it is 6,512 on?</p></feedback></test>
+          <test><numcmp value="6500"/><feedback><p>That's the nearest <em>hundred</em>. The answer should be a multiple of 1,000.</p></feedback></test>
+          <test><numcmp value="7512"/><feedback><p>You raised the thousands digit but kept the rest. Rounding should land on a multiple of 1,000.</p></feedback></test>
+          <feedback><p>Not yet. Which two multiples of 1,000 is it between?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Picture a line from 6,000 to 7,000.</p></hint>
+      <solution><p>6,512 is between 6,000 and 7,000. The middle is 6,500, so it's closer to 7,000.</p></solution>
+    </exercise>
+
+    <exercise label="close-check-product">
+      <title>In the neighborhood</title>
+      <statement><p>Which is the best estimate for <m>612\times39</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2,400</p></statement><feedback><p>That's <m>600\times4</m>. The 39 is close to 40, not 4.</p></feedback></choice>
+        <choice><statement><p>18,000</p></statement><feedback><p>That's <m>600\times30</m>. But 39 is much closer to 40.</p></feedback></choice>
+        <choice correct="yes"><statement><p>24,000</p></statement><feedback><p>Yes: <m>600\times40</m>. The exact answer is 23,868.</p></feedback></choice>
+        <choice><statement><p>240,000</p></statement><feedback><p>That's one zero too many. Try <m>600\times4</m> first, and then make it ten times as large.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="close-check-twice">
+      <title>One step at a time</title>
+      <statement correct="no"><p>To the nearest whole number, 2.46 rounds to 3, because 2.46 rounds to 2.5, and 2.5 rounds to 3.</p></statement>
+      <feedback><p>This one is false. The middle is 2.5, and 2.46 is below it, so it rounds to 2. That's Pat's mistake: always round the original number, once.</p></feedback>
+    </exercise>
+
+    <exercise label="close-check-tenth">
+      <title>Who rounds to 8.3?</title>
+      <statement><p>Which numbers round to 8.3, to the nearest tenth? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>8.24</p></statement><feedback><p>The middle between 8.2 and 8.3 is 8.25. This is below it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>8.25</p></statement><feedback><p>This one is exactly in the middle, and the custom is to round up.</p></feedback></choice>
+        <choice correct="yes"><statement><p>8.2999</p></statement><feedback><p>This one is just barely under 8.3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>8.349</p></statement><feedback><p>This one is below 8.35, so 8.3 is still closer.</p></feedback></choice>
+        <choice><statement><p>8.35</p></statement><feedback><p>This is exactly in the middle between 8.3 and 8.4, so it rounds up to 8.4.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="close-check-match">
+      <title>Which way do you want to be wrong?</title>
+      <statement><p>Match each situation with the kind of number you'd want.</p></statement>
+      <cardsort>
+        <match><premise>How much cash to bring to the store</premise><response order="2">An overestimate</response></match>
+        <match><premise>How far you can drive before the tank is empty</premise><response order="3">An underestimate</response></match>
+        <match><premise>How many children are back on the bus</premise><response order="4">An exact count</response></match>
+        <match><premise>The attendance in a headline about a concert</premise><response order="1">A round number near the truth</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="close-check-wrong">
+      <title>Find the impostor</title>
+      <statement><p>Three of these answers are right. Use estimates to find the one that isn't.</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>19.8\times5.1=100.98</m></p></statement><feedback><p>It should be near <m>20\times5=100</m>, and it is.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>58\times41=23{,}780</m></p></statement><feedback><p>You found it. It should be near <m>60\times40=2400</m>. The right answer is 2,378.</p></feedback></choice>
+        <choice><statement><p><m>402-197=205</m></p></statement><feedback><p>It should be near <m>400-200=200</m>, and it is.</p></feedback></choice>
+        <choice><statement><p><m>7.9+0.49=8.39</m></p></statement><feedback><p>It should be about 8 and a half, and it is.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="close-check-steps">
+      <title>How to count a crowd</title>
+      <statement><p>You have a photo of a crowd. Put these steps in order.</p></statement>
+      <blocks>
+        <block order="3"><p>Cover the photo with a grid of equal squares.</p></block>
+        <block order="1"><p>Choose a few of the squares, from different parts of the photo.</p></block>
+        <block order="4"><p>Count the people in only the squares you chose, and find about how many a typical one has.</p></block>
+        <block order="2"><p>Multiply that by the number of squares in the whole grid.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="close-practice">
+    <title>Practice</title>
+
+    <exercise label="close-pr-round">
+      <statement><p>Round 7,495.638 to the nearest thousand, hundred, ten, whole number, tenth and hundredth. Always start from the original number. Which two answers are the same number?</p></statement>
+      <answer><p>7,000; 7,500; 7,500; 7,496; 7,495.6; 7,495.64. The nearest hundred and the nearest ten are the same.</p></answer>
+      <solution><p>To the nearest ten, 7,495.638 is between 7,490 and 7,500, and it's a bit past the middle, so it rounds to 7,500. That happens to be a multiple of 100, too. To the nearest thousand, the middle is 7,500, and our number is just below it, so it rounds to 7,000. (Rounding in steps would have gone to 8,000!)</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-headline">
+      <statement><p>A headline says, <q>About 400 Students March for Cleaner Creek.</q> Suppose the reporter counted exactly and then rounded to the nearest hundred. Draw a number line, and shade all of the numbers of students that could have been there. What are the smallest and the largest? What if the reporter had rounded to the nearest ten?</p></statement>
+      <answer><p>350 to 449 students; 395 to 404 students.</p></answer>
+      <solution><p>To the nearest hundred, the middles are 350 and 450. The 350 rounds up to 400, so it's included, and 450 rounds up to 500, so it isn't. The largest whole number is 449. To the nearest ten, the middles are 395 and 405, so it's 395 to 404.</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-crowd">
+      <statement>
+        <p>Estimate the number of dots in three ways: using only square A, using only square C, and using squares B, H, I and K together. Which estimate do you trust most, and why?</p>
+        <image source="img/ch01-crowd.svg" width="92%"><shortdescription>A field of dots under a grid of twelve squares, labeled A to L. The dots are thicker toward the upper right.</shortdescription></image>
+      </statement>
+      <answer><p>96, 228, and about 147. There are 148 dots.</p></answer>
+      <solution><p>Square A has 8 dots, for <m>12\times8=96</m>. Square C has 19, for <m>12\times19=228</m>. The four squares have <m>13+17+8+11=49</m>, which is 12.25 each, for about 147. The last one is the most trustworthy. It uses more of the field, and the squares come from both the crowded and the empty parts. (It isn't always this close. We got a bit lucky.)</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-songs">
+      <statement><p>Nobody really streams music day and night. Suppose you listen for about 2 hours a day. Estimate how many songs you'd hear in four years. Then name one number in your estimate that might be off, and say how much that would change the answer.</p></statement>
+      <answer><p>About 60,000 songs</p></answer>
+      <solution><p>At about 20 songs an hour, 2 hours is 40 songs a day, and <m>40\times1500=60{,}000</m>. If you really listen for 1 hour, cut the answer in half. If your songs run closer to 4 minutes, there are only 15 in an hour, and you'd get about 45,000. The rounding from 1,461 days to 1,500 matters much less than either of those.</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-direction">
+      <statement><p>Tell whether each estimate is an overestimate, an underestimate, or impossible to tell without more work. Explain how you know.</p><p><ol marker="(a)">
+        <li><p><m>47\times68</m>, estimated as <m>50\times70</m></p></li>
+        <li><p><m>38\times52</m>, estimated as <m>40\times50</m></p></li>
+        <li><p><m>812-389</m>, estimated as <m>800-400</m></p></li>
+      </ol></p></statement>
+      <hint><p>In (c), what happens to a difference when you take away too much?</p></hint>
+      <solution><p>(a) is an overestimate, because both numbers went up.</p>
+      <p>(b) is hard to tell, because one went up and the other went down. (It turns out to be a little over: 2,000 against 1,976.)</p>
+      <p>(c) is an underestimate. We started with less than we had, <em>and</em> we took away more than we should have. Both changes make the answer smaller. It's 400 against 423.</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-marked">
+      <title>In the classroom</title>
+      <statement><p>A worksheet says, <q>Estimate <m>298+403</m>.</q> The answer key says 700. One student writes <q>700.</q> Another writes <q>300 and 403 is 703.</q> A third writes <q>200 and 400 is 600, and there's about 100 more, so 700.</q> The second student's paper was marked wrong. What did each student do? What would you tell the person who marked it?</p></statement>
+      <solution><p>The first student probably rounded both numbers to the nearest hundred. The second rounded just the number that was easy to fix, and got even closer to the exact answer, 701. The third used front-end estimation and then adjusted. All three are good estimates. An estimation question doesn't have one right answer, so an answer key should give a range, or ask how the student got it.</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-pile">
+      <statement><p>You buy three snacks for $2.40 each. You keep track of your total by rounding each price to the nearest dollar before you add. What total do you get? What's the real total, to the nearest dollar? Explain why rounding first caused trouble, even though 2 is a good approximation for 2.40.</p></statement>
+      <answer><p>$6 instead of $7</p></answer>
+      <solution><p>Rounding first gives <m>2+2+2=6</m>. The real total is $7.20, which rounds to $7. Each rounding threw away 40 cents in the same direction, and three of those add up to $1.20. When all the errors go the same way, they pile up. Add first, and round at the end.</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-blink">
+      <statement><p>A video claims that the average person blinks 60 million times a year. Suppose people blink about 15 times a minute, and they're awake for about 16 hours a day. Without a calculator, decide whether the claim is reasonable.</p></statement>
+      <hint><p>How many blinks is that in an hour? In a day?</p></hint>
+      <answer><p>No. It should be around 5 or 6 million.</p></answer>
+      <solution><p>In an hour, there are <m>15\times60=900</m> blinks, or about 1,000. That's about 16,000 a day, or, to pick a friendlier number, 15,000. A year is about 400 days, and <m>15{,}000\times400=6{,}000{,}000</m>. The claim is about ten times too large. Even if the real number is twice our estimate, it doesn't work.</p></solution>
+    </exercise>
+
+    <exercise label="close-pr-lowest">
+      <title><m>\star</m> The unluckiest runners</title>
+      <statement><p>Pat rounds one place at a time, all the way to the nearest tenth. What's the <em>lowest</em> time with four decimal places that Pat rounds to 8.4 instead of 8.3? What if the timer showed five decimal places? Six? What number are your answers creeping toward, and which runners between 8.3 and 8.4 will <em>always</em> be treated fairly by Pat?</p></statement>
+      <hint><p>Work backward. What's the lowest three-place time that Pat turns into 8.35?</p></hint>
+      <answer><p>8.3445, 8.34445 and 8.344445. They creep toward <m>8.3444\ldots</m></p></answer>
+      <solution><p>To end at 8.4, Pat has to reach 8.35 or more. The lowest three-place time that rounds to 8.35 is 8.345. The lowest four-place time that rounds to 8.345 is 8.3445. Then come 8.34445 and 8.344445. Each new place puts another 4 in front of the 5. The answers keep going down, but they never get below <m>8.3444\ldots</m>, with 4s forever. So anybody at 8.344 or lower is safe, and so is anybody at 8.35 or higher, who really does round to 8.4. Pat's mistakes all happen in the narrow gap between <m>8.3444\ldots</m> and 8.35.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="close-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="close-praxis-supplies">
+      <statement><p>A teacher buys 4 notebooks at $2.89 each, 3 packs of pens at $1.15 each, and a storage bin for $31.49. Which is closest to the total cost before tax?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>$36</p></statement><feedback><p>That counts only one of each item. There are 4 notebooks and 3 packs of pens.</p></feedback></choice>
+        <choice correct="yes"><statement><p>$47</p></statement><feedback><p>Yes. The notebooks are about $12, the pens a bit over $3, and the bin about $31.50.</p></feedback></choice>
+        <choice><statement><p>$53</p></statement><feedback><p>That's about what you'd get if the pens were $3 a pack. They're close to $1.</p></feedback></choice>
+        <choice><statement><p>$60</p></statement><feedback><p>That's too high. The notebooks and pens together come to only about $15.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="close-praxis-hundredth">
+      <statement><p>What is 3.0964 rounded to the nearest hundredth?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>3.09</p></statement><feedback><p>The middle between 3.09 and 3.10 is 3.095, and this number is past it.</p></feedback></choice>
+        <choice><statement><p>3.096</p></statement><feedback><p>That's the nearest thousandth.</p></feedback></choice>
+        <choice><statement><p>3.11</p></statement><feedback><p>What hundredth comes right after 3.09?</p></feedback></choice>
+        <choice correct="yes"><statement><p>3.10</p></statement><feedback><p>Yes. The next hundredth after 3.09 is 3.10, and it's closer.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="close-praxis-reasonable">
+      <statement><p>A sixth-grade student uses a calculator to find <m>0.48\times61</m> and writes 292.8. Which explanation best shows that the answer is not reasonable?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The answer has only one decimal place, and 0.48 has two.</p></statement><feedback><p>That can happen even when an answer is right. For example, <m>0.48\times5=2.4</m>. The size of the answer is better evidence.</p></feedback></choice>
+        <choice><statement><p>Multiplying always makes a number larger, so the answer should be greater than 292.8.</p></statement><feedback><p>Multiplying by a number less than 1 makes a positive number smaller.</p></feedback></choice>
+        <choice correct="yes"><statement><p>0.48 is about one half, so the answer should be about 30.</p></statement><feedback><p>Yes. Half of 60 is 30, and the exact answer is 29.28.</p></feedback></choice>
+        <choice><statement><p>61 rounds to 60, so the answer should end in 0.</p></statement><feedback><p>Rounding changes the estimate, not the last digit of the exact answer.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="close-praxis-over">
+      <statement><p>Without finding the exact product, you want to be certain that your estimate for <m>43\times78</m> is too high, but as close as possible. Which should you use?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>45\times80</m></p></statement><feedback><p>Yes. Both numbers went up, so the product has to go up.</p></feedback></choice>
+        <choice><statement><p><m>50\times80</m></p></statement><feedback><p>That's certainly too high, but there's a closer one here.</p></feedback></choice>
+        <choice><statement><p><m>40\times80</m></p></statement><feedback><p>One number went down and the other went up, so you can't be certain. (This one is too low.)</p></feedback></choice>
+        <choice><statement><p><m>40\times75</m></p></statement><feedback><p>Both numbers went down, so this is certainly too low.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

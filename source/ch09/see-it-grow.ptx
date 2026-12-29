@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-see-it-grow">
+  <title>See It Grow</title>
+
+  <introduction>
+    <p>Four friends are building a photo arch out of foam blocks for a campus event. Each of them counts the blocks a different way. They get four different formulas, they argue about it for ten minutes, and then they find out that nobody is wrong.</p>
+  </introduction>
+
+  <subsection xml:id="see-it-grow-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-see-it-grow" label="play-see-it-grow">
+      <title>Color what you see</title>
+      <introduction>
+        <p>Here are the three smallest arches. An arch of size 3 has an opening 3 blocks wide and 3 blocks tall.</p>
+        <figure xml:id="fig-arch-sizes">
+          <caption>Arches of size 1, 2 and 3</caption>
+          <image source="img/ch09-arch-sizes.svg" width="88%">
+            <shortdescription>Three arches made of square blocks, using 5, 8 and 11 blocks</shortdescription>
+          </image>
+        </figure>
+        <p>On the board below, paint together the blocks that go together in <em>your</em> mind. Color all three sizes the same way, and the board will write down what you saw. You can paint the empty spaces, too.</p>
+        <figure xml:id="fig-see-it-grow">
+          <caption>Color What You See</caption>
+          <interactive xml:id="int-see-it-grow" label="int-see-it-grow" iframe="widgets/see-it-grow.html" width="100%" aspect="4:5">
+            <shortdescription>Paint the blocks of a growing pattern in groups, and an expression appears that matches your coloring</shortdescription>
+            <static>
+              <p>Draw arches of size 2, 3 and 4 on graph paper. Color the blocks in groups, the same way in every size. Count each color at each size, and write a rule for each color. Then color a fresh copy another way.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you paint anything: how many blocks are in the arch of size 3? How did your eyes group them so that you didn't have to count one at a time?</p></statement>
+        <answer><p>11 blocks. The grouping is up to you, and that's the point.</p></answer>
+      </task>
+      <task>
+        <statement><p>Paint what you saw. What did the board write? Which blocks does each part of the expression count?</p></statement>
+        <hint><p>If the board can't find a rule, check that each color is on the same part of the arch at every size.</p></hint>
+      </task>
+      <task>
+        <statement><p>Press <q>Dare me</q> to see an expression that somebody else wrote. Can you color what <em>they</em> saw? Try for all four.</p></statement>
+        <hint><p>One of the four counts blocks that aren't there. How could you see the arch as a solid rectangle with something missing?</p></hint>
+        <answer><p>All four colorings are in <xref ref="fig-arch-ways"/>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look down the columns for size 10 and size 100. What do you notice? Could you have promised that <em>before</em> seeing the numbers?</p></statement>
+        <solution><p>Every way gives 32 blocks at size 10 and 302 at size 100. You could have promised it: each expression is a count of the same arch, and the arch doesn't change when you count it differently.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="see-it-grow-same">
+    <title>How can four different answers all be right?</title>
+
+    <figure xml:id="fig-arch-ways">
+      <caption>One arch of size 3, seen four ways</caption>
+      <image source="img/ch09-arch-ways.svg" width="80%">
+        <shortdescription>The same arch colored four ways, with 3n+2, 2(n+1)+n, 2n+(n+2), and (n+1)(n+2) minus n squared</shortdescription>
+      </image>
+    </figure>
+
+    <p>Each friend looked at the same blocks and broke them up differently. Here <m>n</m> is the size of the arch, and <m>3n</m> is short for <m>3\times n</m>.</p>
+    <p><ul>
+      <li><p>Priya saw three straight pieces of <m>n</m> blocks, and two corners: <m>3n+2</m>.</p></li>
+      <li><p>Dev saw two tall columns, corners included, and the <m>n</m> blocks between them: <m>2(n+1)+n</m>.</p></li>
+      <li><p>Lena saw one long top row resting on two legs: <m>2n+(n+2)</m>.</p></li>
+      <li><p>Sam saw a solid rectangle with a square cut out of it: <m>(n+1)(n+2)-n^2</m>.</p></li>
+    </ul></p>
+
+    <p>Sam's looks nothing like the others. It has a square in it! But it can't disagree with them, because it's a report on the same pile of blocks.</p>
+
+    <definition xml:id="def-variable-pattern">
+      <title>Variable, expression, equivalent</title>
+      <statement>
+        <p><idx>variable</idx><idx>expression</idx><idx><h>equivalent</h><h>expressions</h></idx>A <term>variable</term> is a letter that stands for a number. An <term>expression</term> is a number, a variable, or a combination of them made with operations, such as <m>3n+2</m>. Two expressions are <term>equivalent</term> if they have the same value for every number the variable can be.</p>
+      </statement>
+    </definition>
+
+    <p>Here <m>n</m> stands for the width of the opening, measured in blocks. It isn't short for <q>arch</q> or <q>blocks.</q> It's a number, and we've left it open so that one short sentence can describe every arch at once, including arches too big to draw. Whenever you use a letter, finish this sentence: <q><m>n</m> is the number of &#8230;</q></p>
+
+    <example xml:id="ex-arch-41">
+      <title>How big can we go?</title>
+      <statement><p>The friends have 125 foam blocks. What's the largest arch they can build, and how many blocks are left over?</p></statement>
+      <solution><p>Use Priya's way of seeing. Set aside 2 blocks for the corners, which leaves 123 for the three straight pieces. Since <m>123\div 3 = 41</m>, they can build size 41, with none left over. The opening would be 41 blocks wide, so they may want a ladder.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="see-it-grow-rules">
+    <title>What's next, and what's the hundredth?</title>
+
+    <p>The arches use 5, 8, 11, 14, &#8230; blocks. Most people notice right away that you add 3 each time. That's a real rule, and it's a different <em>kind</em> of rule from <m>3n+2</m>.</p>
+
+    <definition xml:id="def-recursive">
+      <title>Two kinds of rules</title>
+      <statement>
+        <p><idx><h>rule</h><h>recursive</h></idx><idx><h>rule</h><h>explicit</h></idx><idx>sequence</idx>An ordered list of numbers is called a <term>sequence</term>, and each number in it is a <term>term</term>. A <term>recursive rule</term> gives a starting term and tells how to get each term from the one before it. An <term>explicit rule</term> gives any term directly from its position.</p>
+      </statement>
+    </definition>
+
+    <p>For the arches, the recursive rule is <q>start with 5, then add 3 each time,</q> and an explicit rule is <m>3n+2</m>. A recursive rule is like directions from the last corner. An explicit rule is like a street address. To find arch number 100 with the recursive rule, you'd have to build 99 others first.</p>
+
+    <p>You can see <em>where</em> the 3 comes from. When an arch grows by one size, the top gets one block longer and each leg gets one block taller. So the 3 shows up in both rules, doing the same job.</p>
+    <p>Here's a rule for every pattern with equal steps. To reach a term, count the steps it takes to get there.</p>
+
+    <theorem xml:id="thm-constant-step">
+      <title>The Steady Step Theorem</title>
+      <statement><p>If a sequence starts with <m>a</m> and grows by <m>d</m> at every step, then its <m>n</m>th term is <m>a+(n-1)d</m>.</p></statement>
+      <proof>
+        <p>Start at the first term, which is <m>a</m>. To get to the second term you take one step, to get to the third you take two, and to get to the <m>n</m>th you take <m>n-1</m>. Each step adds <m>d</m>, so altogether you've added <m>(n-1)d</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>Try it on the arches: <m>5+(n-1)\cdot 3</m>. That's a fifth way to see the pattern. Begin with the size 1 arch and grow it <m>n-1</m> times. The most common slip here is to take <m>n</m> steps instead of <m>n-1</m>. If you aren't sure, test your rule on the first term. It takes five seconds.</p>
+
+    <exploration xml:id="play-bite" label="play-bite">
+      <title>A pattern that speeds up</title>
+      <introduction>
+        <p>Not every pattern grows by the same amount. <q>The bite</q> is a square with one corner block missing. Its square is one block wider than its size number.</p>
+        <figure xml:id="fig-bite">
+          <caption>Color What You See: the bite</caption>
+          <interactive xml:id="int-bite" label="int-bite" iframe="widgets/see-it-grow.html?p=bite" width="100%" aspect="4:5">
+            <shortdescription>Paint squares that are missing one corner block, at sizes 2, 3 and 4</shortdescription>
+            <static>
+              <p>On graph paper, draw squares that are 3, 4 and 5 blocks wide, and erase the top right corner block of each. Those are sizes 2, 3 and 4. Color them in as many ways as you can.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Sizes 1 through 4 use 3, 8, 15 and 24 blocks. How much does the pattern grow at each step? What comes next?</p></statement>
+        <answer><p>It grows by 5, then 7, then 9. Next it grows by 11, to 35 blocks.</p></answer>
+      </task>
+      <task>
+        <statement><p>Find at least two expressions for the size <m>n</m> bite by coloring.</p></statement>
+        <answer><p>Some possibilities are <m>(n+1)^2-1</m>, <m>n^2+2n</m> and <m>n(n+1)+n</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Ada says, <q>I can make it into a rectangle without adding any blocks.</q> Can you? What expression does her rectangle give?</p></statement>
+        <hint><p>The top row has <m>n</m> blocks. Where else would a strip of <m>n</m> blocks fit?</p></hint>
+        <solution>
+          <p>Take the short top row off and stand it up along the side. Now the blocks make a rectangle with <m>n</m> rows of <m>n+2</m>, so there are <m>n(n+2)</m> of them.</p>
+          <image source="img/ch09-bite-slide.svg" width="85%"><shortdescription>The top row of 4 blocks moves to the side, turning the size 4 bite into a 4 by 6 rectangle</shortdescription></image>
+          <p>So <m>(n+1)^2-1</m> and <m>n(n+2)</m> are equivalent. For instance, <m>30\times 30-1</m> has to equal <m>29\times 31</m>. Both are 899.</p>
+        </solution>
+      </task>
+    </exploration>
+
+    <p>The bite is worth remembering, because it will come back. A square with one corner missing, <m>(n+1)^2-1</m>, has exactly enough blocks to make an <m>n</m> by <m>n+2</m> rectangle. A picture just told us that two very different expressions are equivalent.</p>
+  </subsection>
+
+  <subsection xml:id="see-it-grow-repeat">
+    <title>What about patterns that go around in circles?</title>
+
+    <p><idx><h>pattern</h><h>repeating</h></idx>The first patterns children meet don't grow at all. They repeat: clap, stomp, clap, stomp. The part that repeats is the <term>core</term> of the pattern.</p>
+
+    <figure xml:id="fig-repeat">
+      <caption>A repeating pattern with a core of 4 shapes</caption>
+      <image source="img/ch09-repeat.svg" width="92%">
+        <shortdescription>Triangle, triangle, circle, square, repeating, with positions 1 to 10 labeled</shortdescription>
+      </image>
+    </figure>
+
+    <p>What's the 50th shape? You don't have to draw 50 shapes. Every square lands on a multiple of 4, so 48 is a square. That finishes 12 whole cores, and the 50th shape is the second one in the next core: a triangle. In other words, <m>50\div 4</m> is 12 with a remainder of 2, and the <em>remainder</em> tells you where you are in the core. Kindergarten patterns turn out to be about division.</p>
+
+    <p>One warning before we go. A few terms never settle a pattern by themselves. What comes next in 2, 4, 6? Probably 8. But if the numbers are the dates of rainy days in April, who knows? Even with a formula, the next term could be a surprise: the rule
+      <md>2n+(n-1)(n-2)(n-3)</md>
+      gives 2, 4, 6 and then 14. So when you write a pattern question for a child, say how the pattern works, or ask <q>What <em>could</em> come next, and why?</q> The second one is a better question anyway.</p>
+  </subsection>
+
+  <subsection xml:id="see-it-grow-lens">
+    <title>Teacher's Lens</title>
+    <p>Children often notice more in a pattern than the question asked for. Listen for <em>how</em> they see it before you ask for a number.</p>
+
+    <activity xml:id="lens-see-it-grow" label="lens-see-it-grow">
+      <title>What do they see?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo finds that the size 10 arch takes 32 blocks. He says, <q>So size 20 takes 64. It's double.</q></p></stack>
+          </sidebyside>
+          <p>What does Theo understand? How could the blocks themselves show him what went wrong?</p>
+        </statement>
+        <solution><p>Theo sees that a bigger size needs more blocks in a regular way, and doubling does work for many patterns, such as 3, 6, 9, 12. But the size 20 arch takes 62. Ask him to push two size 10 arches' worth of blocks together to build a size 20 arch. The straight pieces double, but he'll have four corner blocks, and an arch has only two corners. The <m>3n</m> doubles and the 2 doesn't.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa's rule for 5, 8, 11, 14 is <m>n+3</m>. She explains, <q>Because you always add 3.</q></p></stack>
+          </sidebyside>
+          <p>What is Rosa's <m>n</m>? What question might help her see that a reader would expect it to be something else?</p>
+        </statement>
+        <solution><p>Rosa has a correct recursive rule. Her <m>n</m> means <q>the number before this one.</q> A reader would expect <m>n</m> to be the size of the arch, and then <m>n+3</m> says that arch 10 has 13 blocks. Ask, <q>In your rule, what is <m>n</m> when you build the arch of size 10?</q> Then make a two-row table, size on top and blocks below, and ask how to get from the top row to the bottom one.</p></solution>
+      </task>
+      <task>
+        <statement><p>You're choosing a first growing pattern for third graders. Would you rather show the numbers 5, 8, 11, 14, or the arches? What would each choice let children do?</p></statement>
+        <solution><p>The bare numbers usually lead to <q>add 3</q> and stop there. The arches let children point to the 3 new blocks, explain why it's always 3, see the pattern in several ways, and build the next one to check. You might show the arches first and record the numbers together afterward.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="see-it-grow-check">
+    <title>Check Yourself</title>
+
+    <exercise label="sig-check-20">
+      <title>A bigger arch</title>
+      <statement><p>How many blocks are in the arch of size 25? <fillin mode="number" answer="77" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes! Three straight pieces of 25, and two corners.</p></feedback></test>
+          <test><numcmp value="75"/><feedback><p>That's the three straight pieces. Which blocks did you leave out?</p></feedback></test>
+          <test><numcmp value="80"/><feedback><p>That's size 26. You may have started at 5 and added 3 twenty-five times. How many steps is it from size 1 to size 25?</p></feedback></test>
+          <test><numcmp value="28"/><feedback><p>You added 3 to the size. The 3 is added to the number of blocks each time the size goes up by one.</p></feedback></test>
+          <test><numcmp value="79"/><feedback><p>It looks as though the corners got counted twice. Each corner belongs to the top row or to a leg, but not to both.</p></feedback></test>
+          <feedback><p>Not yet. Sketch the arch and label each straight piece with its length.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Pick one of the four ways of seeing, and put 25 in place of <m>n</m>.</p></hint>
+      <solution><p><m>3\cdot 25+2=77</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sig-check-variable">
+      <title>What does the letter mean?</title>
+      <statement><p>In <m>3n+2</m>, the count of blocks in an arch, what does <m>n</m> stand for?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The arch</p></statement><feedback><p>An arch is a thing, and you can't multiply a thing by 3. What <em>number</em> about the arch is it?</p></feedback></choice>
+        <choice><statement><p>The number of blocks</p></statement><feedback><p>That's what the whole expression <m>3n+2</m> tells you. Which number do you need to know first?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The width of the opening, in blocks</p></statement><feedback><p>Yes. It's a number with a unit, and once you know it, you know the whole arch.</p></feedback></choice>
+        <choice><statement><p>The number of arches you build</p></statement><feedback><p>The expression describes a single arch. What changes from one arch to another?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sig-check-match">
+      <title>Whose eyes?</title>
+      <statement><p>Match each way of seeing an arch with its expression.</p></statement>
+      <cardsort>
+        <match><premise>Three straight pieces and two corners</premise><response order="2"><m>3n+2</m></response></match>
+        <match><premise>Two full-height columns and what's between them</premise><response order="4"><m>2(n+1)+n</m></response></match>
+        <match><premise>A long top row and two legs</premise><response order="5"><m>2n+(n+2)</m></response></match>
+        <match><premise>A solid rectangle with a square cut out</premise><response order="3"><m>(n+1)(n+2)-n^2</m></response></match>
+        <match><premise>The smallest arch, then 3 more blocks at each step</premise><response order="1"><m>5+3(n-1)</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="sig-check-tf">
+      <title>Fours</title>
+      <statement correct="no"><p>True or false: the sequence 5, 9, 13, 17, &#8230; adds 4 every time, so its <m>n</m>th term is <m>4n</m>.</p></statement>
+      <feedback><p>False. The step size is right, but <m>4n</m> gives 4, 8, 12, 16. Every term here is one more than that, so the rule is <m>4n+1</m>. Testing the first term catches this mistake.</p></feedback>
+    </exercise>
+
+    <exercise label="sig-check-repeat">
+      <title>Drumbeat</title>
+      <statement><p>A drummer repeats: boom, boom, tap, clap, rest. How many <em>taps</em> are there in the first 43 beats? <fillin mode="number" answer="9" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Eight whole cores have 8 taps, and beat 43 is one more.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>Eight whole cores take you to beat 40. What happens on beats 41, 42 and 43?</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's the remainder of <m>43\div 5</m>. It tells you that beat 43 is a tap. How many came before it?</p></feedback></test>
+          <feedback><p>Not yet. How many whole cores of 5 fit in 43 beats, and what's left over?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p><m>43\div 5</m> is 8 with a remainder of 3.</p></hint>
+      <solution><p>There's one tap in each core. Eight cores use 40 beats, and beats 41, 42 and 43 are boom, boom, tap. That's <m>8+1=9</m> taps.</p></solution>
+    </exercise>
+
+    <exercise xml:id="sig-check-comb" label="sig-check-comb">
+      <title>The comb</title>
+      <statement>
+        <p>Which expressions count the blocks in the comb of size <m>n</m>? Choose all that apply.</p>
+        <image source="img/ch09-comb.svg" width="92%"><shortdescription>Combs of size 1, 2 and 3, with 2, 3 and 4 teeth, using 7, 11 and 15 blocks</shortdescription></image>
+      </statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>3(n+1)+n</m></p></statement><feedback><p><m>3(n+1)+n</m> works: <m>n+1</m> columns that are 3 tall, and <m>n</m> single blocks between them.</p></feedback></choice>
+        <choice><statement><p><m>7n</m></p></statement><feedback><p><m>7n</m> is right for size 1, but size 2 has 11 blocks, not 14.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>2(n+1)+(2n+1)</m></p></statement><feedback><p><m>2(n+1)+(2n+1)</m> works: <m>n+1</m> teeth of 2 blocks, standing on a base of <m>2n+1</m>.</p></feedback></choice>
+        <choice><statement><p><m>4(n+3)</m></p></statement><feedback><p><m>4(n+3)</m> gives 16 at size 1. The comb of size 1 has 7 blocks.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>4(n+1)-1</m></p></statement><feedback><p><m>4(n+1)-1</m> works: give each of the <m>n+1</m> teeth a piece of base on its right, and then take away the one that isn't there.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="see-it-grow-practice">
+    <title>Practice</title>
+
+    <exercise label="sig-seq">
+      <statement><p>A sequence begins 11, 18, 25, 32 and keeps growing the same way. Write a recursive rule and an explicit rule. What's the 50th term?</p></statement>
+      <answer><p>Start with 11 and add 7 each time; <m>7n+4</m>; the 50th term is 354.</p></answer>
+      <solution><p>The <m>n</m>th term is <m>11+7(n-1)</m>, or <m>7n+4</m>. Check the first term: <m>7+4=11</m>. The 50th term is <m>7\cdot 50+4=354</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sig-comb-draw">
+      <statement><p>Sketch the comb of size 4 (sizes 1 to 3 are pictured in <xref ref="sig-check-comb"/>). Color it in a way that shows <m>4n+3</m>. What does your picture say about how many blocks you add to go from one size to the next?</p></statement>
+      <hint><p>Which 4 blocks are new each time the comb grows?</p></hint>
+      <solution><p>The size 4 comb has 19 blocks. Color one end tooth, a column of 3, in the first color. Everything else comes in <m>n</m> matching pieces of 4: one single base block and the 3-block column next to it. So the count is <m>4n+3</m>, and each new size adds one more 4-block piece.</p></solution>
+    </exercise>
+
+    <exercise label="sig-playlist">
+      <statement><p>A playlist has 40 songs, and Nia adds 6 songs every week.</p>
+        <p>(a) Write an expression for the number of songs after <m>w</m> weeks. How many are there after 15 weeks?</p>
+        <p>(b) Jonah describes the same playlist as a sequence whose <em>first</em> term is 40, and writes <m>40+6(n-1)</m>. Why do Nia's and Jonah's expressions look different? Is either one wrong?</p></statement>
+      <answer><p>(a) <m>40+6w</m>; 130 songs.</p>
+      <p>(b) Neither is wrong. The letters count different things.</p></answer>
+      <solution><p>(a) After <m>w</m> weeks she's added <m>6w</m> songs, for <m>40+6w</m>. After 15 weeks that's <m>40+90=130</m>.</p>
+        <p>(b) Nia's <m>w</m> is the number of weeks that have passed, and it starts at 0. Jonah's <m>n</m> is the position in the list, and it starts at 1. After 15 weeks, you're looking at term number 16, and <m>40+6(16-1)=130</m>, too.</p></solution>
+    </exercise>
+
+    <exercise label="sig-exact">
+      <statement><p>Is there an arch that uses exactly 100 blocks? Exactly 200? Explain how you know without trying every size.</p></statement>
+      <solution><p>Take away the two corners. What's left must split into three equal pieces. For 100, that leaves 98, which isn't a multiple of 3, so there's no such arch. For 200, it leaves 198, and <m>198\div 3=66</m>. The arch of size 66 uses exactly 200 blocks.</p></solution>
+    </exercise>
+
+    <exercise label="sig-design">
+      <statement><p>Design a growing pattern of blocks whose size <m>n</m> picture has <m>2n+5</m> blocks. Draw sizes 1, 2 and 3. Then color it so that a friend could see both the <m>2n</m> and the 5.</p></statement>
+      <hint><p>Which part of your picture will stay the same at every size?</p></hint>
+      <solution><p>There are many answers. One is a <q>plus</q> of 5 blocks with an arm of <m>n</m> extra blocks growing out to the left and another growing out to the right. Sizes 1, 2 and 3 have 7, 9 and 11 blocks. The plus never changes (that's the 5), and the two arms grow (that's the <m>2n</m>).</p></solution>
+    </exercise>
+
+    <exercise label="sig-position">
+      <statement><p>A camp song repeats: clap, clap, snap, stomp. What happens on beat 75? On which beat is the 10th stomp? Explain how to find each without writing out the song.</p></statement>
+      <answer><p>Beat 75 is a snap. The 10th stomp is on beat 40.</p></answer>
+      <solution><p>The core has 4 beats. <m>75\div 4</m> is 18 with a remainder of 3, so beat 75 is the third beat of a core, a snap. The stomps come at the ends of the cores, on multiples of 4, so the 10th one is on beat <m>4\cdot 10=40</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sig-kinder">
+      <title>In a kindergarten classroom</title>
+      <statement><p>A teacher lays out cubes: red, blue, blue, red. Then the teacher asks, <q>What comes next?</q> Milo says blue. Ada says red. Show that each of them could be right. How would you change the task?</p></statement>
+      <solution><p>If the core is <q>red, blue, blue,</q> then the fourth cube starts a new core, and blue comes next: red, blue, blue, red, blue, blue. That's Milo's pattern. If the core is <q>red, blue, blue, red,</q> then the next cube starts over with red. That's Ada's. To make the core plain, show it at least two full times before asking. Or leave it as it is and ask both children to explain and keep going, because now you have something to talk about.</p></solution>
+    </exercise>
+
+    <exercise label="sig-compare">
+      <statement><p>Dev needs to know the number of blocks in arches of size 6, 7, 8 and 9. Lena needs to know the number in an arch of size 250. Which kind of rule would you give each of them, and why?</p></statement>
+      <solution><p>The recursive rule suits Dev. Once he has size 6, which is 20 blocks, he adds 3 each time: 23, 26, 29. The explicit rule suits Lena: <m>3\cdot 250+2=752</m>. With the recursive rule she'd have to add 3 again and again, 249 times.</p></solution>
+    </exercise>
+
+    <exercise label="sig-square-arms">
+      <title><m>\star</m> Fix the corners</title>
+      <statement><p>Draw an <m>n</m> by <m>n</m> square of blocks. Glue a strip of <m>n</m> blocks onto each of its four sides.</p>
+        <p>(a) Write one expression by counting the pieces. Then write another by asking how many blocks are <em>missing</em> from a bigger square.</p>
+        <p>(b) Use the picture to find a whole number <m>n</m> that makes <m>n^2+4n</m> equal 140.</p>
+        <p>(c) What if the strips are 3 blocks thick instead of 1?</p></statement>
+      <hint><p>For (b), what happens to 140 when you fill in the missing corners?</p></hint>
+      <solution><p>(a) The pieces give <m>n^2+4n</m>. The picture is also an <m>(n+2)</m> by <m>(n+2)</m> square that's missing its 4 corner blocks, so it's <m>(n+2)^2-4</m>.</p>
+        <p>(b) Fill in the 4 corners, and 140 becomes 144, a 12 by 12 square. So <m>n+2=12</m> and <m>n=10</m>. Check: <m>100+40=140</m>.</p>
+        <p>(c) Each strip has <m>3n</m> blocks, so there are <m>n^2+12n</m>. The big square is <m>n+6</m> on a side, and each missing corner is 3 by 3, so it's also <m>(n+6)^2-36</m>. You've just done something that older students call completing the square, and you really did complete one.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="see-it-grow-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="sig-praxis-rule">
+      <statement><p>The first four figures in a pattern are made of 6, 10, 14 and 18 tiles. The pattern continues in the same way. Which expression gives the number of tiles in the <m>n</m>th figure?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>n+4</m></p></statement><feedback><p>This adds 4 to the figure number, so figure 1 would have 5 tiles. The 4 is added to the previous figure's tiles.</p></feedback></choice>
+        <choice><statement><p><m>6n</m></p></statement><feedback><p>This works for the first figure only. Figure 2 would have 12 tiles.</p></feedback></choice>
+        <choice><statement><p><m>4n+6</m></p></statement><feedback><p>This gives 10 for the first figure. The 6 is the first term, and you reach it before taking any steps.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>4n+2</m></p></statement><feedback><p>Yes. It gives 6, 10, 14 and 18, and it grows by 4 each time.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sig-praxis-student">
+      <statement><p>A teacher shows students the sequence 4, 9, 14, 19 and asks for an expression for the <m>n</m>th term. One student writes <m>n+5</m>. Which statement best describes the student's work?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student found the wrong difference between the terms.</p></statement><feedback><p>The difference between terms is 5, and the 5 is in the student's answer.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student told how to get from one term to the next, not from the position to the term.</p></statement><feedback><p>Yes. The student is thinking recursively. An expression for the <m>n</m>th term is <m>5n-1</m>.</p></feedback></choice>
+        <choice><statement><p>The student wrote a correct expression that isn't in lowest form.</p></statement><feedback><p>Test it. When <m>n=1</m>, it gives 6, but the first term is 4.</p></feedback></choice>
+        <choice><statement><p>The student confused a growing pattern with a repeating one.</p></statement><feedback><p>Adding 5 again and again does make a growing pattern, so the student sees that it grows.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sig-praxis-repeat">
+      <statement><p>A border repeats this core: star, moon, moon, sun, cloud, cloud. What is the 88th picture in the border?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Star</p></statement><feedback><p>Stars land one after a multiple of 6, such as 85. How far is 88 past 84?</p></feedback></choice>
+        <choice><statement><p>Moon</p></statement><feedback><p>Moons are second and third in the core. The remainder of <m>88\div 6</m> is neither 2 nor 3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Sun</p></statement><feedback><p>Yes. <m>88\div 6</m> is 14 with a remainder of 4, and the sun is fourth in the core.</p></feedback></choice>
+        <choice><statement><p>Cloud</p></statement><feedback><p>Clouds are fifth and sixth in the core. Check the remainder of <m>88\div 6</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sig-praxis-which">
+      <statement><p>In the sequence 7, 12, 17, 22, &#8230;, each term is 5 more than the one before it. Which term is equal to 102? Enter its position in the sequence. <fillin mode="number" answer="20" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The <m>n</m>th term is <m>5n+2</m>, and <m>5\cdot 20+2=102</m>.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>19 is the number of steps from the first term. What position are you in after 19 steps?</p></feedback></test>
+          <test><numcmp value="512"/><feedback><p>That's the value of the 102nd term. The question gives you the term and asks for its position.</p></feedback></test>
+          <feedback><p>Not yet. How far is it from 7 to 102, and how many steps of 5 is that?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>From 7 to 102 is 95, which is 19 steps of 5. After 19 steps from the first term, you're at the 20th term.</p></solution>
+    </exercise>
+  </exercises>
+</section>

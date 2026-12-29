@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Story Builder</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#board{display:block;width:100%;max-width:400px;height:auto;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.4rem 0}
+.row{margin:.45rem 0}.f{border-color:#B34A0E}.h{border-color:#1F6670;color:#1F6670}
+select{padding:0 .1rem}.pick{gap:8px}
+#list{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.3rem 0;min-height:1.6em}
+.story{font-weight:700;font-size:.95rem;letter-spacing:.03em;background:#fff;border:1px solid #D9DBDE;border-radius:6px;padding:0 .28rem}
+.story.now{border-color:#23262B;box-shadow:0 0 0 1px #23262B}.story i{font-style:normal;color:#1F6670}.story b{color:#B34A0E}
+#msg{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row pick"><span>Final:</span><label>Foxes <select id="a"></select></label><label>Herons <select id="b"></select></label></div>
+  <svg id="board" role="img"></svg>
+  <div class="row"><button class="f" id="F">Foxes score</button><button class="h" id="H">Herons score</button><button id="undo">Undo</button></div>
+  <p id="msg" aria-live="polite"></p>
+  <div id="list" aria-label="Stories found"></div>
+  <label class="chk"><input type="checkbox" id="sort"> Sort my list</label>
+  <div class="row"><button id="claim">That&rsquo;s all of them!</button><button id="help" hidden>Show me one</button><button id="ways" hidden>How many ways to get here?</button><button id="over">Start over</button></div>
+</main>
+<script>
+// Build every goal-by-goal story that ends with the chosen score. Each story is a path across the grid of scores. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color;
+var A = 3, B = 2, now = '', done = false, found = [], last = '', ways = false;
+function n(s, ch) { return s.split(ch).length - 1; }
+function all(a, b) { if (!a && !b) return ['']; var o = []; if (a) all(a - 1, b).forEach(function (s) { o.push('F' + s); }); if (b) all(a, b - 1).forEach(function (s) { o.push('H' + s); }); return o; }
+function X(f) { return 150 + (f - A / 2) * 62; } function Y(h) { return 27 + h * 52; }
+function say(t) { $('msg').textContent = t; }
+function draw() {
+  var svg = Kit.clear($('board')), f, h, i, s = now;
+  svg.setAttribute('viewBox', '0 0 300 ' + (Y(B) + 27));
+  for (f = 0; f <= A; f++) for (h = 0; h <= B; h++) {
+    if (f < A) Kit.svg('line', { x1: X(f), y1: Y(h), x2: X(f + 1), y2: Y(h), stroke: c.light, 'stroke-width': 3 }, svg);
+    if (h < B) Kit.svg('line', { x1: X(f), y1: Y(h), x2: X(f), y2: Y(h + 1), stroke: c.light, 'stroke-width': 3 }, svg);
+  }
+  var on = { '0,0': 1 };
+  for (i = 0, f = 0, h = 0; i < s.length; i++) {
+    var g = f + (s[i] === 'F'), k = h + (s[i] === 'H');
+    Kit.svg('line', { x1: X(f), y1: Y(h), x2: X(g), y2: Y(k), stroke: s[i] === 'F' ? c.orange : c.teal, 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+    f = g; h = k; on[f + ',' + h] = 1;
+  }
+  for (f = 0; f <= A; f++) for (h = 0; h <= B; h++) {
+    var hit = on[f + ',' + h], here = n(s, 'F') === f && n(s, 'H') === h;
+    Kit.svg('circle', { cx: X(f), cy: Y(h), r: 20, fill: ways ? c.mint : hit ? c.peach : c.white, stroke: here && !ways ? c.ink : c.gray, 'stroke-width': here && !ways ? 3 : 1.3 }, svg);
+    Kit.svg('text', { x: X(f), y: Y(h) + 5.5, 'font-size': ways ? 18 : 15, 'font-weight': ways || here ? 700 : 400, 'text-anchor': 'middle', fill: c.ink, class: 'node' }, svg, ways ? all(f, h).length : f + '\u2013' + h);
+  }
+  svg.setAttribute('aria-label', ways ? 'The grid of scores, with the number of stories that reach each score' : 'Score now: Foxes ' + n(s, 'F') + ', Herons ' + n(s, 'H') + '. Goals so far: ' + (s.split('').join(' ') || 'none'));
+  $('F').disabled = !done && n(now, 'F') >= A; $('H').disabled = !done && n(now, 'H') >= B; $('undo').disabled = !now || done;
+  var box = Kit.clear($('list')), show = $('sort').checked ? found.slice().sort() : found;
+  show.forEach(function (t) {
+    var e = Kit.html('span', { class: 'story' + (t === last ? ' now' : '') }, box); t.split('').forEach(function (ch) { Kit.html(ch === 'F' ? 'b' : 'i', {}, e, ch); });
+  });
+  var full = found.length === all(A, B).length;
+  $('ways').hidden = !($('claim').dataset.ok === '1'); $('ways').textContent = ways ? 'Show the scores' : 'How many ways to get here?';
+  if (full) $('help').hidden = true;
+}
+function goal(ch) {
+  if (done) { now = ''; done = false; }
+  if (n(now, ch) >= (ch === 'F' ? A : B)) return;
+  ways = false; now += ch; last = '';
+  if (now.length === A + B) {
+    done = true; last = now;
+    if (found.indexOf(now) >= 0) say(now + ' is already on your list. Tap a goal to start another story.');
+    else { found.push(now); say('New story! Stories so far: ' + found.length + '. Tap a goal to start another.'); }
+  } else say('Foxes ' + n(now, 'F') + ', Herons ' + n(now, 'H') + '. Who scores next?');
+  draw();
+}
+function claim() {
+  var full = found.length === all(A, B).length;
+  $('claim').dataset.ok = full ? '1' : '0';
+  if (full) say('Yes. You have every story: ' + found.length + '.');
+  else { say('Not yet. There\u2019s at least one more. Would sorting your list help?'); $('help').hidden = false; }
+  draw();
+}
+function help() {
+  var m = all(A, B).filter(function (s) { return found.indexOf(s) < 0; })[0]; if (!m) return;
+  now = last = m; done = true; ways = false; found.push(m); say('You were missing ' + m + '. Stories so far: ' + found.length + '.'); draw();
+}
+function restart() {
+  now = last = ''; done = ways = false; found = []; $('claim').dataset.ok = '0'; $('help').hidden = true;
+  say('It\u2019s 0\u20130. A Foxes goal moves right, and a Herons goal moves down.'); draw();
+}
+[['a', 4, 'Foxes'], ['b', 2, 'Herons']].forEach(function (p) { for (var i = 1; i <= p[1]; i++) Kit.html('option', { value: i }, $(p[0]), i); });
+$('a').value = A; $('b').value = B;
+$('a').onchange = function () { A = +this.value; restart(); }; $('b').onchange = function () { B = +this.value; restart(); };
+$('F').onclick = function () { goal('F'); }; $('H').onclick = function () { goal('H'); };
+$('undo').onclick = function () { if (!done) { now = now.slice(0, -1); say('Foxes ' + n(now, 'F') + ', Herons ' + n(now, 'H') + '. Who scores next?'); draw(); } };
+$('sort').onchange = draw; $('claim').onclick = claim; $('help').onclick = help; $('over').onclick = restart;
+$('ways').onclick = function () { ways = !ways; draw(); };
+restart();
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(5);
+  function set(a, b) { $('a').value = a; $('a').onchange(); $('b').value = b; $('b').onchange(); }
+  function count(a, b) { var k = 0; for (var m = 0; m < 1 << (a + b); m++) { var o = 0; for (var i = 0; i < a + b; i++) o += m >> i & 1; k += o === a; } return k; }   // brute force, not the grid
+  for (var a = 1; a <= 4; a++) for (var b = 1; b <= 2; b++) {
+    set(a, b); var want = count(a, b), seen = {}, tries = 0;
+    $('claim').click(); if ($('claim').dataset.ok === '1') bad.push('claimed done with nothing found');
+    while (Object.keys(seen).length < want && tries++ < 4000) {
+      var s = r.shuffle((Array(a + 1).join('F') + Array(b + 1).join('H')).split('')).join('');
+      s.split('').forEach(function (ch, i) { if (i === 1 && s.length > 2) { $(ch).click(); $('undo').click(); } $(ch).click(); });
+      seen[s] = 1;
+      if (found.length !== Object.keys(seen).length) { bad.push(a + '-' + b + ': list has ' + found.length + ' after ' + s); break; }
+      if (document.querySelectorAll('.story').length !== found.length) bad.push('list not drawn');
+      if (found.length === want - 1) { $('claim').click(); if ($('claim').dataset.ok === '1') bad.push('accepted an incomplete list'); }
+    }
+    $('claim').click(); if ($('claim').dataset.ok !== '1' || $('ways').hidden) bad.push(a + '-' + b + ': did not accept ' + found.length);
+    $('ways').click();
+    var t = [].map.call(document.querySelectorAll('.node'), function (x) { return +x.textContent; }), i = 0;
+    for (var f = 0; f <= a; f++) for (var h = 0; h <= b; h++) if (t[i++] !== count(f, h)) bad.push('ways to ' + f + '-' + h + ' says ' + t[i - 1]);
+    $('over').click(); $('claim').click(); for (i = 0; i < want; i++) $('help').click();
+    if (found.length !== want || !$('help').hidden) bad.push('help found ' + found.length + ' of ' + want);
+  }
+  $('sort').checked = false; set(3, 2); return bad;
+};
+</script>
+</body>
+</html>

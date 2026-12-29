@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-photo-finish">
+  <title>Photo Finish</title>
+
+  <introduction>
+    <p>In the men's 100-meter final at the 2024 Olympics in Paris, the official results give first place and second place the same time: 9.79 seconds. It wasn't a tie. One man had won the gold medal by five thousandths of a second. How can two different times look the same, and how far do you have to zoom in to tell them apart?</p>
+  </introduction>
+
+  <subsection xml:id="photo-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-photo" label="play-photo">
+      <title>Who won?</title>
+      <introduction>
+        <figure xml:id="fig-photo-line">
+          <caption>Photo Finish</caption>
+          <interactive xml:id="int-photo" label="int-photo" iframe="widgets/photo-finish.html" width="100%" aspect="4:5">
+            <shortdescription>Put four race times in order, check them on a number line that zooms in tenfold as often as you like, and add new times</shortdescription>
+            <static>
+              <p>Four runners finish in 11.4, 11.35, 11.342 and 11.09 seconds. (The timer leaves off any zeros at the end.) The lowest time wins. Put them in order on your own, and compare with a friend. Then draw a line from 11 to 12, cut it into ten equal pieces, and mark each runner. Draw a second line that zooms in on the piece from 11.3 to 11.4, and a third that zooms in from 11.34 to 11.35.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Put the first four runners in order, and then check the photo. Did it agree with you? If not, which runner surprised you?</p></statement>
+        <answer><p>Wes, Jo, Imani, Cruz. A lot of people put Cruz first, because 11.4 looks like a small number.</p></answer>
+      </task>
+      <task>
+        <statement><p>Jo and Imani almost land on the same spot. Zoom in on them, one piece at a time. What do the numbers on the pieces have to do with the digits of their times?</p></statement>
+        <hint><p>Which pieces do you have to tap to find 11.342?</p></hint>
+        <answer><p>To find Jo, start on the line from 11 to 12 and tap piece 3, then piece 4. Jo is right at the start of piece 2. The digits are directions. Each one tells you which of ten pieces to zoom in on next.</p></answer>
+      </task>
+      <task>
+        <statement><p>Add a runner who finishes between Jo and Imani. Then add one between Jo and <em>that</em> runner. How long can you keep this up?</p></statement>
+        <answer><p>Forever. For example: 11.345, then 11.343, then 11.3425, then 11.3421, and so on.</p></answer>
+      </task>
+      <task>
+        <statement><p>Add a runner with a time of 11.40, and another with 11.4000. What happens, and why?</p></statement>
+        <answer><p>They land exactly on Cruz. After you find 11.4, each 0 says <q>stay at the very start of the next line,</q> so it doesn't move you anywhere.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="photo-places">
+    <title>What's on the other side of the point?</title>
+
+    <p>Going to the left, each place is worth ten times as much as the one before. So going to the right, each place is worth one tenth as much. Nothing says we have to stop at the ones. Cut a 1 into ten equal pieces, and you have tenths. Cut a tenth into ten pieces, and you have hundredths. Do it again for thousandths.</p>
+
+    <figure xml:id="fig-photo-places">
+      <caption>The winning time, 9.784 seconds. The decimal point shows you where the ones are.</caption>
+      <image source="img/ch01-places.svg" width="88%">
+        <shortdescription>Four boxes: 9 ones, 7 tenths, 8 hundredths, 4 thousandths, with a decimal point after the 9</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="def-photo-decimal">
+      <title>Decimal places</title>
+      <statement><p><idx>decimal</idx><idx>tenths, hundredths, thousandths</idx>To the right of the ones, the places are worth one <term>tenth</term>, one <term>hundredth</term>, one <term>thousandth</term>, and so on. Each is worth <m>\tfrac1{10}</m> of the place to its left. A number written with these places is called a <term>decimal</term>:
+        <md>9.784 = 9 + 0.7 + 0.08 + 0.004.</md></p></statement>
+    </definition>
+
+    <p>If you go looking for the <q>oneths</q> place, you won't find it. The places match up around the <em>ones</em>, not around the point: tens and tenths are each one step from the ones, and hundreds and hundredths are each two steps away.</p>
+
+    <p>You can regroup here, too. Seven tenths is 70 hundredths, or 700 thousandths. So 9.784 is 9 ones and <em>784 thousandths</em>. The other man ran 9 and <em>789</em> thousandths. Now it's plain: 789 minus 784 is 5.</p>
+
+    <p>So why did both of them get 9.79? In track, official times are given in hundredths, and any leftover thousandths are rounded up. The difference was there the whole time, one place too far to the right to be seen.</p>
+  </subsection>
+
+  <subsection xml:id="photo-compare">
+    <title>Does longer mean bigger?</title>
+
+    <p>With whole numbers, longer <em>does</em> mean bigger. Any four-digit number beats any three-digit number. Children learn that rule by living with it for years, and then decimals break it.</p>
+
+    <figure xml:id="fig-photo-grids">
+      <caption>Each large square is 1. A column is a tenth, and a small square is a hundredth.</caption>
+      <image source="img/ch01-grids.svg" width="88%">
+        <shortdescription>Two ten-by-ten grids. In the first, 4 full columns are shaded. In the second, 3 columns and 5 small squares are shaded.</shortdescription>
+      </image>
+    </figure>
+
+    <p>35 is more than 4. But 0.35 is less than 0.4, because the 4 is counting <em>columns</em> and the 35 is counting <em>little squares</em>. When you compare two decimals, the first question is always <q>How many of <em>what</em>?</q></p>
+
+    <p>One way to get a fair fight is to cut everything into the same size pieces. Since 4 tenths is 40 hundredths, <m>0.4=0.40</m>. Now it's 40 against 35, in the same units. Putting zeros on the end of a decimal doesn't change the number. It just describes the number with smaller pieces.</p>
+
+    <p>The other way is faster. Read from the left, and stop at the first place where the digits are different.</p>
+
+    <theorem xml:id="thm-photo-first">
+      <title>The First Difference Rule</title>
+      <statement><p>Line up two decimals by their places. At the first place (from the left) where they have different digits, the one with the larger digit is the larger number. Whatever comes after that doesn't matter.</p></statement>
+      <proof>
+        <p>Suppose two numbers match until the hundredths place, where one has a 5 and the other has a 4. The one with the 5 is ahead by a full hundredth. Could the other one catch up with its later digits?</p>
+        <p>The best it can do is to have all 9s. But 0.009 is less than a hundredth, and so is 0.0099, and so is 0.00999. Zooming in explains why: those digits are only choosing a spot <em>inside</em> one piece, and they can never take you out of it. So the one with the 5 stays ahead. The same thing happens at any other place.</p>
+      </proof>
+    </theorem>
+
+    <p>(That proof is about positive decimals that come to an end, like race times. Some decimals go on forever, and we'll meet a very strange one in <xref ref="sec-tear-it-up" text="title"/>.)</p>
+
+    <example xml:id="ex-photo-order">
+      <title>Four times, one podium</title>
+      <statement><p>Put these swimming times in order, fastest first: 50.6, 50.58, 50.603, 50.07.</p></statement>
+      <solution><p>They all start with 50. In the tenths place, 50.07 has a 0, 50.58 has a 5, and the other two have a 6. So 50.07 is first, and 50.58 is second. To settle the last two, think of 50.6 as 50.600. They match until the thousandths, where 0 is less than 3. So the order is 50.07, 50.58, 50.6, 50.603.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="photo-between">
+    <title>Is there always room for one more?</title>
+
+    <p>There's no whole number between 7 and 8. Decimals are different, and you found that out when you kept squeezing in runners.</p>
+
+    <figure xml:id="fig-photo-zoom">
+      <caption>Zooming in on the Paris final. A is 9.784 and B is 9.789. Each line is a tenth of the line above it, stretched out.</caption>
+      <image source="img/ch01-zoom.svg" width="92%">
+        <shortdescription>Lines from 9.7 to 9.8, from 9.78 to 9.79, and from 9.784 to 9.785. B drops out of the last line, leaving A at its left end.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-photo-between">
+      <title>Always Room for One More</title>
+      <statement><p>Between any two different decimals, there's another decimal.</p></statement>
+      <proof>
+        <p>Put zeros on the end of the shorter one, so that both have the same number of places. For instance, 9.784 and 9.785. Now put <em>one more</em> zero on the end of each: 9.7840 and 9.7850.</p>
+        <p>Neither number has changed, but we're counting smaller pieces now, and the two are at least 10 pieces apart. So there are at least nine numbers sitting between them, starting with 9.7841.</p>
+      </proof>
+    </theorem>
+
+    <p>And then you can do the same thing with 9.784 and 9.7841. There's no end to it. No matter how close two different decimals are, there's room between them for as many more as you want. That also means that a decimal has no <q>next</q> decimal. What comes right after 9.784? Nothing does.</p>
+  </subsection>
+
+  <subsection xml:id="photo-lens">
+    <title>Teacher's Lens</title>
+    <p>When children compare decimals, their mistakes usually aren't careless. They come from a rule, and the rule often gives the right answer. That's what makes it hard to spot.</p>
+
+    <activity xml:id="lens-photo" label="lens-photo">
+      <title>Two judges at Field Day</title>
+      <introduction><p>In the fourth-grade 50-meter dash, the times are Theo 8.4, Nia 8.35, Juno 8.342 and Rosa 8.09. The lowest time wins, and there are two student judges.</p></introduction>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p><q>Theo wins!</q> says Milo. <q>Look after the point. He has a 4. Rosa has 9, Nia has 35, and Juno has 342.</q></p></stack>
+          </sidebyside>
+          <p>What rule is Milo using? What true thing is hiding inside it?</p>
+        </statement>
+        <solution><p>He's reading the digits after the point as a whole number. It's true that 4 is less than 9, 35 and 342. But the 4 is 4 <em>tenths</em>, and the 9 is 9 <em>hundredths</em>, so he's comparing pieces of different sizes. Reading decimals as <q>eight point thirty-five</q> makes this worse. Reading them as <q>eight and thirty-five hundredths</q> helps.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p><q>Juno wins,</q> says Ada. <q>Hers goes all the way to thousandths. Thousandths are tiny, so a longer decimal is a smaller number.</q></p></stack>
+          </sidebyside>
+          <p>What does Ada understand that Milo doesn't? What is she forgetting?</p>
+        </statement>
+        <solution><p>She knows that the places get smaller as you go to the right, and that's a big step. But she's forgetting to ask <em>how many</em> there are. Juno has 342 thousandths, and Rosa's 9 hundredths is only 90 thousandths. So Rosa is the winner. Rewriting all four times in thousandths (8.400, 8.350, 8.342, 8.090) settles it for both judges.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A wrong rule can get lucky. Here are three pairs of decimals.</p>
+          <p><ul>
+            <li><p>Pair 1: 0.5 and 0.62</p></li>
+            <li><p>Pair 2: 0.5 and 0.38</p></li>
+            <li><p>Pair 3: 0.47 and 0.61</p></li>
+          </ul></p>
+          <p>For each pair, ask which one is larger. Would Milo's rule get it right? Would Ada's? Which pair is useless for finding out what a child thinks?</p>
+        </statement>
+        <solution><p>Pair 1: Milo is right for the wrong reason (62 beats 5), and Ada is wrong. Pair 2: Milo is wrong (38 beats 5), and Ada is right for the wrong reason. Pair 3: both are right, because the lengths match. It tells you nothing. If every example in a lesson looks like Pair 3, nobody finds out who's confused, including the child.</p></solution>
+      </task>
+      <task>
+        <statement><p>You have time to ask one question. Can you find a <em>single</em> pair, like 0.something and 0.something, that catches both Milo and Ada? The two numbers have to be different, so that one of them really is larger. Look hard before you decide.</p></statement>
+        <hint><p>To fool Ada, the longer decimal has to be the larger one. Which one will Milo pick then?</p></hint>
+        <solution><p>It can't be done. To catch Ada, the longer decimal has to be the larger number. To catch Milo in that same pair, the <em>shorter</em> decimal would have to have the larger number after the point. But then it would have more pieces, and bigger pieces, so it would be the larger decimal. That's a contradiction. You need at least two questions, one for each rule: Pair 1 and Pair 2 would do. (That's also why the two numbers had to be different. Ask which is larger, 0.5 or 0.50, and Milo picks 0.50, Ada picks 0.5, and they're both wrong. It's a good trick question, but it's a trick.)</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="photo-check">
+    <title>Check Yourself</title>
+
+    <exercise label="photo-check-largest">
+      <title>Largest</title>
+      <statement><p>Which number is the largest?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>0.0999</p></statement><feedback><p>All those 9s look big, but the tenths digit is 0, so this is less than one tenth.</p></feedback></choice>
+        <choice><statement><p>0.409</p></statement><feedback><p>409 is the largest whole number here. But look at the tenths first.</p></feedback></choice>
+        <choice correct="yes"><statement><p>0.5</p></statement><feedback><p>Yes. It has the most tenths, and nothing that comes later can make up for that.</p></feedback></choice>
+        <choice><statement><p>0.48</p></statement><feedback><p>That's close to 0.5, but it's 48 hundredths, and 0.5 is 50 hundredths.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="photo-check-gap">
+      <title>The gap</title>
+      <statement><p>Two swimmers finish in 51.2 and 51.18 seconds. How many <em>hundredths</em> of a second separate them? <fillin mode="number" answer="2" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's 120 hundredths against 118 hundredths, after the 50.</p></feedback></test>
+          <test><numcmp value="0.02"/><feedback><p>That's the gap in seconds. How many hundredths is it?</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>That's <m>18-2</m>. But the 2 is 2 tenths, and the 18 is 18 hundredths.</p></feedback></test>
+          <feedback><p>Not yet. Write 51.2 with two decimal places, and then compare.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>51.2 is the same as 51.20.</p></hint>
+      <solution><p><m>51.20-51.18=0.02</m>, or 2 hundredths.</p></solution>
+    </exercise>
+
+    <exercise label="photo-check-value">
+      <title>What is the 4 worth?</title>
+      <statement><p>Match each number with the value of its 4.</p></statement>
+      <cardsort>
+        <match><premise>40.1</premise><response order="4">4 tens</response></match>
+        <match><premise>14.2</premise><response order="3">4 ones</response></match>
+        <match><premise>3.42</premise><response order="5">4 tenths</response></match>
+        <match><premise>0.047</premise><response order="2">4 hundredths</response></match>
+        <match><premise>0.504</premise><response order="1">4 thousandths</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="photo-check-zero">
+      <title>One more zero</title>
+      <statement correct="no"><p>7.30 is greater than 7.3.</p></statement>
+      <feedback><p>This one is false. They're the same number. 3 tenths and 30 hundredths are the same amount, cut into different size pieces.</p></feedback>
+    </exercise>
+
+    <exercise label="photo-check-between">
+      <title>Squeeze in</title>
+      <statement><p>Which of these are between 3.6 and 3.7? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>3.6001</p></statement><feedback><p>This one is between them. It's just barely past 3.6.</p></feedback></choice>
+        <choice><statement><p>3.07</p></statement><feedback><p>This has 0 tenths, so it's less than 3.1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>3.65</p></statement><feedback><p>This one is right in the middle.</p></feedback></choice>
+        <choice><statement><p>3.71</p></statement><feedback><p>This is 1 hundredth past 3.7.</p></feedback></choice>
+        <choice><statement><p>3.60</p></statement><feedback><p>This is 3.6 itself.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="photo-check-order">
+      <title>Podium</title>
+      <statement><p>Put these times in order from fastest (lowest) to slowest.</p></statement>
+      <blocks>
+        <block order="4"><p>12.07</p></block>
+        <block order="1"><p>12.3</p></block>
+        <block order="5"><p>12.305</p></block>
+        <block order="3"><p>12.34</p></block>
+        <block order="2"><p>12.4</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="photo-check-regroup">
+      <title>Too many hundredths</title>
+      <statement><p>What decimal is 2 tenths and 13 hundredths? <fillin mode="number" answer="0.33" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Ten of the hundredths make another tenth.</p></feedback></test>
+          <test><numcmp value="0.213"/><feedback><p>That puts the 1 in the hundredths place and the 3 in the thousandths place. What can you do with ten hundredths?</p></feedback></test>
+          <test><numcmp value="0.15"/><feedback><p>You added 2 and 13, but they're counting pieces of different sizes.</p></feedback></test>
+          <test><numcmp value="0.23"/><feedback><p>That uses only 3 of the 13 hundredths.</p></feedback></test>
+          <feedback><p>Not yet. Trade ten hundredths for a tenth.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>It's the same trade you made at the merch table.</p></hint>
+      <solution><p>13 hundredths is 1 tenth and 3 hundredths. With the other 2 tenths, that's 3 tenths and 3 hundredths, or 0.33.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="photo-practice">
+    <title>Practice</title>
+
+    <exercise label="photo-pr-forms">
+      <statement><p>Write 20.056 in expanded form and in words. Then finish this sentence: <q>20.056 is <fillin characters="8"/> thousandths.</q></p></statement>
+      <answer><p><m>20+0.05+0.006</m>; twenty and fifty-six thousandths; 20,056 thousandths.</p></answer>
+    </exercise>
+
+    <exercise label="photo-pr-square">
+      <statement>
+        <p>What number is shaded if the whole large square is 1? If one <em>column</em> is 1? If one <em>small square</em> is 1? What stays the same, and what changes?</p>
+        <image source="img/ch01-shaded.svg" width="45%"><shortdescription>A ten-by-ten grid with 3 full columns and 8 small squares of the next column shaded</shortdescription></image>
+      </statement>
+      <answer><p>0.38, 3.8 and 38</p></answer>
+      <solution><p>If the large square is 1, a column is a tenth and a small square is a hundredth: 0.38. If a column is 1, there are 3 ones and 8 tenths: 3.8. If a small square is 1, it's 38. The digits stay the same, because the bundling is the same. The decimal point moves to say which piece is the 1.</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-library">
+      <statement><p>A library shelves its books in order by the decimal on the spine. Where do these four go, from left to right: 523.4, 523.38, 523.407, 523.06? A new helper keeps putting 523.4 before 523.38. What might the helper be thinking?</p></statement>
+      <answer><p>523.06, 523.38, 523.4, 523.407</p></answer>
+      <solution><p>After 523, the tenths digits are 0, 3, 4 and 4. That gives 523.06, then 523.38. For the last two, 523.400 comes before 523.407. The helper is probably comparing 4 with 38 as whole numbers. It might help to imagine 523.4 as 523.40.</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-scoreboard">
+      <statement><p>In track, a sprinter's time is measured to the thousandth, but the scoreboard shows hundredths, and the rules say to round <em>up</em> any time that isn't exact. So 9.784 and 9.789 both show as 9.79. If the board shows 9.81, what are the fastest and slowest times, in thousandths, that the runner could have had? How many different times is that?</p></statement>
+      <hint><p>Would 9.800 show as 9.81?</p></hint>
+      <answer><p>From 9.801 to 9.810, which is 10 different times.</p></answer>
+      <solution><p>9.800 is exactly 9.80, so it shows as 9.80. The first time that gets rounded up to 9.81 is 9.801. The last is 9.810, which is exact. (9.811 would show as 9.82.) From 801 through 810 there are 10 numbers. Be careful: <m>810-801=9</m> leaves one out.</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-versions">
+      <statement><p>An app updates from version 4.9 to version 4.10. Your roommate says, <q>They went backward! 4.10 is less than 4.9.</q> If these were decimals, would your roommate be right? What do the numbers and the points actually mean here? Why might this confuse a fifth grader?</p></statement>
+      <solution><p>As decimals, 4.10 is 4.1, which is less than 4.9, so your roommate would be right. But a version number isn't a decimal. It's two whole numbers with a dot between them: version 4, update 10. So 4.10 comes after 4.9. A child who sees this a lot gets practice at reading the part after the point as a whole number, and that's Milo's mistake. (Dates and chapter numbers like <q>Section 1.10</q> do the same thing.)</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-five-cents">
+      <title>In the classroom</title>
+      <statement><p>A calculator shows 1.5 for the price of a snack. A student says, <q>That's one dollar and five cents.</q> Another student says, <q>It's broken. Money has two numbers after the point.</q> What does each student know? What would you say or show?</p></statement>
+      <solution><p>The first student knows that the digits after the point are about cents, but is reading the 5 as a count of cents. It's 5 <em>tenths</em> of a dollar, or 5 dimes. The second student knows how prices are usually written, and is one step from the answer. Ask, <q>What could we put on the end to make it look like money, without changing how much it is?</q> That gives $1.50. Then ask how you'd have to write one dollar and five cents.</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-largest">
+      <statement><p>A friend claims that 0.99 is the largest number that's less than 1. Find a larger one. Then explain why nobody can ever name the largest one.</p></statement>
+      <solution><p>0.995 is larger, and so is 0.999. Suppose somebody names a number less than 1. By the theorem in this section, there's another decimal between their number and 1, and it's larger than theirs. So theirs wasn't the largest, no matter what they named.</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-digits">
+      <statement><p>Use the digits 0, 2, 6 and 7 once each to fill in <m>\square.\square\square\square</m>. Make the number that's as close as possible to 2. Then do it for 1, and for 7.</p></statement>
+      <hint><p>You can get close from below or from above. Check both.</p></hint>
+      <answer><p>2.067, 0.762 and 7.026</p></answer>
+      <solution><p>For 2, starting with 2 and using the smallest digits next gives 2.067, which is 0.067 away. The best from below is 0.762, and that's much farther. For 1, no number here starts with 1. From below, the largest is 0.762, which is 0.238 away. From above, the smallest is 2.067, which is more than 1 away. For 7, 7.026 is only 0.026 away, and the best from below is 6.720.</p></solution>
+    </exercise>
+
+    <exercise label="photo-pr-count">
+      <title><m>\star</m> How crowded is it?</title>
+      <statement><p>How many numbers between 0.4 and 0.5 can be written with two decimal places? With three? With six? Then look closer: how many of them <em>need</em> all of those places, because they don't end in 0? What fraction of the three-place numbers in the gap could have been written with fewer places?</p></statement>
+      <hint><p>For two places, list them.</p></hint>
+      <answer><p>9, 99 and 99,999. The ones that need every place: 9, 90 and 90,000. One eleventh.</p></answer>
+      <solution><p>With two places, they're 0.41 to 0.49, which is 9 numbers. With three, they're 0.401 to 0.499, or 99. With six, they're 0.400001 to 0.499999, or 99,999. Of the 99 with three places, the ones that end in 0 are 0.410, 0.420, and so on up to 0.490. Those are the same 9 as before, so 90 are new, and <m>\tfrac{9}{99}=\tfrac1{11}</m> aren't. With six places, <m>99{,}999-9{,}999=90{,}000</m> are new. Each zoom brings in ten times as many new numbers as the last one did.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="photo-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="photo-praxis-list">
+      <statement><p>Which list is in order from least to greatest?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2.7, 2.07, 2.65, 2.605</p></statement><feedback><p>2.7 has the most tenths, so it should be last.</p></feedback></choice>
+        <choice correct="yes"><statement><p>2.07, 2.605, 2.65, 2.7</p></statement><feedback><p>Yes. In thousandths, the parts after the point are 70, 605, 650 and 700.</p></feedback></choice>
+        <choice><statement><p>2.07, 2.7, 2.65, 2.605</p></statement><feedback><p>This compares 7, 7, 65 and 605 as whole numbers.</p></feedback></choice>
+        <choice><statement><p>2.605, 2.07, 2.65, 2.7</p></statement><feedback><p>This puts the longest decimal first. But 2.605 has 6 tenths, and 2.07 has none.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="photo-praxis-times">
+      <statement><p>In the number 38.053, the value of the 3 on the left is how many times the value of the 3 on the right?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1,000</p></statement><feedback><p>That's how many times 3 <em>ones</em> would be. How many places apart are these two digits?</p></feedback></choice>
+        <choice><statement><p>100,000</p></statement><feedback><p>That's ten times too many. Count the steps from the tens place to the thousandths place.</p></feedback></choice>
+        <choice><statement><p>1</p></statement><feedback><p>They're the same digit, but one counts tens and the other counts thousandths.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10,000</p></statement><feedback><p>Yes. They're four places apart: <m>30=10{,}000\times0.003</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="photo-praxis-halfway">
+      <statement><p>What number is halfway between 2.3 and 2.36 on a number line? <fillin mode="number" answer="2.33" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. From 230 hundredths to 236 hundredths, the middle is 233 hundredths.</p></feedback></test>
+          <test><numcmp value="2.18"/><feedback><p>That's less than 2.3, so it can't be between them.</p></feedback></test>
+          <test><numcmp value="2.03"/><feedback><p>That's half of the distance, counted from 2. Start at 2.3.</p></feedback></test>
+          <test><numcmp value="2.35"/><feedback><p>That's halfway from 2.3 to 2.4.</p></feedback></test>
+          <feedback><p>Not yet. Write both numbers in hundredths, and find the middle.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>2.3 is 2.30. The distance to 2.36 is 0.06, and half of that is 0.03. So the number is 2.33.</p></solution>
+    </exercise>
+
+    <exercise label="photo-praxis-model">
+      <statement><p>A fourth-grade student says that 0.6 is less than 0.58 <q>because 6 is less than 58.</q> Which follow-up would best help the student see what each digit stands for?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Have the student shade 0.6 and 0.58 on two hundredths grids and compare them.</p></statement><feedback><p>Yes. The student will see that the 6 stands for 6 whole columns, or 60 small squares.</p></feedback></choice>
+        <choice><statement><p>Ask the student to compare 0.62 and 0.58 instead.</p></statement><feedback><p>The student's rule gets this one right, since 62 is more than 58. So it hides the problem.</p></feedback></choice>
+        <choice><statement><p>Tell the student that a decimal with fewer digits is always larger.</p></statement><feedback><p>That isn't true. It fails for 0.6 and 0.75.</p></feedback></choice>
+        <choice><statement><p>Have the student practice comparing two-digit whole numbers.</p></statement><feedback><p>The student already does that correctly. The trouble is with the size of the pieces.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

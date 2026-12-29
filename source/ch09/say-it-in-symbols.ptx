@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-say-it-in-symbols">
+  <title>Say It in Symbols</title>
+
+  <introduction>
+    <p>Your roommate leaves a note: <q>Put the lasagna in for 45 minutes and check on it.</q> You know what that means. A robot would put the lasagna in, stare at it once, whenever it liked, and consider the matter closed.</p>
+    <p>Algebra is how you write for a reader like that. The robot below does exactly what you tell it, and it will be very polite about it when you're wrong.</p>
+  </introduction>
+
+  <subsection xml:id="say-it-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-say-it" label="play-say-it">
+      <title>The literal robot</title>
+      <introduction>
+        <p>Choose a story. Tell the robot what <m>n</m> stands for. Then build a strip for each part of the story out of pieces that are <m>n</m> long, with a number added on or cut off if you need one. The robot turns your strips into an equation.</p>
+        <figure xml:id="fig-say-it">
+          <caption>The Literal Robot</caption>
+          <interactive xml:id="int-say-it" label="int-say-it" iframe="widgets/say-it-in-symbols.html" width="100%" aspect="4:5">
+            <shortdescription>Choose what n means, build two strips to match a story, and slide n until the equation comes true</shortdescription>
+            <static>
+              <p>Cut several strips of paper to the same length and label each one <m>n</m>. Read this story: Priya and Marcus sold 84 tickets to the spring play. Marcus sold 12 more than twice as many as Priya did. Lay out strips for Priya and for Marcus, with a short extra piece for the 12. Then use the strips to write an equation, and find <m>n</m>.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with <q>Tickets.</q> Before you get it right, get it wrong: try each choice for what <m>n</m> stands for. What does the robot object to?</p></statement>
+        <answer><p>It can't do arithmetic with a person. It needs <m>n</m> to be a <em>number</em>, such as how many tickets Priya sold.</p></answer>
+      </task>
+      <task>
+        <statement><p>Build the strips and press <q>Check it.</q> What equation did your strips make? Slide <m>n</m> until it comes true. How many tickets did each person sell?</p></statement>
+        <answer><p><m>n+2n+12=84</m>. Priya sold 24 and Marcus sold 60.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do the other three stories. Which was the hardest to say in strips? What made it hard?</p></statement>
+        <hint><p>For <q>8 minutes less than 3 times as long,</q> build the 3 times first. Then decide what happens to it.</p></hint>
+        <answer><p>Reading: <m>n+3n-8=56</m>, so Theo read for 16 minutes and Ada for 40. The show: <m>4n+9=7n</m>, so a song lasts 3 minutes. Camp: <m>n+8n=63</m>, so there are 7 counselors and 56 campers.</p></answer>
+      </task>
+      <task>
+        <statement><p>For <q>Tickets,</q> could you find <m>n</m> from the strips alone, without sliding and without writing any algebra? Explain it the way you would to a fifth grader.</p></statement>
+        <hint><p>What would the picture look like if Marcus gave back his extra 12?</p></hint>
+        <solution><p>Take away the extra 12, and the total drops from 84 to 72. What's left is 3 equal pieces, so each one is <m>72\div 3=24</m>.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="say-it-define">
+    <title>What exactly is your letter?</title>
+
+    <p>The picture you've been building is a favorite in elementary classrooms, because it lets children solve algebra problems before they've seen any algebra.</p>
+
+    <definition xml:id="def-strip-diagram">
+      <title>Strip diagram</title>
+      <statement>
+        <p><idx>strip diagram</idx>A <term>strip diagram</term> shows the quantities in a problem as strips. Strips of equal length stand for equal numbers, and a longer strip stands for a larger number.</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="fig-strip-tickets">
+      <caption>The ticket story, drawn to scale</caption>
+      <image source="img/ch09-strip-tickets.svg" width="85%">
+        <shortdescription>Priya's strip is one piece n; Marcus's is two pieces n and a piece of 12; together they make 84</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="ex-tickets">
+      <title>Two ways to say the same thing</title>
+      <statement><p>Solve the ticket problem with strips and with symbols. Compare the steps.</p></statement>
+      <solution>
+        <p>Let <m>n</m> be the number of tickets Priya sold. Then Marcus sold <m>2n+12</m>.
+          <md>
+            <mrow>n+2n+12 \amp= 84</mrow>
+            <mrow>3n+12 \amp= 84</mrow>
+            <mrow>3n \amp= 72</mrow>
+            <mrow>n \amp= 24</mrow>
+          </md></p>
+        <p>In strips: there are three equal pieces and a 12. Cut off the 12, and 72 is left. Share it among three pieces, and each one is 24. Every line of algebra matches something you could do with scissors.</p>
+        <p>Then answer the question that was asked, in words. Priya sold 24 tickets and Marcus sold 60. Check against the <em>story</em>, not just the equation: twice 24 is 48, 12 more is 60, and <m>24+60=84</m>.</p>
+      </solution>
+    </example>
+
+    <p>So before you write any equation, write one sentence: <q>Let <m>n</m> be the number of &#8230;</q> Include the unit. <q>Let <m>t</m> be time</q> isn't finished. Minutes or hours? Since when? <q>Let <m>t</m> be the number of minutes since the oven was turned on</q> is something a robot can use. So can your classmates, and so can you, next Tuesday.</p>
+  </subsection>
+
+  <subsection xml:id="say-it-translate">
+    <title>Can you translate word by word?</title>
+
+    <p>Sometimes. <q>A number plus 3</q> turns into <m>n+3</m> without any trouble. But English puts words in the order that sounds good, and that isn't always the order of the arithmetic.</p>
+
+    <table xml:id="table-phrases">
+      <title>Phrases that catch people</title>
+      <tabular halign="left">
+        <row header="yes" bottom="medium"><cell>Words</cell><cell>Symbols</cell></row>
+        <row><cell>5 less than a number</cell><cell><m>n-5</m></cell></row>
+        <row><cell>5 minus a number</cell><cell><m>5-n</m></cell></row>
+        <row><cell>3 times a number, plus 4</cell><cell><m>3n+4</m></cell></row>
+        <row><cell>3 times the sum of a number and 4</cell><cell><m>3(n+4)</m></cell></row>
+        <row><cell>a number divided into 6</cell><cell><m>6\div n</m></cell></row>
+        <row><cell>a number divided by 6</cell><cell><m>n\div 6</m></cell></row>
+      </tabular>
+    </table>
+
+    <p>The cure is to try a real number. What's <q>5 less than 20</q>? You'd say 15 without thinking, and you got it from <m>20-5</m>. So <q>5 less than <m>n</m></q> is <m>n-5</m>. Your number sense already knows the grammar. Let it do the translating.</p>
+
+    <exploration xml:id="play-professors" label="play-professors">
+      <title>The sentence that fools engineers</title>
+      <introduction>
+        <p>At a certain college, there are six students for every professor. Let <m>S</m> be the number of students and <m>P</m> be the number of professors. Write an equation that connects <m>S</m> and <m>P</m>. Commit to it on paper before you go on.</p>
+      </introduction>
+      <task>
+        <statement><p>Suppose the college has 10 professors. How many students does it have? Does your equation agree?</p></statement>
+        <answer><p>60 students. The equation has to be true when <m>P=10</m> and <m>S=60</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Many people write <m>6S=P</m>. If that were true and the college had 60 students, how many professors would it have?</p></statement>
+        <answer><p>360. That's six professors for every student, which sounds expensive.</p></answer>
+      </task>
+      <task>
+        <statement><p>Why is <m>6S=P</m> so tempting? Try to be fair to the person who wrote it.</p></statement>
+        <hint><p>What do the letters <m>S</m> and <m>P</m> mean in <q><m>12\,\text{in}=1\,\text{ft}</m></q>?</p></hint>
+        <solution><p>The words come in the order <q>six, students, professor,</q> so <m>6S=P</m> copies the sentence. It also looks like a label: <q>6 students go with 1 professor,</q> just as we write 12 in = 1 ft. But in an equation, <m>S</m> isn't short for <q>student.</q> It's the <em>number</em> of students, which is the bigger number already. Multiplying it by 6 makes the mismatch worse.</p></solution>
+      </task>
+    </exploration>
+
+    <p>The right equation is <m>6P=S</m>. Researchers John Clement, Jack Lochhead and George Monk wrote about a problem much like this one in 1981. They had given it to 150 first-year engineering students, and more than a third got it wrong. The most common wrong answer was the backward one. It's called the <em>reversal error</em>, and smart people make it.</p>
+
+    <figure xml:id="fig-professors">
+      <caption><m>S=6P</m>: it takes six copies of the smaller number to match the larger one</caption>
+      <image source="img/ch09-strip-professors.svg" width="82%">
+        <shortdescription>The professors' strip is one piece P; the students' strip is six pieces, each labeled P</shortdescription>
+      </image>
+    </figure>
+
+    <p>Here's a way to think about it that doesn't depend on the order of the words. An equation says that two numbers are <em>the same</em>. Students and professors aren't the same number, so something has to be done to one of them. Which is smaller? Professors. So that's the one to multiply by 6. The 6 goes with the <em>small</em> number, to build it up.</p>
+  </subsection>
+
+  <subsection xml:id="say-it-formulas">
+    <title>What else can a formula tell you?</title>
+
+    <p><idx>formula</idx>A <term>formula</term> is an equation that says how some quantities are always related. The perimeter of a rectangle is <m>P=2l+2w</m>, where <m>l</m> and <m>w</m> are the length and width. It's written as if you already know the sides and want the perimeter. But suppose you have 50 feet of fence, and the garden has to be 16 feet long. How wide can it be?</p>
+
+    <p>You could put in the numbers and solve. Or you could solve <em>once</em>, for every fence there will ever be, by using legal moves on the letters.
+      <md>
+        <mrow>P \amp= 2l+2w</mrow>
+        <mrow>P-2l \amp= 2w</mrow>
+        <mrow>\frac{P-2l}{2} \amp= w</mrow>
+      </md></p>
+
+    <p>Read the last line out loud, and it makes sense on its own. Take the fence, use up what the two long sides need, and split the rest between the other two sides. For our garden, that's <m>(50-32)\div 2=9</m> feet.</p>
+
+    <p>Nothing new was needed. The letters are numbers we haven't met yet, so the Balance Principle from <xref ref="sec-the-balance" text="title"/> works on them too. We also didn't learn anything the first formula wasn't already saying. We just asked it a different question.</p>
+  </subsection>
+
+  <subsection xml:id="say-it-lens">
+    <title>Teacher's Lens</title>
+    <p>A child who writes the wrong equation has often understood the story perfectly well. The trouble is in the translation, so ask about the story first.</p>
+
+    <activity xml:id="lens-say-it" label="lens-say-it">
+      <title>Lost in translation</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>For <q>7 less than a number,</q> Milo writes <m>7-n</m>.</p></stack>
+          </sidebyside>
+          <p>What is Milo doing? What one question could help him fix it himself?</p>
+        </statement>
+        <solution><p>He's writing the words in the order he hears them, and that works for <q>7 plus a number.</q> Ask, <q>What's 7 less than 10? How did you get that?</q> He'll say 3, from <m>10-7</m>. Then ask what he'd do if the 10 were some other number, and let him rewrite his answer.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A poster in a third-grade classroom says:</p>
+          <p><q>MORE and ALTOGETHER mean add. LEFT and FEWER mean subtract. EACH means multiply.</q></p>
+          <p>Theo loves this poster. He reads, <q>Rosa has 14 stickers. That's 6 more than Theo has. How many does Theo have?</q> and answers 20. Write two more problems in which the poster gives bad advice. What would you put up in its place?</p>
+        </statement>
+        <solution><p>Theo followed the poster. <q>More</q> said add, but he should have 8. Other examples: <q>Ana gave away 5 cards and has 9 left. How many did she start with?</q> (<q>Left,</q> but you add.) <q>There are 24 crayons, with 6 in each box. How many boxes are there?</q> (<q>Each,</q> but you divide.) Key words let children skip the story, and the story is the part that matters. A better poster asks questions: <q>What's happening? Which number is bigger? Can you draw it with strips?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada solves the ticket problem this way: <q>I let <m>m</m> be how many Marcus sold. Then Priya sold <m>(m-12)\div 2</m>.</q></p></stack>
+          </sidebyside>
+          <p>Is that allowed? Does it give the same answer? What would you say to Ada?</p>
+        </statement>
+        <solution><p>It's allowed, and it works. Marcus sold 60, and <m>(60-12)\div 2=24</m>. Her equation is <m>m+(m-12)\div 2=84</m>. Tell her that her expression for Priya is exactly right, and that it took careful thinking to undo <q>12 more than twice as many</q> in the right order. Then ask her to try it with <m>n</m> for Priya and compare. It's usually easier to let the variable be the number that the others are described <em>by</em>.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="say-it-check">
+    <title>Check Yourself</title>
+
+    <exercise label="say-check-define">
+      <title>A letter with a job</title>
+      <statement><p>Dana earns 15 dollars an hour mowing lawns and got a 20-dollar tip, for 95 dollars in all. To write the equation <m>15x+20=95</m>, what should Dana let <m>x</m> be?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Dana</p></statement><feedback><p>You can't multiply a person by 15. Which number about Dana's day do we not know?</p></feedback></choice>
+        <choice><statement><p>The mowing</p></statement><feedback><p>Mowing is an activity. What could you <em>count</em> or <em>measure</em> about it?</p></feedback></choice>
+        <choice><statement><p>The number of dollars Dana earned</p></statement><feedback><p>We know that number already. It's 95. What does the 15 get multiplied by?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The number of hours Dana mowed</p></statement><feedback><p>Yes. It's a number, it has a unit, and 15 dollars for each of <m>x</m> hours makes <m>15x</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="say-check-match">
+      <title>Watch your order</title>
+      <statement><p>Match each phrase with its expression.</p></statement>
+      <cardsort>
+        <match><premise>7 less than a number</premise><response order="4"><m>n-7</m></response></match>
+        <match><premise>7 decreased by a number</premise><response order="3"><m>7-n</m></response></match>
+        <match><premise>7 times a number</premise><response order="2"><m>7n</m></response></match>
+        <match><premise>a number shared equally by 7 people</premise><response order="1"><m>n\div 7</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="say-check-pillows">
+      <title>Too many pillows</title>
+      <statement><p>A furniture store puts 5 pillows on every couch. Let <m>C</m> be the number of couches and <m>P</m> the number of pillows. Which equation is right?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>C=5P</m></p></statement><feedback><p>Try 2 couches. There should be 10 pillows, but this says that 10 pillows go with 50 couches.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>P=5C</m></p></statement><feedback><p>Yes. There are more pillows than couches, so it's the number of couches that gets multiplied.</p></feedback></choice>
+        <choice><statement><p><m>P=C+5</m></p></statement><feedback><p>Try 2 couches: this gives 7 pillows, and there should be 10.</p></feedback></choice>
+        <choice><statement><p><m>5P+C=6</m></p></statement><feedback><p>This seems to add up the 5 pillows and 1 couch in a set. But the letters stand for how many there are in the whole store.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="say-check-episodes">
+      <title>Who watched more?</title>
+      <statement><p>Ben and Ana watched 47 episodes of a show between them. Ana watched 5 more than twice as many as Ben. How many did Ben watch? <fillin mode="number" answer="14" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Ben watched 14 and Ana watched 33, and that makes 47.</p></feedback></test>
+          <test><numcmp value="33"/><feedback><p>That's Ana. The question asks about Ben.</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>It looks as though you split 42 into 2 parts. Count the equal pieces again. Ben has some, too.</p></feedback></test>
+          <feedback><p>Not yet. Draw one piece for Ben. What does Ana's strip look like?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Take off the extra 5. How many equal pieces are left?</p></hint>
+      <solution><p>Let <m>n</m> be the number of episodes Ben watched. Then <m>n+2n+5=47</m>, so <m>3n=42</m> and <m>n=14</m>.</p></solution>
+    </exercise>
+
+    <exercise label="say-check-tf">
+      <title>Cats and dogs</title>
+      <statement correct="no"><p>At a shelter, <m>D</m> is the number of dogs and <m>C</m> is the number of cats. If <m>D=3C</m>, then the shelter has 3 cats for every dog.</p></statement>
+      <feedback><p>False. Test it: if there are 10 cats, then <m>D=3\cdot 10=30</m>. There are 3 <em>dogs</em> for every <em>cat</em>. The number next to <m>C</m> tells what to do to the number of cats to get the number of dogs.</p></feedback>
+    </exercise>
+
+    <exercise label="say-check-width">
+      <title>Fence it in</title>
+      <statement><p>A rectangle has a perimeter of 64 cm and a length of 20 cm. What is its width, in centimeters? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Two lengths use up 40, and the 24 that's left makes two widths.</p></feedback></test>
+          <test><numcmp value="24"/><feedback><p>That's both widths together. How long is one of them?</p></feedback></test>
+          <test><numcmp value="44"/><feedback><p>You took away one length. How many sides are 20 cm long?</p></feedback></test>
+          <test><numcmp value="22"/><feedback><p>You took away only one length before you split the rest in half.</p></feedback></test>
+          <feedback><p>Not yet. How much of the 64 cm do the two long sides use?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>w=\dfrac{64-2\cdot 20}{2}=\dfrac{24}{2}=12</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="say-it-practice">
+    <title>Practice</title>
+
+    <exercise label="say-phrases">
+      <statement><p>Write an expression for each phrase. Test it by trying 10 for the number.</p>
+        <p>(a) 9 less than twice a number</p>
+        <p>(b) twice the difference of a number and 9</p>
+        <p>(c) the sum of a number and half of that number</p>
+        <p>(d) 40 decreased by 3 times a number</p></statement>
+      <answer><p>(a) <m>2n-9</m> (b) <m>2(n-9)</m> (c) <m>n+\frac{n}{2}</m> (d) <m>40-3n</m></p></answer>
+      <solution><p>With 10 for the number, they give (a) <m>20-9=11</m>, (b) <m>2\times 1=2</m>, (c) <m>10+5=15</m>, and (d) <m>40-30=10</m>. If your expression gives something else, compare what you did in your head with what you wrote.</p></solution>
+    </exercise>
+
+    <exercise label="say-stories">
+      <statement><p>Write a short story problem for <m>3n+10=52</m> and another for <m>3(n+10)=72</m>. In each one, say what <m>n</m> stands for. How do the parentheses change the story?</p></statement>
+      <solution><p>For <m>3n+10=52</m>: three concert tickets at the same price, and one 10-dollar parking pass, cost 52 dollars. Here <m>n</m> is the price of a ticket in dollars, and <m>n=14</m>. For <m>3(n+10)=72</m>: three friends each buy a ticket and a 10-dollar poster, for 72 dollars in all. Again <m>n</m> is the price of a ticket in dollars, and <m>n=14</m>. The parentheses mean that the 10 is part of what happens 3 times.</p></solution>
+    </exercise>
+
+    <exercise label="say-read-strip">
+      <statement>
+        <p>Write a story that fits this strip diagram. Say what <m>n</m> stands for, write the equation, and solve it.</p>
+        <image source="img/ch09-strip-read.svg" width="85%"><shortdescription>Lunch is one piece n; dinner is three pieces n with 6 cut off the end; together they make 50</shortdescription></image>
+      </statement>
+      <answer><p><m>n+3n-6=50</m>, so <m>n=14</m>.</p></answer>
+      <solution><p>One story: a food truck sold 50 plates in one day. At dinner it sold 6 fewer than 3 times as many as at lunch. How many did it sell at each meal? Let <m>n</m> be the number of plates sold at lunch. Then <m>4n-6=50</m>, so <m>4n=56</m> and <m>n=14</m>. It sold 14 plates at lunch and 36 at dinner. (With strips: put back the missing 6 to get 56, and share it among 4 equal pieces.)</p></solution>
+    </exercise>
+
+    <exercise label="say-savings">
+      <statement><p>Jo has 180 dollars saved and adds 25 dollars every week. Sam has 300 dollars and spends 15 dollars of it every week. When will they have the same amount? Define a variable, write an equation, and solve it.</p></statement>
+      <answer><p>After 3 weeks, when each has 255 dollars.</p></answer>
+      <solution><p>Let <m>w</m> be the number of weeks from now. Then <m>180+25w=300-15w</m>. Add <m>15w</m> to both sides: <m>180+40w=300</m>. Subtract 180: <m>40w=120</m>. So <m>w=3</m>. Check: <m>180+75=255</m> and <m>300-45=255</m>. There's a nice shortcut, too. They start 120 dollars apart, and the gap closes by 40 dollars a week.</p></solution>
+    </exercise>
+
+    <exercise label="say-eggs">
+      <statement><p>There are 12 eggs in every carton. A student lets <m>E</m> be the number of eggs and <m>C</m> the number of cartons, and writes <m>12E=C</m>. Explain, to the student, how to tell that something's wrong. Then explain where the 12 belongs, and why.</p></statement>
+      <solution><p>Try it with real cartons: 2 cartons hold 24 eggs. Is <m>12\times 24</m> equal to 2? No. There are more eggs than cartons, so to make the two numbers equal, you have to build up the number of <em>cartons</em>: <m>12C=E</m>. Now 2 cartons give <m>12\times 2=24</m>.</p></solution>
+    </exercise>
+
+    <exercise label="say-pay">
+      <statement><p>A server earns 14 dollars an hour plus tips. For a shift of <m>h</m> hours with <m>t</m> dollars in tips, the earnings in dollars are <m>E=14h+t</m>.</p>
+        <p>(a) Solve the formula for <m>h</m>. What does each step mean in the story?</p>
+        <p>(b) Use your formula to find how long the shift was if the server earned 125 dollars, of which 27 were tips.</p></statement>
+      <answer><p>(a) <m>h=\dfrac{E-t}{14}</m> (b) 7 hours</p></answer>
+      <solution><p>(a) Subtract <m>t</m> from both sides: <m>E-t=14h</m>. That's the money that came from hourly pay. Then divide by 14, which asks how many 14s are in it.</p>
+        <p>(b) <m>(125-27)\div 14=98\div 14=7</m>.</p></solution>
+    </exercise>
+
+    <exercise label="say-classroom">
+      <title>In a seventh-grade classroom</title>
+      <statement><p>Here is a problem: <q>A rope 60 feet long is cut into two pieces. One piece is 4 times as long as the other. How long is each piece?</q> A student writes <q><m>x=</m> rope</q> and <m>4x=60</m>, and gets 15 feet and 45 feet.</p>
+        <p>What did the student understand? What went wrong? What would you ask the student to draw?</p></statement>
+      <solution><p>The student knows that something is being multiplied by 4, solved <m>4x=60</m> correctly, and even made sure the two pieces add up to 60. But 45 isn't 4 times 15. The label <q><m>x=</m> rope</q> hides the problem, because it doesn't say <em>which</em> length <m>x</m> is. Ask for a strip diagram: one piece for the short part, four for the long part, and 60 for all of it. That's 5 equal pieces, so <m>x+4x=60</m>, and the pieces are 12 feet and 48 feet.</p></solution>
+    </exercise>
+
+    <exercise label="say-chatbot">
+      <statement><p>A chatbot is asked to write an equation for <q>A number is 8 less than 3 times another number.</q> It answers: <q>Let <m>x</m> and <m>y</m> be the numbers. Then <m>x=8-3y</m>.</q> Check its work with numbers of your choice. Then fix it.</p></statement>
+      <solution><p>Let the other number be 10. Three times 10 is 30, and 8 less than 30 is 22. The chatbot's equation gives <m>8-30=-22</m>, so it subtracted in the wrong order. It should be <m>x=3y-8</m>. A confident answer still has to pass the ten-second test.</p></solution>
+    </exercise>
+
+    <exercise label="say-ratio">
+      <title><m>\star</m> Three to two</title>
+      <statement><p>A dog park has 3 big dogs for every 2 small dogs. Let <m>B</m> be the number of big dogs and <m>S</m> the number of small dogs.</p>
+        <p>(a) Decide which is right, <m>3B=2S</m> or <m>2B=3S</m>. Draw a strip diagram that explains it.</p>
+        <p>(b) There are 45 dogs in all. How many of each are there?</p>
+        <p>(c) Describe how to write the equation for <q><m>a</m> of these for every <m>b</m> of those,</q> and explain why it looks backward.</p></statement>
+      <hint><p>Try the smallest dog park that fits: 3 big dogs and 2 small dogs.</p></hint>
+      <solution><p>(a) With <m>B=3</m> and <m>S=2</m>, <m>2B=6</m> and <m>3S=6</m>, so <m>2B=3S</m> is right. In strips, <m>B</m> is 3 equal pieces and <m>S</m> is 2 of the same pieces. Two copies of <m>B</m> have 6 pieces, and so do three copies of <m>S</m>.</p>
+        <p>(b) There are 5 pieces in all, and <m>45\div 5=9</m>. So there are 27 big dogs and 18 small ones. Check: <m>2\cdot 27=54=3\cdot 18</m>.</p>
+        <p>(c) If the numbers of these and those are <m>T</m> and <m>U</m>, then <m>bT=aU</m>. Each number moves over to the <em>other</em> letter. The equation has to make the two sides equal, so the smaller quantity needs the larger multiplier. Six students for every professor is the same thing with <m>a=6</m> and <m>b=1</m>: <m>1\cdot S=6P</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="say-it-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="say-praxis-translate">
+      <statement><p>Which equation represents <q>6 less than 4 times a number is 30</q>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>6-4n=30</m></p></statement><feedback><p>This takes 4 times the number away from 6. What's <q>6 less than 20</q>?</p></feedback></choice>
+        <choice><statement><p><m>4(n-6)=30</m></p></statement><feedback><p>This takes 6 away before multiplying by 4. The 6 is taken from <q>4 times a number.</q></p></feedback></choice>
+        <choice correct="yes"><statement><p><m>4n-6=30</m></p></statement><feedback><p>Yes. Start with 4 times the number, and then take away 6.</p></feedback></choice>
+        <choice><statement><p><m>4n=30-6</m></p></statement><feedback><p>This says that 4 times the number is 6 less than 30. It's the 30 that is 6 less.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="say-praxis-student">
+      <statement><p>A museum requires 1 adult for every 7 children. Using <m>A</m> for the number of adults and <m>C</m> for the number of children, a student writes <m>A=7C</m>. Which response would best help the student find the error?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Ask how many adults the equation gives for 14 children.</p></statement><feedback><p>Yes. It gives 98 adults for 14 children, and the student will see that it should be 2. Then the student can fix the equation.</p></feedback></choice>
+        <choice><statement><p>Tell the student to underline the key words and try again.</p></statement><feedback><p>The words are where the trouble started. The student's equation follows their order.</p></feedback></choice>
+        <choice><statement><p>Suggest using <m>x</m> and <m>y</m> in place of <m>A</m> and <m>C</m>.</p></statement><feedback><p>Different letters wouldn't change what the student thinks the equation says.</p></feedback></choice>
+        <choice><statement><p>Have the student solve the equation for <m>C</m>.</p></statement><feedback><p>That gives another form of the same wrong equation.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="say-praxis-shirts">
+      <statement><p>Lena ordered 3 shirts that all had the same price. Shipping was 8 dollars, and the total was 95 dollars. What was the price of each shirt, in dollars? <fillin mode="number" answer="29" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>3\cdot 29+8=95</m>.</p></feedback></test>
+          <test><numcmp value="87"/><feedback><p>That's the price of all 3 shirts together.</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>It looks as though the 8 dollars of shipping came off twice, once from the total and once from the shirt.</p></feedback></test>
+          <feedback><p>Not yet. Write an equation: 3 shirts and 8 dollars make 95.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>If <m>p</m> is the price of a shirt in dollars, then <m>3p+8=95</m>. So <m>3p=87</m>, and <m>p=29</m>.</p></solution>
+    </exercise>
+
+    <exercise label="say-praxis-formula">
+      <statement><p>The formula <m>F=1.8C+32</m> changes a temperature from degrees Celsius to degrees Fahrenheit. Which formula gives <m>C</m> in terms of <m>F</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>C=F\div 1.8-32</m></p></statement><feedback><p>This divides first and subtracts the whole 32 later. If you divide first, the 32 has to be divided, too. Test it with <m>F=32</m>.</p></feedback></choice>
+        <choice><statement><p><m>C=1.8(F-32)</m></p></statement><feedback><p>Subtracting 32 first is right. How do you undo multiplying by 1.8?</p></feedback></choice>
+        <choice><statement><p><m>C=(F+32)\div 1.8</m></p></statement><feedback><p>To undo adding 32, do you add or subtract?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>C=(F-32)\div 1.8</m></p></statement><feedback><p>Yes. Undo the 32, and then undo the 1.8. Check: <m>F=212</m> gives <m>180\div 1.8=100</m>, where water boils.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

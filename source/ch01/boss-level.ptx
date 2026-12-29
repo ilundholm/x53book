@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-01">
+  <title>Boss Level: The Message</title>
+
+  <introduction>
+    <p>Three days ago, at 3:12 in the morning, a radio telescope picked up a signal from somewhere very far away. It's a message, four pages long, and it's written in just four symbols. The astronomers are stuck. They've sent it to you, because they heard that you've been studying how numbers are written.</p>
+    <p>Everything you need is in this chapter. Give yourself 30 to 45 minutes, and bring a friend if you can. The last page is the good one.</p>
+  </introduction>
+
+  <exploration xml:id="boss-message" label="boss-message">
+    <title>Read the message</title>
+    <introduction>
+      <figure xml:id="fig-message-one">
+        <caption>Page 1 of the message</caption>
+        <image source="img/ch01-message-1.svg" width="100%">
+          <shortdescription>Dots with symbols. 1: triangle. 2: diamond. 3: bowtie. 4: triangle, square. 5: two triangles. 7: triangle, bowtie.</shortdescription>
+        </image>
+      </figure>
+    </introduction>
+    <task>
+      <statement><p><em>Page 1: the dots.</em> What does each of the four symbols mean? One of them never appears by itself. What's it for? How many fingers do you think the senders have, and what's your evidence?</p></statement>
+      <hint><p>Four dots get <em>two</em> symbols. What happened between three and four?</p></hint>
+      <answer><p><m>\triangle=1</m>, <m>\lozenge=2</m>, <m>{\bowtie}=3</m> and <m>\square=0</m>. They bundle by fours, so they probably have four fingers.</p></answer>
+      <solution><p>The first three symbols count one, two and three dots. At four dots, the senders run out of single symbols and write <m>\triangle\square</m>: one bundle and no loose ones. So <m>\square</m> is zero, holding the ones place open. Five dots are <m>\triangle\triangle</m>, one bundle and 1. Seven dots are <m>{\triangle{\bowtie}}</m>, one bundle and 3. That's base four. (Did the triangle make you think of 3? A symbol's shape doesn't have to tell you anything. Our own 7 doesn't look like seven of anything.)</p></solution>
+    </task>
+    <task>
+      <statement><p><em>Fill the gaps.</em> The senders skipped six dots. How would they write six? Eight? What's the largest number they can write with two symbols, and what comes right after it?</p></statement>
+      <answer><p><m>\triangle\lozenge</m> and <m>\lozenge\square</m>. The largest is <m>{\bowtie}{\bowtie}</m>, which is 15, and next comes <m>\triangle\square\square</m>.</p></answer>
+      <solution><p>Six is one four and 2 ones. Eight is two fours and no ones. With two places, the most you can have is 3 fours and 3 ones, or 15. One more sets off two trades and gives one bundle of bundles: <m>\triangle\square\square=16</m>. It's the same thing that happens to us after 99.</p></solution>
+    </task>
+    <task>
+      <statement>
+        <p><em>Page 2: the smudge.</em> This page seems to be a receipt. The total got scrambled on the way here.</p>
+        <figure xml:id="fig-message-two">
+          <caption>Page 2 of the message</caption>
+          <image source="img/ch01-message-2.svg" width="70%">
+            <shortdescription>An addition. Diamond, bowtie, triangle, plus triangle, bowtie, bowtie. The total is smudged.</shortdescription>
+          </image>
+        </figure>
+        <p>Find the total in the senders' own symbols, by trading. Don't change anything into base ten until the end, when you check yourself.</p>
+      </statement>
+      <hint><p>Start with the ones: <m>\triangle</m> and <m>{\bowtie}</m> make exactly one bundle.</p></hint>
+      <answer><p><m>\triangle\square{\bowtie}\square</m></p></answer>
+      <solution><p>Ones: 1 and 3 make four, so trade them for one four and write <m>\square</m>. Fours: 3 and 3 and the new 1 make seven. Trade four of them for a sixteen, and write <m>{\bowtie}</m>. Sixteens: 2 and 1 and the new 1 make four. Trade them all for one 64 and write <m>\square</m>. The total is <m>{\triangle\square{\bowtie}\square}</m>. To check, the two numbers are 45 and 31, and <m>64+3\times4=76</m>.</p></solution>
+    </task>
+    <task>
+      <statement>
+        <p><em>Page 3: the race.</em> This page has two numbers on it, and each has a dot in the middle:
+          <md>
+            <mrow>\square\,\boldsymbol{.}\,\lozenge</mrow>
+            <mrow>\square\,\boldsymbol{.}\,\triangle{\bowtie}</mrow>
+          </md>
+          You think they're finishing times. What is the first place after the point worth on this planet? The second place? Which time is lower? What are the two times in <em>our</em> decimals?</p>
+      </statement>
+      <hint><p>For us, each place is worth one tenth of the place to its left. Why a tenth?</p></hint>
+      <answer><p>Fourths and sixteenths. The second time is lower. They're 0.5 and 0.4375.</p></answer>
+      <solution><p>They bundle by fours, so each place is worth one <em>fourth</em> of the place to its left: fourths, then sixteenths. The first time is 2 fourths, or 0.5. The second is 1 fourth and 3 sixteenths, which is <m>0.25+0.1875=0.4375</m>. You don't need to work that out to compare them. The First Difference Rule works in any base: 1 is less than 2 in the first place where they differ, so the second time is lower, even though its symbols go on longer.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>Squeeze in.</em> Write a time, in their symbols, that's between the two on page 3. How many could you find?</p></statement>
+      <hint><p>Put a zero on the end of the shorter one. Then put one more zero on the end of both.</p></hint>
+      <answer><p>One example is <m>\square.\triangle{\bowtie}\triangle</m>. There's no end to them.</p></answer>
+      <solution><p>With three places each, the times are <m>\square.\lozenge\square\square</m> and <m>\square.\triangle{\bowtie}\square</m>. Between them are <m>\square.\triangle{\bowtie}\triangle</m>, <m>\square.\triangle{\bowtie}\lozenge</m> and <m>\square.\triangle{\bowtie}{\bowtie}</m>. Another place gives you more, and so on forever.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>How badly do they want us to read it?</em> Page 4 plays over and over. One copy takes 20 seconds, and it has been arriving, day and night, for three days. In your head, estimate how many copies have come in so far. Is your estimate too high or too low?</p></statement>
+      <hint><p>How many copies come in a minute? In an hour?</p></hint>
+      <answer><p>About 13,000 (it's exactly 12,960).</p></answer>
+      <solution><p>There are 3 copies in a minute, and 180 in an hour. Calling that 200, and calling a day 25 hours, gives 5,000 a day, or 15,000 in three days. Both numbers went up, so it's an overestimate. If you'd rather keep 180 and use 24 as 20 and 4 more, you get <m>3600+720=4320</m> a day, and 12,960 in all. Either way, they mean it.</p></solution>
+    </task>
+    <task>
+      <statement>
+        <p><em>Page 4: the point of it all.</em> Eight rows, with four symbols in each. The astronomers added a blank grid with eight squares in each row, because they think that the senders' machines are like ours, and store everything with switches that are on or off.</p>
+        <figure xml:id="fig-message-four">
+          <caption>Page 4 of the message, with a blank grid. Copy it, or use graph paper.</caption>
+          <image source="img/ch01-message-4.svg" width="100%">
+            <shortdescription>Eight rows of four symbols, numbered 1 to 8, each beside a row of eight empty squares</shortdescription>
+          </image>
+        </figure>
+        <p>Row 1 is <m>\square\lozenge\lozenge\square</m>. What number is that in base ten? Write it in base two, using all eight switches. (They're worth 128, 64, 32, 16, 8, 4, 2 and 1.) Then color the squares in row 1 that are switched on.</p>
+      </statement>
+      <answer><p>40, which is 00101000. Color the third and fifth squares.</p></answer>
+      <solution><p>The places are worth 64, 16, 4 and 1, so the number is <m>2\times16+2\times4=40</m>. In base two, that's <m>32+8</m>. The switches worth 32 and 8 are on: 00101000.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The shortcut.</em> You could do that seven more times. But compare the four symbols in row 1 with the eight switches, two at a time. What do you notice? Explain why it has to work, and use it to color the other seven rows.</p></statement>
+      <hint><p>Split the switches into pairs: 00, 10, 10, 00.</p></hint>
+      <answer><p>Each symbol turns into its own pair of switches: <m>\square</m> is 00, <m>\triangle</m> is 01, <m>\lozenge</m> is 10 and <m>{\bowtie}</m> is 11.</p></answer>
+      <solution><p>A bundle of four is a bundle of two twos. So each base-four place covers exactly two base-two places. Take the 16s place. Its digit says how many 16s there are: 0, 1, 2 or 3. The switches worth 32 and 16 count the same thing, since a 32 is just two 16s. So a digit of 2 means that the 32 is on and the 16 is off, and a digit of 3 means that both are on. It's the same for every pair. No base ten needed.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The picture.</em> What did they send? What does it say about your answer to the very first question?</p></statement>
+      <answer><p>A hand with four fingers. They're waving.</p></answer>
+      <solution>
+        <figure xml:id="fig-message-hand">
+          <caption>Page 4, decoded</caption>
+          <image source="img/ch01-message-hand.svg" width="45%">
+            <shortdescription>An eight-by-eight picture of an open hand with four raised fingers</shortdescription>
+          </image>
+        </figure>
+        <p>From top to bottom, the rows are 00101000, then 10101010 three times, then 11111110 twice, then 01111100 and 00111000. You worked out how many fingers they have from the way they write numbers, before you ever saw a hand.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p><em>Write back.</em> First, tell them how many fingers you have, in their symbols. Then draw your own picture on an 8-by-8 grid, turn it into eight rows of four symbols, and trade with a friend. Can they decode it?</p></statement>
+      <hint><p>Keep the picture simple: a house, a letter, a smile.</p></hint>
+      <answer><p>Ten is <m>\lozenge\lozenge</m>: two fours and 2 ones.</p></answer>
+    </task>
+  </exploration>
+
+  <investigation xml:id="boss-01-teach" label="boss-01-teach">
+    <title>Plan ten minutes</title>
+    <introduction>
+      <p>Plan a 10-minute activity for a grade you name. Start with one of these ideas, or one of your own from this chapter. Then try it on some real people. Roommates count.</p>
+      <p><ul>
+        <li><p><em>The mystery bag (kindergarten).</em> Children count a few blocks into a bag. Close it. How many are in there? Now drop in one more, or take one out, and ask again before anybody looks.</p></li>
+        <li><p><em>Same number, new outfit (second grade).</em> Everybody builds 134 with base-ten blocks. Then they have to build it again, so that it looks different from everybody else's at the table.</p></li>
+        <li><p><em>Human zoom (fifth grade).</em> Two children hold a rope with the numbers 0.4 and 0.5 at the ends. One at a time, others write a number that belongs in between and stand where it goes. When it gets crowded, zoom in: choose two neighbors, and give them the whole rope.</p></li>
+      </ul></p>
+    </introduction>
+    <task>
+      <statement><p>Write your plan: the grade, what you'll say first (in under 30 seconds), what the children will do, and the one question you most want them to ask. How will you know if it worked?</p></statement>
+      <hint><p>Begin with something to do, not something to explain.</p></hint>
+    </task>
+    <task>
+      <statement><p>Pick a moment when it could go wrong. What might a child say or do, what would it tell you, and how would you respond?</p></statement>
+      <solution>
+        <p>Here's what to watch for in the three ideas.</p>
+        <p><em>The mystery bag.</em> Some children will ask to dump it out and count. Let them, and then try again with a smaller number. A child who whispers all the numbers from 1 is using the list to find what comes next, and that's fine. Start with 3 or 4 blocks, not 10.</p>
+        <p><em>Same number, new outfit.</em> Some children will only move the blocks around and call it different. Ask, <q>Did you trade anything?</q> Others will be sure that 13 tens is more than 1 hundred and 3 tens. Have them undo the trade. You'll need plenty of tens and ones.</p>
+        <p><em>Human zoom.</em> Someone will put 0.45 between 0.4 and 0.5, and then someone else will say there's no room left. That's the moment you came for, so don't rush in. Someone may also put 0.417 to the right of 0.45, because 417 is more than 45. Ask the class what each number would look like with three places.</p>
+      </solution>
+    </task>
+  </investigation>
+
+  <exercises xml:id="boss-01-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="b1-mix-line">
+      <statement><p>Twelve people are in line for coffee, and Joelle is 5th from the front. How many people are behind her? What place is she in, counting from the back? A friend says that the second answer should be 7. What did the friend forget?</p></statement>
+      <solution><p>Four people are ahead of her, and <m>12-5=7</m> are behind her. Counting from the back, those 7 people get the numbers 1 to 7, so she's 8th. The friend forgot to count Joelle. (A number like <q>5th</q> tells a place in order. A number like <q>7 people</q> tells how many. Children need practice with both.)</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-bundles">
+      <statement><p>What number is made of 3 ones, 14 tenths and 25 hundredths? Do all of the trades first, and then check by adding.</p></statement>
+      <answer><p>4.65</p></answer>
+      <solution><p>Trade 20 of the hundredths for 2 tenths, which leaves 5 hundredths and makes 16 tenths. Trade 10 of those for a one, which leaves 6 tenths and makes 4 ones: 4.65. Check: <m>3+1.4+0.25=4.65</m>.</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-five">
+      <statement><p>On a planet with five fingers, a ticket costs 243. What is that in our numbers? The price goes up by 1, and then by 1 more. What does the tag say each time?</p></statement>
+      <answer><p>73; the tag says 244, and then 300.</p></answer>
+      <solution><p>The places are worth 25, 5 and 1, so it's <m>2\times25+4\times5+3=73</m>. One more is 244. One more after that makes five 1s, which trade for a five, and then five 5s, which trade for a 25. That gives three 25s: 300.</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-order">
+      <statement><p>Put these in order from least to greatest: 0.7, 0.68, 0.0699, 0.706. Then find a number that goes between the two largest, and one that goes between the two smallest.</p></statement>
+      <answer><p>0.0699, 0.68, 0.7, 0.706</p></answer>
+      <solution><p>Look at the tenths: 0, then 6, then 7 and 7. The 0.7 is 0.700, which is less than 0.706. Between those two you could use 0.703. Between 0.0699 and 0.68 there's plenty of room, including 0.1 and 0.5.</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-million">
+      <statement><p>A pack of 500 sheets of paper is about 2 inches thick. About how tall is a stack of a million sheets? Compare it with something your friends would recognize.</p></statement>
+      <hint><p>How many packs is that?</p></hint>
+      <answer><p>About 4,000 inches, or a bit over 300 feet</p></answer>
+      <solution><p>A million sheets is 2,000 packs, since <m>2000\times500=1{,}000{,}000</m>. That's about 4,000 inches. A foot is 12 inches, and <m>4000\div12</m> is close to <m>3600\div12=300</m>, or a little more. If each floor of a building is about 10 feet tall, it's taller than a 30-story building.</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-twentyfive">
+      <title>In the classroom</title>
+      <statement><p>A second grader builds a number with 2 hundreds blocks and 5 ones blocks, and writes 25. What does the student understand? What would you ask? Write a second problem that would tell you whether the student got it.</p></statement>
+      <solution><p>The student can count the blocks and knows to write the larger ones first. The trouble is that nothing on the desk says <q>tens,</q> so nothing on the paper does either. Ask the student to build 25, put it next to the first one, and say what's different. Then ask, <q>How could you write it so that I'd know there are no tens?</q> That's the job of the 0. For a second problem, try 4 hundreds and 3 tens. A student who has the idea will write 430, not 43 or 403.</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-five-point-zero">
+      <statement><p>A number with two decimal places rounds to 5.0, to the nearest tenth. What are the smallest and largest numbers it could be? How many possibilities are there?</p></statement>
+      <answer><p>4.95 to 5.04, which is 10 numbers</p></answer>
+      <solution><p>The middles are 4.95 and 5.05. The 4.95 rounds up to 5.0, so it's in. The 5.05 rounds up to 5.1, so it's out, and the largest is 5.04. In hundredths, that's 495 through 504. Match them with 1 through 10 by subtracting 494.</p></solution>
+    </exercise>
+
+    <exercise label="b1-mix-yearbook">
+      <title><m>\star</m> Page numbers</title>
+      <statement><p>A yearbook's pages are numbered from 1, with no zeros in front. Numbering them all took 1,005 digits. How many pages are there?</p></statement>
+      <hint><p>How many digits do the one-digit pages use, all together? How about the two-digit pages?</p></hint>
+      <answer><p>371 pages</p></answer>
+      <solution><p>Pages 1 to 9 use 9 digits. Pages 10 to 99 are 90 pages, since <m>99-9=90</m>, and they use 180 digits. That's 189 so far, and <m>1005-189=816</m> digits are left. Each three-digit page uses 3 of them, so there are <m>816\div3=272</m> three-digit pages. The total is <m>99+272=371</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-01-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="b1-praxis-spread">
+      <statement><p>A kindergarten student counts a row of 10 counters correctly and says, <q>Ten.</q> The teacher spreads the counters farther apart and asks how many there are now. The student says, <q>More.</q> Which idea does the student still need to develop?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Saying the number words in the correct order</p></statement><feedback><p>The student counted the row correctly, so the words were in order.</p></feedback></choice>
+        <choice><statement><p>Matching one number word with each object</p></statement><feedback><p>The student did that when counting the first row.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The number of objects doesn't change when they are rearranged</p></statement><feedback><p>Yes. The student is judging by how long the row is. Letting the student count again, and then push the counters back together, can help.</p></feedback></choice>
+        <choice><statement><p>Ten ones can be grouped to make one ten</p></statement><feedback><p>That comes later. Nothing was grouped here.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b1-praxis-units">
+      <statement><p>What number is equal to 7 tens, 16 ones and 5 tenths? <fillin mode="number" answer="86.5" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>70+16+0.5</m>.</p></feedback></test>
+          <test><numcmp value="76.5"/><feedback><p>That uses only 6 of the 16 ones. Ten of them make another ten.</p></feedback></test>
+          <test><numcmp value="716.5"/><feedback><p>That writes 16 in the ones place, where only one digit fits.</p></feedback></test>
+          <test><numcmp value="91"/><feedback><p>That adds 5 ones. The 5 is counting tenths.</p></feedback></test>
+          <feedback><p>Not yet. Find the value of each part, and add them.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>70+16+0.5=86.5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="b1-praxis-expanded">
+      <statement><p>Which expression is equal to 50.307?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>50+0.3+0.007</m></p></statement><feedback><p>Yes: 5 tens, 3 tenths and 7 thousandths.</p></feedback></choice>
+        <choice><statement><p><m>50+0.3+0.07</m></p></statement><feedback><p>This is 50.37. The 7 should be worth 7 thousandths.</p></feedback></choice>
+        <choice><statement><p><m>5+0.3+0.007</m></p></statement><feedback><p>This is 5.307. The 5 should be worth 5 tens.</p></feedback></choice>
+        <choice><statement><p><m>50+0.03+0.007</m></p></statement><feedback><p>This is 50.037. The 3 should be worth 3 tenths.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b1-praxis-hundred">
+      <statement><p>The value of the 6 in 8.61 is how many times the value of the 6 in 4.206?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2</p></statement><feedback><p>That's how many places apart they are. Each place is worth 10 times the next one.</p></feedback></choice>
+        <choice><statement><p>10</p></statement><feedback><p>They're more than one place apart. One counts tenths. What does the other one count?</p></feedback></choice>
+        <choice><statement><p>1,000</p></statement><feedback><p>That's how many times 6 <em>ones</em> would be. This 6 counts tenths.</p></feedback></choice>
+        <choice correct="yes"><statement><p>100</p></statement><feedback><p>Yes. 6 tenths is 600 thousandths, and that's 100 times 6 thousandths.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b1-praxis-quotient">
+      <statement><p>A school has 3,915 books to pack into boxes that hold 52 books each. Which is the most reasonable estimate of the number of boxes?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>8</p></statement><feedback><p>8 boxes would hold only about 400 books.</p></feedback></choice>
+        <choice correct="yes"><statement><p>80</p></statement><feedback><p>Yes. <m>4000\div50=80</m>. (They'll need 76.)</p></feedback></choice>
+        <choice><statement><p>400</p></statement><feedback><p>400 boxes would hold about 20,000 books.</p></feedback></choice>
+        <choice><statement><p>800</p></statement><feedback><p>800 boxes would hold about 40,000 books. Check the number of zeros.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b1-praxis-could-be">
+      <statement><p>Rounded to the nearest hundred, a number is 2,600. Which of these could be the number?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2,549</p></statement><feedback><p>That's below 2,550, so it rounds to 2,500.</p></feedback></choice>
+        <choice><statement><p>2,651</p></statement><feedback><p>That's past 2,650, so it rounds to 2,700.</p></feedback></choice>
+        <choice correct="yes"><statement><p>2,551</p></statement><feedback><p>Yes. It's just past the middle of 2,500 and 2,600.</p></feedback></choice>
+        <choice><statement><p>2,695</p></statement><feedback><p>That does have a 6 in the hundreds place, but it's much closer to 2,700.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

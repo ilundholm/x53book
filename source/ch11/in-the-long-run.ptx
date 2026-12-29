@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-in-the-long-run">
+  <title>In the Long Run</title>
+
+  <introduction>
+    <p>A game says that every box has a 1% chance of holding a rare item. Your friend opens 100 boxes, gets nothing, and wants to know who to complain to. After all, 1% of 100 is 1. Did the game cheat?</p>
+  </introduction>
+
+  <subsection xml:id="in-the-long-run-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-boxes" label="play-boxes">
+      <title>Open 100 boxes, then a million</title>
+      <introduction>
+        <figure xml:id="fig-open-boxes">
+          <caption>Open the boxes</caption>
+          <interactive xml:id="int-in-the-long-run" label="int-in-the-long-run" iframe="widgets/in-the-long-run.html" width="100%" aspect="4:5">
+            <shortdescription>Open 100 boxes with a one percent chance each, for many players, or graph the running percent over a million boxes</shortdescription>
+            <static>
+              <p>Try a smaller version with dice. Suppose a 6 is the rare item, and you get six rolls. Did you get one? Have everyone in the room play a few times, and find the percent of players who got at least one 6. Then combine all the rolls and find the percent that were 6s.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you open anything, guess: out of 100 players who open 100 boxes each, how many will get at least one rare item?</p></statement>
+      </task>
+      <task>
+        <statement><p>Open your own 100 boxes. Then press <q>100 more players</q> until you've seen at least 500 players. About what percent get at least one rare item? Does that match your guess?</p></statement>
+        <answer><p>It settles at about 63%. More than a third of the players get nothing at all.</p></answer>
+      </task>
+      <task>
+        <statement><p>The game wasn't cheating. On average, a player really does get 1 rare item. If so many players get none, who has the missing ones?</p></statement>
+        <answer><p>Other players do. Look at the bars for 2, 3 and 4. Some players get more than their share, and that balances the ones who get none.</p></answer>
+      </task>
+      <task>
+        <statement><p>Switch to <q>A million boxes.</q> Open 100, then 10,000, then a million. Watch two numbers: the percent, and <q>Off by.</q> Start a few new runs. What settles down? What doesn't?</p></statement>
+        <hint><p>Write both numbers down after each press.</p></hint>
+        <answer><p>The percent settles down close to 1%. But the count usually gets <em>farther</em> from exactly 1 in 100, not closer. A million boxes can easily be off by 100 or more.</p></answer>
+      </task>
+    </exploration>
+
+    <p>In most long runs, the percent settles near 1% while the count drifts farther from exactly 1 in 100. That sounds impossible. How can the percent get closer while the count gets farther away? Hold on to that question. It's the key to this whole section.</p>
+  </subsection>
+
+  <subsection xml:id="in-the-long-run-yours">
+    <title>After 100 tries, is it yours?</title>
+
+    <p>Getting <q>at least one</q> can happen in a hundred different ways, and nobody wants to count them. So flip the question around: what's the chance of getting <em>nothing</em>?</p>
+
+    <p>Picture 10,000 players. After one box, 99% of them, or 9,900 players, have nothing. The second box doesn't know what was in the first, so 99% of <em>those</em> players still have nothing. That's 9,801. Every box keeps 99% of the empty-handed players empty-handed.</p>
+
+    <p><idx>independent events</idx>Two events are <term>independent</term> if knowing whether one happened doesn't change the chance of the other. For independent events, a fraction of a fraction means multiply. So the chance of nothing in 100 boxes is 0.99 used as a factor 100 times:
+      <md>
+        <mrow>0.99^{100} \amp\approx 0.366</mrow>
+        <mrow>1-0.366 \amp= 0.634</mrow>
+      </md>
+      After 100 boxes, about 63% of the players have the item and about 37% don't.</p>
+
+    <figure xml:id="fig-hundred-players">
+      <caption>A typical group of 100 players who each opened 100 boxes. A star means at least one rare item.</caption>
+      <image source="img/ch11-hundred-players.svg" width="58%">
+        <shortdescription>One hundred circles in a square. Sixty-three have stars and thirty-seven are empty.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Here's the same thinking in letters. In our game, <m>p</m> is 0.01 and <m>n</m> is 100.</p>
+    <theorem xml:id="thm-at-least-one">
+      <title>The At Least One Rule</title>
+      <statement><p>If something has probability <m>p</m> on each try, and the tries are independent, then the probability that it happens at least once in <m>n</m> tries is <m>1-(1-p)^n</m>.</p></statement>
+      <proof><p>Each try fails with probability <m>1-p</m>. After every try, only that fraction of the players who had nothing still have nothing, so after <m>n</m> tries the fraction with nothing is <m>(1-p)^n</m>. Everybody else has it at least once, and the complement of <q>none</q> is 1 minus that.</p></proof>
+    </theorem>
+
+    <p>So when is it yours for sure? Never. 200 boxes gets you to about 87%, and 300 to about 95%. The chance keeps climbing toward 100%, and it never arrives.</p>
+  </subsection>
+
+  <subsection xml:id="in-the-long-run-settle">
+    <title>What settles down, and what doesn't?</title>
+
+    <definition xml:id="def-experimental">
+      <title>Two kinds of probability</title>
+      <statement><p><idx>theoretical probability</idx><idx>experimental probability</idx>A <term>theoretical probability</term> comes from reasoning about the outcomes, as we did with spinners and dice. An <term>experimental probability</term> comes from trying it: the number of times the event happened, divided by the number of tries.</p></statement>
+    </definition>
+
+    <p>The two rarely match exactly. Here's one run of a fair coin, simulated on a computer. Yours will be different, but it'll probably tell the same story.</p>
+
+    <table xml:id="table-coin-run">
+      <title>One run of coin flips. <q>Off by</q> is the distance from exactly half.</title>
+      <tabular halign="right">
+        <row header="yes" bottom="medium"><cell>Flips</cell><cell>Heads</cell><cell>Percent</cell><cell>Off by</cell></row>
+        <row><cell>10</cell><cell>7</cell><cell>70%</cell><cell>2</cell></row>
+        <row><cell>100</cell><cell>54</cell><cell>54%</cell><cell>4</cell></row>
+        <row><cell>10,000</cell><cell>5,051</cell><cell>50.51%</cell><cell>51</cell></row>
+        <row><cell>1,000,000</cell><cell>500,243</cell><cell>50.02%</cell><cell>243</cell></row>
+      </tabular>
+    </table>
+
+    <p>The last column grows, and the percent still closes in on 50. That's because the number of flips grows so much faster. Being off by 2 out of 10 is a lot. Being off by 243 out of a million is almost nothing.</p>
+
+    <principle xml:id="prin-lln">
+      <title>The Law of Large Numbers</title>
+      <statement><p><idx>law of large numbers</idx>As you repeat the same chance experiment more and more times, independently, the experimental probability tends to settle closer and closer to the theoretical probability.</p></statement>
+    </principle>
+
+    <p>It's a law about <em>large</em> numbers, so small samples can do almost anything. Flip a coin 10 times, and there's a 38% chance that you'll get 60% heads or more. Flip it 100 times, and that chance drops to about 3%.</p>
+
+    <p>That's why a player who makes the first three shots of the season isn't a 100% shooter, and why one five-star review isn't worth much. Before you trust a percent, ask: <em>out of how many?</em></p>
+  </subsection>
+
+  <subsection xml:id="in-the-long-run-due">
+    <title>Is a coin ever due?</title>
+
+    <exploration xml:id="play-fake-flips" label="play-fake-flips">
+      <title>Fake flips</title>
+      <introduction><p>Without a coin, write down 50 flips that you think would fool a friend, like HTTHT. Then flip a real coin 50 times and write those down on another sheet.</p></introduction>
+      <task>
+        <statement><p>In each list, find the longest streak of the same side in a row. Which list has the longer one?</p></statement>
+        <answer><p>Usually the real one. In 50 real flips, there's about an 82% chance of a streak of 5 or more. People who make up flips usually switch sides too often. When researchers Ruma Falk and Clifford Konold reviewed the experiments in 1997, that pattern kept turning up. A real coin switches only about half of the time. Count the switches in your fake list. Did you beat the coin?</p></answer>
+      </task>
+      <task>
+        <statement><p>Trade lists with a friend, without saying which is which. Can you tell whose flips are fake?</p></statement>
+        <hint><p>Look for the list that's trying too hard to be random.</p></hint>
+      </task>
+    </exploration>
+
+    <p><idx>gambler's fallacy</idx>Streaks feel like a message. After five tails, heads must be <q>due.</q> This belief is so common, and has cost so many people so much money, that it has a name: the <term>gambler's fallacy</term>. A coin has no memory. After five tails in a row, the chance of heads is <m>\tfrac12</m>, the same as ever.</p>
+
+    <p>But doesn't the Law of Large Numbers say that things even out? They do, but nothing gets <em>paid back</em>. It gets <em>watered down</em>.</p>
+
+    <example xml:id="ex-watered-down">
+      <title>Ten heads in a row</title>
+      <statement><p>A fair coin starts with 10 heads in a row. If the next 990 flips are perfectly ordinary, about what percent of the 1000 flips will be heads?</p></statement>
+      <solution><p>Ordinary means about half, or about 495 of the 990. With the first 10, that's 505 heads, or 50.5%. The coin never made up for its hot start. The extra heads are still there, but 1000 flips have buried them.</p></solution>
+    </example>
+
+    <p>With 10 extra heads at the start and nothing special after that, you'd end up with about 505 heads out of 1000. That's how the percent can settle while the count wanders. Nothing pulls the count back. There's just more and more of everything else.</p>
+
+    <p><idx>simulation</idx>Knowing this, you can put randomness to work. A <term>simulation</term> uses something handy, like coins or dice, with the same chances in place of the real thing. Run it many times, and the results will settle near the probability you want.</p>
+
+    <example xml:id="ex-simulate">
+      <title>Let dice do the work</title>
+      <statement><p>A café gives away free coffee on a random 1 out of 3 orders. You'll order 4 times this week. Design a simulation to estimate the chance of at least one free coffee.</p></statement>
+      <solution>
+        <p>On a die, 1 or 2 comes up <m>\tfrac26=\tfrac13</m> of the time, so let 1 and 2 mean <q>free</q> and let 3, 4, 5 and 6 mean <q>pay.</q></p>
+        <p>Roll 4 dice. That's one pretend week. Record whether you see at least one 1 or 2. Do it 50 times, and divide the number of lucky weeks by 50. Your answer should land near the theoretical one: <m>1-\left(\tfrac23\right)^4=\tfrac{65}{81}</m>, or about 80%.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="in-the-long-run-lens">
+    <title>Teacher's Lens</title>
+    <p>Children bring strong feelings to chance: luck, fairness, and dice that <q>don't like</q> them. Respect the feeling, and then collect some data.</p>
+
+    <activity xml:id="lens-in-the-long-run" label="lens-in-the-long-run">
+      <title>What does the data say?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa's coin has landed on tails four times in a row. <q>It has to be heads now. It's supposed to be half and half.</q></p></stack>
+          </sidebyside>
+          <p>What true thing is Rosa thinking of? How could she test her prediction?</p>
+        </statement>
+        <solution><p>She knows that a fair coin comes up heads about half the time over many flips, and that's correct. But she thinks the coin has to fix its own past. Have the whole class flip coins and watch for three tails in a row. Each time it happens, record the very next flip. With a class full of coins, about half of those next flips will be heads, not most of them. Then ask, <q>How would the coin know?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo needs a 6 to start his board game. After eight tries he says, <q>Six is the hardest number to get.</q></p></stack>
+          </sidebyside>
+          <p>Why do so many children believe this? What would you have Milo do?</p>
+        </statement>
+        <solution><p>In many games you wait and wait for a 6, so you remember the waiting. Nobody keeps track of how long it's been since a 3. Going eight rolls without a 6 isn't rare, either: it happens about 23% of the time. Ask Milo to choose a number he thinks is <em>easier</em>, and then have the class roll 200 or 300 times and make a dot plot. The six columns should come out roughly level, though probably not exactly.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada flips a coin 10 times and gets 6 heads. <q>So is the probability of heads one half, or is it 60%?</q></p></stack>
+          </sidebyside>
+          <p>How would you answer?</p>
+        </statement>
+        <solution><p>Tell her that she has found two good numbers with different names. One half is the theoretical probability, from reasoning about the coin. 60% is the experimental probability, from her 10 flips. Ask what she thinks will happen if the whole class puts its flips together, and then do it. It might also help her to know that exactly 5 heads in 10 flips happens only about a quarter of the time.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>I asked five people outside the gym, and four of them love the new schedule,</q> says Pat. <q>That's 80% of the school.</q></p></stack>
+          </sidebyside>
+          <p>Find two different things wrong with Pat's conclusion. Which one would be fixed by asking 500 people outside the gym?</p>
+        </statement>
+        <solution><p>First, five people is a tiny sample. If exactly half of the school liked the schedule, four or more out of five would still happen about 19% of the time by luck. Second, people outside the gym may not be like the rest of the school. Asking 500 of them would shrink the first problem and do nothing for the second. The Law of Large Numbers would lead Pat straight to the right percent <em>for people outside the gym</em>. (More on this in <xref ref="sec-ask-a-better-question" text="title"/>.)</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="in-the-long-run-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ilr-check-exp">
+      <title>Twenty rolls</title>
+      <statement><p>You roll a die 20 times and get six 5s. What's the experimental probability of a 5, as a percent? <fillin mode="number" answer="30" width="4"/>%</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>\tfrac{6}{20}=30\%</m>. The theoretical probability is about 17%, but 20 rolls isn't many.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's how many times it happened. Out of how many?</p></feedback></test>
+          <test><numcmp min="16" max="17"/><feedback><p>That's the <em>theoretical</em> probability, <m>\tfrac16</m>. The experimental one uses what really happened.</p></feedback></test>
+          <test><numcmp value="0.3"/><feedback><p>Right as a decimal. What is it as a percent?</p></feedback></test>
+          <feedback><p>Not yet. Divide the number of 5s by the number of rolls.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Use only the results of the experiment.</p></hint>
+      <solution><p><m>\tfrac{6}{20}=\tfrac{30}{100}=30\%</m></p></solution>
+    </exercise>
+
+    <exercise label="ilr-check-seq">
+      <title>Which is more likely?</title>
+      <statement><p>A fair coin is flipped six times. Which of these exact sequences is more likely?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>HTHHTT, because it looks random</p></statement><feedback><p>It looks like a <em>typical</em> result because so many sequences are a mix. But this exact one is just one of the 64.</p></feedback></choice>
+        <choice><statement><p>HHHHHH, because the coin is on a streak</p></statement><feedback><p>Coins don't get hot. Each flip is still <m>\tfrac12</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>They're equally likely.</p></statement><feedback><p>Yes. Each one has probability <m>\left(\tfrac12\right)^6=\tfrac{1}{64}</m>. Six heads is surprising only because there's just one way to do it, while there are 20 ways to get three heads.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ilr-check-due">
+      <title>Balancing the books</title>
+      <statement correct="no"><p>If a fair coin lands on heads 8 times in the first 10 flips, then tails will be a little more likely than heads for a while, so that things even out.</p></statement>
+      <feedback><p>False. The coin has no memory, so every flip is still 50% heads. The 6 extra heads don't get canceled. They just matter less and less as the flips pile up.</p></feedback>
+    </exercise>
+
+    <exercise label="ilr-check-two">
+      <title>Two tries</title>
+      <statement><p>A scratch card has a 10% chance of winning. You have two cards. What's the probability, as a percent, that at least one of them wins? (Treat them as independent.) <fillin mode="number" answer="19" width="4"/>%</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The chance that both lose is <m>0.9\times0.9=0.81</m>, and the rest is 19%.</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>So close! Adding 10% and 10% counts the case where <em>both</em> win twice. (With 11 cards, adding would give you 110%.)</p></feedback></test>
+          <test><numcmp value="81"/><feedback><p>That's the chance that both cards lose. You want the complement.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>That's the chance that <em>both</em> cards win.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's for one card. A second card has to help at least a little.</p></feedback></test>
+          <feedback><p>Not yet. Start with the chance that both cards lose.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>What's the chance that neither card wins?</p></hint>
+      <solution><p><m>1-0.9^2=1-0.81=0.19</m>, or 19%.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-check-size">
+      <title>Beat the odds</title>
+      <statement><p>You win a prize if at least 70% of your coin flips are heads. How many times would you rather flip?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>10 times</p></statement><feedback><p>Yes. Small samples swing more. With 10 flips you'd win about 17% of the time, and with 100 flips almost never.</p></feedback></choice>
+        <choice><statement><p>100 times, to have more chances to get heads</p></statement><feedback><p>You'd get more heads, but you'd also need 70 of them. Large samples stay close to 50%, and that's bad news here.</p></feedback></choice>
+        <choice><statement><p>It doesn't matter, because the coin is fair either way.</p></statement><feedback><p>The coin is the same, but the <em>percent</em> of heads swings much more when there are only a few flips.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ilr-check-sim">
+      <title>Pick a stand-in</title>
+      <statement><p>You want to simulate each of these chances. Match each one with something that has the same probability.</p></statement>
+      <cardsort>
+        <match><premise>A 1 in 2 chance</premise><response order="2">A die shows an odd number.</response></match>
+        <match><premise>A 1 in 3 chance</premise><response order="3">A die shows 5 or 6.</response></match>
+        <match><premise>A 1 in 4 chance</premise><response order="1">Two coins both land on heads.</response></match>
+        <match><premise>A 1 in 6 chance</premise><response order="5">Two dice show the same number.</response></match>
+        <match><premise>A 1 in 36 chance</premise><response order="4">Two dice add up to 12.</response></match>
+      </cardsort>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="in-the-long-run-practice">
+    <title>Practice</title>
+
+    <exercise label="ilr-sixty">
+      <title>Sixty rolls</title>
+      <statement>
+        <p>A class rolled one die 60 times. (These results are made up.)</p>
+        <tabular halign="center">
+          <row header="yes" bottom="medium"><cell>Face</cell><cell>1</cell><cell>2</cell><cell>3</cell><cell>4</cell><cell>5</cell><cell>6</cell></row>
+          <row><cell>Times</cell><cell>8</cell><cell>12</cell><cell>9</cell><cell>11</cell><cell>7</cell><cell>13</cell></row>
+        </tabular>
+        <p>Find the experimental and the theoretical probability of (a) a 6 and (b) an even number. Would you accuse this die of cheating?</p>
+      </statement>
+      <answer><p>(a) <m>\tfrac{13}{60}\approx22\%</m> and <m>\tfrac16\approx17\%</m></p>
+      <p>(b) <m>\tfrac{36}{60}=60\%</m> and 50%</p></answer>
+      <solution><p>For even numbers, <m>12+11+13=36</m> of the 60 rolls. No accusations yet. We expect about 10 of each face, and being off by a few in 60 rolls is ordinary. If you're suspicious, roll it 600 more times. A crooked die stays crooked, and bad luck washes out.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-twenty">
+      <title>One in twenty</title>
+      <statement><p>An app gives a bonus on a random 1 in 20 log-ins. You log in 20 times. Find the chance of at least one bonus. (Use a calculator.) Is it more or less than the 63% from the boxes?</p></statement>
+      <answer><p><m>1-0.95^{20}\approx 0.64</m>, a little more</p></answer>
+      <solution><p>The chance of no bonus on one log-in is 0.95, and for 20 log-ins it's <m>0.95^{20}\approx0.358</m>. So the chance of at least one is about 64%.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-half">
+      <title>Better than even</title>
+      <statement><p>With a 1% chance per box, how many boxes does it take before you're more likely than not to have the rare item? Guess first. Then use a calculator to find out.</p></statement>
+      <hint><p>You want <m>0.99^n</m> to drop below 0.5.</p></hint>
+      <answer><p>69 boxes</p></answer>
+      <solution><p><m>0.99^{68}\approx0.505</m> and <m>0.99^{69}\approx0.4998</m>. So with 69 boxes, the chance is barely over half. If you guessed 50, that only gets you to about 39%.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-graph">
+      <title>Read the graph</title>
+      <statement>
+        <image source="img/ch11-long-run.svg" width="95%"><shortdescription>Running percent of heads for three runs of 10,000 flips. All start far from 50% and end very close to it.</shortdescription></image>
+        <p>The graph shows the running percent of heads for three simulated coins. Two of the coins began with the same side six times in a row. Which two, and which side? If you covered up everything after 10 flips, what might you have said about those coins? What do you say after 10,000?</p>
+      </statement>
+      <answer><p>The one that stays at 100% (the thickest line) began with heads. The one that stays at 0% until 6 flips began with tails. After 10,000 flips, all three look fair.</p></answer>
+      <solution><p>A running percent of 100% means that every flip so far was heads, and 0% means that every flip was tails. After 10 flips you might have called one coin <q>a heads coin</q> and another <q>a tails coin.</q> After 10,000 flips you can't tell them apart. All three are very near 50%.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-explain">
+      <title>Explain why</title>
+      <statement><p>Your cousin plays a coin game and has lost 7 times in a row. <q>I can't stop now,</q> your cousin says. <q>I'm due.</q> Write a kind reply that explains what the coin does and doesn't know, and why <q>it evens out</q> doesn't mean what it sounds like.</p></statement>
+      <solution><p>Answers vary. A good reply says that the coin doesn't remember, so the next game is still 50-50; that long losing streaks happen to somebody all the time; and that <q>evening out</q> means the <em>percent</em> settles after hundreds of games, not that wins will come to pay back the losses. The 7 losses are gone either way.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-two-games">
+      <title>Two kinds of boxes</title>
+      <statement><p>In Game A, each box has a 1% chance, independently. In Game B, the rare item is hidden in exactly one of 100 boxes, and you open them one by one until you find it. Compare your chances after 50 boxes, and after 100 boxes. Which game would you rather play? Which game do most people <em>think</em> they're playing when they hear <q>1%</q>?</p></statement>
+      <answer><p>After 50 boxes: A is about 39%, and B is 50%. After 100: A is about 63%, and B is 100%.</p></answer>
+      <solution><p>For Game A, <m>1-0.99^{50}\approx0.395</m> and <m>1-0.99^{100}\approx0.634</m>. For Game B, half of the boxes give you half of the chance, and all of the boxes give you certainty. B is drawing <em>without replacement</em>: every empty box you open makes the rest more promising. In Game A, an empty box tells you nothing. If Game A feels like cheating, you may have been expecting Game B.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-class">
+      <title>A broken coin?</title>
+      <statement><p>In a class of 24 students, everyone flips a coin 10 times. Devon gets 9 heads and announces that the coin is broken. The chance of getting 9 or 10 of the same side in 10 fair flips is about 2%. Should you believe the coin is broken? What would you say to the class?</p></statement>
+      <hint><p>Devon wasn't the only one flipping.</p></hint>
+      <solution><p>Not yet. Two percent is small for <em>one</em> student, but 24 students were trying. The chance that at least one of them gets a result that lopsided is <m>1-0.9785^{24}</m>, about 41%. So it's not surprising that <em>somebody</em> did. Praise Devon for noticing, and then test the claim: flip that same coin 50 more times. If it's really broken, it will keep it up.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-goalie">
+      <title>Design a simulation</title>
+      <statement><p>A goalie stops 1 out of 4 penalty kicks. Design a simulation, using only coins, to estimate the chance that the goalie stops at least 3 out of 8 kicks. Say how you'll act out one kick, what one trial is, and what you'd count. Then run at least 20 trials.</p></statement>
+      <hint><p>How can two coins make a 1 in 4 chance?</p></hint>
+      <solution><p>Flip two coins for each kick. Two heads, which happens <m>\tfrac14</m> of the time, means a save. Anything else means a goal. One trial is 8 kicks, or 8 flips of the pair. Count the trials with 3 or more saves, and divide by the number of trials. The theoretical answer is about 32%, but with only 20 trials, anything from about 10% to 55% is ordinary. Put your class's trials together to do better.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-n-tries">
+      <title><m>\star</m> One in <m>n</m>, <m>n</m> times</title>
+      <statement><p>Something has a 1 in <m>n</m> chance, and you try it <m>n</m> times. Find the chance of getting it at least once for <m>n=2</m>, 6, 20, 100 and 1000. What do you notice? Then finish this rule of thumb for a friend: <q>If the chance is 1 in <m>n</m> and you try <m>n</m> times, your chance of getting it at least once is <ellipsis/></q></p></statement>
+      <hint><p>Use <m>1-\left(1-\tfrac1n\right)^n</m>.</p></hint>
+      <solution><p>For <m>n=2</m> it's 75%. After that come about 66.5%, 64.2%, 63.4% and 63.2%. The chance goes down, but more and more slowly, and it levels off just above 63.2%. So the rule of thumb is <q>a bit under two thirds.</q> That's true for a 1 in 100 drop and for a 1 in a million one. (If you've met the number <m>e\approx2.718</m>, the level it's approaching is exactly <m>1-\tfrac1e</m>.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="in-the-long-run-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ilr-praxis-spins">
+      <statement><p>In 40 spins of a spinner, the arrow landed on red 18 times, on blue 12 times and on green 10 times. Based on these results, what is the experimental probability of landing on blue?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>12%</p></statement><feedback><p>12 is the count. It has to be compared with the 40 spins.</p></feedback></choice>
+        <choice correct="yes"><statement><p>30%</p></statement><feedback><p>Yes: <m>\tfrac{12}{40}=\tfrac{3}{10}=30\%</m>.</p></feedback></choice>
+        <choice><statement><p><m>33\tfrac13\%</m></p></statement><feedback><p>That assumes the three colors are equally likely. The question asks what these results show.</p></feedback></choice>
+        <choice><statement><p>43%</p></statement><feedback><p>That's about <m>\tfrac{12}{28}</m>, which compares blue with the other colors instead of with all the spins.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ilr-praxis-predict">
+      <statement><p>A fair number cube, with faces numbered 1 through 6, is rolled 300 times. About how many times should you expect to roll a number greater than 4? <fillin mode="number" answer="100" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The probability of a 5 or a 6 is <m>\tfrac26=\tfrac13</m>, and <m>\tfrac13</m> of 300 is 100.</p></feedback></test>
+          <test><numcmp value="150"/><feedback><p>That would be for a 4, 5 or 6. Is 4 greater than 4?</p></feedback></test>
+          <test><numcmp value="50"/><feedback><p>That's how many you'd expect of <em>one</em> face. Which faces are greater than 4?</p></feedback></test>
+          <test><numcmp value="200"/><feedback><p>That's for the faces that are 4 or less.</p></feedback></test>
+          <feedback><p>Find the probability of rolling a number greater than 4. Then take that fraction of 300.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Two of the six faces, 5 and 6, are greater than 4. <m>\tfrac26\times300=100</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ilr-praxis-buses">
+      <statement><p>Two buses run independently. The probability that the first is late is 0.2, and the probability that the second is late is 0.3. What is the probability that neither bus is late?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>0.06</p></statement><feedback><p>That's the probability that <em>both</em> are late.</p></feedback></choice>
+        <choice><statement><p>0.5</p></statement><feedback><p>You added the chances of being late, or subtracted their sum from 1. For independent events, multiply the chances that each is on time.</p></feedback></choice>
+        <choice correct="yes"><statement><p>0.56</p></statement><feedback><p>Yes. The chances of not being late are 0.8 and 0.7, and <m>0.8\times0.7=0.56</m>.</p></feedback></choice>
+        <choice><statement><p>0.94</p></statement><feedback><p>That's the probability that they aren't <em>both</em> late, but one of them still could be.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ilr-praxis-class">
+      <statement><p>A fourth-grade student flips a coin 10 times and gets 3 heads. The student concludes that the coin is unfair. Which next step would best help the class evaluate the student's conclusion?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Explaining that a coin has two sides, so it must be fair</p></statement><feedback><p>Having two sides doesn't make the sides equally likely, and it skips over the student's data.</p></feedback></choice>
+        <choice><statement><p>Flipping the coin 4 more times to see whether they are all heads</p></statement><feedback><p>That suggests the coin should catch up. It's also too few flips to settle anything.</p></feedback></choice>
+        <choice><statement><p>Having the student repeat the 10 flips until there are exactly 5 heads</p></statement><feedback><p>That teaches that an experiment should be repeated until it gives the answer you wanted.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Flipping the same coin many more times and finding the percent of heads for all the flips together</p></statement><feedback><p>Yes. Small samples vary a lot. A large number of flips of <em>that</em> coin shows whether its percent of heads settles near 50%.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

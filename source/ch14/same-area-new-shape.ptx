@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-same-area-new-shape">
+  <title>Same Area, New Shape</title>
+
+  <introduction>
+    <p>Here's a chocolate bar, 5 squares wide and 6 squares tall. Cut it twice, trade two of the pieces, and you get the bar back, plus one extra square to eat.</p>
+    <p>Then do it again. Nobody's stopping you.</p>
+  </introduction>
+
+  <subsection xml:id="same-area-play">
+    <title>Play</title>
+
+    <exploration xml:id="sa-play-chocolate" label="sa-play-chocolate">
+      <title>Endless chocolate</title>
+      <introduction>
+        <p>Press the button and watch once at full speed. Then show it to someone, and ask them where the square came from.</p>
+        <figure xml:id="sa-fig-chocolate">
+          <caption>Endless Chocolate</caption>
+          <interactive xml:id="sa-int-chocolate" label="sa-int-chocolate" iframe="widgets/same-area-new-shape.html" width="100%" aspect="3:4">
+            <shortdescription>A chocolate bar is cut into three pieces that slide around to free one square, with slow motion and a ruler</shortdescription>
+            <static>
+              <p>On grid paper, draw a bar 5 squares wide and 6 squares tall. Rule a slanted line from the left edge, 2 squares up, to the right edge, 3 squares up, and cut along it. On the top part, cut off the column at the left. Trade the places of the two top pieces, so that both rest on the slanted cut. One piece sticks up at the right. Cut off the square that sticks up, and look at what's left. To go again, tape the bar together and make the same cuts, from 2 squares up to 3 squares up.</p>
+              <image source="img/ch14-choc.svg" width="70%"><shortdescription>A 5 by 6 bar before the trick, and the bar with its free square after the trick</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>How many squares are in the bar before you start? After one round, how many does the bar <em>seem</em> to have, not counting the free one?</p></statement>
+        <answer><p>30 before. Afterward you still see 5 columns and 6 rows, so it looks like 30 again.</p></answer>
+      </task>
+      <task>
+        <statement><p>Start a new bar and use the slow motion slider. Stop at a few places. At which moment does extra chocolate appear?</p></statement>
+        <answer><p>It never does. The pieces only slide.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now be a detective. Get out the ruler. (You can drag it.) Measure the bar before and after one round, and write down exactly what changed.</p></statement>
+        <hint><p>The ruler is marked in fifths of a square when the bar is 5 wide.</p></hint>
+        <answer><p>The bar was 6 squares tall. After one round it's <m>5\tfrac45</m> squares tall.</p></answer>
+      </task>
+      <task>
+        <statement><p>Eat five free squares from the same bar. What do you have now? What does that tell you about the first one?</p></statement>
+        <answer><p>You have a perfect 5 by 5 bar and a stack of 5 squares. In five rounds, one whole row disappeared, so each round took one fifth of a row.</p></answer>
+      </task>
+      <task>
+        <statement><p>You want to fool a roommate who's good at noticing things. Should your bar be 3, 5 or 8 squares wide? Why?</p></statement>
+        <answer><p>8 wide. The bar gets shorter by only <m>\tfrac18</m> of a square, which is hard to see.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="same-area-hiding">
+    <title>Where was the square hiding?</title>
+
+    <p>It wasn't in one place. It was shaved off the whole width of the bar, in a strip too thin to notice.</p>
+
+    <figure xml:id="sa-fig-strip">
+      <caption>The bar before and after one round. The gold strip shows where the bar used to be.</caption>
+      <image source="img/ch14-choc.svg" width="92%">
+        <shortdescription>A bar 6 squares tall, then the bar a fifth of a square shorter with one loose square beside it</shortdescription>
+      </image>
+    </figure>
+
+    <p>You can work out the thickness of that strip without a ruler. The slanted cut climbs 1 square while it crosses 5 columns, so it climbs <m>\tfrac15</m> of a square per column. The wide piece slides one column to the left, <em>down</em> the slant, so it drops by <m>\tfrac15</m>. That's the new height of the bar: <m>5\tfrac45</m>.</p>
+
+    <p>The strip that's gone is 5 squares long and <m>\tfrac15</m> of a square thick. Cut it into 5 bits and stack them, and you have 1 square. That's the one you ate. The trick works because our eyes count rows, and there are still 6 rows. But look again at the squares that the cut runs through. In the first four columns, they're only <m>\tfrac45</m> as tall as the others. (In the last column, two squares share the loss.)</p>
+
+    <p>We've been using a word that we should pin down.</p>
+
+    <definition xml:id="sa-def-area">
+      <title>Area</title>
+      <statement>
+        <p><idx>area</idx><idx>unit square</idx>A <term>unit square</term> is a square whose sides are 1 unit long. The <term>area</term> of a flat shape is the number of unit squares it takes to cover it exactly, with no gaps and no overlaps. You may cut the squares up to make them fit.</p>
+      </statement>
+    </definition>
+
+    <p>If the unit is a foot, then area comes in square feet. In <xref ref="sec-take-it-apart" text="title"/>, you saw that two shapes made from the same pieces have the same area. Let's sharpen that into two rules that you can calculate with.</p>
+
+    <principle xml:id="sa-prin-move-add">
+      <title>Moving and adding</title>
+      <statement>
+        <p><ul>
+          <li><p><em>Moving:</em> sliding, turning or flipping a shape doesn't change its area.</p></li>
+          <li><p><em>Adding:</em> if you cut a shape into pieces, the areas of the pieces add up to the area of the whole.</p></li>
+        </ul></p>
+      </statement>
+    </principle>
+
+    <p>That's why nobody gets free chocolate. The three pieces had a total area of 30 squares when they were a bar, and they still do after they've moved. If 1 square is on your plate, the bar has 29. No clever cut can beat this. If a rearrangement ever seems to make area appear, then something isn't the size it seems to be, and a ruler will find it.</p>
+  </subsection>
+
+  <subsection xml:id="same-area-rectangle">
+    <title>Is it still length times width when the squares don't fit?</title>
+
+    <p>A 5 by 6 bar has 6 rows of 5, so its area is <m>5\times 6=30</m>. Multiplying is just a fast way to count rows of squares.</p>
+
+    <p>But the bar we ended up with is 5 by <m>5\tfrac45</m>. We know from the trick that its area is 29. And look at this:
+      <md>5\times 5\tfrac45=25+4=29.</md>
+      Multiplying still works, even though you can't count whole squares. Is that luck?</p>
+
+    <p>Try a rectangle that's <m>2\tfrac12</m> by <m>1\tfrac34</m>. Whole unit squares won't fit either way. So use smaller tiles that do: <m>\tfrac12</m> wide and <m>\tfrac14</m> tall.</p>
+
+    <figure xml:id="sa-fig-tiles">
+      <caption>A rectangle <m>2\tfrac12</m> units wide and <m>1\tfrac34</m> units tall, covered with small tiles</caption>
+      <image source="img/ch14-tiles.svg" width="88%">
+        <shortdescription>A rectangle covered by 5 columns and 7 rows of tiles. A unit square in the corner holds 2 columns and 4 rows.</shortdescription>
+      </image>
+    </figure>
+
+    <p>There are <m>5\times 7=35</m> tiles. And how big is a tile? A unit square holds <m>2\times 4=8</m> of them, so each tile is <m>\tfrac18</m> of a square. The area is <m>\tfrac{35}8=4\tfrac38</m> squares. Now compare that with multiplying the fractions:
+      <md>\tfrac52\times\tfrac74=\tfrac{5\times 7}{2\times 4}=\tfrac{35}8.</md></p>
+
+    <p>The top of the fraction counted the tiles. The bottom said how many tiles make a square. The picture and the arithmetic are doing the same thing.</p>
+
+    <theorem xml:id="sa-thm-rectangle">
+      <title>Area of a rectangle</title>
+      <statement><p><idx><h>area</h><h>of a rectangle</h></idx>The area of a rectangle is its length times its width, even when the sides are fractions.</p></statement>
+      <proof>
+        <p>Write the sides as fractions, <m>\tfrac ab</m> and <m>\tfrac cd</m> of a unit. (In the picture, they're <m>\tfrac52</m> and <m>\tfrac74</m>.) Use tiles that are <m>\tfrac1b</m> wide and <m>\tfrac1d</m> tall. The rectangle is exactly <m>a</m> tiles across and <m>c</m> tiles up, so it takes <m>a\times c</m> tiles.</p>
+        <p>A unit square is <m>b</m> tiles across and <m>d</m> tiles up, so it takes <m>b\times d</m> tiles. Each tile is therefore <m>\tfrac1{b\times d}</m> of a square, and the area is <m>\tfrac{a\times c}{b\times d}</m>. That's the same as <m>\tfrac ab\times\tfrac cd</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>Later in this chapter, some sides will have lengths like <m>\pi</m>, which isn't a fraction. The formula still works. You can trap a side like that between two fractions that are as close together as you please, and the area gets trapped, too.</p>
+  </subsection>
+
+  <subsection xml:id="same-area-awkward">
+    <title>What if there's no formula for it?</title>
+
+    <p><idx>composite shape</idx>Most floors, yards and countries aren't rectangles, and nobody has a formula for them. You don't need one. Moving and adding will do. A shape built out of simpler ones is called a <term>composite shape</term>, and there's usually more than one way to see how it's built.</p>
+
+    <exploration xml:id="sa-play-room" label="sa-play-room">
+      <title>One floor, many ways</title>
+      <introduction>
+        <p>You're getting carpet for this room. Before you calculate, find someone to race. You each choose your own way.</p>
+        <figure xml:id="sa-fig-room">
+          <caption>A room with a corner missing</caption>
+          <image source="img/ch14-room.svg" width="100%">
+            <shortdescription>An L-shaped room, 14 feet along the bottom and 10 feet up the left, with a 5 by 4 foot corner missing</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Find the area by cutting the room into two rectangles. Then find it by cutting a different way.</p></statement>
+        <answer><p><m>14\times 6+9\times 4=120</m>, or <m>9\times 10+5\times 6=120</m>. It's 120 square feet both times.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now find the area by <em>subtracting</em>. When would you rather do it this way?</p></statement>
+        <answer><p><m>14\times 10-5\times 4=140-20=120</m>. It's handy when a shape is a simple one with a bite taken out.</p></answer>
+      </task>
+      <task>
+        <statement><p>Someone writes <m>14\times 6+9\times 10</m> and gets 174 square feet. Which part of the floor got two layers of carpet?</p></statement>
+        <answer><p>The bottom left part, 9 feet by 6 feet. It's in both rectangles. That's 54 extra square feet, and <m>174-54=120</m>.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Subtracting has another use. Suppose a shape is tilted, so that no unit square lines up with anything. Put a box around it, and find the parts you <em>don't</em> want.</p>
+
+    <example xml:id="sa-ex-slant">
+      <title>A tilted shape on a grid</title>
+      <statement>
+        <p>What's the area of this shape? Each grid square is 1 square unit.</p>
+        <image source="img/ch14-slant.svg" width="90%"><shortdescription>A tilted four-sided shape with corners on grid points, inside a dashed box 6 units wide and 5 units tall</shortdescription></image>
+      </statement>
+      <solution>
+        <p>The box has an area of <m>6\times 5=30</m>. In each corner of it there's a right triangle that isn't part of the shape. Each right triangle is half of a small rectangle, cut from corner to corner.</p>
+        <p>Start at the bottom left and go around. The rectangles are 4 by 1, 2 by 3, 5 by 2 and 1 by 4, so the triangles have areas 2, 3, 5 and 2. That's 12 to throw away. The shape has an area of <m>30-12=18</m> square units.</p>
+      </solution>
+    </example>
+
+    <p>You could also count squares, and match up the partial ones to make whole ones. That's a good way for a child to start, and a good way to check: the answer should be near 18.</p>
+  </subsection>
+
+  <subsection xml:id="same-area-lens">
+    <title>Teacher's Lens</title>
+    <p>That area stays the same when you move the pieces isn't something children are born knowing. They have to be convinced, and the best evidence is something they cut and moved themselves.</p>
+
+    <activity xml:id="sa-lens-moving" label="sa-lens-moving">
+      <title>More, less or the same?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo has two matching sheets of paper. He cuts one into four strips and lays them end to end across the desk. <q>Now this one's bigger!</q></p></stack>
+          </sidebyside>
+          <p>What is Milo noticing? What could you ask him to do next?</p>
+        </statement>
+        <solution><p>Something did get bigger: the length. Milo is using <q>bigger</q> for the change that jumps out at him. Give him the other sheet and ask, <q>Can you use your strips to cover this one?</q> When they cover it exactly, ask what changed and what didn't. Then try it with a wilder shape. The words <q>longer</q> and <q>covers the same amount</q> help him separate two ideas that were stuck together.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo finds the area of a <m>2\tfrac12</m> by <m>1\tfrac12</m> rectangle. <q><m>2\times 1</m> is 2, and half times half is a fourth. So <m>2\tfrac14</m>.</q></p></stack>
+          </sidebyside>
+          <p>What did Theo get right? Draw a picture that shows what he left out.</p>
+        </statement>
+        <solution><p>Both of his products are correct, and they're both part of the answer. Draw the rectangle and cut it where the whole numbers end. There are four parts: <m>2\times 1=2</m>, <m>2\times\tfrac12=1</m>, <m>\tfrac12\times 1=\tfrac12</m> and <m>\tfrac12\times\tfrac12=\tfrac14</m>. He found the first and the last. All together, it's <m>3\tfrac34</m>. Ask him to shade the parts he counted, and he'll see the two that are still white.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You ask a chatbot about the chocolate trick. It answers, <q>The slanted cut is longer than a straight cut would be. The extra length holds extra chocolate, and that's where the free square comes from.</q></p>
+          <p>It sounds smart. What's wrong with it? What evidence would you show a fifth grader?</p>
+        </statement>
+        <solution><p>A cut has length, but it has no area, so it can't hold any chocolate. And a longer cut doesn't add anything: slice a sheet of paper on any slant you like, and the two parts still cover the sheet. The explanation also says that chocolate was gained, when it was only moved. For evidence, measure the bar before and after. It's <m>\tfrac15</m> of a square shorter, all the way across, and 5 of those fifths make the free square.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="same-area-check">
+    <title>Check Yourself</title>
+
+    <exercise label="sa-check-ten">
+      <title>A wider bar</title>
+      <statement><p>You do the trick once with a bar that's 10 squares wide and 4 squares tall. How tall is the bar afterward? Give a decimal. <fillin mode="number" answer="3.9" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. One square, spread over 10 columns, is a strip <m>0.1</m> thick.</p></feedback></test>
+          <test><numcmp value="3.8"/><feedback><p>The strip was <m>\tfrac15</m> thick for a bar 5 wide. This bar is wider, so the strip is thinner.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That would be a whole row gone, which is 10 squares. You only ate 1.</p></feedback></test>
+          <test><numcmp value="3.75"/><feedback><p>You may have divided by the height. The missing strip runs across the <em>width</em>.</p></feedback></test>
+          <test><numcmp value="39"/><feedback><p>That's how many squares of chocolate are left. How tall is the bar if it's still 10 wide?</p></feedback></test>
+          <feedback><p>Not yet. The bar has 39 squares of chocolate left, and it's still 10 wide.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are <m>40-1=39</m> squares left in a bar 10 wide, so it's <m>39\div 10=3.9</m> squares tall.</p></solution>
+    </exercise>
+
+    <exercise label="sa-check-scraps">
+      <title>A hundred scraps</title>
+      <statement correct="no"><p>True or false: if you cut a sheet of paper into 100 scraps, you can lay them flat, with no overlaps, to cover a larger area than the sheet did.</p></statement>
+      <feedback><p>It's false. You can make the scraps reach much farther, and you can leave gaps between them. But the paper itself covers the same area, no matter how you cut it or where you put it.</p></feedback>
+    </exercise>
+
+    <exercise label="sa-check-decimal">
+      <title>A poster</title>
+      <statement><p>A poster is 3.5 feet wide and 2.4 feet tall. What's its area in square feet? <fillin mode="number" answer="8.4" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. And it makes sense: the answer had to be between <m>3\times 2=6</m> and <m>4\times 3=12</m>.</p></feedback></test>
+          <test><numcmp value="6.2"/><feedback><p>You multiplied the whole numbers and the decimal parts, and added. Draw it: two more rectangles are missing.</p></feedback></test>
+          <test><numcmp value="11.8"/><feedback><p>That's the distance around the poster. How much does it cover?</p></feedback></test>
+          <test><numcmp value="5.9"/><feedback><p>You added the sides. Area counts rows of squares, so multiply.</p></feedback></test>
+          <test><numcmp value="84"/><feedback><p>The digits are right. But could a poster less than 4 feet by 3 feet cover 84 square feet?</p></feedback></test>
+          <feedback><p>Not yet. Estimate first: it's more than <m>3\times 2</m> and less than <m>4\times 3</m>.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>3.5\times 2.4=8.4</m> square feet.</p></solution>
+    </exercise>
+
+    <exercise label="sa-check-expressions">
+      <title>Which ones carpet the room?</title>
+      <statement>
+        <p>Here's the room again. Which expressions give its area? Choose all that apply.</p>
+        <image source="img/ch14-room.svg" width="95%"><shortdescription>An L-shaped room, 14 feet along the bottom and 10 feet up the left, with a 5 by 4 foot corner missing</shortdescription></image>
+      </statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>14\times 10-5\times 4</m></p></statement><feedback><p>Yes. The whole box, minus the corner that isn't there.</p></feedback></choice>
+        <choice><statement><p><m>14\times 10-9\times 6</m></p></statement><feedback><p>This takes away a 9 by 6 rectangle, but the missing corner is 5 by 4.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>9\times 10+5\times 6</m></p></statement><feedback><p>Yes. That's a cut straight down from the inside corner.</p></feedback></choice>
+        <choice><statement><p><m>9\times 10+14\times 6</m></p></statement><feedback><p>These two rectangles overlap at the bottom left, so part of the floor is counted twice.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>9\times 4+9\times 6+5\times 6</m></p></statement><feedback><p>Yes. Three pieces work as well as two, as long as they fill the room and don't overlap.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sa-check-match">
+      <title>Match the areas</title>
+      <statement><p>Match each rectangle with its area in square units.</p></statement>
+      <cardsort>
+        <match><premise><m>\tfrac12</m> by <m>\tfrac13</m></premise><response order="3"><m>\tfrac16</m></response></match>
+        <match><premise><m>1\tfrac12</m> by <m>1\tfrac12</m></premise><response order="5"><m>2\tfrac14</m></response></match>
+        <match><premise><m>\tfrac34</m> by 4</premise><response order="4">3</response></match>
+        <match><premise><m>2\tfrac12</m> by 2</premise><response order="2">5</response></match>
+        <match><premise><m>1\tfrac12</m> by <m>\tfrac12</m></premise><response order="1"><m>\tfrac34</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="sa-check-suspicious">
+      <title>Something for nothing</title>
+      <statement><p>A video shows someone cutting up a 6 by 6 square and rearranging the pieces into a rectangle that they say is 4 by <m>9\tfrac14</m>. What should you conclude?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Cutting on a slant can add a little area.</p></statement><feedback><p>A cut can't add anything. The pieces have the same areas wherever you put them.</p></feedback></choice>
+        <choice><statement><p>It's fine, because the shape changed.</p></statement><feedback><p>The shape can change as much as you like, but the area can't. Compare <m>6\times 6</m> with <m>4\times 9\tfrac14</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>One of the measurements is wrong, or the pieces have a gap between them.</p></statement><feedback><p>Yes. The square has an area of 36, and the claimed rectangle has an area of 37. A square's worth of gap is hiding somewhere.</p></feedback></choice>
+        <choice><statement><p>Some of the pieces must overlap.</p></statement><feedback><p>Overlapping would make the new shape cover <em>less</em> than 36, not more.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="same-area-practice">
+    <title>Practice</title>
+
+    <exercise label="sa-products">
+      <statement><p>Find the area of each rectangle:</p>
+      <p>(a) <m>2\tfrac14</m> by <m>1\tfrac13</m> units.</p>
+      <p>(b) 0.6 by 0.5 units. For (b), draw a unit square cut into 100 small squares, and shade the rectangle inside it. How does the picture show the decimal point of your answer?</p></statement>
+      <answer><p>(a) 3 square units; (b) 0.3 square units</p></answer>
+      <solution><p>(a) <m>\tfrac94\times\tfrac43=\tfrac{36}{12}=3</m>.</p>
+      <p>(b) The rectangle is 6 small squares across and 5 up, so it covers 30 small squares. Each one is a hundredth of the unit square, so the area is <m>\tfrac{30}{100}=0.3</m>. The answer is less than 1 because the rectangle fits inside of the unit square with room to spare.</p></solution>
+    </exercise>
+
+    <exercise label="sa-stage">
+      <statement>
+        <p>A theater club has this T-shaped stage. Find its area by adding, and again by subtracting. Then imagine cutting off the leg and using it to make the top bar wider, until the whole stage is one rectangle that's 5 feet wide. How would you cut the leg?</p>
+        <image source="img/ch14-stage.svg" width="95%"><shortdescription>A T shape: a top bar 12 feet by 4 feet, with a leg 4 feet wide and 3 feet long centered below it</shortdescription></image>
+      </statement>
+      <hint><p>For the last part, how long will the 5-foot-wide rectangle have to be? The top bar is already 4 feet wide and 12 feet long.</p></hint>
+      <solution><p>Adding: <m>12\times 4+4\times 3=48+12=60</m> square feet. Subtracting: the box is 12 by 7, and two 4 by 3 corners are missing, so <m>84-12-12=60</m>. A rectangle 5 feet wide with that area has to be 12 feet long. The top bar is 12 by 4, so it needs one more strip, 12 by 1. Cut off the leg, which is 4 by 3, slice it into three strips that are 4 by 1, and lay them end to end along the bar.</p></solution>
+    </exercise>
+
+    <exercise label="sa-odd-one">
+      <statement>
+        <p>Three of these shapes have the same area. Which one is different? Explain how you found the area of B.</p>
+        <image source="img/ch14-odd-one.svg" width="88%"><shortdescription>Four shapes on a grid: a right triangle A, a slanted parallelogram B, a house shape C and an L shape D</shortdescription></image>
+      </statement>
+      <answer><p>C is different. Its area is 5 square units, and the others have area 6.</p></answer>
+      <solution><p>A is half of a 4 by 3 rectangle: 6. D is a row of 4 squares and a row of 2: 6. C is 4 squares and a roof. The roof is two half squares, so C has area 5. For B, put it in a box 4 wide and 3 tall. The two triangles left over are each half of a 2 by 3 rectangle, so together they're 6, and B is <m>12-6=6</m>. You could also cut off B's slanted end, slide it to the other side, and get a 2 by 3 rectangle.</p></solution>
+    </exercise>
+
+    <exercise label="sa-half-half">
+      <statement><p>A friend says, <q>A tile that's half a foot on each side is half a square foot.</q> Draw a picture and explain why it isn't. What size rectangle <em>would</em> be half a square foot?</p></statement>
+      <solution><p>Draw a square that's 1 foot on each side, and cut both sides in half. It takes 4 of the small tiles to fill it, so each one is <m>\tfrac14</m> of a square foot. That matches <m>\tfrac12\times\tfrac12=\tfrac14</m>. A rectangle that's 1 foot by <m>\tfrac12</m> foot has half the area. So do many others, such as 2 feet by <m>\tfrac14</m> foot.</p></solution>
+    </exercise>
+
+    <exercise label="sa-border">
+      <statement><p>A mural is 8 feet by 5 feet. Students paint a border <m>1\tfrac12</m> feet wide around the outside of it. What's the area of the border? Then explain why <m>9\tfrac12\times 6\tfrac12-40</m> gives the wrong answer.</p></statement>
+      <hint><p>How many borders do you cross when you walk from the left edge to the right edge?</p></hint>
+      <solution><p>With the border, the mural is <m>8+1\tfrac12+1\tfrac12=11</m> feet by <m>5+3=8</m> feet. The border has an area of <m>11\times 8-8\times 5=88-40=48</m> square feet. The wrong expression adds the border's width only once in each direction, but there's a border on both sides.</p></solution>
+    </exercise>
+
+    <exercise label="sa-whole-row">
+      <statement><p>You keep doing the chocolate trick with a bar that's 12 squares wide and 5 squares tall. (a) How tall is the bar after 3 rounds? (b) After how many rounds will exactly one row be gone? (c) Explain (b) to someone who doesn't like fractions.</p></statement>
+      <answer><p>(a) <m>4\tfrac34</m> squares; (b) 12 rounds</p></answer>
+      <solution><p>(a) Each round takes a strip <m>\tfrac1{12}</m> of a square thick, so the bar loses <m>\tfrac3{12}=\tfrac14</m>. Check: <m>12\times 4\tfrac34=57</m>, which is <m>60-3</m>.</p>
+      <p>(b) 12 rounds.</p>
+      <p>(c) Every free square has to come out of the bar. A row has 12 squares in it. So when you've eaten 12 of them, the bar is a full row shorter.</p></solution>
+    </exercise>
+
+    <exercise label="sa-make">
+      <statement><p>On grid paper, draw three very different shapes that each have an area of exactly <m>6\tfrac12</m> square units. At least one should have a slanted side, and at least one should have a dent. Trade with a partner, and check each other's shapes in a way that isn't the way they were made.</p></statement>
+      <solution><p>Shapes vary. One way to make them: start with any 6 grid squares joined along sides, and attach a triangle that's half of a grid square. Another way: start with a 2 by 4 rectangle, which has area 8, and remove a right triangle that's half of a 3 by 1 rectangle, which has area <m>1\tfrac12</m>. To check, use a box and subtract, or cut the shape up in a new way.</p></solution>
+    </exercise>
+
+    <exercise label="sa-sticky">
+      <statement><p>Third graders are covering their desks with square sticky notes to find the area. Yuna's group gets 22. Dev's group gets 31. The desks are identical. Name two things that could have happened. What would you ask the class to look for, and how does that lead to the definition of area?</p></statement>
+      <solution><p>Yuna's group may have left gaps, so they used too few. Dev's group may have overlapped the notes, or let some hang over the edge, so they used too many. (Or the groups had notes of different sizes.) Put pictures of the two desks side by side and ask, <q>Same desk, different answers. What would we have to agree on so that everyone gets the same number?</q> Children usually come up with the rules themselves: same size squares, no gaps, no overlaps, stay inside the edges. That's the definition of area.</p></solution>
+    </exercise>
+
+    <exercise label="sa-sixty-five">
+      <title><m>\star</m> 64 is 65</title>
+      <statement>
+        <p>This puzzle has bothered people for more than a century. An 8 by 8 square is cut into four pieces. The same four pieces make a rectangle that's 13 by 5. But <m>8\times 8=64</m>, and <m>13\times 5=65</m>. Copy the square onto grid paper, cut it up, and try it. Then find the extra square. (Compare how steep the slanted sides of A and C are.)</p>
+        <image source="img/ch14-sixty-five.svg" width="85%"><shortdescription>An 8 by 8 square cut into two triangles and two trapezoids, and the same pieces arranged in a 13 by 5 rectangle</shortdescription></image>
+      </statement>
+      <hint><p>In the rectangle, the slanted side of A goes over 8 and up 3. The slanted side of C goes over 5 and up 2. If those were the same line, what would be true about <m>\tfrac38</m> and <m>\tfrac25</m>?</p></hint>
+      <solution>
+        <p>The pieces don't quite meet along the diagonal. A's slanted side climbs <m>\tfrac38=0.375</m> of a square for each square across, and C's climbs <m>\tfrac25=0.4</m>. So the bottom edge of the gap bends a tiny bit where A meets C. The top edge bends the other way, where D meets B. What looks like one line is really a long, thin parallelogram-shaped gap.</p>
+        <p>Its area has to be 1, since the pieces cover 64 of the 65 squares. The gap is about 14 squares long, and even at its thickest it's only about <m>\tfrac18</m> of a square. A thick pencil line hides most of it.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="same-area-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="sa-praxis-garden">
+      <statement><p>A rectangular garden is <m>3\tfrac12</m> yards long and <m>2\tfrac23</m> yards wide. What is its area, in square yards?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>6\tfrac16</m></p></statement><feedback><p>That's the sum of the length and the width. Area is a product.</p></feedback></choice>
+        <choice><statement><p><m>6\tfrac13</m></p></statement><feedback><p>That's <m>3\times 2</m> and <m>\tfrac12\times\tfrac23</m>. Two other parts of the rectangle are missing.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>9\tfrac13</m></p></statement><feedback><p>Yes: <m>\tfrac72\times\tfrac83=\tfrac{56}6=9\tfrac13</m>.</p></feedback></choice>
+        <choice><statement><p><m>12\tfrac13</m></p></statement><feedback><p>That's the distance around the garden, in yards.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sa-praxis-corners">
+      <statement><p>A sheet of cardboard measures 10 inches by 6 inches. Two squares, each 1.5 inches on a side, are cut from two of its corners. What is the area, in square inches, of the cardboard that remains? <fillin mode="number" answer="55.5" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>60-2\times 2.25=55.5</m>.</p></feedback></test>
+          <test><numcmp value="57.75"/><feedback><p>That's with only one square removed.</p></feedback></test>
+          <test><numcmp value="57"/><feedback><p>You took away <m>1.5</m> twice. What's the <em>area</em> of each small square?</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>Check the area of a small square: <m>1.5\times 1.5</m> isn't 3.</p></feedback></test>
+          <test><numcmp value="51"/><feedback><p>That's with four squares removed. This sheet lost only two.</p></feedback></test>
+          <feedback><p>Not yet. Start with the whole sheet, and subtract the area of two small squares.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The sheet is <m>10\times 6=60</m> square inches. Each small square is <m>1.5\times 1.5=2.25</m>, so <m>60-4.5=55.5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sa-praxis-tiles">
+      <statement><p>How many square tiles, each <m>\tfrac14</m> foot on a side, are needed to cover a rectangle that is 2 feet by <m>1\tfrac12</m> feet, with no gaps or overlaps?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>3</p></statement><feedback><p>That's the area in square feet. The tiles are much smaller than a square foot.</p></feedback></choice>
+        <choice><statement><p>12</p></statement><feedback><p>That's as if 4 tiles filled a square foot. There are 4 along each <em>side</em> of it.</p></feedback></choice>
+        <choice><statement><p>14</p></statement><feedback><p>That adds the 8 along one side and the 6 along the other. There are 6 rows of 8.</p></feedback></choice>
+        <choice correct="yes"><statement><p>48</p></statement><feedback><p>Yes. It takes 8 tiles along the 2-foot side and 6 along the other, and <m>8\times 6=48</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sa-praxis-class">
+      <statement><p>A teacher asks students to find the area of an L-shaped figure. One student cuts the figure into two rectangles and adds their areas. Another draws a large rectangle around the figure and subtracts the area of the missing corner. Which statement about their methods is true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Only the first is valid, because the missing corner isn't part of the figure.</p></statement><feedback><p>That's exactly why the second student subtracts it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Both are valid, because the area of a whole is the sum of the areas of its parts.</p></statement><feedback><p>Yes. The first student adds the parts of the L. The second treats the L as one part of the large rectangle.</p></feedback></choice>
+        <choice><statement><p>Both are valid, but only when the side lengths are whole numbers.</p></statement><feedback><p>Areas add up in the same way for any side lengths, including fractions.</p></feedback></choice>
+        <choice><statement><p>Only the second is valid, because cutting a figure changes its area.</p></statement><feedback><p>Cutting changes the shape, but not how much is covered.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

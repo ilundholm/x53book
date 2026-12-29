@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-fair-or-not">
+  <title>Fair or Not?</title>
+
+  <introduction>
+    <p>Here are three spinners. You get to pick first, so take the best one. The page will settle for one of the two you leave behind, and then you'll race. That sounds like a good deal for you.</p>
+  </introduction>
+
+  <subsection xml:id="fair-or-not-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-spinners" label="play-spinners">
+      <title>You go first. What could go wrong?</title>
+      <introduction>
+        <p>Both players spin, and the higher number gets a point. The first to 10 points wins the race.</p>
+        <figure xml:id="fig-pick-a-spinner">
+          <caption>Pick a spinner</caption>
+          <interactive xml:id="int-fair-or-not" label="int-fair-or-not" iframe="widgets/fair-or-not.html" width="100%" aspect="4:5">
+            <shortdescription>Pick one of three spinners and race the page to ten points, or make the page pick first</shortdescription>
+            <static>
+              <image source="img/ch11-spinners.svg" width="85%"><shortdescription>Anchor has five 3s. Bolt has three 4s and two 1s. Comet has three 2s and two 5s.</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+        <p>On paper: write the five numbers from a spinner on five slips and draw one slip at a time, putting it back after each draw.</p>
+      </introduction>
+      <task>
+        <statement><p>Pick first and play at least six races. Try all three spinners. Which one is the best?</p></statement>
+        <hint><p>Use <q>Finish the race</q> to save time, and check the record at the bottom.</p></hint>
+      </task>
+      <task>
+        <statement><p>Now make the page pick first. Play until you have a plan. Which spinner do you want against Anchor? Against Bolt? Against Comet?</p></statement>
+        <answer><p>Pick Bolt against Anchor, Comet against Bolt, and Anchor against Comet.</p></answer>
+      </task>
+      <task>
+        <statement><p>What's strange about those three answers? What game from recess do they remind you of?</p></statement>
+        <answer><p>They go around in a circle, like rock, paper, scissors. No spinner is the best one, so going first is a trap.</p></answer>
+      </task>
+      <task>
+        <statement><p>Is the page cheating? Look at Anchor and Bolt, and explain why Bolt should win more often than it loses.</p></statement>
+        <hint><p>Anchor always spins the same number. So everything depends on Bolt.</p></hint>
+        <solution><p>No cheating needed. Anchor always spins a 3. Bolt has five equal sections, and three of them say 4. So Bolt wins on 3 of its 5 sections and loses on the other 2.</p></solution>
+      </task>
+    </exploration>
+
+    <p>You probably still won a race now and then. The page has an edge, not a guarantee. To say exactly how big the edge is, we need to count.</p>
+  </subsection>
+
+  <subsection xml:id="fair-or-not-count">
+    <title>What could happen, and what do we want?</title>
+
+    <p>Spin Bolt once. The arrow can stop in any of five sections, and because they're all the same size, it has no favorite.</p>
+
+    <definition xml:id="def-probability">
+      <title>The words for chance</title>
+      <statement>
+        <p><idx>outcome</idx><idx>sample space</idx><idx>event</idx>Each thing that could happen is an <term>outcome</term>. The list of all the outcomes is the <term>sample space</term>. An <term>event</term> is any group of outcomes we care about, such as <q>Bolt shows a 4.</q></p>
+        <p><idx>equally likely</idx><idx>probability</idx>Outcomes are <term>equally likely</term> if none of them has a better chance than another. When they are, the <term>probability</term> of an event is
+          <md>
+            <mrow>P(\text{event}) = \frac{\text{outcomes in the event}}{\text{all the outcomes}}.</mrow>
+          </md></p>
+      </statement>
+    </definition>
+
+    <p>So the probability that Bolt shows a 4 is <m>\tfrac35</m>. You can also write 0.6 or 60%. All three names are fine, and you'll meet all three.</p>
+
+    <p>An event can't have fewer than none of the outcomes, or more than all of them. That's why every probability is a number from 0 to 1.</p>
+
+    <figure xml:id="fig-probability-line">
+      <caption>Every probability lives here</caption>
+      <image source="img/ch11-probability-line.svg" width="95%">
+        <shortdescription>A number line from 0, impossible, to 1, certain, with one half labeled even chance</shortdescription>
+      </image>
+    </figure>
+
+    <p>What about the chance that Bolt does <em>not</em> show a 4? You could count again, but you don't have to. Whatever isn't in the event is in the rest of the sample space.</p>
+
+    <theorem xml:id="thm-complement">
+      <title>The Complement Rule</title>
+      <statement><p><idx>complement</idx>The <term>complement</term> of an event is everything else that could happen. The probability that an event doesn't happen is 1 minus the probability that it does.</p></statement>
+      <proof><p>Every outcome is either in the event or not in it, and never both. So the two groups together make the whole sample space, and their fractions of it add up to 1.</p></proof>
+    </theorem>
+
+    <p>For Bolt, <m>1-\tfrac35=\tfrac25</m>. Keep this rule close. Sometimes the thing you want is hard to count and its opposite takes one line.</p>
+  </subsection>
+
+  <subsection xml:id="fair-or-not-three">
+    <title>Three results don't mean one third each</title>
+
+    <p>Rain tomorrow: it happens or it doesn't. Two results, so the chance is 50%? Then the chance of a moose in your bathroom is 50% too.</p>
+
+    <p>Counting works only when the things you count are <em>equally likely</em>. Forget that, and you'll get a confident wrong answer.</p>
+
+    <example xml:id="ex-two-coins">
+      <title>Two coins, three results?</title>
+      <statement><p>Flip a penny and a nickel. You can get no heads, one head, or two heads. Is each result <m>\tfrac13</m> likely?</p></statement>
+      <solution>
+        <p>List what the penny and nickel can do, in that order: HH, HT, TH, TT. Those four outcomes are equally likely, because neither coin has a favorite and neither one knows what the other did.</p>
+        <p>Two of the four have exactly one head. So <q>one head</q> has probability <m>\tfrac24=\tfrac12</m>, and the other two results have probability <m>\tfrac14</m> each. Two identical pennies behave the same way. You can't see the difference between HT and TH, but the coins don't care what you can see.</p>
+      </solution>
+    </example>
+
+    <p>So when someone tells you a chance, ask what they counted, and whether those things were equally likely.</p>
+
+    <p>And if they weren't? Sometimes you can cut the lopsided outcomes into equal pieces and count those. A spinner that's half red, a quarter blue, and a quarter green is really four equal quarters, and two of them are red. Sometimes you can't. Nobody can count their way to the chance that a tossed paper cup lands on its side. For that you toss the cup many times and keep track, which is what <xref ref="sec-in-the-long-run" text="title"/> is about.</p>
+  </subsection>
+
+  <subsection xml:id="fair-or-not-why">
+    <title>Why is there no best spinner?</title>
+
+    <p>Bolt beats Anchor with probability <m>\tfrac35</m>. In the same way, Comet shows a 2 on three of its five sections, so Anchor beats Comet with probability <m>\tfrac35</m>. What about Bolt and Comet, where both spinners change?</p>
+
+    <figure xml:id="fig-bolt-comet">
+      <caption>Every way that Bolt and Comet can land. C marks a win for Comet and B marks a win for Bolt.</caption>
+      <image source="img/ch11-bolt-comet.svg" width="70%">
+        <shortdescription>A five by five grid of equal squares. Comet wins 16 of them and Bolt wins 9.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Each of Bolt's 5 sections can meet each of Comet's 5 sections, which makes 25 equally likely outcomes. Comet wins in 16 of them, so it beats Bolt with probability <m>\tfrac{16}{25}</m>, or 64%.</p>
+
+    <principle xml:id="prin-circle">
+      <title>The spinners chase each other in a circle</title>
+      <statement><p>Bolt beats Anchor 60% of the time, Comet beats Bolt 64% of the time, and Anchor beats Comet 60% of the time. Whatever the first player picks, the second player can pick something better.</p></statement>
+    </principle>
+
+    <p>We expect <q>better than</q> to work like <q>taller than</q>: if Comet beats Bolt and Bolt beats Anchor, then Comet should beat Anchor. But <q>usually wins</q> isn't a measurement of one spinner. It's a fact about a <em>pair</em>. Anchor's steady 3 is too low for Bolt's 4s and just high enough for Comet's 2s.</p>
+
+    <p><idx>fair game</idx>So is the game fair? A game is <term>fair</term> if each player has the same chance to win. Here a second player who chooses well has at least a 60% chance on every spin, so it isn't. Nobody lied about the spinners, though. All of the numbers were in plain sight.</p>
+
+    <p>And what did that 60% promise you? Nothing at all about the next spin. It's a promise about the <em>share</em> of wins over many, many spins. We'll test that promise in <xref ref="sec-in-the-long-run" text="title"/>.</p>
+  </subsection>
+
+  <subsection xml:id="fair-or-not-lens">
+    <title>Teacher's Lens</title>
+    <p>Children arrive with plenty of ideas about luck. Listen for what they're comparing.</p>
+
+    <activity xml:id="lens-fair-or-not" label="lens-fair-or-not">
+      <title>What are they thinking?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo wants an orange marble. He can reach into either bag without looking. He picks Bag 2, <q>because it has more orange ones.</q></p></stack>
+          </sidebyside>
+          <image source="img/ch11-two-bags.svg" width="100%"><shortdescription>Bag 1 has 3 orange marbles and 1 teal. Bag 2 has 5 orange marbles and 4 teal.</shortdescription></image>
+          <p>What is Milo noticing, and what is he missing? What would you try next?</p>
+        </statement>
+        <solution><p>Milo is right that Bag 2 has more orange marbles, and he knows that more orange ought to help. But he's comparing counts, not shares. In Bag 1, <m>\tfrac34</m> of the marbles are orange, and in Bag 2 it's <m>\tfrac59</m>, which is barely over half. Let him draw 20 times from each bag, putting the marble back each time, and compare. Then ask about an extreme pair: 1 orange marble alone in a bag, or 5 orange marbles mixed with 100 teal ones?</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo tosses a paper cup. <q>It lands on its side, right side up, or upside down. That's three things, so each one is one third.</q></p></stack>
+          </sidebyside>
+          <p>What did Theo do well? How could he find out for himself whether he's right?</p>
+        </statement>
+        <solution><p>Theo made a complete list, and that's the right way to begin. But he counted results that aren't equally likely. Don't argue. Hand him a cup and have him toss it 50 times. The cup will most likely spend much of its time on its side. Then ask what's different about a cup and a number cube. (The faces of the cube are all alike. The ways a cup can land aren't.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>The forecast said a 70% chance of rain, and we didn't get a drop,</q> says Pat. <q>So the forecast was wrong.</q></p></stack>
+          </sidebyside>
+          <p>What does 70% promise? How could you fairly check whether a forecaster is any good?</p>
+        </statement>
+        <solution><p>A 70% chance of rain is also a 30% chance of no rain, so a dry day doesn't prove anything. To check, collect <em>all</em> the days when the forecast said 70%. If it rained on about 70% of them, the forecaster is doing a good job. If it rained on every one of them, the forecasts were actually too low.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>If I pick Anchor every single time, can I still win a race?</q></p></stack>
+          </sidebyside>
+          <p>How would you answer her, and what could the class do to find out more?</p>
+        </statement>
+        <solution><p>Yes. Even against Bolt, Anchor wins 2 spins out of every 5 in the long run, and in a short race it can get lucky. Unlikely isn't the same as impossible. Have every pair of students race Anchor against Bolt, then make a class tally of who won. One race doesn't tell you much. Thirty races tell a clearer story.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="fair-or-not-check">
+    <title>Check Yourself</title>
+
+    <exercise label="fon-check-comet">
+      <title>Comet's big number</title>
+      <statement><p>Comet has five equal sections, marked 2, 5, 2, 5 and 2. What's the probability that it shows a 5? Write it as a percent. <fillin mode="number" answer="40" width="4"/>%</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Two of the five equal sections is <m>\tfrac25</m>, or 40%.</p></feedback></test>
+          <test><numcmp value="50"/><feedback><p>There are two different <em>numbers</em>, but they don't cover the same amount of the spinner. Count sections.</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>That's the probability of a 2.</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>One section is 20% of the spinner. How many sections say 5?</p></feedback></test>
+          <test><numcmp value="0.4"/><feedback><p>That's the right number written as a decimal. What is it as a percent?</p></feedback></test>
+          <feedback><p>Not yet. How many of the five equal sections say 5?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>What fraction of the sections say 5?</p></hint>
+      <solution><p>Two of the five sections say 5, and <m>\tfrac25=40\%</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fon-check-bag">
+      <title>Improve your odds</title>
+      <statement><p>A bag holds 4 orange marbles and 6 teal ones. You want an orange one. Which change helps you?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Add 2 orange and 3 teal.</p></statement><feedback><p>Now 6 of 15 are orange, which is still 40%. Nothing changed.</p></feedback></choice>
+        <choice><statement><p>Double the number of each color.</p></statement><feedback><p>8 out of 20 is the same share as 4 out of 10.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Add 1 orange and 1 teal.</p></statement><feedback><p>Yes! The marbles you added are half orange, which is better than the 40% you had, so they pull the share up: <m>\tfrac{5}{12}</m> is about 42%.</p></feedback></choice>
+        <choice><statement><p>Add 1 orange and 2 teal.</p></statement><feedback><p>That makes 5 out of 13, or about 38%. There are more orange marbles, but a smaller share.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fon-check-six">
+      <title>Six, or not six</title>
+      <statement correct="no"><p>When you roll a number cube, either you get a six or you don't. So the probability of a six is <m>\tfrac12</m>.</p></statement>
+      <feedback><p>False. <q>Six</q> and <q>not six</q> aren't equally likely. One of the cube's six faces is a six, and five aren't, so the probabilities are <m>\tfrac16</m> and <m>\tfrac56</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="fon-check-match">
+      <title>One roll</title>
+      <statement><p>Roll a number cube with faces 1 to 6. Match each event with its probability.</p></statement>
+      <cardsort>
+        <match><premise>The number is more than 4.</premise><response order="5"><m>\tfrac13</m></response></match>
+        <match><premise>The number is even.</premise><response order="4">50%</response></match>
+        <match><premise>The number isn't 2.</premise><response order="2"><m>\tfrac56</m></response></match>
+        <match><premise>The number is 7.</premise><response order="1">0</response></match>
+        <match><premise>The number is less than 7.</premise><response order="3">1</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="fon-check-possible">
+      <title>Could it be a probability?</title>
+      <statement><p>Which of these numbers could be the probability of an event? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>0.07</p></statement><feedback><p>0.07 works. It's a 7% chance: unlikely, but possible.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac54</m></p></statement><feedback><p><m>\tfrac54</m> is more than 1. An event can't contain 5 out of only 4 outcomes.</p></feedback></choice>
+        <choice correct="yes"><statement><p>0</p></statement><feedback><p>0 works. It's the probability of an impossible event.</p></feedback></choice>
+        <choice><statement><p>110%</p></statement><feedback><p>110% is fine in a pep talk, but not as a probability. Nothing is more certain than certain.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac38</m></p></statement><feedback><p><m>\tfrac38</m> works, because it's between 0 and 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fon-check-gold">
+      <title>What's left for gold?</title>
+      <statement><p>A spinner is orange, teal and gold. The probability of orange is 0.45 and the probability of teal is 0.3. What's the probability of gold, as a decimal? <fillin mode="number" answer="0.25" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Orange and teal use up 0.75, and the three together have to make 1.</p></feedback></test>
+          <test><numcmp value="0.75"/><feedback><p>That's the probability of orange <em>or</em> teal. Gold is everything else.</p></feedback></test>
+          <test><numcmp value="0.52"/><feedback><p>Check the place values: 0.3 is 0.30, or 30 hundredths, not 3.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>Right idea, as a percent. The question asks for a decimal.</p></feedback></test>
+          <feedback><p>Not yet. What do the three probabilities have to add up to?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>The arrow has to land on something.</p></hint>
+      <solution><p><m>1-(0.45+0.30)=0.25</m></p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fair-or-not-practice">
+    <title>Practice</title>
+
+    <exercise label="fon-list">
+      <statement><p>Spin Comet (2, 5, 2, 5, 2) once. Find the probability of each event as a fraction, a decimal and a percent: (a) an even number, (b) a number less than 5, (c) a number greater than 1.</p></statement>
+      <answer><p>(a) <m>\tfrac35=0.6=60\%</m> (b) <m>\tfrac35=0.6=60\%</m> (c) <m>\tfrac55=1=100\%</m></p></answer>
+    </exercise>
+
+    <exercise label="fon-uneven">
+      <title>Read the spinner</title>
+      <statement>
+        <image source="img/ch11-uneven-spinner.svg" width="42%"><shortdescription>A spinner: orange is half of the circle, teal is a quarter, red and gold are half of a quarter each</shortdescription></image>
+        <p>Four colors, so one fourth each? Find the real probability of each color, and check that your four answers add up to 1.</p>
+      </statement>
+      <hint><p>Cut the whole circle into pieces the size of the gold one.</p></hint>
+      <answer><p>Orange <m>\tfrac12</m>, teal <m>\tfrac14</m>, red <m>\tfrac18</m>, gold <m>\tfrac18</m></p></answer>
+      <solution><p>Eight pieces the size of the gold one fill the circle. Orange covers 4 of them, teal covers 2, and red and gold cover 1 each: <m>\tfrac48+\tfrac28+\tfrac18+\tfrac18=1</m>. The colors aren't equally likely, but the eighths are, so count eighths.</p></solution>
+    </exercise>
+
+    <exercise label="fon-pens">
+      <statement><p>A mug holds 30 pens. If you grab one without looking, the probability of blue is 0.4 and the probability of black is <m>\tfrac13</m>. The rest are red. How many pens of each color are there, and what's the probability of red?</p></statement>
+      <answer><p>12 blue, 10 black and 8 red; <m>P(\text{red})=\tfrac{8}{30}=\tfrac{4}{15}</m></p></answer>
+      <solution><p><m>0.4\times 30=12</m> blue and <m>\tfrac13\times 30=10</m> black. That leaves <m>30-22=8</m> red, so the probability of red is <m>\tfrac{8}{30}=\tfrac{4}{15}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fon-anchor-comet">
+      <title>Draw the grid</title>
+      <statement><p>Draw a five-by-five grid for Anchor and Comet, like the one in <xref ref="fig-bolt-comet"/>. Shade the squares where Anchor wins. How many are there? How could you have known without the grid?</p></statement>
+      <answer><p>15 of the 25 squares, so <m>\tfrac{15}{25}=\tfrac35</m></p></answer>
+      <solution><p>Anchor's number is always 3, so every row looks the same: Anchor wins in the three columns where Comet shows 2. That's <m>5\times 3=15</m> squares. Since Anchor never changes, only Comet matters, and Comet shows a 2 on 3 of its 5 sections.</p></solution>
+    </exercise>
+
+    <exercise label="fon-explain">
+      <title>Explain why</title>
+      <statement><p>Explain to a ten-year-old why a probability can never be bigger than 1. Then explain why the probabilities of all the outcomes in a sample space add up to exactly 1.</p></statement>
+      <solution><p>A probability is a fraction of everything that could happen. You can't have more than all of it. And if you put every single outcome together, you have all of it, which is 1 whole. In other words, <em>something</em> has to happen.</p></solution>
+    </exercise>
+
+    <exercise label="fon-design">
+      <title>Design a spinner</title>
+      <statement><p>Design a spinner with 8 equal sections, using orange, teal and gold, so that orange is twice as likely as teal and gold isn't impossible. Is there more than one way to do it?</p></statement>
+      <hint><p>Start with 1 section of teal. Then try 2.</p></hint>
+      <answer><p>There are two ways: 2 orange, 1 teal and 5 gold, or 4 orange, 2 teal and 2 gold.</p></answer>
+      <solution><p>With 1 teal there are 2 orange, which leaves 5 gold. With 2 teal there are 4 orange, which leaves 2 gold. With 3 teal you'd need 6 orange, and that's already 9 sections.</p></solution>
+    </exercise>
+
+    <exercise label="fon-tables">
+      <title>Who gets called on?</title>
+      <statement><p>A teacher has six tables. Each day the teacher rolls a number cube to pick a table, and then picks one student from that table at random. Table 1 has 3 students and Table 2 has 5 students. Is each table equally likely? Is each student equally likely? What would you change?</p></statement>
+      <solution><p>Each table has a <m>\tfrac16</m> chance. But at Table 1 that <m>\tfrac16</m> is shared by 3 students, so each has a <m>\tfrac{1}{18}</m> chance. At Table 2 it's shared by 5, so each has a <m>\tfrac{1}{30}</m> chance. Students at small tables get picked more. To be fair to <em>students</em>, put every student's name in one jar.</p></solution>
+    </exercise>
+
+    <exercise label="fon-three-way">
+      <title>All three at once</title>
+      <statement><p>Now three people play, one with each spinner. All three spin, and the highest number wins. Who has the best chance? Find all three probabilities.</p></statement>
+      <hint><p>Anchor always shows 3, so think about the 25 ways Bolt and Comet can land.</p></hint>
+      <answer><p>Comet wins with probability <m>\tfrac{10}{25}</m>, Bolt with <m>\tfrac{9}{25}</m> and Anchor with <m>\tfrac{6}{25}</m>.</p></answer>
+      <solution><p>If Comet shows a 5, it wins. That's 2 of its 5 sections, or 10 of the 25 outcomes. If Comet shows a 2 and Bolt shows a 4, Bolt wins: <m>3\times 3=9</m> outcomes. If Comet shows a 2 and Bolt shows a 1, then Anchor's 3 wins: <m>3\times 2=6</m> outcomes. And <m>10+9+6=25</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fon-double">
+      <title><m>\star</m> Spin twice</title>
+      <statement><p>Change one rule. Each player spins <em>twice</em> and adds, and the higher total gets the point. Work out the chances for Bolt against Anchor, and then for Anchor against Comet. What happened to the circle?</p></statement>
+      <hint><p>Anchor's total is always 6. List the 25 ways that Bolt's two spins can come out.</p></hint>
+      <solution>
+        <p>Anchor's total is always 6. Bolt's two spins can come out 25 ways: <m>4+4=8</m> in 9 of them, <m>4+1=5</m> in 12, and <m>1+1=2</m> in 4. Only 8 beats 6, so Bolt now wins just <m>\tfrac{9}{25}</m> of the time. The favorite changed!</p>
+        <p>Comet's total is <m>2+2=4</m> in 9 ways, <m>2+5=7</m> in 12 ways and <m>5+5=10</m> in 4 ways. It beats Anchor in 16 of the 25, so Comet wins 64% of the time. That favorite changed too.</p>
+        <p>The circle is broken. Comet also beats Bolt a little more than half the time under this rule (328 of 625 ways), so now there <em>is</em> a best spinner, and you'd want to pick first. Be careful with the words <q>better chance.</q> They depend on the rules of the game.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fair-or-not-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="fon-praxis-spinner">
+      <statement><p>A spinner has 8 equal sections, numbered 1 through 8. What is the probability that the arrow lands on a multiple of 3?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac18</m></p></statement><feedback><p>That counts only the 3. What other multiple of 3 is on the spinner?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac14</m></p></statement><feedback><p>Yes. The multiples of 3 are 3 and 6, and <m>\tfrac28=\tfrac14</m>.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac13</m></p></statement><feedback><p>One third of all whole numbers are multiples of 3, but count the ones that are really here.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac38</m></p></statement><feedback><p>That would need three sections. The next multiple of 3 after 6 is 9.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fon-praxis-marbles">
+      <statement><p>The probability of drawing a red marble from a bag is <m>\tfrac38</m>. Which could be the total number of marbles in the bag?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>12</p></statement><feedback><p><m>\tfrac38</m> of 12 is 4.5, and nobody puts half a marble in a bag.</p></feedback></choice>
+        <choice><statement><p>20</p></statement><feedback><p><m>\tfrac38</m> of 20 is 7.5, which isn't a whole number.</p></feedback></choice>
+        <choice><statement><p>30</p></statement><feedback><p>30 is a multiple of 3, but the total has to be a multiple of the denominator.</p></feedback></choice>
+        <choice correct="yes"><statement><p>40</p></statement><feedback><p>Yes. <m>\tfrac38</m> of 40 is 15 red marbles.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fon-praxis-late">
+      <statement><p>The probability that a package arrives late is <m>\tfrac{3}{20}</m>. What is the probability, as a percent, that it does not arrive late? <fillin mode="number" answer="85" width="4"/>%</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>\tfrac{3}{20}=15\%</m>, and <m>100\%-15\%=85\%</m>.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>That's the chance that it's late.</p></feedback></test>
+          <test><numcmp value="17"/><feedback><p>17 of every 20 is right. Now write <m>\tfrac{17}{20}</m> as a percent.</p></feedback></test>
+          <test><numcmp value="0.85"/><feedback><p>That's the decimal. The question asks for a percent.</p></feedback></test>
+          <feedback><p>Write <m>\tfrac{3}{20}</m> as a percent first. Then use the complement.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\tfrac{3}{20}=\tfrac{15}{100}</m>, so the package is late 15% of the time and not late 85% of the time.</p></solution>
+    </exercise>
+
+    <exercise label="fon-praxis-class">
+      <statement><p>A student drops a bottle cap and says, <q>It can land face up or face down, so each one has a 50% chance.</q> Which response by the teacher best addresses the student's reasoning?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><q>How could we find out whether those two results are equally likely?</q></p></statement><feedback><p>Yes. The student assumed that two results must be equally likely, and this question goes straight to the assumption. Dropping the cap many times would test it.</p></feedback></choice>
+        <choice><statement><p><q>Are you sure that you listed every way it could land?</q></p></statement><feedback><p>A good habit, but a complete list wouldn't fix the mistake. The student's error is about how likely the results are.</p></feedback></choice>
+        <choice><statement><p><q>Can you write 50% as a fraction and as a decimal?</q></p></statement><feedback><p>This practices a skill the student didn't have trouble with.</p></feedback></choice>
+        <choice><statement><p><q>Drop it once more and see whether you get the other side.</q></p></statement><feedback><p>One more drop can't tell you a probability, and it hints that the results should take turns.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Crowd</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.how{display:flex;gap:6px;margin-bottom:.4rem}.how button{flex:1;padding:.25rem;line-height:1.15;font-size:.95rem}
+.how button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+svg{display:block;background:#fff;border:1px solid #E8C9B2;border-radius:12px;width:100%;height:auto;margin:.4rem auto;max-width:440px}
+#crowd{cursor:pointer}#crowd:focus-visible{outline:3px solid #1F6670}
+.row{margin:.4rem 0;gap:8px}#msg{min-height:2.9em;margin:.3rem 0}#tip{min-height:1.4em}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="how" role="group" aria-label="How to choose people"><button data-m="0">Online poll</button><button data-m="1">People nearby</button><button data-m="2">Names from a hat</button></div>
+  <p class="dim" id="tip"></p>
+  <svg id="crowd" viewBox="0 0 332 226" tabindex="0" role="img"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><label for="n">Ask</label><select id="n"><option>10</option><option selected>50</option><option>200</option></select>
+    <button class="main" id="one">Ask them</button><button id="many">Do it 20 times</button></div>
+  <svg id="strip" viewBox="0 0 332 176" role="img"></svg>
+  <div class="row"><button id="all">Ask all 1,000</button><button id="fresh">New crowd</button></div>
+</main>
+<script>
+// A crowd of 1,000 and three ways to choose whom to ask. Fans of pineapple pizza stand closer to the stand, and answer online polls more often. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, rnd = Kit.rng();
+var COLS = 40, ROWS = 25, N = 1000, FAN = 21, NAMES = ['Online poll', 'People nearby', 'Names from a hat'];
+var TIPS = ['You post a link. Whoever feels like it answers.', 'You ask people around you. Tap the crowd to stand somewhere else.', 'Everyone\u2019s name goes in one hat, and you draw.'];
+var yes, truth, method = 0, spot = [36, 3], results = [[], [], []], sample = [], shown = false, dots = [];
+function px(i) { return 10 + 8 * (i % COLS); }
+function py(i) { return 28 + 8 * Math.floor(i / COLS); }
+function deal(t) {                                             // exactly t fans, more of them near the stand (top right)
+  truth = t; var s = [];
+  for (var i = 0; i < N; i++) s.push([Math.hypot(COLS - 1 - i % COLS, 1.2 * Math.floor(i / COLS)) + 40 * (rnd() + rnd() - 1), i]);
+  s.sort(function (a, b) { return a[0] - b[0]; }); yes = new Array(N).fill(false);
+  for (i = 0; i < t; i++) yes[s[i][1]] = true;
+}
+function choose(m, n) {                                        // returns n different people
+  if (m === 2) return pick(range(N), n);
+  if (m === 1) {
+    var near = range(N).map(function (i) { return [Math.hypot(i % COLS - spot[0], Math.floor(i / COLS) - spot[1]), i]; });
+    near.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return pick(near.slice(0, 2 * n).map(function (q) { return q[1]; }), n);
+  }
+  return range(N).map(function (i) { return [-Math.log(1 - rnd()) / (yes[i] ? FAN : 1), i]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, n).map(function (q) { return q[1]; });
+}
+function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+function pick(l, n) { l = l.slice(); for (var i = 0; i < n; i++) { var j = i + Math.floor(rnd() * (l.length - i)), t = l[i]; l[i] = l[j]; l[j] = t; } return l.slice(0, n); }
+function count(l) { return l.filter(function (i) { return yes[i]; }).length; }
+(function () {
+  var s = $('crowd');
+  Kit.svg('rect', { x: 206, y: 2, width: 122, height: 20, rx: 5, fill: c.gold, stroke: c.ink }, s);
+  Kit.svg('text', { x: 267, y: 17.5, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, s, 'PIZZA STAND');
+  for (var i = 0; i < N; i++) dots.push(Kit.svg('circle', { cx: px(i), cy: py(i) }, s));
+  Kit.svg('circle', { id: 'me', r: 9, fill: 'none', stroke: c.ink, 'stroke-width': 3 }, s);
+  Kit.svg('text', { id: 'meT', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink, stroke: c.white, 'stroke-width': 4, 'paint-order': 'stroke' }, s, 'you');
+  s.addEventListener('click', function (e) { var p = Kit.point(s, e); move(Math.round((p[0] - 10) / 8), Math.round((p[1] - 28) / 8)); });
+  s.addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
+    if (d) { e.preventDefault(); move(spot[0] + d[0], spot[1] + d[1]); }
+  });
+})();
+function move(x, y) {
+  if (method !== 1) return;
+  spot = [Math.max(0, Math.min(COLS - 1, x)), Math.max(0, Math.min(ROWS - 1, y))];
+  sample = []; $('msg').textContent = 'You moved. Now ask the people around you.'; draw();
+}
+function ask(k) {
+  var n = +$('n').value, last;
+  for (var i = 0; i < k; i++) { sample = choose(method, n); last = count(sample); results[method].push(100 * last / n); }
+  var r = results[method];
+  $('msg').textContent = 'You asked ' + n + '. ' + last + ' said yes: ' + pct(100 * last / n) + '.' + (r.length > 1 ? ' So far this way: ' + r.length + ' polls, from ' + pct(Math.min.apply(null, r)) + ' to ' + pct(Math.max.apply(null, r)) + '.' : '');
+  shown = false; draw();
+}
+function pct(v) { return +v.toFixed(1) + '%'; }
+var known = false;                                             // known: the truth line stays up after it's revealed
+function draw() {
+  var inS = {}; sample.forEach(function (i) { inS[i] = 1; });
+  dots.forEach(function (d, i) {
+    var on = shown || inS[i], y = yes[i];
+    d.setAttribute('r', on ? (y ? 3.7 : 2.9) : 2); d.setAttribute('fill', on ? (y ? c.orange : c.white) : c.light);
+    d.setAttribute('stroke', on ? (y ? c.orange : c.teal) : 'none'); d.setAttribute('stroke-width', on && !y ? 1.6 : 0);
+  });
+  var vis = method === 1 ? 'visible' : 'hidden', x = 10 + 8 * spot[0], y = 28 + 8 * spot[1];
+  $('me').setAttribute('cx', x); $('me').setAttribute('cy', y); $('meT').setAttribute('x', Math.max(18, Math.min(314, x))); $('meT').setAttribute('y', y > 48 ? y - 13 : y + 24);
+  $('me').style.visibility = $('meT').style.visibility = vis;
+  $('crowd').setAttribute('aria-label', 'A crowd of 1,000 people. ' + (shown ? truth + ' would say yes.' : sample.length + ' were asked, and ' + count(sample) + ' said yes.') + ' Solid dots are yes and rings are no.' + (method === 1 ? ' Arrow keys move you.' : ''));
+  $('tip').textContent = TIPS[method];
+  document.querySelectorAll('.how button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === method); });
+  $('all').disabled = known; strip();
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function X(v) { return 14 + 3 * v; }
+function strip() {
+  var s = Kit.clear($('strip'));
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    Kit.svg('line', { x1: X(v), x2: X(v), y1: 4, y2: 150, stroke: c.light }, s);
+    Kit.svg('text', { x: X(v), y: 168, 'font-size': 15, 'text-anchor': v === 100 ? 'end' : v ? 'middle' : 'start', fill: c.ink, dx: v === 100 ? 12 : v ? 0 : -8 }, s, v + '%');
+  });
+  results.forEach(function (r, m) {
+    var y0 = 49 + 49 * m, h = {}, top = 0;
+    Kit.svg('line', { x1: 8, x2: 324, y1: y0, y2: y0, stroke: c.ink }, s);
+    r.forEach(function (v) { var k = Math.round(v / 2) * 2; h[k] = (h[k] || 0) + 1; top = Math.max(top, h[k]); });
+    var step = Math.min(6, 38 / Math.max(top, 1)), seen = {};
+    r.forEach(function (v) {
+      var k = Math.round(v / 2) * 2; seen[k] = (seen[k] || 0) + 1;
+      Kit.svg('circle', { cx: X(k), cy: y0 - 3 - step * (seen[k] - 1), r: 2.9, fill: [c.bright, c.gold, c.teal][m], stroke: c.ink, 'stroke-width': .5, class: 'res' }, s);
+    });
+    // the name goes on whichever side has fewer dots
+    var left = r.filter(function (v) { return v < 50; }).length > r.length / 2;
+    Kit.svg('text', { x: left ? 322 : 10, y: y0 - 31, 'font-size': 15, 'font-weight': 700, 'text-anchor': left ? 'end' : 'start', fill: c.ink, stroke: c.white, 'stroke-width': 4, 'paint-order': 'stroke' }, s, NAMES[m]);
+  });
+  if (known) Kit.svg('line', { id: 'truth', x1: X(truth / 10), x2: X(truth / 10), y1: 2, y2: 152, stroke: c.ink, 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }, s);
+  s.setAttribute('aria-label', results.map(function (r, m) { return NAMES[m] + ': ' + (r.length ? r.length + ' polls, from ' + pct(Math.min.apply(null, r)) + ' to ' + pct(Math.max.apply(null, r)) : 'no polls yet'); }).join('. '));
+}
+document.querySelectorAll('.how button').forEach(function (b) { b.onclick = function () { method = +b.dataset.m; sample = []; shown = false; $('msg').textContent = results[method].length ? 'You have ' + results[method].length + ' polls this way so far.' : 'Do you like pineapple on pizza? Go find out.'; draw(); }; });
+$('one').onclick = function () { ask(1); }; $('many').onclick = function () { ask(20); };
+$('n').onchange = function () { results = [[], [], []]; sample = []; shown = false; $('msg').textContent = 'New size, so the graph starts over.'; draw(); };
+$('all').onclick = function () { known = shown = true; $('msg').textContent = 'Everyone answered. ' + truth + ' of 1,000 said yes: ' + pct(truth / 10) + '. The dashed line marks it.'; draw(); };
+function start(t) { deal(t); results = [[], [], []]; sample = []; known = shown = false; $('msg').textContent = 'Do you like pineapple on pizza? Go find out.'; draw(); }
+$('fresh').onclick = function () { start(rnd.int(250, 700)); };
+start(430);
+window.selfTest = function () {
+  var bad = [], keep = rnd; rnd = Kit.rng(77);
+  function mean(l) { return l.reduce(function (a, b) { return a + b; }, 0) / l.length; }
+  [10, 50, 200].forEach(function (n) {
+    start(430); $('n').value = n; $('n').onchange();
+    if (yes.filter(Boolean).length !== 430) bad.push('crowd does not have 430 fans');
+    [0, 1, 2].forEach(function (m) {
+      document.querySelectorAll('.how button')[m].click(); spot = [36, 3];
+      for (var i = 0; i < 10; i++) $('many').click();
+      $('one').click();
+      if (results[m].length !== 201) bad.push('count of polls ' + results[m].length);
+      if (new Set(sample).size !== n) bad.push('someone was asked twice');
+      var solid = dots.filter(function (d) { return d.getAttribute('fill') === c.orange; }).length, ring = dots.filter(function (d) { return d.getAttribute('stroke') === c.teal; }).length;
+      if (solid + ring !== n || Math.abs(100 * solid / n - results[m][200]) > 1e-9) bad.push('dots drawn do not match the poll');
+      var a = mean(results[m]), sd = Math.sqrt(mean(results[m].map(function (v) { return (v - a) * (v - a); })));
+      var want = [n === 200 ? [90, 95] : [92, 96], n === 200 ? [56, 70] : [68, 93], [40.5, 45.5]][m];
+      if (a < want[0] || a > want[1]) bad.push(NAMES[m] + ' of ' + n + ' averages ' + a.toFixed(1));
+      if (m === 2) { var th = 100 * Math.sqrt(.43 * .57 / n * (N - n) / (N - 1)); if (Math.abs(sd / th - 1) > .2) bad.push('hat spread ' + sd + ' should be near ' + th); }
+    });
+    if (document.querySelectorAll('.res').length !== 603) bad.push('dots on the graph');
+  });
+  document.querySelectorAll('.how button')[1].click(); $('n').value = 50; $('n').onchange(); spot = [3, 22]; for (var i = 0; i < 5; i++) $('many').click();
+  if (mean(results[1]) > 25) bad.push('far corner averages ' + mean(results[1]));
+  $('all').click(); if (!$('truth') || !/430 of 1,000/.test($('msg').textContent)) bad.push('truth not shown');
+  for (i = 0; i < 40; i++) { $('fresh').click(); if (yes.filter(Boolean).length !== truth || truth < 250 || truth > 700 || $('truth')) bad.push('new crowd'); }
+  rnd = keep; $('n').value = 50; spot = [36, 3]; method = 0; start(430); return bad;
+};
+</script>
+</body>
+</html>

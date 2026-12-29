@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-goal-rush">
+  <title>Goal Rush</title>
+
+  <introduction>
+    <p>You missed the match. A friend texts you the final score, and nothing else: Foxes 3, Herons 2. Was it a comeback? A blown lead? A nail-biter the whole way? The score can't tell you, because there's more than one way to get to 3 to 2. How many ways, exactly?</p>
+  </introduction>
+
+  <subsection xml:id="goal-rush-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-goal-rush" label="play-goal-rush">
+      <title>What happened in that match?</title>
+      <introduction>
+        <p>A <em>story</em> tells who scored each goal, in order. In the story HFFHF, the Herons scored first and the Foxes scored last. Tap goals until you reach the final score, and the page saves your story.</p>
+        <figure xml:id="fig-story-builder">
+          <caption>The Story Builder</caption>
+          <interactive xml:id="int-goal-rush" label="int-goal-rush" iframe="widgets/goal-rush.html" width="100%" aspect="4:5">
+            <shortdescription>Build every goal-by-goal story for a final score; each story is a path across a grid of scores</shortdescription>
+            <static>
+              <p>Write each story as a row of five letters, with three Fs and two Hs. FFFHH is one story and HFFHF is another. Then draw a grid of scores with Foxes goals across and Herons goals down, and trace each story as a path from 0 to 0 in one corner to 3 to 2 in the other.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Guess how many stories end 3 to 2. Then find them all. Don't press <q>That's all of them!</q> until you'd bet a friend's lunch on it.</p></statement>
+        <hint><p>Try finding every story where the Herons score first. Then every story where the Herons' first goal is goal 2.</p></hint>
+      </task>
+      <task>
+        <statement><p>How did you know that you were finished? <q>I couldn't think of any more</q> doesn't count.</p></statement>
+        <answer><p>There are 10. One convincing way to be sure is to work in order, so that there's nowhere for a missing story to hide. The next part shows how.</p></answer>
+      </task>
+      <task>
+        <statement><p>Once your list is complete, press <q>How many ways to get here?</q> Each circle now tells how many ways there are to reach that score. Look at one number, the number above it, and the number to its left. What do you notice?</p></statement>
+        <answer><p>Each number is the sum of the one above it and the one to its left. For example, <m>10 = 4 + 6</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Why does that happen? Predict the number of stories for a score of 4 to 2, and then build them to check.</p></statement>
+        <hint><p>Just before the final score was 3 to 2, what could the score have been?</p></hint>
+        <solution><p>Before the last goal of a 4 to 2 match, the score was either 3 to 2 or 4 to 1. There are 10 ways to reach the first and 5 ways to reach the second, so there are <m>10+5=15</m> stories.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="goal-rush-list">
+    <title>How do you know you've got them all?</title>
+
+    <p><idx>organized list</idx>A random list always leaves you wondering. An <em>organized</em> list can prove that it's done. For the 3 to 2 stories, all we have to say is which two goals belong to the Herons. Fix the first of the two, then run through the possibilities for the second.</p>
+
+    <table xml:id="table-herons">
+      <title>Which two of the five goals were the Herons'?</title>
+      <tabular halign="center">
+        <row header="yes" bottom="medium"><cell>First</cell><cell>Second could be</cell><cell>Stories</cell></row>
+        <row><cell>goal 1</cell><cell>2, 3, 4, 5</cell><cell>4</cell></row>
+        <row><cell>goal 2</cell><cell>3, 4, 5</cell><cell>3</cell></row>
+        <row><cell>goal 3</cell><cell>4, 5</cell><cell>2</cell></row>
+        <row><cell>goal 4</cell><cell>5</cell><cell>1</cell></row>
+      </tabular>
+    </table>
+
+    <p>That's <m>4+3+2+1=10</m>, and there's no gap where another story could hide.</p>
+
+    <p>There's another way to be sure, and it explains the numbers you saw in the grid. It fits in one text message: <em>somebody scored the last goal.</em></p>
+
+    <figure xml:id="fig-paths">
+      <caption>The number of ways to reach each score, up to 3 to 2</caption>
+      <image source="img/ch11-paths.svg" width="88%">
+        <shortdescription>A grid of counts. The 6 at 2 to 2 and the 4 at 3 to 1 both have arrows to the 10 at 3 to 2.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-last-goal">
+      <title>The Last Goal Rule</title>
+      <statement><p>The number of ways to reach a score is the sum of the numbers of ways to reach the two scores that could come just before it.</p></statement>
+      <proof><p>Take the score 3 to 2. If the Foxes scored last, the score just before was 2 to 2, and there are 6 ways to get there. If the Herons scored last, it was 3 to 1, and there are 4 ways to get there. Every story ends in exactly one of those two ways, so there are <m>6+4=10</m>. The same argument works for any score. (If one team has no goals, the other team scored every one, so there's just 1 way.)</p></proof>
+    </theorem>
+  </subsection>
+
+  <subsection xml:id="goal-rush-tree">
+    <title>How many stories are there, whatever the score?</title>
+
+    <p><idx>tree diagram</idx>Now forget the final score. Suppose three goals are scored, and we want <em>every</em> story. A <term>tree diagram</term> splits once for each goal.</p>
+
+    <figure xml:id="fig-tree">
+      <caption>Follow a path from left to right to read a story</caption>
+      <image source="img/ch11-tree.svg" width="92%">
+        <shortdescription>A tree that splits into F and H three times and ends in eight stories, from FFF to HHH</shortdescription>
+      </image>
+    </figure>
+
+    <p>How many stories would there be with a fourth goal? Decide, and then see whether this agrees with you.</p>
+
+    <theorem xml:id="thm-multiplication-principle">
+      <title>The Multiplication Principle</title>
+      <statement><p><idx>multiplication principle</idx>Suppose you make one choice in <m>a</m> ways, and then, whatever you chose, you can make the next choice in <m>b</m> ways. Together, there are <m>a\times b</m> ways to make both choices.</p></statement>
+      <proof><p>Draw the tree. It starts with <m>a</m> branches, and each one splits into <m>b</m> new ones. That's <m>a</m> equal groups of <m>b</m>, which is what <m>a\times b</m> means. For more choices, keep splitting and keep multiplying.</p></proof>
+    </theorem>
+
+    <p>So four goals make <m>2\times2\times2\times2=16</m> stories, and five goals make 32. Exactly 10 of those 32 end 3 to 2.</p>
+
+    <p><idx>with replacement</idx><idx>without replacement</idx>Goals never run out, but some choices do. Put five names in a hat and draw two. If you put the first name back, that's drawing <term>with replacement</term>, and there are <m>5\times5=25</m> ways. If you keep it out, that's drawing <term>without replacement</term>, and there are only <m>5\times4=20</m>. So before you multiply, ask whether the first choice used anything up.</p>
+  </subsection>
+
+  <subsection xml:id="goal-rush-dice">
+    <title>Count the stories, not the scores</title>
+
+    <p>Counting stories can give you a probability. But be careful about <em>what</em> you count.</p>
+
+    <example xml:id="ex-rush-prob">
+      <title>What are the chances of 3 to 2?</title>
+      <statement><p>Suppose five goals are scored, and each goal is equally likely to come from either team. What's the probability that the Foxes win 3 to 2? Pat says it's <m>\tfrac16</m>, because the Foxes could score 0, 1, 2, 3, 4 or 5 of the goals.</p></statement>
+      <solution><p>Pat counted final scores, and those aren't equally likely. Only one story ends 5 to 0, but ten end 3 to 2. The equally likely outcomes are the 32 <em>stories</em>, so the probability is <m>\tfrac{10}{32}=\tfrac{5}{16}</m>, or about 31%. (Real teams aren't evenly matched, so this is a model, not a forecast.)</p></solution>
+    </example>
+
+    <exploration xml:id="play-two-dice" label="play-two-dice">
+      <title>Own a number</title>
+      <introduction><p>You'll need two dice and one or two friends. Everybody picks a different number from 2 to 12. Roll both dice and add. If your number comes up, you get a point. First to 5 points wins.</p></introduction>
+      <task>
+        <statement><p>Play twice. You may change your number before the second game. Which numbers were popular the second time?</p></statement>
+      </task>
+      <task>
+        <statement><p>A table is the best way to see two dice at once. In <xref ref="fig-dice"/>, how many outcomes are there, and are they equally likely? Which number should you own, and what's its probability?</p>
+          <figure xml:id="fig-dice">
+            <caption>Every sum of two dice</caption>
+            <image source="img/ch11-dice.svg" width="78%">
+              <shortdescription>A six by six table of sums from 2 to 12. The six 7s run along a diagonal.</shortdescription>
+            </image>
+          </figure></statement>
+        <answer><p>There are <m>6\times6=36</m> equally likely outcomes. Own 7. It comes up in 6 of them, so its probability is <m>\tfrac{6}{36}=\tfrac16</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Why does the table have both a 3 from <q>1 and 2</q> and a 3 from <q>2 and 1</q>? Imagine that one die is orange and the other is teal.</p></statement>
+        <solution><p>Orange 1 with teal 2 is a different outcome from orange 2 with teal 1, just as penny heads with nickel tails is different from the reverse. Each has probability <m>\tfrac{1}{36}</m>, so a sum of 3 has probability <m>\tfrac{2}{36}</m>. A sum of 2 can happen only one way.</p></solution>
+      </task>
+    </exploration>
+
+    <p>So a sum is like a final score, and the 36 outcomes are like the stories behind it. Always count the 36 outcomes, not the 11 sums.</p>
+  </subsection>
+
+  <subsection xml:id="goal-rush-lens">
+    <title>Teacher's Lens</title>
+    <p>Counting well is mostly about being organized, and children can learn it by comparing lists.</p>
+
+    <activity xml:id="lens-goal-rush" label="lens-goal-rush">
+      <title>Is that all of them?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa lists the ways that Ana, Ben and Cy can line up: ABC, BAC, CBA, ACB, BCA. <q>I looked for a long time and couldn't find any more, so there are five.</q></p></stack>
+          </sidebyside>
+          <p>What's missing? What could you ask that would help Rosa find it <em>and</em> know for sure when she's done?</p>
+        </statement>
+        <solution><p>CAB is missing. Rosa understands the task and has no repeats. What she needs is an order for the list. Ask, <q>Can you put the ones that start with the same person together?</q> She'll have two that start with A, two with B, and only one with C, and the gap will show itself. That's better than telling her there's one missing, because it works on the next problem too.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>For an outfit, there are 4 shirts and 3 pairs of pants. Theo says, <q>7 outfits. <m>4+3</m>.</q></p></stack>
+          </sidebyside>
+          <p>What does the 7 really count? What picture would you have Theo make?</p>
+        </statement>
+        <solution><p>There are 7 pieces of clothing, and 7 is also the number of ways to choose <em>one</em> piece. But an outfit takes a shirt <em>and</em> pants. Ask him to list the outfits that use the red shirt. There are 3. Then ask about the next shirt. A table with a row for each shirt and a column for each pair of pants shows all 12 at once, and connects to what he knows about arrays (things lined up in equal rows).</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada says, <q>There have to be just as many stories for 2 to 3 as for 3 to 2. I didn't even count.</q></p></stack>
+          </sidebyside>
+          <p>Is Ada right? What might she be thinking?</p>
+        </statement>
+        <solution><p>She's right. Take any 3 to 2 story and trade the letters: every F becomes an H, and every H becomes an F. FFHFH turns into HHFHF, which is a 2 to 3 story. Trading again brings you back, so the stories come in matched pairs and there are exactly as many of each.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="goal-rush-check">
+    <title>Check Yourself</title>
+
+    <exercise label="gr-check-41">
+      <title>A lopsided match</title>
+      <statement><p>How many stories end with the Foxes winning 4 to 1? <fillin mode="number" answer="5" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The Herons' only goal could be goal 1, 2, 3, 4 or 5.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's close. The Herons' goal can fall between Foxes goals, but it can also come first or last.</p></feedback></test>
+          <test><numcmp value="32"/><feedback><p>That's every story with five goals. How many of those have exactly one H?</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's for 3 to 2. This time the Herons have just one goal.</p></feedback></test>
+          <feedback><p>Not yet. Where could the Herons' one goal go?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Each story has five letters, and only one of them is H.</p></hint>
+      <solution><p>HFFFF, FHFFF, FFHFF, FFFHF and FFFFH: 5 stories.</p></solution>
+    </exercise>
+
+    <exercise label="gr-check-sandwich">
+      <title>Lunch order</title>
+      <statement><p>A sandwich is one of 3 breads, one of 5 fillings, and one of 2 sauces. How many different sandwiches can you order?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>10</p></statement><feedback><p>That's the number of items on the menu. Each bread can go with <em>every</em> filling.</p></feedback></choice>
+        <choice><statement><p>15</p></statement><feedback><p>That covers the bread and the filling. What does the choice of sauce do to that number?</p></feedback></choice>
+        <choice correct="yes"><statement><p>30</p></statement><feedback><p>Yes: <m>3\times5\times2=30</m>. That's a different sandwich every day for a month.</p></feedback></choice>
+        <choice><statement><p>125</p></statement><feedback><p>That would be 3 choices from the same list of 5. Here each choice comes from its own list.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gr-check-23">
+      <title>Low rolls</title>
+      <statement correct="no"><p>When you roll two dice, a sum of 2 and a sum of 3 are equally likely.</p></statement>
+      <feedback><p>False. The only way to make 2 is 1 and 1. You can make 3 with 1 and 2, or with 2 and 1, so it's twice as likely: <m>\tfrac{2}{36}</m> instead of <m>\tfrac{1}{36}</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="gr-check-next">
+      <title>Fill in the next number</title>
+      <statement><p>There are 15 ways to reach 4 to 2, and 20 ways to reach 3 to 3. How many ways are there to reach 4 to 3? <fillin mode="number" answer="35" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Just before 4 to 3, the score was one of those two, so add.</p></feedback></test>
+          <test><numcmp value="300"/><feedback><p>You multiplied. But the match didn't pass through one score <em>and then</em> the other. It came through one <em>or</em> the other.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's the difference. Think about who scored the last goal.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>That's <m>4\times3</m>, but goals aren't sandwiches. Use the two numbers you were given.</p></feedback></test>
+          <feedback><p>Not yet. What could the score have been just before the last goal?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Either the Foxes scored last or the Herons did.</p></hint>
+      <solution><p>If the Foxes scored last, it was 3 to 3 just before. If the Herons did, it was 4 to 2. So there are <m>20+15=35</m> ways.</p></solution>
+    </exercise>
+
+    <exercise label="gr-check-sums">
+      <title>Two dice</title>
+      <statement><p>Match each result of rolling two dice with its probability.</p></statement>
+      <cardsort>
+        <match><premise>The sum is 7.</premise><response order="5"><m>\tfrac16</m></response></match>
+        <match><premise>The sum is 12.</premise><response order="1"><m>\tfrac{1}{36}</m></response></match>
+        <match><premise>The sum is 11.</premise><response order="4"><m>\tfrac{1}{18}</m></response></match>
+        <match><premise>The sum is 5.</premise><response order="2"><m>\tfrac19</m></response></match>
+        <match><premise>The sum is even.</premise><response order="3"><m>\tfrac12</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="gr-check-jobs">
+      <title>Two jobs</title>
+      <statement><p>Four friends put their names in a hat. The first name drawn picks the movie and the second name drawn buys the popcorn. Nobody does both. How many ways can it turn out?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>6</p></statement><feedback><p>There are 6 <em>pairs</em> of friends. But picking the movie and buying the popcorn are different jobs, so each pair can turn out two ways.</p></feedback></choice>
+        <choice><statement><p>7</p></statement><feedback><p>You added 4 and 3. Each of the 4 first names can be followed by any of the 3 others.</p></feedback></choice>
+        <choice><statement><p>16</p></statement><feedback><p>That lets the same person be drawn twice. The first name doesn't go back in the hat.</p></feedback></choice>
+        <choice correct="yes"><statement><p>12</p></statement><feedback><p>Yes: 4 choices, and then 3 that are left, so <m>4\times3=12</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="goal-rush-practice">
+    <title>Practice</title>
+
+    <exercise label="gr-tie">
+      <title>A tie</title>
+      <statement><p>List every story that ends 2 to 2. If four goals are scored and each is equally likely to come from either team, what's the probability of a 2 to 2 tie?</p></statement>
+      <answer><p>FFHH, FHFH, FHHF, HFFH, HFHF, HHFF; <m>\tfrac{6}{16}=\tfrac38</m></p></answer>
+      <solution><p>There are 6 stories, the same 6 that's in <xref ref="fig-paths"/>. In all there are <m>2^4=16</m> stories, so the probability is <m>\tfrac{6}{16}=\tfrac38</m>.</p></solution>
+    </exercise>
+
+    <exercise label="gr-coin-spinner">
+      <title>Draw a tree</title>
+      <statement><p>Flip a coin, then spin a spinner with three equal sections marked 1, 2 and 3. Draw the tree. What's the probability of heads followed by an odd number?</p></statement>
+      <answer><p><m>\tfrac{2}{6}=\tfrac13</m></p></answer>
+      <solution><p>The tree has 2 branches, and each splits into 3, so it ends in 6 equally likely outcomes: H1, H2, H3, T1, T2, T3. Two of them, H1 and H3, are heads with an odd number.</p></solution>
+    </exercise>
+
+    <exercise label="gr-read-dice">
+      <title>Read the table</title>
+      <statement><p>Use <xref ref="fig-dice"/>. Find the probability that (a) the sum is 10 or more, (b) both dice show the same number, (c) the sum is <em>not</em> 7. What do the squares for part (b) look like in the table?</p></statement>
+      <answer><p>(a) <m>\tfrac{6}{36}=\tfrac16</m> (b) <m>\tfrac{6}{36}=\tfrac16</m> (c) <m>\tfrac{30}{36}=\tfrac56</m></p></answer>
+      <solution><p>(a) There are three 10s, two 11s and one 12, which makes 6.</p>
+      <p>(b) Doubles sit on the diagonal from the top left to the bottom right, crossing the line of 7s. There are 6 of them.</p>
+      <p>(c) Use the complement: <m>1-\tfrac16=\tfrac56</m>.</p></solution>
+    </exercise>
+
+    <exercise label="gr-passcode">
+      <title>Lock screen</title>
+      <statement><p>How many four-digit passcodes are there, if any digit can go anywhere (even 0 first)? How many of them never repeat a digit? If someone picks a passcode at random, about how likely is it to have a repeated digit?</p></statement>
+      <hint><p>For the last question, use the complement.</p></hint>
+      <answer><p>10,000; 5,040; about 50%</p></answer>
+      <solution><p>There are <m>10\times10\times10\times10=10{,}000</m> codes in all. Without repeats, each digit uses one up: <m>10\times9\times8\times7=5040</m>. So <m>10{,}000-5040=4960</m> codes repeat a digit, which is 49.6% of them.</p></solution>
+    </exercise>
+
+    <exercise label="gr-double-row">
+      <title>Tilt the grid</title>
+      <statement>
+        <p>Tilt the grid of scores so that 0 to 0 is at the top, and keep going to five goals. Each row holds all the scores with the same total number of goals.</p>
+        <figure xml:id="fig-pascal">
+          <caption>The same numbers, tilted</caption>
+          <image source="img/ch11-pascal.svg" width="85%">
+            <shortdescription>A triangle of numbers with rows 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1</shortdescription>
+          </image>
+        </figure>
+        <p><idx>Pascal's triangle</idx>You've rebuilt <term>Pascal's triangle</term> out of a soccer score. It's named for Blaise Pascal, who wrote about it in the 1600s, but mathematicians in India, Persia and China knew it centuries earlier.</p>
+        <p>Add up each row. What do you notice? Explain it with soccer. Then explain why every row reads the same forward and backward.</p>
+      </statement>
+      <answer><p>The totals are 1, 2, 4, 8, 16 and 32. They double.</p></answer>
+      <solution><p>Each row counts every story with a certain number of goals, sorted by final score. One more goal means that every story can continue in two ways, F or H, so there are twice as many. And if the two teams trade letters, every 4 to 1 story turns into a 1 to 4 story, so those counts have to match.</p></solution>
+    </exercise>
+
+    <exercise label="gr-row-six">
+      <title>More goals, more ties?</title>
+      <statement><p>Write the next row of Pascal's triangle, for six goals. Then find the probability of a tie after two goals, after four goals, and after six goals, if both teams are equally likely to score each one. Pat says, <q>The more goals there are, the less likely a tie.</q> A friend disagrees: <q>More goals means more time to even things up!</q> Who's right?</p></statement>
+      <answer><p>1, 6, 15, 20, 15, 6, 1; the probabilities are <m>\tfrac12</m>, <m>\tfrac38</m> and <m>\tfrac{5}{16}</m>.</p></answer>
+      <solution><p>Two goals: <m>\tfrac24=50\%</m>. Four goals: <m>\tfrac{6}{16}=37.5\%</m>. Six goals: <m>\tfrac{20}{64}</m>, which is about 31%. So Pat is right, and is owed an apology. A tie gets less likely, because there are more and more other scores for the match to land on. A tie is still the single most likely score each time, though.</p></solution>
+    </exercise>
+
+    <exercise label="gr-songs">
+      <title>Shuffle play</title>
+      <statement><p>A playlist has 5 songs, and 2 of them are by your favorite artist. An app plays two songs at random. Before you calculate, decide which gives you a better chance that both are by your favorite: (a) the app might repeat a song, or (b) it never repeats one. Then find both probabilities.</p></statement>
+      <hint><p>Which one is like putting the first song back in the hat?</p></hint>
+      <answer><p>(a) <m>\tfrac{4}{25}=16\%</m> (b) <m>\tfrac{2}{20}=10\%</m></p></answer>
+      <solution><p>(a) This is drawing with replacement. There are <m>5\times5=25</m> equally likely pairs of plays. The first is a favorite in 2 ways, and so is the second: <m>2\times2=4</m>.</p>
+      <p>(b) This is drawing without replacement. There are 5 choices and then only 4 left: <m>5\times4=20</m> pairs. The first is a favorite in 2 ways, but that leaves just 1 favorite: <m>2\times1=2</m>.</p></solution>
+    </exercise>
+
+    <exercise label="gr-cards-dice">
+      <title>Cards or dice?</title>
+      <statement><p>You win if two numbers add up to 7. You may roll two dice, or you may draw two cards from a stack of six cards numbered 1 to 6, without putting the first one back. Which gives you a better chance? Explain where the difference comes from.</p></statement>
+      <hint><p>How would the table change if you couldn't get the same number twice?</p></hint>
+      <answer><p>Cards: <m>\tfrac{6}{30}=\tfrac15</m>. Dice: <m>\tfrac{6}{36}=\tfrac16</m>.</p></answer>
+      <solution><p>With cards there are <m>6\times5=30</m> outcomes. In the table, the diagonal of doubles is gone. No double adds up to 7, so all six winning squares are still there. Six wins out of 30 is better than six out of 36.</p></solution>
+    </exercise>
+
+    <exercise label="gr-stations">
+      <title>Two art stations</title>
+      <statement><p>Each student in a class chooses 2 different art stations from a list of 5. The teacher asks how many different choices there are. Jonah says, <q><m>5\times4=20</m>.</q> Priya listed them and got 10. What did each of them count? Who answered the teacher's question?</p></statement>
+      <solution><p>Jonah counted a first choice and then a second choice, so clay then paint and paint then clay were two different things. Priya counted pairs. If the teacher only wants to know which two stations a student visits, the order doesn't matter, and Priya is right. Jonah's work isn't wasted. He counted every pair exactly twice, so <m>20\div2=10</m>. If it matters which station comes first, his 20 is the answer. A good follow-up is, <q>Is clay then paint the same as paint then clay?</q></p></solution>
+    </exercise>
+
+    <exercise label="gr-never-behind">
+      <title><m>\star</m> Never behind</title>
+      <statement><p>In how many of the ten 3 to 2 stories are the Foxes <em>never</em> behind? (Ties are fine.) Find them on the grid of scores by crossing out the circles that aren't allowed. In how many are the Foxes ahead from the first goal to the last, with no ties after 0 to 0?</p></statement>
+      <hint><p>Cross out 0 to 1, 0 to 2 and 1 to 2. Then use the Last Goal Rule on what's left.</p></hint>
+      <answer><p>5 stories are never behind, and 2 are always ahead.</p></answer>
+      <solution>
+        <p>Never behind means staying away from 0 to 1, 0 to 2 and 1 to 2. The number of ways to reach each allowed score is still the sum of the numbers above and to the left, but crossed-out circles count as 0. Along the top row you get 1, 1, 1, 1. In the next row, 1 to 1 has 1 way, 2 to 1 has <m>1+1=2</m>, and 3 to 1 has <m>1+2=3</m>. In the last row, 2 to 2 has 2 ways, and 3 to 2 has <m>3+2=5</m>.</p>
+        <p>To be always ahead, cross out 1 to 1 and 2 to 2 as well. Now only FFFHH and FFHFH are left.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="goal-rush-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="gr-praxis-four">
+      <statement><p>Two number cubes, each with faces numbered 1 through 6, are rolled. What is the probability that the sum of the two numbers is 4?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>\tfrac{1}{12}</m></p></statement><feedback><p>Yes. The outcomes are 1 and 3, 2 and 2, and 3 and 1, so the probability is <m>\tfrac{3}{36}=\tfrac{1}{12}</m>.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac{1}{11}</m></p></statement><feedback><p>There are 11 possible sums, but they aren't equally likely. Count the 36 outcomes instead.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac{1}{18}</m></p></statement><feedback><p>That's 2 out of 36. Don't forget that 1 and 3 is different from 3 and 1.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac19</m></p></statement><feedback><p>That's 4 out of 36. Did you count 2 and 2 twice?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gr-praxis-replace">
+      <statement><p>A box holds 4 red pencils and 6 blue pencils. A student takes one pencil at random and keeps it. It is red. If a second student takes a pencil at random, what is the probability that it is also red?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac25</m></p></statement><feedback><p>That was the probability for the first student. What's in the box now?</p></feedback></choice>
+        <choice><statement><p><m>\tfrac{3}{10}</m></p></statement><feedback><p>You took away the red pencil from the reds, but not from the total.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac49</m></p></statement><feedback><p>There are 9 pencils left, but the one that's gone was red.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac13</m></p></statement><feedback><p>Yes. There are 3 red pencils among the 9 that are left, and <m>\tfrac39=\tfrac13</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gr-praxis-coins">
+      <statement><p>A fair coin is flipped three times. What is the probability of getting exactly two heads?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac14</m></p></statement><feedback><p>The results 0, 1, 2 and 3 heads aren't equally likely. List all the sequences.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac38</m></p></statement><feedback><p>Yes. HHT, HTH and THH are 3 of the 8 equally likely sequences.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac12</m></p></statement><feedback><p>That's the probability of <em>at least</em> two heads. <q>Exactly</q> leaves out HHH.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac23</m></p></statement><feedback><p>Two of the three flips are heads in the event you want, but that isn't its probability.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gr-praxis-class">
+      <statement><p>A spinner has three equal sections: red, blue and green. A student says that spinning it twice has 6 possible outcomes, <q>because there are 3 on the first spin and 3 more on the second.</q> Which of the following would best help the student see the correct number of outcomes?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Having the student spin the spinner 6 times and record the colors</p></statement><feedback><p>That gives some results, but it doesn't show which outcomes are possible for a pair of spins.</p></feedback></choice>
+        <choice><statement><p>Reviewing addition facts for sums up to 10</p></statement><feedback><p>The student added correctly. The trouble is that adding doesn't fit the situation.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Making a table with the first spin along the side and the second spin across the top</p></statement><feedback><p>Yes. The table has <m>3\times3=9</m> cells, one for every pair, so the student can see why this calls for multiplying.</p></feedback></choice>
+        <choice><statement><p>Drawing a spinner that has six equal sections</p></statement><feedback><p>That would support the student's mistake. Two spins of a three-section spinner aren't one spin of a six-section spinner.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

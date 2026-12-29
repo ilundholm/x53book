@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gets In?</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{gap:8px;margin:.45rem 0}
+#tabs button{min-width:46px;padding:.3rem .6rem}#tabs button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+#rule{text-align:center;margin:.3rem 0}#rule small{display:block;color:#5B5F66;font-size:.93rem}#rule b{font-size:1.75rem;color:#8F3A09;white-space:nowrap}
+#line{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px;cursor:pointer}
+#out{min-height:3em;margin:.4rem 0;font-weight:600}
+.nudge{display:grid;grid-template-columns:52px 1fr 1fr 52px;gap:8px;margin:.45rem 0}.nudge button{padding:.3rem 0;white-space:nowrap;font-size:.97rem}
+.rays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:.3rem 0}.rays button{padding:0;display:flex;align-items:center;justify-content:center}.rays svg{width:100%;max-width:64px;height:30px}
+.rays button[aria-pressed=true]{background:#BFDDE0;border-color:#1F6670}
+#verdict{min-height:3em}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row" id="tabs" role="group" aria-label="Choose a rule"></div>
+  <p id="rule"></p>
+  <svg id="line" viewBox="0 0 320 112" role="img"></svg>
+  <div class="nudge"><button id="left" aria-label="Test the next mark to the left">&#9664;</button><button id="in" aria-label="Zoom in">Zoom +</button><button id="off" aria-label="Zoom out">Zoom −</button><button id="right" aria-label="Test the next mark to the right">&#9654;</button></div>
+  <p id="out" aria-live="polite"></p>
+  <p class="dim" id="how">Your graph, with its end at the arrow:</p>
+  <div class="rays" id="rays"></div>
+  <div class="row"><button class="main" id="break">Try to break it</button><button id="wipe">Wipe</button></div>
+  <p id="verdict" class="dim" aria-live="polite"></p>
+</main>
+<script>
+// Test numbers against a rule, shade the ones that work, and let the page hunt for a number that breaks your graph. MIT License.
+// Numbers are kept as whole thousandths, so nothing gets lost in decimals.   ?set=flip loads the second set of rules.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, SVG = $('line');
+var SETS = {                                                     // a x + b (rel) d
+  cart: [[3, 14, '\u2265', 35, 'Free shipping'], [3, 14, '\u2264', 41, 'What you can spend'], [4, -3, '>', 5, 'Rule 3'], [2, 1, '<', -4, 'Rule 4']],
+  flip: [[-2, 10, '\u2264', 4, 'Rule 1'], [-1, 5, '>', 7, 'Rule 2'], [-4, 1, '<', 3, 'Rule 3']]
+};
+var RULES = SETS[new URLSearchParams(location.search).get('set')] || SETS.cart;
+var RAYS = [[-1, true], [-1, false], [1, false], [1, true]], STEP = [1000, 100, 10, 1], done = {};
+var at = 0, R, v, mid, zoom, tested, ray, touched;
+function num(t) { return (t < 0 ? '\u2212' : '') + String(Math.abs(t) / 1000).replace(/^\./, '0.'); }
+function show(r) {
+  var x = '<i>x</i>', a = Math.abs(r[0]) === 1 ? x : Math.abs(r[0]) + x;
+  return (r[0] < 0 ? r[1] + ' \u2212 ' + a : a + (r[1] < 0 ? ' \u2212 ' : ' + ') + Math.abs(r[1])) + ' ' + r[2].replace('<', '&lt;').replace('>', '&gt;') + ' ' + num(r[3] * 1000);
+}
+function value(r, t) { return r[0] * t + r[1] * 1000; }            // left side, in thousandths
+function holds(l, rel, d) { return rel === '<' ? l < d : rel === '>' ? l > d : rel === '\u2264' ? l <= d : l >= d; }
+function works(t) { return holds(value(R, t), R[2], R[3] * 1000); }
+function sum(t) {                                                 // the arithmetic, written out
+  var a = Math.abs(R[0]), p = (a === 1 ? '' : a) + '(' + num(t) + ')';
+  return (R[0] < 0 ? R[1] + ' \u2212 ' + p : p + (R[1] < 0 ? ' \u2212 ' : ' + ') + Math.abs(R[1])) + ' = ' + num(value(R, t));
+}
+function shaded(t) { return ray && (t === ray.end ? ray.closed : (t - ray.end) * ray.dir > 0); }
+function X(t) { return 160 + 14.2 * (t - mid) / STEP[zoom]; }
+function draw() {
+  var s = STEP[zoom], g = Kit.clear(SVG), Y = 72, i, t;
+  for (i = -10; i <= 10; i++) {
+    var big = i % 5 === 0; t = mid + i * s;
+    Kit.svg('line', { x1: X(t), x2: X(t), y1: Y - (big ? 9 : 5), y2: Y + (big ? 9 : 5), stroke: c.ink, 'stroke-width': big ? 1.6 : 1 }, g);
+    if (big) Kit.svg('text', { x: X(t), y: Y + 27, 'text-anchor': Math.abs(i) < 10 ? 'middle' : i < 0 ? 'start' : 'end', dx: Math.abs(i) < 10 ? 0 : i < 0 ? -12 : 12, 'font-size': 15, fill: c.ink }, g, num(t));
+  }
+  Kit.svg('path', { d: 'M4 72H316M10 67L4 72L10 77M310 67L316 72L310 77', fill: 'none', stroke: c.ink, 'stroke-width': 1.6 }, g);
+  if (ray) {
+    var e = X(ray.end), a = ray.dir > 0 ? Math.max(e, 5) : 5, b = ray.dir > 0 ? 315 : Math.min(e, 315);
+    if (b > a) Kit.svg('line', { x1: a, x2: b, y1: Y, y2: Y, stroke: c.teal, 'stroke-width': 7, opacity: .75 }, g);
+    if (e > -6 && e < 326) Kit.svg('circle', { cx: e, cy: Y, r: 6.5, fill: ray.closed ? c.teal : c.white, stroke: c.teal, 'stroke-width': 2.6 }, g);
+  }
+  Object.keys(tested).forEach(function (k) {
+    var x = X(+k), y = 48; if (x < 5 || x > 315) return;
+    if (tested[k]) Kit.svg('circle', { cx: x, cy: y, r: 5.2, fill: c.teal }, g);
+    else Kit.svg('path', { d: 'M' + (x - 4) + ' ' + (y - 4) + 'l8 8m0 -8l-8 8', stroke: c.orange, 'stroke-width': 2.4 }, g);
+  });
+  var px = X(v); Kit.svg('path', { d: 'M' + px + ' 38l-6.5 -13h13z', fill: c.bright, stroke: c.ink }, g);
+  Kit.svg('text', { x: Math.max(24, Math.min(296, px)), y: 19, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: c.ink }, g, num(v));
+  SVG.setAttribute('aria-label', 'Number line from ' + num(mid - 10 * s) + ' to ' + num(mid + 10 * s) + '. Arrow at ' + num(v) + '.' + (ray ? ' Shaded to the ' + (ray.dir > 0 ? 'right' : 'left') + ' of ' + num(ray.end) + ', ' + (ray.closed ? 'closed' : 'open') + ' circle.' : ''));
+  $('in').disabled = zoom === 3; $('off').disabled = zoom === 0; $('break').disabled = !ray;
+  [].forEach.call($('rays').children, function (b, j) { b.setAttribute('aria-pressed', !!ray && ray.dir === RAYS[j][0] && ray.closed === RAYS[j][1]); });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function report() {
+  if (!touched) { $('out').textContent = 'Tap the line to test a number.'; return; }
+  var d = num(R[3] * 1000), l = num(value(R, v)), ok = works(v);
+  $('out').innerHTML = sum(v) + '.<br>Is ' + l + ' ' + R[2].replace('<', '&lt;').replace('>', '&gt;') + ' ' + d + '? ' + (ok ? 'Yes. ' : 'No. ') + num(v) + (ok ? ' works.' : ' doesn\u2019t.') + (zoom === 3 ? ' (The zoom stops here. The numbers don\u2019t.)' : '');
+}
+function test(t) {
+  v = Math.max(-10000, Math.min(10000, t)); touched = true; tested[v] = works(v);
+  if (Math.abs(v - mid) > 10 * STEP[zoom]) mid = v;
+  report(); draw();
+}
+function setZoom(z) { zoom = z; mid = z ? v : 0; report(); draw(); }
+function place(j) { ray = { end: v, dir: RAYS[j][0], closed: RAYS[j][1] }; $('verdict').textContent = 'Can the page find a number that proves this graph wrong?'; draw(); }
+function hunt() {                                                // every thousandth from -10 to 10; prefer the roundest number that breaks it
+  var best = null, score = -1;
+  if (works(ray.end) !== shaded(ray.end)) return ray.end;
+  for (var t = -10000; t <= 10000; t++) if (works(t) !== shaded(t)) {
+    var r = (t % 1000 ? t % 500 ? t % 100 ? t % 10 ? 0 : 1 : 2 : 3 : 4) * 100000 - Math.abs(t - ray.end);
+    if (best === null || r > score) { best = t; score = r; }
+  }
+  if (best === null) {                                            // the end could still be a hair off: look halfway to the true boundary
+    var edge = 1000 * (R[3] - R[1]) / R[0]; if (edge !== ray.end) best = (edge + ray.end) / 2;
+  }
+  return best;
+}
+function tryBreak() {
+  var t = hunt();
+  if (t === null) {
+    done[at] = true; tabs();
+    $('verdict').innerHTML = '<b>Couldn\u2019t break it.</b> The page tried more than 20,000 numbers, and your graph was right about every one.';
+  } else {
+    while (zoom < 3 && t % STEP[zoom]) zoom++;
+    if (zoom) mid = Math.round(t);
+    if (t % 1) { tested[t] = works(t); draw(); } else test(t);
+    $('verdict').innerHTML = '<b>Broken.</b> Your graph ' + (shaded(t) ? 'includes ' + num(t) + ', which doesn\u2019t work.' : 'leaves out ' + num(t) + ', which does work.');
+  }
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function tabs() {
+  Kit.clear($('tabs')); RULES.forEach(function (r, i) { Kit.html('button', { 'aria-pressed': i === at, 'aria-label': 'Rule ' + (i + 1) + (done[i] ? ', done' : ''), onclick: function () { load(i); } }, $('tabs'), (i + 1) + (done[i] ? ' \u2713' : '')); });
+}
+function load(i) {
+  at = i; R = RULES[i]; v = mid = zoom = 0; tested = {}; ray = null; touched = false;
+  $('rule').innerHTML = '<small>' + (/^Rule/.test(R[4]) ? 'Which numbers work?' : R[4]) + '</small><b>' + show(R) + '</b>'; $('verdict').textContent = ''; tabs(); report(); draw();
+}
+RAYS.forEach(function (r, j) {
+  var b = Kit.html('button', { 'aria-label': 'Shade to the ' + (r[0] > 0 ? 'right' : 'left') + ', ' + (r[1] ? 'closed' : 'open') + ' circle', onclick: function () { place(j); } }, $('rays'));
+  var s = Kit.svg('svg', { viewBox: '0 0 64 30', 'aria-hidden': 'true' }, b), e = r[0] > 0 ? 18 : 46, o = 32 + 26 * r[0];
+  Kit.svg('path', { d: 'M' + e + ' 15H' + o + 'M' + (o - 7 * r[0]) + ' 9L' + o + ' 15L' + (o - 7 * r[0]) + ' 21', fill: 'none', stroke: c.teal, 'stroke-width': 4 }, s);
+  Kit.svg('circle', { cx: e, cy: 15, r: 7, fill: r[1] ? c.teal : c.white, stroke: c.teal, 'stroke-width': 3 }, s);
+});
+SVG.addEventListener('pointerdown', function (e) { var q = Kit.point(SVG, e)[0]; test(mid + Math.max(-10, Math.min(10, Math.round((q - 160) / 14.2))) * STEP[zoom]); });
+$('left').onclick = function () { test(v - STEP[zoom]); };
+$('right').onclick = function () { test(v + STEP[zoom]); };
+$('in').onclick = function () { setZoom(zoom + 1); };
+$('off').onclick = function () { setZoom(zoom - 1); };
+$('break').onclick = tryBreak;
+$('wipe').onclick = function () { load(at); };
+load(0);
+
+window.selfTest = function () {
+  var bad = [], word = { '<': [-1, false], '>': [1, false], '\u2264': [-1, true], '\u2265': [1, true] };
+  RULES.forEach(function (r, i) {
+    load(i);
+    var end = (r[3] - r[1]) / r[0], want = word[r[2]].slice(); if (r[0] < 0) want[0] = -want[0];      // solved by algebra, not by the page's own test
+    for (var k = 0; k < 40; k++) {                                  // walk with the buttons
+      $(k < 10 ? 'left' : 'right').click();
+      var x = k < 10 ? -(k + 1) : k - 19; x = Math.max(-10, Math.min(10, x));
+      var yes = x === end ? want[1] : (x - end) * want[0] > 0;
+      if (/ works\./.test($('out').textContent) !== yes) bad.push('wrong verdict at ' + x + ' for rule ' + i);
+    }
+    for (var e = -10; e <= 10; e += .5) RAYS.forEach(function (q, j) {
+      load(i); $('in').click(); test(e * 1000); $('rays').children[j].click(); $('break').click();
+      var right = e === end && q[0] === want[0] && q[1] === want[1], said = /Couldn/.test($('verdict').textContent);
+      if (right !== said) bad.push('graph check wrong: rule ' + i + ', end ' + e + ', ray ' + j);
+      if (!said) { var t = v / 1000, w = t === end ? want[1] : (t - end) * want[0] > 0, sh = t === e ? q[1] : (t - e) * q[0] > 0; if (w === sh) bad.push('not a counterexample: ' + t + ' for rule ' + i + ', end ' + e + ', ray ' + j); }
+    });
+    load(i); test(end * 1000); for (var z = 0; z < 3; z++) { $('in').click(); $('right').click(); if (tested[v] !== (want[0] > 0)) bad.push('zoomed test wrong'); $('left').click(); if (v !== end * 1000) bad.push('left did not undo right'); }
+  });
+  load(0); if (RULES === SETS.cart) {                              // a hair off must be caught, too
+    load(2); setZoom(3); test(2001); $('rays').children[3].click(); $('break').click();
+    if (!/leaves out 2\.0005/.test($('verdict').textContent)) bad.push('missed a graph that is a hair off: ' + $('verdict').textContent);
+  }
+  done = {}; load(0); return bad;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-a-sale-on-a-sale">
+  <title>A Sale on a Sale</title>
+
+  <introduction>
+    <p>You've been watching a jacket for weeks, and it's finally 30% off. At checkout, a code takes an <em>extra</em> 20% off. Your roommate looks over your shoulder and says, <q>30 plus 20. Half price!</q> Before you pay, see whether you agree.</p>
+  </introduction>
+
+  <subsection xml:id="sos-play">
+    <title>Play</title>
+
+    <exploration xml:id="sos-play-stack" label="sos-play-stack">
+      <title>Stack the coupons</title>
+      <introduction>
+        <p>Each puzzle starts with a price. Make a guess, and then tap the coupons in any order you like. The little marks on a bar cut <em>that</em> bar into tenths.</p>
+        <figure xml:id="fig-sos-stack">
+          <caption>Stack the Coupons</caption>
+          <interactive xml:id="int-sos" label="int-sos" iframe="widgets/a-sale-on-a-sale.html" width="100%" aspect="4:5">
+            <shortdescription>Apply percent and dollar coupons to a price in any order and watch a bar get cut at each step</shortdescription>
+            <static>
+              <p>Cut a strip of paper 20 centimeters long. It's an $80 jacket, so each centimeter is $4. Fold it to find 30% of its length, and cut that off. Now find 20% of <em>what's left</em>, and cut that off, too. Measure what remains. Is it half of the original strip? Start over with a new strip, and make the cuts in the other order.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Do <q>A sale on a sale,</q> and try both orders. What percent off is it, altogether? Does the order matter?</p></statement>
+        <answer><p>It's 44% off, and the order doesn't matter. The jacket costs $44.80 either way.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do <q>Ten dollars off.</q> Does the order matter now? Which one do you want scanned first, and why?</p></statement>
+        <answer><p>It matters. If the 25% comes off first, you pay $50. If the $10 comes off first, you pay $52.50. You want 25% of the biggest number you can get.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do <q>Up, then down.</q> Then try it in the other order. Where did the missing $5 go?</p></statement>
+        <hint><p>How many dollars is 25% of $80? How many is 25% of $100?</p></hint>
+        <answer><p>Going up, 25% is $20. Coming down, 25% is $25, because it's 25% of $100.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do <q>Get it back.</q> Were you surprised by which raise worked?</p></statement>
+        <answer><p>It takes 25% more to undo 20% off. The price fell by $16, and $16 is 25% of the new price, $64.</p></answer>
+      </task>
+      <task>
+        <statement><p>In <q>Free play,</q> how close can you get to $50 without using the 50% coupon?</p></statement>
+        <answer><p>The closest is $50.40. One way is 10%, 20% and 30% off, in any order.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="sos-what">
+    <title>A percent of what?</title>
+
+    <p>A percent is a fraction, so it needs a whole. The 30% was 30% of $80. But the 20% didn't come off of $80. By the time that coupon was scanned, the jacket was $56, and 20% of $56 is only $11.20.</p>
+
+    <figure xml:id="fig-sos-bars">
+      <caption>The second coupon works on a smaller whole</caption>
+      <image source="img/ch07-stack.svg" width="92%">
+        <shortdescription>A bar for $80 with 3 of 10 parts crossed out, a shorter bar for $56 with 1 of 5 crossed out, and $44.80 left, 56% of $80</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx><h>percent</h><h>of a quantity</h></idx>To find a percent of an amount, multiply: <m>p\%</m> of an amount is <m>\frac p{100}</m> <em>times</em> the amount. In your head, build it out of friendly pieces. For a 20% tip on a $38 meal, 10% is $3.80, so 20% is $7.60. For 15%, take 10% and half of that again: <m>3.80+1.90=5.70</m>.</p>
+
+    <p>When a price changes, there's a shorter way to think. Don't ask what comes off. Ask what's <em>left</em>. After 30% off, you pay 70%. After 20% off, you pay 80% <em>of that</em>:
+      <md>0.80\times0.70\times80=0.56\times80=44.80.</md>
+      You pay 56%, so the whole deal is 44% off.</p>
+
+    <p>Going up works the same way. An 8% sales tax means that you pay all of the price and 8% more. That's 108% of it, so multiply by 1.08.</p>
+
+    <theorem xml:id="thm-sos-multiply">
+      <title>Percent changes multiply</title>
+      <statement><p>Raising or lowering an amount by a percent is the same as multiplying it by one number. So if you make several percent changes in a row, their order doesn't matter.</p></statement>
+      <proof>
+        <p>Raising an amount by <m>p\%</m> leaves you with 100% of it and <m>p\%</m> more. By the distributive property, that's <m>1+\frac p{100}</m> times the amount. Lowering it by <m>p\%</m> leaves <m>1-\frac p{100}</m> times the amount.</p>
+        <p>Doing several changes means multiplying by several numbers. You can multiply numbers in any order and get the same product.</p>
+      </proof>
+    </theorem>
+
+    <p>So the cashier can scan percent coupons in any order. A <em>dollar</em> coupon is different, because it subtracts. Multiplying and subtracting don't trade places. If the $10 goes first, then the 25% coupon takes 25% off of a price that's already $10 smaller, and you lose 25% of $10. That's the $2.50.</p>
+  </subsection>
+
+  <subsection xml:id="sos-back">
+    <title>Why don't 20% up and 20% down cancel?</title>
+
+    <p>If you add 20 and subtract 20, you're back where you started. It <em>feels</em> as though percents should do that, too. Watch what happens to a $50 ticket.</p>
+
+    <figure xml:id="fig-sos-updown">
+      <caption>Both changes are 20%, but they aren't the same size</caption>
+      <image source="img/ch07-up-down.svg" width="94%">
+        <shortdescription>$50 as five $10 parts plus one more, then $60 as five $12 parts with one taken away. It ends at $48, short of $50.</shortdescription>
+      </image>
+    </figure>
+
+    <p>On the way up, the whole is $50, so 20% is $10. On the way down, the whole is $60, so 20% is $12. You took away more than you added. It's the same percent of a <em>larger</em> whole.</p>
+
+    <p>Does it help to go down first? No. Then you take away 20% of $50, which is $10, and add back 20% of $40, which is only $8. You end at $48 again. The theorem told us to expect that, because <m>1.2\times0.8=0.96</m> in either order.</p>
+
+    <p>Then what <em>does</em> undo a cut?</p>
+
+    <exploration xml:id="sos-play-undo" label="sos-play-undo">
+      <title>The way back up</title>
+      <introduction>
+        <p>Start with $100 each time. Use a calculator when you need one.</p>
+      </introduction>
+      <task>
+        <statement><p>Cut $100 by 10%, 20%, 50% and 75%. For each one, what percent raise gets you back to $100?</p></statement>
+        <hint><p>Find how many dollars you need. What percent is that of the amount you have <em>now</em>?</p></hint>
+        <answer><p>About 11.1%, then 25%, 100% and 300%.</p></answer>
+      </task>
+      <task>
+        <statement><p>Think about the 20% cut as a fraction. You took away 1 of 5 equal parts. How many parts are left? What fraction of those do you need to add? Use the same idea to undo a cut of <m>\frac17</m>, without a calculator.</p></statement>
+        <answer><p>There are 4 parts left, and you need to add 1 more, so it's <m>\frac14</m>, or 25%. To undo a cut of <m>\frac17</m>, raise it by <m>\frac16</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Is there any cut that you can't undo?</p></statement>
+        <answer><p>100%. Any percent of $0 is still $0.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Take away 1 part of 5, and 4 are left. To get the fifth part back, you have to add 1 for every 4. The part didn't change. The whole did.</p>
+  </subsection>
+
+  <subsection xml:id="sos-before">
+    <title>What was the price before?</title>
+
+    <p>You paid $42 for shoes that were 30% off, and you'd like to know the original price. It's tempting to add 30% back on. But we just saw why that doesn't work: 30% of $42 isn't what came off. The $42 isn't the whole. It's the 70% that's left.</p>
+
+    <figure xml:id="fig-sos-whole">
+      <caption>$42 fills 7 of the 10 parts</caption>
+      <image source="img/ch07-whole.svg" width="94%">
+        <shortdescription>A bar of 10 parts. Seven are marked $6 and labeled 70% is $42. Three are crossed out, 30% off. The whole bar is unknown.</shortdescription>
+      </image>
+    </figure>
+
+    <p>If 7 parts are $42, then each part is $6, and all 10 parts are $60. In symbols, <m>0.70\times w=42</m>, so <m>w=42\div0.70=60</m>. Always check it going forward: 30% of $60 is $18, and <m>60-18=42</m>.</p>
+
+    <p><idx><h>percent</h><h>increase and decrease</h></idx>Sometimes it's the percent that you don't know. To find a <term>percent increase</term> or <term>percent decrease</term>, compare the change with the amount you <em>started</em> with:
+      <md>\text{percent change}=\frac{\text{change}}{\text{starting amount}}.</md>
+      Then write it as a percent.</p>
+
+    <example xml:id="ex-sos-points">
+      <title>Up 10, or up 25?</title>
+      <statement>
+        <p>In the fall, 40% of a club's members came to meetings. In the spring, 50% did. (The number of members didn't change.) The president writes, <q>Attendance is up 10%.</q> The secretary writes, <q>Attendance is up 25%.</q> Who's right?</p>
+        <image source="img/ch07-points.svg" width="90%"><shortdescription>Two bars of 10 boxes. Fall has 4 shaded, 40%. Spring has 5 shaded, 50%.</shortdescription></image>
+      </statement>
+      <solution>
+        <p>If the club has 200 members, then 80 came in the fall and 100 came in the spring. That's 20 more people, and <m>\frac{20}{80}</m> is 25%. The secretary is right: attendance went up by 25% of <em>what it was</em>.</p>
+        <p>The president subtracted <m>50-40</m>. That 10 means something, too, but it's a percent of the whole <em>club</em>, not of the fall attendance. The way to say it is <q>up 10 <em>percentage points</em>.</q></p>
+      </solution>
+    </example>
+
+    <p><idx>percentage points</idx>When you subtract one percent from another, the answer is in <term>percentage points</term>. When you compare the change with the starting amount, the answer is a percent. So 40% to 50% is 10 percentage points, and it's a 25% increase. It's easy to mix them up in a headline, and it's tempting to do it on purpose. <q>The fee doubled!</q> and <q>The fee rose by one tenth of a percentage point</q> can be the same news: 0.1% became 0.2%. When you see one of them, work out the other.</p>
+  </subsection>
+
+  <subsection xml:id="sos-lens">
+    <title>Teacher's Lens</title>
+    <p>Almost every percent mistake is a mistake about the whole. When you aren't sure what a child is thinking, ask them to finish the sentence: <q>That's 20% of ...</q></p>
+
+    <activity xml:id="sos-lens-act" label="sos-lens-act">
+      <title>Percent of what?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>A game is on sale for $36, which is 20% off. Rosa finds the original price: <q>20% of 36 is 7.20, so it was $43.20.</q></p></stack>
+          </sidebyside>
+          <p>How could Rosa find out for herself that $43.20 isn't right? What picture would you draw with her?</p>
+        </statement>
+        <solution><p>Ask her to put it on sale and see: 20% off of $43.20 is $34.56, not $36. She's doing something sensible, trying to undo the sale by going backward. But 20% <em>of the sale price</em> isn't what came off. Draw a bar for the original price, cut it into 5 parts, and cross one out. The 4 parts that are left are $36. She can take it from there: $9 in each part, and $45 in all. Checking an answer by running the story forward is a habit that will save her again and again.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat reports on the bus system: <q>Ridership fell 50% last year, but this year it rose 50%. We're right back where we started!</q></p></stack>
+          </sidebyside>
+          <p>If there were 8,000 riders a day at the start, how many are there now? What would the second number have to be for Pat to be right?</p>
+        </statement>
+        <solution><p>It fell to 4,000. Then it rose by half of <em>4,000</em>, to 6,000. That's still 25% below where it started. To get back to 8,000 it would have to rise by 100%. Pat added <m>-50</m> and <m>+50</m>, but those percents have different wholes. This is a good one to act out with counters: take away half, and then add half of what you have.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>The class needs 16% of 25. Ada looks at it for a second and says, <q>That's the same as 25% of 16. It's 4.</q></p></stack>
+          </sidebyside>
+          <p>Does that always work? Why? Give Ada a problem where her trick helps, and one where it doesn't.</p>
+        </statement>
+        <solution><p>It always works. 16% of 25 is <m>\frac{16}{100}\times25</m>, and 25% of 16 is <m>\frac{25}{100}\times16</m>. Both of them are <m>16\times25\div100</m>. It helps when the second number is a friendly percent, as in 44% of 50 (half of 44, or 22) or 12% of 75 (three fourths of 12, or 9). It doesn't help much with 37% of 62. Ask Ada to explain it to the class. The trick is worth a lot more with its reason attached.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="sos-check">
+    <title>Check Yourself</title>
+
+    <exercise label="sos-check-pay">
+      <title>What do you pay?</title>
+      <statement><p>A backpack costs $65, and it's 40% off. How many dollars do you pay? <fillin mode="number" answer="39" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. You pay 60% of $65.</p></feedback></test>
+          <test><numcmp value="26"/><feedback><p>That's how much you save. How much do you pay?</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>It looks as though you took off 40 <em>dollars</em>. What's 40% of $65?</p></feedback></test>
+          <test><numcmp value="91"/><feedback><p>That's 40% <em>more</em> than $65. It's supposed to be a sale.</p></feedback></test>
+          <feedback><p>Not yet. Ten percent of $65 is $6.50.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>10% is $6.50, so 60% is <m>6\times6.50=39</m> dollars.</p></solution>
+    </exercise>
+
+    <exercise label="sos-check-two">
+      <title>Another sale on a sale</title>
+      <statement><p>Everything is 40% off, and members take another 10% off at the register. What's the total discount for a member?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>46%</p></statement><feedback><p>Yes. You pay 90% of 60%, which is 54%.</p></feedback></choice>
+        <choice><statement><p>50%</p></statement><feedback><p>That adds the percents. But the 10% is taken from the sale price, not from the original price.</p></feedback></choice>
+        <choice><statement><p>54%</p></statement><feedback><p>That's the percent that you <em>pay</em>. How much is off?</p></feedback></choice>
+        <choice><statement><p>4%</p></statement><feedback><p>That's 10% of 40%. Think about what's left after each step: first 60%, and then 90% of that.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sos-check-match">
+      <title>One number does it</title>
+      <statement><p>Match each change with the number you'd multiply by.</p></statement>
+      <cardsort>
+        <match><premise>15% more</premise><response order="2">1.15</response></match>
+        <match><premise>15% off</premise><response order="3">0.85</response></match>
+        <match><premise>85% off</premise><response order="4">0.15</response></match>
+        <match><premise>150% more</premise><response order="1">2.5</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="sos-check-whole">
+      <title>Find the whole</title>
+      <statement><p>24 students signed up for a trip. That's 30% of the grade. How many students are in the grade? <fillin mode="number" answer="80" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 10% is 8 students, so 100% is 80.</p></feedback></test>
+          <test><numcmp value="7.2"/><feedback><p>That's 30% <em>of</em> 24. But here, 24 is the part. Should the whole grade be larger or smaller than 24?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That's 10% of the grade. You're almost there.</p></feedback></test>
+          <test><numcmp value="31.2"/><feedback><p>It looks as though you added 30% to 24. The 24 students <em>are</em> the 30%.</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>It looks as though you added 24 and 30, but one is a number of students and the other is a percent.</p></feedback></test>
+          <feedback><p>Not yet. If 30% is 24 students, how many is 10%?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>30% is 24, so 10% is 8 and 100% is 80.</p></solution>
+    </exercise>
+
+    <exercise label="sos-check-true">
+      <title>True or false?</title>
+      <statement correct="no"><p>If a price goes up by 10% and then up by 10% again, it has gone up by 20% in all.</p></statement>
+      <feedback><p>False. It's a little more, 21%, because the second 10% includes 10% of the first raise. A $100 price goes to $110 and then to $121.</p></feedback>
+    </exercise>
+
+    <exercise label="sos-check-points">
+      <title>Say it right</title>
+      <statement><p>Last year, 20% of a school's students biked to school. This year, 30% do. Which statements are correct? (The school has the same number of students.) Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>The number of bikers went up by 10%.</p></statement><feedback><p>If the school has 100 students, bikers went from 20 to 30. Is 10 more students only 10% of 20?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The percent who bike went up by 10 percentage points.</p></statement><feedback><p>Yes. Subtracting percents gives percentage points.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The number of bikers went up by 50%.</p></statement><feedback><p>Yes. From 20 to 30 out of every 100 is half again as many.</p></feedback></choice>
+        <choice><statement><p>Half of the students bike now.</p></statement><feedback><p>The <em>increase</em> is half of last year's number, but only 30% of the students bike now.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="sos-practice">
+    <title>Practice</title>
+
+    <exercise label="sos-dinner">
+      <title>Splitting the check</title>
+      <statement><p>Dinner for four costs $80 before tax and tip. The tax is 9%. You want to leave a tip of 20% of the price before tax. What's the total? If you split it equally, how much does each person pay? Now do it again with one multiplication.</p></statement>
+      <answer><p>$103.20, or $25.80 each</p></answer>
+      <solution><p>The tax is <m>0.09\times80=7.20</m> dollars, and the tip is $16. The total is <m>80+7.20+16=103.20</m>. In one step, you pay <m>100\%+9\%+20\%=129\%</m>, and <m>1.29\times80=103.20</m>. We can add these percents, because both of them are percents of the same whole, $80. Each share is <m>103.20\div4=25.80</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sos-strip">
+      <title>Read the strip</title>
+      <statement>
+        <p>Write a percent problem that goes with this picture. Then solve it.</p>
+        <image source="img/ch07-strip-read.svg" width="90%"><shortdescription>A strip in 5 equal parts with 3 shaded. The shaded part is 60%, 45 songs. The whole is 100%, unknown songs.</shortdescription></image>
+      </statement>
+      <answer><p>For example: <q>You've heard 45 songs on a playlist, and that's 60% of it. How many songs does the playlist have?</q> It has 75.</p></answer>
+      <solution><p>Each part is 20%. Three parts are 45 songs, so one part is 15 songs, and all five parts are 75.</p></solution>
+    </exercise>
+
+    <exercise label="sos-followers">
+      <title>There and back</title>
+      <statement><p>A photo page went from 240 followers to 300, and then lost 60 of them. What was the percent increase? What was the percent decrease? Why are they different, when both of them are 60 people?</p></statement>
+      <answer><p>25% up and 20% down</p></answer>
+      <solution><p>Going up, <m>\frac{60}{240}=25\%</m>. Going down, <m>\frac{60}{300}=20\%</m>. It's the same 60 people, but they're compared with different starting amounts.</p></solution>
+    </exercise>
+
+    <exercise label="sos-before-raise">
+      <title>Before the raise</title>
+      <statement><p>After a 15% raise, a tutor earns $18.40 an hour. What did the tutor earn before? Explain why subtracting 15% from $18.40 gives the wrong answer.</p></statement>
+      <hint><p>$18.40 is what percent of the old wage?</p></hint>
+      <answer><p>$16</p></answer>
+      <solution><p>$18.40 is 115% of the old wage, so the old wage is <m>18.40\div1.15=16</m> dollars. Check: 15% of $16 is $2.40, and <m>16+2.40=18.40</m>. If you take 15% off of $18.40, you're taking 15% of the <em>new</em> wage, which is $2.76, and that's more than the raise was.</p></solution>
+    </exercise>
+
+    <exercise label="sos-tax-first">
+      <title>Explain why</title>
+      <statement><p>You have a coupon for 25% off, and the sales tax is 8%. Ari wants the coupon taken off before the tax is added, <q>so that I pay less tax.</q> Bo wants the tax added first, <q>so that I get 25% off the tax, too.</q> Who pays less? Explain without choosing a price.</p></statement>
+      <answer><p>They pay the same amount.</p></answer>
+      <solution><p>Ari multiplies by 0.75 and then by 1.08. Bo multiplies by 1.08 and then by 0.75. The product is the same in either order, <m>0.81</m> of the price. Both of their reasons are true, too. Paying less tax and getting 25% off the tax are the same savings. (It does make a difference to the store and the state, because it changes how much of the money counts as tax.)</p></solution>
+    </exercise>
+
+    <exercise label="sos-classroom">
+      <title>In the classroom</title>
+      <statement><p>The question was, <q>What percent of 20 is 5?</q> One student wrote <m>20\div5=4</m>, so 4%. Another wrote, <q>5% of 20 is 1.</q> What was each student thinking? How would you use a strip to help both of them?</p></statement>
+      <solution><p>The first student compared the two numbers by dividing, which is a good idea, but found how many times 5 fits into 20. That 4 means that 5 is <m>\frac14</m> of 20, and it's one step from the answer. The second student answered a different question: they saw a 5, a 20 and the word <q>percent,</q> and put them together. Draw a strip for 20, and label its ends 0% and 100%. Mark off 5. It takes 4 of those to fill the strip, so each one is 25%. The strip helps the second student because the 5 has to be drawn as an <em>amount</em>, not as a percent.</p></solution>
+    </exercise>
+
+    <exercise label="sos-bogo">
+      <title>Which is the better sale?</title>
+      <statement><p>One store has 30% off everything. Another has <q>Buy one, get one half off.</q> You need two shirts that cost the same. Which sale is better? What percent off is the second one, really? What if you need only one shirt? What if the second shirt costs less than the first?</p></statement>
+      <answer><p>30% off is better. For two shirts at the same price, the second sale is 25% off.</p></answer>
+      <solution><p>Suppose that each shirt is $20. The second sale costs <m>20+10=30</m> dollars instead of $40. That's $10 off of $40, or 25%. (It's 50% of only <em>half</em> of what you bought.) If you need only one shirt, then the second sale gives you nothing at all. And stores usually take the half off of the cheaper item. If the second shirt costs less, then you save less than 25%.</p></solution>
+    </exercise>
+
+    <exercise label="sos-headline">
+      <title>Two headlines</title>
+      <statement><p>An app used to crash 1 time in every 500 uses. After an update, it crashes 1 time in every 250. (We made up these numbers.) Write one true headline that sounds alarming and one true headline that sounds calm. Which would you want to read, and what else would you want to know?</p></statement>
+      <hint><p>What percent of the time did it crash before? What percent now?</p></hint>
+      <solution><p>The rate went from 0.2% to 0.4%. Alarming: <q>Crashes up 100% after update!</q> Calm: <q>Crash rate rises by 0.2 percentage points.</q> Both are true. The most honest version gives both rates: <q>The app now crashes 1 time in 250. It used to be 1 in 500.</q> When you see only a percent change, ask what it's a percent <em>of</em>.</p></solution>
+    </exercise>
+
+    <exercise label="sos-fake">
+      <title><m>\star</m> Anatomy of a fake sale</title>
+      <statement><p>A store wants a sign that says <q>40% off,</q> but it doesn't want to charge a penny less than its regular price of $60. So it secretly raises the price first. How much does it have to raise the price? What percent raise is that? Find the raise that hides a <q>50% off</q> sign and a <q>25% off</q> sign. As a shopper, how can you protect yourself?</p></statement>
+      <hint><p>After 40% off, 60% is left. The $60 has to be that 60%.</p></hint>
+      <answer><p>It raises the price to $100, which is a raise of about 66.7%. The others are 100% and about 33.3%.</p></answer>
+      <solution><p>We need 60% of the fake price to be $60, so the fake price is $100. The raise is $40 on $60, or <m>\frac23</m>. With parts, 40% off takes away 2 parts of 5 and leaves 3, so the raise has to add back 2 parts for every 3. For 50% off, it takes away 1 of 2, so the raise is 1 for every 1, or 100%. For 25% off, it takes away 1 of 4, so the raise is <m>\frac13</m>. To protect yourself, ignore the percent and look at the dollars. Compare the final price with what other stores charge, or with what it cost last month. A percent off is only as honest as its whole.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="sos-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="sos-praxis-increase">
+      <statement><p>The price of a class trip rose from $50 to $65. What was the percent increase?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>15%</p></statement><feedback><p>The increase is 15 <em>dollars</em>. What percent of $50 is that?</p></feedback></choice>
+        <choice><statement><p>23%</p></statement><feedback><p>It looks as though you compared $15 with $65. A percent increase compares the change with the starting amount.</p></feedback></choice>
+        <choice correct="yes"><statement><p>30%</p></statement><feedback><p>Yes. <m>\frac{15}{50}=\frac{30}{100}</m>.</p></feedback></choice>
+        <choice><statement><p>130%</p></statement><feedback><p>The new price is 130% <em>of</em> the old price. How much is the increase?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sos-praxis-original">
+      <statement><p>After a 25% discount, a calculator costs $54. What was the original price, in dollars? <fillin mode="number" answer="72" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. $54 is three fourths of $72.</p></feedback></test>
+          <test><numcmp value="67.5"/><feedback><p>That adds 25% of the <em>sale</em> price. The discount was 25% of the original price.</p></feedback></test>
+          <test><numcmp value="79"/><feedback><p>It looks as though you added 25 dollars. The discount was 25 percent.</p></feedback></test>
+          <test><numcmp value="40.5"/><feedback><p>That's 25% off of $54. The original price has to be more than $54.</p></feedback></test>
+          <test><numcmp value="216"/><feedback><p>That would be right if $54 were 25% of the price. What percent is left after 25% off?</p></feedback></test>
+          <feedback><p>Not yet. $54 is what percent of the original price?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>$54 is 75%, or 3 fourths. One fourth is $18, so the original price was $72.</p></solution>
+    </exercise>
+
+    <exercise label="sos-praxis-of">
+      <statement><p>In a school, 60% of the students ride the bus. Of the bus riders, 25% ride for more than half an hour. What percent of all the students ride the bus for more than half an hour?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>85%</p></statement><feedback><p>The percents have different wholes, so they can't be added. And these riders have to be <em>fewer</em> than the 60% who ride the bus.</p></feedback></choice>
+        <choice><statement><p>35%</p></statement><feedback><p>That subtracts. The 25% is a percent of the bus riders, not of the school.</p></feedback></choice>
+        <choice><statement><p>25%</p></statement><feedback><p>That's their percent of the <em>bus riders</em>. The question asks about all the students.</p></feedback></choice>
+        <choice correct="yes"><statement><p>15%</p></statement><feedback><p>Yes. It's one fourth of 60%.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sos-praxis-methods">
+      <statement><p>A teacher asks students to find 35% of 80 mentally. Which student's method does <em>not</em> give a correct answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Find 10% of 80, triple it, and add half of 10% of 80.</p></statement><feedback><p>This works: <m>24+4=28</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Find half of 80, and then subtract 15.</p></statement><feedback><p>Right, this one doesn't work. Half is 50%, and they need to take away 15 <em>percent</em> of 80, which is 12, not 15.</p></feedback></choice>
+        <choice><statement><p>Find 25% of 80, and add 10% of 80.</p></statement><feedback><p>This works: <m>20+8=28</m>.</p></feedback></choice>
+        <choice><statement><p>Find 80% of 35.</p></statement><feedback><p>This works. Both are 80 times 35, divided by 100. It's 28.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

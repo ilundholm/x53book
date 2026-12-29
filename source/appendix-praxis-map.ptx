@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- written by appendices.py: edit instructors.py, outline.py or appendices.py, not this file -->
+<appendix xml:id="appendix-praxis-map">
+  <title>Praxis Map</title>
+  <introduction>
+    <p>Many states, including Tennessee, use an elementary mathematics test from the Praxis series. When we wrote this book, the most common one was test 5003, and a newer test, 8003, was being phased in. Check your own state's requirements on the ETS website before you register, because they change.</p>
+    <p>We sorted the content of 5003 into 27 topics. The names and the sorting are ours, not ETS's. Each one below tells you what to be able to do and where to practice it. If you missed questions on a topic, begin with its first section.</p>
+  </introduction>
+  <section xml:id="praxis-map-no">
+    <title>Numbers and Operations</title>
+    <p>On the test: about 20 of the 50 questions.</p>
+    <p><dl width="medium">
+      <li><title>Place value</title><p>Say what each digit is worth, move up and down by tens, write numbers in standard, word and expanded form, and round to any place.</p><p>See <xref ref="sec-mind-reader" text="title"/>; <xref ref="sec-counting-is-harder-than-it-looks" text="title"/>; <xref ref="sec-the-planet-of-four-fingers" text="title"/>; <xref ref="sec-photo-finish" text="title"/>; <xref ref="sec-really-big-really-small" text="title"/></p></li>
+      <li><title>Stories for the four operations</title><p>Match a story to an operation, tell the kinds of stories apart, solve problems with more than one step, and use inverse operations.</p><p>See <xref ref="sec-what-is-the-story" text="title"/>; <xref ref="sec-groups-rows-rectangles" text="title"/>; <xref ref="sec-sharing-or-measuring" text="title"/>; <xref ref="sec-track-1000" text="title"/>; <xref ref="sec-dividing-by-nothing" text="title"/></p></li>
+      <li><title>Algorithms and strategies</title><p>Follow standard and unusual methods, and explain why they work.</p><p>See <xref ref="sec-number-talk" text="title"/>; <xref ref="sec-why-the-algorithms-work" text="title"/>; <xref ref="sec-cut-the-rectangle" text="title"/>; <xref ref="sec-long-division-opened-up" text="title"/>; <xref ref="sec-where-does-the-point-go" text="title"/></p></li>
+      <li><title>What fractions mean</title><p>Read a fraction as part of a whole, as a point on a number line and as a quotient. Keep track of the whole.</p><p>See <xref ref="sec-the-better-shooter" text="title"/>; <xref ref="sec-fold-it" text="title"/>; <xref ref="sec-tear-it-up" text="title"/>; <xref ref="sec-how-many-fit" text="title"/></p></li>
+      <li><title>Properties and order of operations</title><p>Name and use the commutative, associative and distributive properties, and evaluate expressions in the right order.</p><p>See <xref ref="sec-number-talk" text="title"/>; <xref ref="sec-break-it-to-make-it" text="title"/>; <xref ref="sec-cut-the-rectangle" text="title"/>; <xref ref="sec-order-matters-sometimes" text="title"/></p></li>
+      <li><title>Pictures of operations</title><p>Read and choose models: arrays, area models, strips, number lines, blocks and chips.</p><p>See <xref ref="sec-below-zero" text="title"/>; <xref ref="sec-groups-rows-rectangles" text="title"/>; <xref ref="sec-the-rope-trick" text="title"/>; <xref ref="sec-tear-it-up" text="title"/>; <xref ref="sec-how-many-fit" text="title"/>; <xref ref="sec-the-movie-runs-backward" text="title"/></p></li>
+      <li><title>Comparing and converting</title><p>Put fractions, decimals, percents and negative numbers in order, and move between their names.</p><p>See <xref ref="sec-photo-finish" text="title"/>; <xref ref="sec-always-one-between" text="title"/>; <xref ref="sec-three-names-one-number" text="title"/>; <xref ref="sec-numbers-that-are-not-fractions" text="title"/></p></li>
+      <li><title>Ratios, rates and percents</title><p>Write ratios, find unit rates, solve proportions, and work with percent increase and decrease.</p><p>See <xref ref="sec-three-names-one-number" text="title"/>; <xref ref="sec-every-shade-of-orange" text="title"/>; <xref ref="sec-the-better-buy" text="title"/>; <xref ref="sec-a-sale-on-a-sale" text="title"/>; <xref ref="sec-proportional-or-not" text="title"/></p></li>
+      <li><title>Primes, factors and multiples</title><p>Factor numbers into primes, and find and use the GCF and LCM.</p><p>See <xref ref="sec-number-necklaces" text="title"/>; <xref ref="sec-odd-friends" text="title"/>; <xref ref="sec-the-locker-problem" text="title"/>; <xref ref="sec-quick-tests" text="title"/>; <xref ref="sec-when-will-we-meet-again" text="title"/></p></li>
+      <li><title>Estimating and judging answers</title><p>Estimate, do mental math, and decide whether an answer is reasonable.</p><p>See <xref ref="sec-close-enough" text="title"/>; <xref ref="sec-number-talk" text="title"/>; <xref ref="sec-where-does-the-point-go" text="title"/></p></li>
+    </dl></p>
+  </section>
+  <section xml:id="praxis-map-at">
+    <title>Algebraic Thinking</title>
+    <p>On the test: about 15 of the 50 questions.</p>
+    <p><dl width="medium">
+      <li><title>The vocabulary of algebra</title><p>Tell an expression from an equation, and use words such as term, factor, coefficient and variable correctly.</p><p>See <xref ref="sec-the-balance" text="title"/>; <xref ref="sec-same-thing-dressed-differently" text="title"/></p></li>
+      <li><title>Working with expressions</title><p>Evaluate, combine like terms, use the distributive property, and decide whether two expressions are equivalent.</p><p>See <xref ref="sec-same-thing-dressed-differently" text="title"/></p></li>
+      <li><title>From words to symbols</title><p>Write expressions, equations and formulas for a story, and say what each letter stands for.</p><p>See <xref ref="sec-see-it-grow" text="title"/>; <xref ref="sec-say-it-in-symbols" text="title"/></p></li>
+      <li><title>Equations and inequalities</title><p>Solve them, check the solutions, graph them on a number line, and explain what they mean in a story.</p><p>See <xref ref="sec-the-balance" text="title"/>; <xref ref="sec-at-least-at-most" text="title"/></p></li>
+      <li><title>Linear relationships</title><p>Recognize a constant rate in a table, a graph or an equation, and move among the three.</p><p>See <xref ref="sec-proportional-or-not" text="title"/>; <xref ref="sec-graphs-tell-stories" text="title"/>; <xref ref="sec-straight-or-not" text="title"/></p></li>
+      <li><title>Patterns and functions</title><p>Continue a pattern, find its rule, and tell which rules are functions.</p><p>See <xref ref="sec-see-it-grow" text="title"/>; <xref ref="sec-graphs-tell-stories" text="title"/></p></li>
+    </dl></p>
+  </section>
+  <section xml:id="praxis-map-gm">
+    <title>Geometry and Measurement</title>
+    <p>On the test: with data and chance, about 15 of the 50 questions.</p>
+    <p><dl width="medium">
+      <li><title>Lines and angles</title><p>Name lines, rays, segments and angles, and find missing angles.</p><p>See <xref ref="sec-turn-around" text="title"/></p></li>
+      <li><title>Classifying and composing shapes</title><p>Use definitions to sort shapes, and build and take apart figures.</p><p>See <xref ref="sec-will-it-close" text="title"/>; <xref ref="sec-is-a-square-a-rectangle" text="title"/>; <xref ref="sec-fold-and-match" text="title"/>; <xref ref="sec-take-it-apart" text="title"/></p></li>
+      <li><title>Nets, surface area and volume</title><p>Match a solid to its net, and find how much fills it and how much covers it.</p><p>See <xref ref="sec-unfold-it" text="title"/>; <xref ref="sec-fill-it-or-wrap-it" text="title"/>; <xref ref="sec-twice-as-big" text="title"/></p></li>
+      <li><title>Perimeter and area</title><p>Find both, tell them apart, and predict what happens to them when a shape changes.</p><p>See <xref ref="sec-same-area-new-shape" text="title"/>; <xref ref="sec-one-fence-many-yards" text="title"/>; <xref ref="sec-half-of-something" text="title"/>; <xref ref="sec-unrolling-a-circle" text="title"/>; <xref ref="sec-twice-as-big" text="title"/></p></li>
+      <li><title>The coordinate plane</title><p>Plot and read points, and find distances along the grid.</p><p>See <xref ref="sec-treasure-map" text="title"/>; <xref ref="sec-squares-on-a-triangle" text="title"/></p></li>
+      <li><title>Measurement, time and money</title><p>Choose units, convert them, and solve problems with time and money.</p><p>See <xref ref="sec-what-are-you-measuring" text="title"/>; <xref ref="sec-the-wrong-unit" text="title"/>; <xref ref="sec-clocks-and-coins" text="title"/>; <xref ref="sec-how-close" text="title"/></p></li>
+    </dl></p>
+  </section>
+  <section xml:id="praxis-map-dsp">
+    <title>Data, Statistics and Probability</title>
+    <p>On the test: counted with geometry.</p>
+    <p><dl width="medium">
+      <li><title>Statistical questions</title><p>Tell which questions need data, and describe the center, spread and shape of the answers.</p><p>See <xref ref="sec-ask-a-better-question" text="title"/>; <xref ref="sec-does-one-cause-the-other" text="title"/></p></li>
+      <li><title>Mean, median, mode and range</title><p>Find them, explain them, and predict what a new value does to them.</p><p>See <xref ref="sec-about-average" text="title"/>; <xref ref="sec-spread-out" text="title"/></p></li>
+      <li><title>Reading displays</title><p>Answer questions from bar graphs, line plots, histograms, box plots, scatterplots and other pictures of data.</p><p>See <xref ref="sec-picture-it" text="title"/>; <xref ref="sec-does-one-cause-the-other" text="title"/></p></li>
+      <li><title>Choosing displays</title><p>Pick a display that fits the data and the question, and spot one that misleads.</p><p>See <xref ref="sec-picture-it" text="title"/>; <xref ref="sec-spread-out" text="title"/></p></li>
+      <li><title>Probability</title><p>List outcomes, find probabilities from 0 to 1, and interpret them.</p><p>See <xref ref="sec-fair-or-not" text="title"/>; <xref ref="sec-goal-rush" text="title"/>; <xref ref="sec-in-the-long-run" text="title"/>; <xref ref="sec-what-is-it-worth" text="title"/></p></li>
+    </dl></p>
+  </section>
+</appendix>

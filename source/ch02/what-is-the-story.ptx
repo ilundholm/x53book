@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-what-is-the-story">
+  <title>What Is the Story?</title>
+
+  <introduction>
+    <p>Twelve texts are about to arrive, and every one of them is about the numbers 5, 8 and 13. One of the three is always missing. You'll have help from a bot that's fast, cheerful and completely sure of itself. The only question is when to believe it.</p>
+  </introduction>
+
+  <subsection xml:id="wits-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-what-is-the-story" label="play-what-is-the-story">
+      <title>You vs. the Key Word Bot</title>
+      <introduction>
+        <p>The Key Word Bot doesn't read stories. It hunts for one important-looking word, decides whether that word means add or subtract, and announces an answer. For each text, bet on whether the bot is right. Then sort the text into the box where it belongs.</p>
+        <figure xml:id="fig-wits-bot">
+          <caption>You vs. the Key Word Bot</caption>
+          <interactive xml:id="int-what-is-the-story" label="int-what-is-the-story" iframe="widgets/what-is-the-story.html" width="100%" aspect="4:5">
+            <shortdescription>Twelve text messages to sort by the kind of story and the missing number, with a bot that answers by key words</shortdescription>
+            <static>
+              <p>Copy these texts onto cards, and sort them by what happens in the story. For each one, decide whether the word in italics would lead you to the right operation. (1) I had 8 tabs open. Then I opened 5 <em>more</em>. How many are open now? (2) There were 8 people in this chat. Some <em>more</em> joined, and now there are 13. How many joined? (3) You have 13 unread messages and I have 8. How many <em>more</em> do you have? (4) I've read 13 books this year. That's 8 <em>more</em> than my brother. How many has he read?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you start, make a prediction. Out of 12 texts, how many will the bot get right? Then play all twelve.</p></statement>
+      </task>
+      <task>
+        <statement><p>How did the bot do? If you flipped a coin for each text (heads, add; tails, subtract), how many would you expect to get right?</p></statement>
+        <answer><p>The bot got 5 out of 12. A coin would get about 6.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look at the finished board. In which column does the bot do well? Why there?</p></statement>
+        <solution><p>It got every text in the last column, where the missing number comes at the end of the story, or is the whole, or is the bigger amount. In those stories, the action in the words and the arithmetic you need happen to match. When the missing number is somewhere else, they often don't. (The bot's only other success was with the hair ties, and that was luck. It saw the <q>left</q> in <q>left home.</q>)</p></solution>
+      </task>
+      <task>
+        <statement><p>Every strip in the game was built from the same three lengths. What one equation do all twelve texts share?</p></statement>
+        <answer><p><m>8+5=13</m>. The texts differ in what the numbers mean, and in which one you have to find.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="wits-kinds">
+    <title>What kinds of stories are there?</title>
+
+    <p>Forget the numbers for a minute and watch each story like a silent movie. In some of them, people or things arrive. In some, they leave. And in some, nobody moves at all.</p>
+
+    <definition xml:id="def-wits-kinds">
+      <title>Four kinds of stories</title>
+      <statement>
+        <p><idx><h>story problems</h><h>kinds of</h></idx><idx>join problem</idx><idx>separate problem</idx><idx>part-part-whole problem</idx><idx>compare problem</idx>In a <term>join</term> story, an amount grows: there's a start, a change and an end. In a <term>separate</term> story, an amount shrinks: again there's a start, a change and an end. In a <term>part-part-whole</term> story, nothing changes, and one group is made of two parts. In a <term>compare</term> story, nothing changes either, and two separate amounts are held side by side. The amount by which they differ is the <term>difference</term>.</p>
+      </statement>
+    </definition>
+
+    <p>Your state's standards may use other names for the same four: <em>add to</em>, <em>take from</em>, <em>put together or take apart</em>, and <em>compare</em>. Children don't need any of these words. You do, so that you can notice which kinds of stories your class never sees.</p>
+
+    <figure xml:id="fig-wits-models">
+      <caption>A strip diagram for each kind of story. Any one of the three amounts can be the unknown</caption>
+      <image source="img/ch02-four-models.svg" width="88%">
+        <shortdescription>Strips for join, separate and part-part-whole, each with two pieces in a whole, and two strips lined up to compare</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>strip diagram</idx>A drawing like this is called a <term>strip diagram</term>. The lengths stand for amounts, and a question mark goes wherever the unknown is. It doesn't have to be exactly to scale. It has to show what's part of what.</p>
+
+    <p>Four kinds of stories, with three places for the unknown to hide, makes the 12 boxes on the board. (Teachers often count 11. In a part-part-whole story, neither part comes first, so <q>one part</q> and <q>the other part</q> are really the same box.)</p>
+
+    <p>Don't fight to the death over labels. If 8 friends are on the porch and 5 are inside, you could imagine the porch people walking in, and turn a part-part-whole story into a join story. The kinds are for helping you see structure, and for making sure that children meet all of it.</p>
+  </subsection>
+
+  <subsection xml:id="wits-better-bot">
+    <title>Could we build a better bot?</title>
+
+    <p>Maybe our bot just needs a longer list of words. Let's try to help it.</p>
+
+    <exploration xml:id="play-wits-twins" label="play-wits-twins">
+      <title>Twin texts</title>
+      <introduction>
+        <p>Here are two texts.</p>
+        <p><ul>
+          <li><p>Ana has 8 stickers. <em>Ben has 5 more than Ana.</em> How many does Ben have?</p></li>
+          <li><p>Ana has 8 stickers. <em>Ana has 5 more than Ben.</em> How many does Ben have?</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Draw a strip diagram for each text, and answer it.</p></statement>
+        <answer><p>Ben has 13 in the first and 3 in the second.</p></answer>
+      </task>
+      <task>
+        <statement><p>Make a list of the words in each text. What do you notice? What does that mean for the bot, however long its list of key words gets?</p></statement>
+        <hint><p>Put each list in alphabetical order.</p></hint>
+        <answer><p>The two texts use exactly the same words. Only the order is different.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="thm-wits-no-list">
+      <title>No Perfect List</title>
+      <statement><p><idx>key words</idx>No method that looks only at <em>which words</em> are in a story, and ignores how they're put together, can choose the right operation every time.</p></statement>
+      <proof>
+        <p>The two sticker texts contain the same words and the same numbers. A method that looks only at the words has to treat them alike, so it either adds both times or subtracts both times. But the first needs adding and the second needs subtracting. Whatever the method does, it gets one of them wrong.</p>
+      </proof>
+    </theorem>
+
+    <p>So it isn't that our bot had a bad list. There is no good list. The meaning lives in the sentences, not in the words one at a time.</p>
+
+    <p>Then why do key words have so many fans? Because of that last column. If a worksheet has only stories where the unknown comes at the end, then <q>more</q> means add and <q>left</q> means subtract, and the bot gets 100 percent. A child can learn to be the bot, and get stars for it. Then the unknown moves, and a method that always worked quietly stops working.</p>
+
+    <p>None of this means that words don't matter. It means reading <em>all</em> of them. Good questions to ask are <q>What's happening?</q> <q>What do we know?</q> and <q>Show me with a picture. What's the part, and what's the whole?</q></p>
+  </subsection>
+
+  <subsection xml:id="wits-two-equations">
+    <title>Why do you add when something was given away?</title>
+
+    <p>Look at the plant text again: <q>5 went to friends, and I still have 8. How many did I start with?</q> The story is about losing plants. Yet the answer comes from adding. Both of these equations belong to it:
+      <md>
+        <mrow>?-5 \amp= 8 \quad\text{(the story)}</mrow>
+        <mrow>8+5 \amp= {?} \quad\text{(the solving)}</mrow>
+      </md></p>
+
+    <p><idx>situation equation</idx><idx>solution equation</idx>The first is a <term>situation equation</term>. It retells the story in order, with a mark where the unknown is. The second is a <term>solution equation</term>. It's the arithmetic you do to find the unknown. Sometimes they're the same. When they're not, a child has to turn one into the other, and here's why that's allowed.</p>
+
+    <theorem xml:id="thm-wits-undo">
+      <title>Adding and Subtracting Undo Each Other</title>
+      <statement><p>If <m>a+b=c</m>, then <m>c-b=a</m> and <m>c-a=b</m>. It works the other way, too: if <m>c-b=a</m>, then <m>a+b=c</m>.</p></statement>
+      <proof>
+        <p>Draw a strip of length <m>c</m>, made of a piece of length <m>a</m> and a piece of length <m>b</m>.</p>
+        <image source="img/ch02-undo.svg" width="70%"><shortdescription>A strip of total length c, cut into a piece a and a piece b</shortdescription></image>
+        <p>Put the two pieces together, and you get <m>c</m>. Take away the piece <m>b</m>, and <m>a</m> is left. Take away <m>a</m>, and <m>b</m> is left. Put back what you took, and you have <m>c</m> again. All of these sentences describe one picture, so if one is true, they all are.</p>
+      </proof>
+    </theorem>
+
+    <p>That's why the plants need adding. The 5 and the 8 are the two pieces, and the start is the whole strip. When you're after the whole, you add. When you're after a piece, you subtract. The picture tells you which, whatever the words are doing.</p>
+
+    <p><idx>fact family</idx><idx>inverse operations</idx>Since each one undoes the other, addition and subtraction are called <term>inverse operations</term>. The facts that come from one strip, such as <m>5+8=13</m>, <m>8+5=13</m>, <m>13-5=8</m> and <m>13-8=5</m>, are a <term>fact family</term>.</p>
+
+    <example xml:id="ex-wits-miles">
+      <title>A used car</title>
+      <statement><p>Lena's car has 48,200 miles on it. That's 13,750 miles fewer than Omar's car has. How many miles are on Omar's car?</p></statement>
+      <solution>
+        <p>The bot sees <q>fewer</q> and subtracts. Before we do anything, let's decide who has more. Lena has <em>fewer</em> miles, so Omar has more, and Omar's strip is the long one.</p>
+        <image source="img/ch02-miles.svg" width="95%"><shortdescription>Omar's long strip, marked with a question mark, over Lena's strip of 48,200 and a dashed piece of 13,750</shortdescription></image>
+        <p>Omar's strip is Lena's strip and the difference put together: <m>48{,}200+13{,}750=61{,}950</m> miles. Now check it against the story. Is 48,200 fewer than 61,950? Yes, by 13,750.</p>
+      </solution>
+    </example>
+
+    <p>That last check takes five seconds, and the bot never does it. If it had, it would have noticed that Lena's 48,200 miles aren't fewer than 34,450.</p>
+  </subsection>
+
+  <subsection xml:id="wits-lens">
+    <title>Teacher's Lens</title>
+    <p>Many kindergartners can act out a story with counters before they know any number facts. They follow the movie. The trouble usually starts when somebody tells them they don't need to watch it.</p>
+
+    <activity xml:id="lens-what-is-the-story" label="lens-what-is-the-story">
+      <title>Words, pictures and equations</title>
+      <task>
+        <statement>
+          <p><q>Jaya has 15 markers. That's 6 more than Eli has. How many does Eli have?</q></p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa circles <q>more,</q> writes <m>15+6=21</m>, and says, <q>More means add. It's on the poster.</q></p></stack>
+          </sidebyside>
+          <p>What does Rosa do well? What would you ask her? What would you do about the poster?</p>
+        </statement>
+        <solution><p>Rosa read carefully enough to find the important word, her adding is right, and she followed the rule she was given. So the rule is what has to change. Ask, <q>Who has more markers, Jaya or Eli?</q> Then, <q>You found that Eli has 21. Tell me the story again with 21 in it.</q> She'll hear the trouble. A better poster has questions on it: What's happening? What do I know? What am I looking for? Does my answer fit the story?</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p><q>Some birds were on a wire. 4 flew away. Now there are 7. How many were there at first?</q></p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo writes <m>\Box-4=7</m> and then <m>11</m>. The answer key says <m>7+4=11</m>, so a helper marks his equation wrong.</p></stack>
+          </sidebyside>
+          <p>Is it wrong? What would you tell the helper?</p>
+        </statement>
+        <solution><p>It isn't wrong. Milo wrote a situation equation, and it tells the story exactly: some birds, minus 4, leaves 7. The key shows a solution equation. Both are true, and Milo's shows that he understood what happened. Ask him how he got 11. If he says, <q>I put the 4 back,</q> he has just explained why subtraction can be undone by adding.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo gets every problem like this one right: <q>Dee had 14 grapes and ate 6. How many are left?</q> He finishes in seconds and says he's done with stories.</p></stack>
+          </sidebyside>
+          <p>Without making the numbers bigger, write two stories that would show you whether Theo is reading or being the bot.</p>
+        </statement>
+        <solution><p>Keep 14, 6 and 8, and move the unknown. For instance: <q>Dee had 6 grapes, picked some more, and now has 14. How many did Dee pick?</q> Or: <q>Dee ate 6 grapes and has 8 left. How many were there at first?</q> In both of them, the bot's favorite word points the wrong way. A child who answers 20 to the first one, or 2 to the second, is reading the numbers and one word. Changing the structure usually tells you more than changing the size of the numbers.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="wits-check">
+    <title>Check Yourself</title>
+
+    <exercise label="wits-check-kind">
+      <title>Name that story</title>
+      <statement><p>A shelter had some cats. On Saturday, 6 of them were adopted, and now there are 17. How many cats were there before Saturday? What kind of story is this, and what's unknown?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Separate, with the change unknown</p></statement><feedback><p>Cats do leave, so it's a separate story. But the change is the 6 adopted cats, and we know that one.</p></feedback></choice>
+        <choice><statement><p>Join, with the end unknown</p></statement><feedback><p>You'll add to solve it, but in the story, do cats arrive or leave? The kind comes from the story, not from the arithmetic.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Separate, with the start unknown</p></statement><feedback><p>Yes. Some cats left, and we want to know how many there were at first. (There were 23.)</p></feedback></choice>
+        <choice><statement><p>Compare, with the bigger amount unknown</p></statement><feedback><p>In a compare story there are two separate amounts. Here there's one group of cats at two different times.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wits-check-match">
+      <title>Tell it in order</title>
+      <statement><p>Match each story about a line at a taco truck with its situation equation.</p></statement>
+      <cardsort>
+        <match><premise>19 people are in line. Some more come, and then there are 42.</premise><response order="3"><m>19\;+\;?=42</m></response></match>
+        <match><premise>Some people are in line. 19 more come, and then there are 42.</premise><response order="4"><m>?+19=42</m></response></match>
+        <match><premise>Some people are in line. 19 give up, and 42 are still there.</premise><response order="1"><m>?-19=42</m></response></match>
+        <match><premise>42 people are in line. 19 give up.</premise><response order="2"><m>42-19={?}</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="wits-check-walk">
+      <title>Who walked longer?</title>
+      <statement><p>Kai walked for 36 minutes. That's 17 minutes less than Noor walked. For how many minutes did Noor walk? <fillin mode="number" answer="53" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Noor walked longer, so Noor's strip is Kai's 36 and 17 more.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>That's what the bot would say. Who walked longer, Kai or Noor? Does 19 fit?</p></feedback></test>
+          <test><numcmp value="43"/><feedback><p>You're adding, which is right. Look again at the ones: 6 and 7 make more than ten.</p></feedback></test>
+          <feedback><p>Not yet. Draw two strips, one under the other. Which one is longer, and what do you know about it?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Decide who walked longer before you do any arithmetic.</p></hint>
+      <solution><p>Kai walked less, so Noor walked more: <m>36+17=53</m> minutes.</p></solution>
+    </exercise>
+
+    <exercise label="wits-check-tf">
+      <title>True or false?</title>
+      <statement correct="no"><p>If a story has the word <q>altogether</q> in it, you add.</p></statement>
+      <feedback><p>It's false. Here's a story that breaks it: <q>Altogether we have 20 chairs, and 12 are taken. How many are open?</q> The word <q>altogether</q> tells you which number is the whole. If you already know the whole, you're looking for a part, so you subtract.</p></feedback>
+    </exercise>
+
+    <exercise label="wits-check-all">
+      <title>Which ones subtract?</title>
+      <statement><p>Which of these could you solve by finding <m>30-12</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>There were 12 people at rehearsal. More came in, and then there were 30. How many came in?</p></statement><feedback><p>Yes. The 30 is the whole and the 12 is a piece of it.</p></feedback></choice>
+        <choice><statement><p>I gave away 12 books and still have 30. How many did I have?</p></statement><feedback><p>The 12 and the 30 are both pieces here. You want the whole.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Tess is 30 and her cousin is 12. How much older is Tess?</p></statement><feedback><p>Yes. This is a compare story, and the difference is missing.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Of the 30 seats in this room, 12 are by a window. How many aren't?</p></statement><feedback><p>Yes. You know the whole and one part.</p></feedback></choice>
+        <choice><statement><p>Sam has 30 points. That's 12 fewer than Lee. How many does Lee have?</p></statement><feedback><p>Lee has more than Sam, so Lee's score is <m>30+12</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wits-practice">
+    <title>Practice</title>
+
+    <exercise label="wits-four">
+      <statement><p>For each story, name the kind and the unknown, write a situation equation, and answer the question.</p>
+        <p>(a) A playlist had 24 songs. You added some, and now it has 41. How many did you add?</p>
+        <p>(b) There are 41 people in the choir, and 24 of them are sopranos. How many aren't?</p>
+        <p>(c) Your group chat has 41 people. That's 17 more than your roommate's has. How many are in your roommate's?</p>
+        <p>(d) After 17 people left the gym, 24 were still there. How many were there before?</p></statement>
+      <hint><p>For (c), whose chat is bigger?</p></hint>
+      <solution><p>(a) Join, change unknown: <m>24\;+\;?=41</m>, so 17 songs.</p>
+        <p>(b) Part-part-whole, one part unknown: <m>24\;+\;?=41</m>, so 17 people.</p>
+        <p>(c) Compare, smaller unknown: <m>?+17=41</m>, so 24 people.</p>
+        <p>(d) Separate, start unknown: <m>?-17=24</m>, so 41 people.</p></solution>
+    </exercise>
+
+    <exercise label="wits-write">
+      <statement><p>Write four short texts to a friend, one of each kind (join, separate, part-part-whole, compare). Use only the numbers 6, 9 and 15, and hide a different number, or a number in a different place, each time. At least one text should fool the Key Word Bot. Then trade with somebody and solve theirs.</p></statement>
+      <solution><p>Here's one set. Join, start unknown: <q>I found 6 socks behind the dryer, and now I have 15. How many did I have before?</q> Separate, change unknown: <q>We started with 15 cookies, and there are 9. How many did you eat?</q> Part-part-whole, whole unknown: <q>I own 9 mugs with handles and 6 without. How many mugs is that?</q> Compare, bigger unknown: <q>You've slept 9 hours, which is 6 fewer than the cat. How long has the cat slept?</q> The last one fools the bot, because it sees <q>fewer</q> and subtracts.</p></solution>
+    </exercise>
+
+    <exercise label="wits-read-strip">
+      <statement>
+        <p>Write two different stories that this strip diagram could go with. In one of them, use the word <q>more.</q> In the other, use the word <q>fewer</q> or <q>less.</q> Then find the unknown.</p>
+        <image source="img/ch02-read-strip.svg" width="85%"><shortdescription>A strip of 75 over a strip marked with a question mark and a dashed piece of 29</shortdescription></image>
+      </statement>
+      <answer><p>The unknown is 46.</p></answer>
+      <solution><p>For example: <q>Section A sold 75 tickets, 29 more than Section B. How many did B sell?</q> Or: <q>Section A sold 75 tickets. Section B sold 29 fewer. How many did B sell?</q> The unknown is the smaller amount, <m>75-29=46</m>. The two stories have different words and the same picture, so they have the same arithmetic.</p></solution>
+    </exercise>
+
+    <exercise label="wits-plays">
+      <statement><p>Sena's song has 1,240 plays, which is 385 fewer than Jude's. How many plays does Jude's song have? How many do the two songs have together? Draw a strip diagram first.</p></statement>
+      <answer><p>1,625 plays; 2,865 together</p></answer>
+      <solution><p>Sena has fewer, so Jude's strip is longer by 385: <m>1240+385=1625</m>. Together, they have <m>1240+1625=2865</m>. The first question was a compare story, and the second was part-part-whole. Jude's number had to come first.</p></solution>
+    </exercise>
+
+    <exercise label="wits-explain-add">
+      <title>Explain why</title>
+      <statement><p>A friend says, <q>The equation is <m>?-28=45</m>. It has a minus sign, so I should subtract.</q> Without saying <q>do the opposite</q> or <q>move it to the other side,</q> explain why adding 28 and 45 gives the unknown.</p></statement>
+      <solution><p>The equation says that when 28 is taken away from the unknown amount, 45 is left. So the unknown amount was made of two pieces: the 28 that left and the 45 that stayed. Put them back together, and you have what you started with: <m>45+28=73</m>. Check: <m>73-28=45</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wits-explain-left">
+      <title>Explain why</title>
+      <statement><p>Find a story with the word <q>left</q> in it that you solve by adding, and one with <q>in all</q> that you solve by subtracting. What job does each of those words really do in your stories?</p></statement>
+      <solution><p>For example: <q>I spent 9 dollars and have 14 left. How much did I start with?</q> needs <m>9+14=23</m>. And <q>There are 23 of us in all, and 9 are first-years. How many aren't?</q> needs <m>23-9=14</m>. In both stories the word tells you <em>what one of the numbers is</em>: <q>left</q> marks the part that stayed, and <q>in all</q> marks the whole. It doesn't say which number is missing, and that's what decides the arithmetic.</p></solution>
+    </exercise>
+
+    <exercise label="wits-classroom">
+      <title>In a first-grade classroom</title>
+      <statement><p>A first grader can act out and solve <q>5 ducks were in the pond, and 3 more came.</q> For <q>5 ducks were in the pond. Some more came, and now there are 8,</q> the child counts out 5 counters, then 8 counters, and says there are 13. What did the child do correctly? What would you say or show?</p></statement>
+      <solution><p>The child set out the 5 ducks that were there, and then set out a number that was heard, 8. That worked in the first story, where each number was a new bunch of ducks. In this one, the 8 is the whole pond, and the first 5 are already in it. Put the 5 counters on a paper pond and say, <q>These are the ducks at the start. Now make it look the way the pond looks at the end. How many should there be?</q> The child will add counters until there are 8. Then ask, <q>Which ones came?</q> It helps if the new ones are a different color.</p></solution>
+    </exercise>
+
+    <exercise label="wits-bus">
+      <statement><p>A bus has 31 people on it. At the next stop 12 get off and some others get on, and then there are 27. How many got on? Solve it in two different ways.</p></statement>
+      <answer><p>8 people</p></answer>
+      <solution><p>One way is to follow the story. After 12 get off, <m>31-12=19</m> are left. Then <m>19\;+\;?=27</m>, so 8 got on. Another way is to compare the two ends. The bus went from 31 people to 27, so it lost 4 overall. If 12 left and the bus is down only 4, then 8 must have replaced them.</p></solution>
+    </exercise>
+
+    <exercise label="wits-cabins">
+      <title><m>\star</m> Both parts missing</title>
+      <statement><p>A youth group of 13 people is staying in two cabins. You know the whole, and <em>both</em> parts are missing.</p>
+        <p>(a) How many ways are there to split the 13 between the Lake Cabin and the Hill Cabin, if a cabin is allowed to be empty and we care only about how many people are in each?</p>
+        <p>(b) Suppose the cabins are exactly alike, so that 5 and 8 is the same split as 8 and 5. Now how many ways are there?</p>
+        <p>(c) What happens with 14 people? Find a rule for any number of people, and explain why it depends on whether the number is even or odd.</p></statement>
+      <hint><p>List the splits in order: 0 and 13, 1 and 12, and so on.</p></hint>
+      <solution><p>(a) The Lake Cabin can have any number from 0 to 13, and then the Hill Cabin gets the rest. That's 14 ways.</p>
+        <p>(b) Each split matches up with its reverse, such as 5 and 8 with 8 and 5. So the 14 ways make 7 pairs, and there are 7 different splits.</p>
+        <p>(c) With 14 people there are 15 ways in the first situation. In the second, the split 7 and 7 is its own reverse, so it has no partner. The other 14 make 7 pairs, which gives 8 splits. In general, <m>n</m> people can be split in <m>n+1</m> ways. When <m>n</m> is odd, all of them pair up, and there are half of <m>n+1</m>. When <m>n</m> is even, one split is left without a partner, and there are half of <m>n</m>, and one more.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wits-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="wits-praxis-model">
+      <statement><p>Which situation is best represented by the equation <m>17\;+\;?=52</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Ivan had 52 trading cards and gave away 17 of them. How many does he have now?</p></statement><feedback><p>You could find the answer with this equation, but the story itself goes <m>52-17={?}</m>. Look for a story that starts at 17.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Ivan had 17 trading cards. After his birthday, he had 52. How many did he get?</p></statement><feedback><p>Yes. He starts with 17, an unknown number joins, and the end is 52.</p></feedback></choice>
+        <choice><statement><p>Ivan has 17 trading cards, and his sister has 52. How many do they have together?</p></statement><feedback><p>Both parts are known here. This is <m>17+52={?}</m>.</p></feedback></choice>
+        <choice><statement><p>Ivan gave away 17 trading cards and has 52 left. How many did he have?</p></statement><feedback><p>This one is <m>?-17=52</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wits-praxis-student">
+      <statement><p>A teacher gives this problem: <q>Bea picked 24 apples. That's 9 more than Cruz picked. How many did Cruz pick?</q> A student answers 33. Which question would best help the student find the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>What word in the problem tells you what to do?</p></statement><feedback><p>That may be what caused the error. The student probably saw <q>more</q> and added.</p></feedback></choice>
+        <choice><statement><p>Can you check your addition by adding in the other order?</p></statement><feedback><p>The addition is correct, since <m>24+9=33</m>. Adding isn't what the story needs.</p></feedback></choice>
+        <choice><statement><p>Are you sure that's right?</p></statement><feedback><p>This tells the student that something is wrong, but it doesn't point to anything they could think about.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Who picked more apples, Bea or Cruz?</p></statement><feedback><p>Yes. It sends the student back to the story. Bea picked more, so Cruz can't have picked 33.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wits-praxis-number">
+      <statement><p>After a store sold 118 umbrellas, it had 64 of them left. How many umbrellas did the store have before the sale? <fillin mode="number" answer="182" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The umbrellas that were sold and the ones that were left make up the whole.</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>Could a store with 54 umbrellas sell 118 of them?</p></feedback></test>
+          <test><numcmp value="172"/><feedback><p>You're adding the right numbers. Check the ones: 8 and 4 make a new ten.</p></feedback></test>
+          <feedback><p>Not yet. What are the two parts, and what is the whole?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>It's a separate story with the start unknown: <m>?-118=64</m>. The start is <m>118+64=182</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wits-praxis-type">
+      <statement><p>A teacher wants students to solve a <em>compare</em> problem in which the <em>smaller</em> amount is unknown. Which problem should the teacher use?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The oak is 45 feet tall. It's 18 feet taller than the maple. How tall is the maple?</p></statement><feedback><p>Yes. Two heights are compared. The oak is the taller one, and we want the shorter one.</p></feedback></choice>
+        <choice><statement><p>The oak is 45 feet tall, and the maple is 27 feet tall. How much taller is the oak?</p></statement><feedback><p>It's a compare problem, but here the difference is unknown.</p></feedback></choice>
+        <choice><statement><p>The maple is 27 feet tall. It's 18 feet shorter than the oak. How tall is the oak?</p></statement><feedback><p>It's a compare problem, but the oak is the taller tree. The bigger amount is unknown.</p></feedback></choice>
+        <choice><statement><p>The oak was 45 feet tall. A storm broke off the top 18 feet. How tall is it now?</p></statement><feedback><p>There's only one tree, and it changed. This is a separate problem.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bundle Machine</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script>
+<style>#pic{width:100%;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.5rem 0}
+.read{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}.num{font-size:2rem;font-weight:800;color:#B34A0E}.num sub{font-size:1rem;font-weight:600}</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="base">Bundle by</label><select id="base"></select>
+    <button id="less" aria-label="Take away one stick">&minus;1</button><button id="more" aria-label="Add one stick">+1</button></div>
+  <div class="row"><label for="n">Sticks</label><input type="range" id="n" min="0" max="400" value="27"></div>
+  <svg id="pic" role="img"></svg>
+  <div class="read"><span>Sticks: <strong id="count"></strong></span><span>We write: <span class="num" id="numeral"></span></span></div>
+  <p id="words" class="dim" aria-live="polite"></p>
+  <label class="chk"><input type="checkbox" id="mark"> Mark one stick in every bundle, and every loose stick</label>
+  <p id="marked" class="dim" aria-live="polite"></p>
+</main>
+<script>
+// Shows n sticks bundled by b: loose sticks, bundles, bundles of bundles... MIT License.
+var $ = function (i) { return document.getElementById(i); }, NS = 'http://www.w3.org/2000/svg';
+var q = new URLSearchParams(location.search), base = +q.get('base') || 10, n = q.has('n') ? +q.get('n') : 27;
+var WORD = ['', '', 'twos', 'threes', 'fours', 'fives', 'sixes', 'sevens', 'eights', 'nines', 'tens'];
+var SUB = ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+function top_(b) { return Math.min(400, 2 * b * b * b - 1); }          // at most one big cube
+function digits(n, b) { var d = []; do { d.unshift(n % b); n = Math.floor(n / b); } while (n); return d; }
+for (var b = 2; b <= 10; b++) { var o = document.createElement('option'); o.value = b; o.textContent = WORD[b]; $('base').appendChild(o); }
+function rect(x, y, w, h, fill, stroke, sw) {
+  var r = document.createElementNS(NS, 'rect');
+  [['x', x], ['y', y], ['width', w], ['height', h], ['fill', fill], ['stroke', stroke], ['stroke-width', sw]].forEach(function (a) { r.setAttribute(a[0], a[1]); });
+  $('pic').appendChild(r);
+}
+function grid(x, y, cols, rows, mark) {                                  // one bundle: a block of cells with a heavy edge
+  for (var i = 0; i < cols; i++) for (var j = 0; j < rows; j++)
+    rect(x + i, y + j, 1, 1, mark && i === cols - 1 && j === 0 ? '#1F6670' : '#F8C9A8', '#C96A34', .05);
+  rect(x, y, cols, rows, 'none', '#8F3A09', .13);
+}
+function draw() {
+  n = Math.max(0, Math.min(n, top_(base)));
+  $('base').value = base; $('n').max = top_(base); $('n').value = n; $('less').disabled = n <= 0; $('more').disabled = n >= top_(base);
+  var d = digits(n, base), k = d.length, mark = $('mark').checked, x = 1, svg = $('pic'), top = base + 1, off = .45 * (base - 1);
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  var c = d[k - 4] || 0, f = d[k - 3] || 0, l = d[k - 2] || 0, u = d[k - 1], y0 = c ? 1 + off : 1;
+  for (var i = 0; i < c; i++) { for (var s = base - 1; s >= 0; s--) grid(x + .45 * s, y0 - .45 * s, base, base, mark && s === 0); x += base + off + 1.6; }
+  for (i = 0; i < f; i++) { grid(x, y0, base, base, mark); x += base + 1; }
+  if (f && (l || u)) x += .6;
+  for (i = 0; i < l; i++) { grid(x, y0, 1, base, mark); x += 1.7; }
+  if (l && u) x += .6;
+  for (i = 0; i < u; i++) { grid(x + 1.5 * (i % 3), y0 + base - 1 - 1.4 * Math.floor(i / 3), 1, 1, mark); }
+  if (u) x += 1.5 * Math.min(u, 3);
+  var W = Math.max(x + .5, 2.6 * base + 8), Hh = y0 + base + 1;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
+  svg.setAttribute('aria-label', n + ' sticks bundled by ' + WORD[base]);
+  svg.style.maxHeight = '300px';
+  $('count').textContent = n;
+  $('numeral').innerHTML = d.join('') + '<sub>' + SUB[base] + '</sub>';
+  var size = [1, base, base * base, base * base * base];
+  $('words').textContent = d.map(function (v, i) { var p = size[k - 1 - i]; return v + (p === 1 ? ' loose' : ' of size ' + p); }).join(' + ');
+  var sum = d.reduce(function (a, v) { return a + v; }, 0);
+  $('marked').textContent = mark ? 'Marked: ' + sum + '. Not marked: ' + (n - sum) + (n ? ' = ' + (base - 1) + ' \u00d7 ' + (n - sum) / (base - 1) + '.' : '.') : '';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('base').onchange = function () { base = +this.value; draw(); };
+$('n').oninput = function () { n = +this.value; draw(); };
+$('less').onclick = function () { n--; draw(); }; $('more').onclick = function () { n++; draw(); };
+$('mark').onchange = draw; $('mark').checked = q.get('mark') === '1';
+draw();
+window.selfTest = function () {                      // numeral, sticks drawn and marked sticks agree in every base
+  var bad = []; $('mark').checked = true;
+  for (var b = 2; b <= 10; b++) for (var m = 0; m <= top_(b); m += b > 6 ? 7 : 1) {
+    base = b; n = m; draw();
+    var txt = $('numeral').firstChild.textContent, cells = [].filter.call(document.querySelectorAll('#pic rect'), function (r) { return r.getAttribute('fill') !== 'none'; });
+    var teal = cells.filter(function (r) { return r.getAttribute('fill') === '#1F6670'; }).length, sum = txt.split('').reduce(function (a, c) { return a + +c; }, 0);
+    if (parseInt(txt, b) !== m || cells.length !== m || teal !== sum || (m - sum) % (b - 1)) bad.push([b, m, txt, cells.length, teal]);
+  }
+  return bad;
+};
+</script>
+</body>
+</html>

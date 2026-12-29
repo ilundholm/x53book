@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-picture-it">
+  <title>Picture It</title>
+
+  <introduction>
+    <p>Two students wrote about ticket sales for the spring play. Look at both graphs for a minute before you read on. Which student is lying?</p>
+    <figure xml:id="fig-two-headlines">
+      <caption>Two graphs of ticket sales over five years</caption>
+      <image source="img/ch10-two-headlines.svg" width="100%">
+        <shortdescription>Left: bars climb steeply on an axis from 408 to about 440. Right: five nearly equal bars on an axis from 0 to 1200.</shortdescription>
+      </image>
+    </figure>
+    <p>They used exactly the same five numbers: 412, 418, 425, 431 and 440. Every bar in both graphs is drawn correctly.</p>
+  </introduction>
+
+  <subsection xml:id="picture-it-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-headline" label="play-headline">
+      <title>The Headline Machine</title>
+      <introduction>
+        <figure xml:id="fig-headline">
+          <caption>The Headline Machine. The data never change, but the pictures do.</caption>
+          <interactive xml:id="int-picture-it" label="int-picture-it" iframe="widgets/picture-it.html" width="100%" aspect="3:4">
+            <shortdescription>Change where a bar graph's axis starts and ends, or slide the bins of a histogram, and compare the pictures with the data</shortdescription>
+            <static>
+              <p>Draw a bar graph of 412, 418, 425, 431 and 440 on an axis that starts at 0. Draw it again on an axis that starts at 400. Then make histograms of the numbers 4, 6, 8, 9, 11, 12, 21, 22 and 23, first with bins that start at 0, 10 and 20, and then with bins that start at 5 and 15.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Type a thrilling headline, and slide the axis until the graph matches it. Then type a dull one and make the graph match that. Check <q>Crop out the numbers</q> and show it to somebody. Do they notice anything wrong?</p></statement>
+      </task>
+      <task>
+        <statement><p>Where does the axis have to start for the Year 5 bar to look <em>twice</em> as tall as the Year 1 bar? How big is the real difference?</p></statement>
+        <hint><p>Move only the slider for where the axis starts.</p></hint>
+        <answer><p>At 384. Then the bars are <m>440-384=56</m> and <m>412-384=28</m> units tall. In fact, Year 5 is only about 1.07 times Year 1, an increase of about 7%.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now try <q>Slide the bins.</q> The graph shows how fast 40 songs are. You start with bins 25 wide, and the bars go down like stairs. <em>Without changing the bin width</em>, make a hill with one peak. Then make three bars that are almost equal.</p></statement>
+        <answer><p>Bins that start at 55, 80 and 105 give 2, 24 and 14: a hill. Bins that start at 60, 85 and 110 give 13, 14 and 13: almost flat. (There are other ways to make a hill.)</p></answer>
+      </task>
+      <task>
+        <statement><p>What do you think the 40 songs are really like? Try narrower bins. Then check the box that shows every song.</p></statement>
+        <answer><p>There are two kinds of songs: a slow group between about 75 and 90, and a fast group between about 110 and 125, with almost nothing in the middle. The wide bins hid that completely.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Stairs, a hill, a flat line and two separate groups, all from the same 40 songs. A graph isn't a photograph of the data. It's an argument about the data, and somebody made choices.</p>
+  </subsection>
+
+  <subsection xml:id="picture-it-crop">
+    <title>Why does cropping the axis work so well?</title>
+
+    <p>A bar graph makes a promise: <em>the length of the bar is the amount</em>. If one bar is twice as long, you feel <q>twice as much</q> before you've read a single number. Cut off the bottoms of the bars, and the promise is broken.</p>
+
+    <theorem xml:id="thm-crop">
+      <title>Cropping Exaggerates</title>
+      <statement><p>Suppose two bars stand for two different positive amounts. If the axis starts above 0 (and below both amounts), then the longer bar looks like <em>more</em> times the shorter one than it really is.</p></statement>
+      <proof>
+        <p>Cropping cuts the same length off both bars. So the <em>difference</em> between them stays the same. But the shorter bar got shorter. The same difference looks bigger next to a smaller bar.</p>
+      </proof>
+    </theorem>
+
+    <p>The difference between Year 5 and Year 1 is always 28 tickets. Next to a bar of 412, that's tiny. Start the axis at 400, and it's 28 next to a bar of 12. Now Year 5 looks more than three times as big.</p>
+
+    <p>So bars should start at 0, or carry a loud warning. A line graph can start somewhere else, because its message is in the ups and downs and not in any length.</p>
+
+    <p>Pictures of objects are sneakier. Here, 400 is twice 200, so the artist made the ticket twice as wide. To keep its shape, the artist made it twice as tall, too.</p>
+
+    <figure xml:id="fig-big-ticket">
+      <caption>Twice as many tickets?</caption>
+      <image source="img/ch10-big-ticket.svg" width="88%">
+        <shortdescription>A small ticket labeled 200 and one twice as wide and twice as tall labeled 400, divided into four pieces the small one's size</shortdescription>
+      </image>
+    </figure>
+
+    <p>Four small tickets fit inside the big one. The number doubled, and the picture quadrupled. An honest picture graph uses <em>more</em> icons, all the same size.</p>
+  </subsection>
+
+  <subsection xml:id="picture-it-shape">
+    <title>What can you see in twenty mornings?</title>
+
+    <p>Twenty people said how many minutes it takes them to get ready in the morning.</p>
+
+    <p><idx>dot plot</idx>A <term>dot plot</term> gives each person one dot above a number line. Nothing is hidden.</p>
+
+    <figure xml:id="fig-ready-dots">
+      <caption>Every dot is a person</caption>
+      <image source="img/ch10-ready-dots.svg" width="100%">
+        <shortdescription>Twenty dots over a number line from 0 to 90. Nineteen are between 8 and 45, and one is at 84.</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>histogram</idx><idx>bin</idx>With two hundred people, the dots would be a mess. A <term>histogram</term> divides the number line into equal intervals, called <term>bins</term>, and draws a bar for the number of data values in each. The bars touch because the number line has no gaps in it.</p>
+
+    <figure xml:id="fig-ready-hist">
+      <caption>The same 20 people. Someone who takes exactly 10 minutes goes in the bin from 10 to 20.</caption>
+      <image source="img/ch10-ready-hist.svg" width="100%">
+        <shortdescription>Bins ten minutes wide hold 1, 5, 7, 4, 2, 0, 0, 0 and 1 people</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>stem-and-leaf plot</idx>In a <term>stem-and-leaf plot</term>, the tens digit is the stem and each ones digit is a leaf.</p>
+
+    <table xml:id="table-ready-stem">
+      <title>Minutes to get ready. <m>2 \mid 4</m> means 24 minutes.</title>
+      <tabular>
+        <row header="yes" bottom="medium"><cell halign="right" right="medium">Stem</cell><cell>Leaves</cell></row>
+        <row><cell halign="right" right="medium">0</cell><cell>8</cell></row>
+        <row><cell halign="right" right="medium">1</cell><cell>2 5 5 5 8</cell></row>
+        <row><cell halign="right" right="medium">2</cell><cell>1 1 4 4 4 7 7</cell></row>
+        <row><cell halign="right" right="medium">3</cell><cell>3 3 6 9</cell></row>
+        <row><cell halign="right" right="medium">4</cell><cell>2 5</cell></row>
+        <row><cell halign="right" right="medium">5</cell><cell></cell></row>
+        <row><cell halign="right" right="medium">6</cell><cell></cell></row>
+        <row><cell halign="right" right="medium">7</cell><cell></cell></row>
+        <row><cell halign="right" right="medium">8</cell><cell>4</cell></row>
+      </tabular>
+    </table>
+
+    <p>Tilt your head to the right. It's the histogram again! Each row is a bin ten wide. But this histogram remembers its numbers. (The empty stems have to stay, or the gap would disappear.)</p>
+
+    <definition xml:id="def-shape">
+      <title>Words for shape</title>
+      <statement>
+        <p><idx>distribution</idx><idx>symmetric</idx><idx>skewed</idx>The <term>distribution</term> of a data set is the pattern of which values occur and how often. It's <term>symmetric</term> if the left and right sides are close to mirror images. It's <term>skewed</term> if one side stretches out into a long tail, and it's named for the side with the tail.</p>
+        <p><idx>outlier</idx><idx>cluster</idx>A <term>cluster</term> is a bunch of values close together, a <term>gap</term> is an empty stretch, and an <term>outlier</term> is a value far from the rest.</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="fig-shapes">
+      <caption>Four common shapes</caption>
+      <image source="img/ch10-shapes.svg" width="95%">
+        <shortdescription>Four small histograms labeled symmetric, skewed right, skewed left and two peaks</shortdescription>
+      </image>
+    </figure>
+
+    <p>Which of these words fit our 20 people? And before you call the outlier a mistake, wonder about it. Maybe somebody has three small children to get ready, too.</p>
+  </subsection>
+
+  <subsection xml:id="picture-it-choose">
+    <title>Which picture answers your question?</title>
+
+    <p><idx>bar graph</idx><idx>picture graph</idx><idx>circle graph</idx><idx>line graph</idx>Here's the rest of the menu: a <term>bar graph</term>, a <term>picture graph</term> (rows of icons), a <term>circle graph</term> (cut into pieces) and a <term>line graph</term> (points joined from left to right). A <term>double bar graph</term> or a <term>double line graph</term> shows two sets of data at once.</p>
+
+    <exploration xml:id="pic-keep" label="pic-keep">
+      <title>Keep it or reject it?</title>
+      <introduction>
+        <p>Keep each picture or reject it, and say why. If you reject it, what would you draw?</p>
+      </introduction>
+      <task>
+        <statement><p>Bea's kindergartners come to school by bus, by car or on foot. Which way is the most common? Bea picks a picture graph, with one face for each child.</p></statement>
+        <answer><p>Keep it. It compares categories, and a five-year-old can count the faces. A bar graph would work too, or a double bar graph to compare two classes.</p></answer>
+      </task>
+      <task>
+        <statement><p>How has Amir's rent changed over eight years? Amir picks a circle graph, with a piece for each year.</p></statement>
+        <answer><p>Reject it. Eight rents aren't parts of one whole. A line graph shows the change. A double line graph could add a friend's rent.</p></answer>
+      </task>
+      <task>
+        <statement><p>How are the times of 900 runners spread out? Lin picks a dot plot.</p></statement>
+        <answer><p>Reject it, unless Lin loves drawing dots. Use a histogram for 900 values. For 20 runners, a dot plot or a stem-and-leaf plot is better, because it keeps every time.</p></answer>
+      </task>
+    </exploration>
+
+    <p>So start with the question. Bars compare categories. A circle shows the parts of one whole. A line shows change over time. Dots, stems and histograms show how one set of numbers is spread out.</p>
+
+    <p>Sometimes two pictures both fit. Which one shows you faster that nearly half of these students were asleep? What about whether more were working or playing a sport?</p>
+
+    <figure xml:id="fig-saturday">
+      <caption>What 40 students were doing at 9 a.m. on Saturday, drawn twice</caption>
+      <image source="img/ch10-saturday.svg" width="88%">
+        <shortdescription>Circle graph: asleep 45%, working 25%, sport 20%, other 10%. Bar graph: 18, 10, 8 and 4 students.</shortdescription>
+      </image>
+    </figure>
+
+    <p>The circle wins the first question, and the bars win the second. To draw the circle, share its 360 degrees among the 40 students. Each one gets <m>360\div40=9</m> degrees, so the 18 sleepers get <m>18\times9=162</m> degrees. What do the other three pieces get? (All four have to add up to 360.)</p>
+  </subsection>
+
+  <subsection xml:id="picture-it-lens">
+    <title>Teacher's Lens</title>
+    <p>The education researcher Frances Curcio described three depths of reading a graph: read the data, read <em>between</em> the data (compare the numbers and look for patterns), and read <em>beyond</em> the data (predict and explain). Most worksheets stop at the first. Ask all three kinds of questions.</p>
+
+    <activity xml:id="lens-picture-it" label="lens-picture-it">
+      <title>Reading between the bars</title>
+      <task>
+        <statement>
+          <image source="img/ch10-books.svg" width="88%"><shortdescription>Picture graph where one icon is 4 books. Grade 2 has 3 and a half icons, Grade 3 has 2 and a half, Grade 4 has 4 and a half.</shortdescription></image>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>The graph shows books donated by each grade. Milo says, <q>Grade 2 gave three and a half books.</q> Then he frowns. <q>Who gives half a book?</q></p></stack>
+          </sidebyside>
+          <p>What's going well here? What would you ask Milo?</p>
+        </statement>
+        <solution><p>Milo counted the icons correctly, and then he checked whether his answer made sense. That frown is the best thing that happened all day. He missed the key: one icon stands for 4 books. Point to it and ask, <q>If a whole picture is 4 books, what's half a picture?</q> Then <m>4+4+4+2=14</m>. Next, have him make a graph that <em>needs</em> a key, such as 24 crayons on a small sheet of paper.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo's class voted on fruit: 9 for apples, 4 for bananas, 7 for grapes. He draws three points and connects them with a line. <q>It goes down and then up,</q> he explains.</p></stack>
+          </sidebyside>
+          <p>What does Theo know? What question would show him why a line doesn't fit?</p>
+        </statement>
+        <solution><p>His points are in the right places, and he can describe the shape of a line. But his line says that something is happening <em>between</em> apples and bananas. Ask, <q>What fruit is halfway along this line? How many people voted for it?</q> Then ask him to list the fruits in a different order and draw it again. The <q>down and then up</q> changes, though the votes didn't. For categories, use bars.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>The class makes a histogram of how far everyone jumped. Ada studies it and says, <q>I jumped 47 inches. Where am I?</q></p></stack>
+          </sidebyside>
+          <p>What is Ada noticing about histograms? What could you say?</p>
+        </statement>
+        <solution><p>She has found exactly what a histogram gives up. She's in there, helping hold up the bar from 40 to 50, but you can't tell her 47 from somebody else's 42. Ask the class which graph would let everyone find themselves (a dot plot or a stem-and-leaf plot), and when it would be worth losing that (with hundreds of jumps). You could also have children stand in bins on the floor. Then Ada knows where she is.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pat asked people what they look for in an apartment. They could choose more than one thing. Pat shows a circle graph with <q>price, 80%,</q> <q>quiet, 55%</q> and <q>parking, 40%.</q></p></stack>
+          </sidebyside>
+          <p>What can't be right about this graph? What should Pat draw instead?</p>
+        </statement>
+        <solution><p>The percents add up to 175%, and a circle has only 100% to give. The same person can be counted in two or three groups, so the groups aren't pieces of one whole. A bar graph works well here, because each bar can be compared with 100% by itself. For any circle graph, start by checking that the parts add up.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="picture-it-check">
+    <title>Check Yourself</title>
+
+    <exercise label="pic-check-hist">
+      <title>Slow mornings</title>
+      <statement><p>Use the histogram in <xref ref="fig-ready-hist"/>. How many people take 30 minutes or more to get ready? <fillin mode="number" answer="7" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>4+2+1=7</m>. You remembered the lonely one on the right.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's only the bar from 30 to 40. Who else takes 30 minutes or more?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>Close. Look all the way to the right.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's how many take 40 minutes or more, or it's the number of bars. Each bar's height tells how many people.</p></feedback></test>
+          <test><numcmp value="13"/><feedback><p>That's how many take <em>less</em> than 30 minutes.</p></feedback></test>
+          <feedback><p>Add the heights of all the bars to the right of 30.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The bins from 30 up hold 4, 2 and 1 people, so 7 in all.</p></solution>
+    </exercise>
+
+    <exercise label="pic-check-match">
+      <title>Question first</title>
+      <statement><p>Match each question with the display that answers it best.</p></statement>
+      <cardsort>
+        <match><premise>How has my town's population changed since 1950?</premise><response order="2">Line graph</response></match>
+        <match><premise>What fraction of my income goes to rent?</premise><response order="1">Circle graph</response></match>
+        <match><premise>Which of six lunches did the most children choose?</premise><response order="5">Bar graph</response></match>
+        <match><premise>How are the finishing times of 3,000 runners spread out?</premise><response order="3">Histogram</response></match>
+        <match><premise>How many siblings does each of my 22 students have?</premise><response order="4">Dot plot</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="pic-check-max">
+      <title>What's lost</title>
+      <statement correct="no"><p>From a histogram, you can always tell the exact largest value in the data.</p></statement>
+      <feedback><p>False. You can tell which <em>bin</em> it's in, but not where in the bin. A dot plot or a stem-and-leaf plot would show it exactly.</p></feedback>
+    </exercise>
+
+    <exercise label="pic-check-twice">
+      <title>Twice as tall</title>
+      <statement><p>In an ad's bar graph, the bar for <q>Our battery</q> is twice as tall as the bar for <q>Their battery.</q> The axis has no numbers. What can you conclude?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Our battery lasts twice as long.</p></statement><feedback><p>Only if the axis starts at 0. What if it starts at 9 hours?</p></feedback></choice>
+        <choice><statement><p>The batteries last the same amount of time.</p></statement><feedback><p>If the bars were drawn correctly, there's some difference. You just can't tell how big.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Our battery did better, by an amount we can't tell.</p></statement><feedback><p>Yes, if we trust the drawing at all. The bars could stand for 10 hours and 5 hours, or for 11 hours and 10 hours on an axis that starts at 9.</p></feedback></choice>
+        <choice><statement><p>The company faked its data.</p></statement><feedback><p>The data could be perfectly true. The missing numbers are what should make you suspicious.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="pic-check-angle">
+      <title>Cut the circle</title>
+      <statement><p>In a class of 40 children, 12 take the bus. In a circle graph, how many degrees should the <q>bus</q> piece have? <fillin mode="number" answer="108" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each child gets 9 degrees, and <m>12\times9=108</m>.</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>30 is the percent. What's 30% of a full turn?</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>That's the number of children. How many degrees does each child get?</p></feedback></test>
+          <test><numcmp value="43.2"/><feedback><p>That's 12% of 360. But 12 out of 40 isn't 12%.</p></feedback></test>
+          <test><numcmp value="252"/><feedback><p>That's the piece for everyone who <em>doesn't</em> take the bus.</p></feedback></test>
+          <feedback><p>All 40 children share 360 degrees. How much does each one get?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Share 360 degrees among 40 children.</p></hint>
+      <solution><p><m>360\div40=9</m> degrees for each child, and <m>12\times9=108</m> degrees.</p></solution>
+    </exercise>
+
+    <exercise label="pic-check-shape">
+      <title>Name that shape</title>
+      <statement><p>Stem-and-leaf plots help you see shape. Think about <xref ref="table-ready-stem"/> again. Which statements are true? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>There's a gap between 45 and 84.</p></statement><feedback><p>Yes. The empty stems 5, 6 and 7 show it.</p></feedback></choice>
+        <choice><statement><p>The data are skewed left, since most of the data are on the left.</p></statement><feedback><p>Skew is named for the <em>tail</em>, and the tail here is on the right.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Three people take exactly 24 minutes.</p></statement><feedback><p>Yes. Stem 2 has three leaves that are 4s.</p></feedback></choice>
+        <choice correct="yes"><statement><p>84 is an outlier.</p></statement><feedback><p>Yes. It's far away from everybody else.</p></feedback></choice>
+        <choice><statement><p>Two people take 5 minutes.</p></statement><feedback><p>A leaf doesn't mean anything without its stem. Those 5s mean 15 and 45.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="picture-it-practice">
+    <title>Practice</title>
+
+    <exercise label="pic-clubs">
+      <title>Four clubs</title>
+      <statement>
+        <image source="img/ch10-clubs.svg" width="95%"><shortdescription>Double bar graph of fall and spring members. Art 24 and 30, Chess 18 and 12, Drama 28 and 22, Robotics 20 and 36.</shortdescription></image>
+        <p>The graph shows how many members four clubs had.</p>
+        <p>(a) Which clubs grew?</p>
+        <p>(b) Which club changed the most, and by about how much?</p>
+        <p>(c) Did the total number of club members go up or down?</p>
+        <p>(d) Write a question that this graph <em>can't</em> answer.</p>
+      </statement>
+      <answer><p>(a) Art and Robotics (b) Robotics, by about 16 (c) up, by about 10</p></answer>
+      <solution><p>Reading the bars gives about 24 to 30 for Art, 18 to 12 for Chess, 28 to 22 for Drama and 20 to 36 for Robotics. The totals are 90 and 100. (d) Answers vary. One is <q>How many students are in a club?</q> A student in two clubs gets counted twice. Another is <q>Why did Drama shrink?</q></p></solution>
+    </exercise>
+
+    <exercise label="pic-stem">
+      <title>The walk to class</title>
+      <statement><p>Fifteen students timed their walk to class, in minutes. (Your own class would be better.)
+        <md>
+          <mrow>12, 5, 24, 8, 15, 3, 31, 12,</mrow>
+          <mrow>19, 6, 11, 27, 14, 38, 22</mrow>
+        </md>
+        Make a stem-and-leaf plot, with the leaves in order. Then describe the shape in a sentence.</p></statement>
+      <answer>
+        <tabular>
+          <row bottom="medium"><cell halign="right" right="medium">Stem</cell><cell>Leaves</cell></row>
+          <row><cell halign="right" right="medium">0</cell><cell>3 5 6 8</cell></row>
+          <row><cell halign="right" right="medium">1</cell><cell>1 2 2 4 5 9</cell></row>
+          <row><cell halign="right" right="medium">2</cell><cell>2 4 7</cell></row>
+          <row><cell halign="right" right="medium">3</cell><cell>1 8</cell></row>
+        </tabular>
+      </answer>
+      <solution><p>The walks peak in the teens and trail off toward the longer times, so the distribution is skewed right. There are no big gaps or outliers. Don't forget to say what the plot means: <m>2\mid 4</m> stands for 24 minutes.</p></solution>
+    </exercise>
+
+    <exercise label="pic-coffee">
+      <title>The price of coffee</title>
+      <statement><p>A café charged $3.80 for a coffee last year and charges $3.95 now.</p>
+      <p>(a) Sketch a bar graph that would go with <q>Coffee prices explode!</q></p>
+      <p>(b) Sketch one for <q>Prices hold steady.</q></p>
+      <p>(c) If the axis starts at $3.75, how many times as tall does the new bar look? How many times as much is the new price, really?</p></statement>
+      <answer><p>(c) It looks 4 times as tall. It's really about 1.04 times as much.</p></answer>
+      <solution><p>(a) Start the axis a little below $3.80 and end it a little above $3.95.</p>
+      <p>(b) Start at $0, and end at $5 or even $10.</p>
+      <p>(c) The bars are <m>3.80-3.75=0.05</m> and <m>3.95-3.75=0.20</m> tall, and <m>0.20\div0.05=4</m>. The real comparison is <m>3.95\div3.80\approx1.04</m>.</p></solution>
+    </exercise>
+
+    <exercise label="pic-poster">
+      <title>Explain why</title>
+      <statement><p>A recycling poster says, <q>We collected 3 times as many cans this year!</q> It shows a small can for last year and a big can for this year. The big can is 3 times as wide and 3 times as tall as the small one. Draw both as rectangles. Explain why the poster exaggerates, and by how much. How would you fix it?</p></statement>
+      <solution><p>In the drawing, 9 small rectangles fit inside the big one: 3 rows of 3. So the picture looks 9 times as big when the number is only 3 times as big. (If you imagine real cans, it's even worse. The big one would hold 27 small ones.) To fix it, draw three cans, all the same size, next to one can.</p></solution>
+    </exercise>
+
+    <exercise label="pic-choose">
+      <title>Pick a picture</title>
+      <statement><p>Choose a display for each one, and give a reason. (a) The scores of all 412 teams in a trivia league (b) The high temperature every day in March (c) How you spent the last 24 hours (d) The number of red, white and gray cars in a parking lot, before and after noon (e) The number of hits by each of the 13 players on a team</p></statement>
+      <solution><p>(a) A histogram, because it's a big set of numbers and you want to see the shape.</p>
+      <p>(b) A line graph, because it's change over time. (If you want to know how often it was in the 50s, use a histogram.)</p>
+      <p>(c) A circle graph, because the hours are parts of one whole.</p>
+      <p>(d) A double bar graph, because it compares categories for two times.</p>
+      <p>(e) A dot plot or a stem-and-leaf plot shows how the 13 numbers are spread out. A bar graph works if you want to know <em>who</em> got the hits.</p></solution>
+    </exercise>
+
+    <exercise label="pic-below-zero">
+      <title>What if the axis starts too low?</title>
+      <statement><p>We saw that starting the axis above 0 makes differences look bigger. Suppose the axis for the ticket graph starts at <m>-400</m>. How many times as tall does the bar for 440 look, compared with the bar for 412? Explain in words why this happens.</p></statement>
+      <hint><p>How long is each bar, from <m>-400</m> up to the top?</p></hint>
+      <answer><p>About 1.03 times, instead of the true 1.07</p></answer>
+      <solution><p>The bars are 812 and 840 units long, and <m>840\div812\approx1.03</m>. The difference is still 28, but now the bars have 400 extra units at the bottom, and 28 looks smaller next to a longer bar. So 0 is the only honest place to start. Above it, you exaggerate, and below it, you play things down.</p></solution>
+    </exercise>
+
+    <exercise label="pic-twins">
+      <title>Same histogram, different people</title>
+      <statement><p>A histogram has a bar of height 4 from 0 to 10, a bar of height 2 from 10 to 20, and a bar of height 1 from 20 to 30. Make up two data sets that both have this histogram but whose dot plots look very different. Then say what information a histogram throws away.</p></statement>
+      <solution><p>Answers vary. For example, 0, 0, 0, 0, 10, 10, 20 and 9, 9, 9, 9, 19, 19, 29. The second set is 9 more than the first everywhere! Or spread one of them out: 1, 3, 6, 8, 12, 17, 25. A histogram remembers <em>how many</em> values are in each bin, and it forgets <em>where</em> in the bin they are.</p></solution>
+    </exercise>
+
+    <exercise label="pic-class">
+      <title>Big dogs, little cats</title>
+      <statement><p>A second grader makes a picture graph of pets with stickers. There are 3 large dog stickers in one row and 5 tiny cat stickers in the other. The dog row is longer. <q>More dogs!</q> says the child. What does the child understand about graphs? What would you do next?</p></statement>
+      <solution><p>The child knows that a longer row should mean more, and that's just how a graph is <em>supposed</em> to work. The stickers broke the promise. Ask, <q>How could we check?</q> The child might match dogs with cats one at a time, or count. Then ask how to fix the graph so that the longer row really does have more. Putting one sticker in each square of grid paper does it, no matter what size the stickers are.</p></solution>
+    </exercise>
+
+    <exercise label="pic-day">
+      <title>One whole day</title>
+      <statement><p>Jules spent yesterday like this: 8 hours sleeping, 3 hours in class, 4 hours at work, 3 hours studying, and 6 hours on everything else. Find the number of degrees for each piece of a circle graph, and check that they make a whole circle. Then do it for your own day.</p></statement>
+      <hint><p>How many degrees does one hour get?</p></hint>
+      <answer><p>120, 45, 60, 45 and 90 degrees</p></answer>
+      <solution><p>One hour gets <m>360\div24=15</m> degrees. So the pieces are <m>8\times15=120</m>, <m>3\times15=45</m>, <m>4\times15=60</m>, 45 and <m>6\times15=90</m> degrees. They add up to 360.</p></solution>
+    </exercise>
+
+    <exercise label="pic-bins-star">
+      <title><m>\star</m> Flat or a tower?</title>
+      <statement><p>Make up 12 data values so that a histogram with bins from 0 to 10 and 10 to 20 has two equal bars, but if you slide the bins over by 5, <em>all 12</em> values land in a single bin. Can you find 12 values that make <em>three</em> equal bars with bins starting at 0, 10 and 20, and a single tower when you slide the bins by 5? (A value on an edge goes in the bin to its right.)</p></statement>
+      <hint><p>After sliding, one bin goes from 5 to 15. What do its values have to look like to the old bins?</p></hint>
+      <solution><p>For two bars, use six 9s and six 10s, or any six values from 5 up to 10 and six from 10 up to 15. The old bins split them 6 and 6, and the bin from 5 to 15 holds them all. Three bars can't be done. After sliding by 5, a bin that's 10 wide covers half of one old bin and half of the next, so it reaches only two of them. If all 12 values are in one new bin, then they came from at most two old bins, and the third old bar has height 0. Sliding the bins can change a lot, but it can't do <em>anything</em> it wants.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="picture-it-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="pic-praxis-lines">
+      <statement>
+        <image source="img/ch10-shops.svg" width="95%"><shortdescription>Double line graph of customers per day. Corner Cup: 40, 45, 45, 60, 80. Bean There: 70, 60, 55, 50, 35.</shortdescription></image>
+        <p>The graph shows the number of customers at two coffee shops on five days. Between which two days did the number of customers at Corner Cup first become greater than the number at Bean There?</p>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p>Monday and Tuesday</p></statement><feedback><p>Corner Cup went up, but it was still lower than Bean There. Which line is on top each day?</p></feedback></choice>
+        <choice><statement><p>Tuesday and Wednesday</p></statement><feedback><p>The lines are getting closer, but the dashed line is still on top on Wednesday.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Wednesday and Thursday</p></statement><feedback><p>Yes. On Wednesday Corner Cup had 45 and Bean There had 55. On Thursday it was 60 and 50.</p></feedback></choice>
+        <choice><statement><p>Thursday and Friday</p></statement><feedback><p>That's where the difference grew the most, but Corner Cup was already ahead on Thursday.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="pic-praxis-stem">
+      <statement>
+        <p>The stem-and-leaf plot shows the number of points a team scored in each of its games. <m>5\mid 2</m> means 52 points.</p>
+        <tabular>
+          <row><cell halign="right" right="medium">4</cell><cell>1 8</cell></row>
+          <row><cell halign="right" right="medium">5</cell><cell>2 2 6 9</cell></row>
+          <row><cell halign="right" right="medium">6</cell><cell>0 3 5 7 7</cell></row>
+          <row><cell halign="right" right="medium">7</cell><cell>4</cell></row>
+        </tabular>
+        <p>In how many games did the team score more than 60 points? <fillin mode="number" answer="5" width="4"/></p>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 63, 65, 67, 67 and 74.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>Look at the leaf 0 on stem 6. Is 60 more than 60?</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>You need 67 twice (it happened in two games), and don't forget stem 7.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>Check that you're counting leaves that go with stems 6 and 7, and that 60 itself isn't included.</p></feedback></test>
+          <feedback><p>Each leaf is one game. Write out the scores for stems 6 and 7.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The scores above 60 are 63, 65, 67, 67 and 74, so 5 games.</p></solution>
+    </exercise>
+
+    <exercise label="pic-praxis-mislead">
+      <statement><p>A bar graph shows that 51 students chose a field trip to the zoo and 48 chose the museum. The bar for the zoo appears to be 4 times as tall as the bar for the museum. Which of the following best explains the graph's appearance?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The bars are in the wrong order.</p></statement><feedback><p>Categories can go in any order, and the order doesn't change the heights.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The vertical axis starts at 47.</p></statement><feedback><p>Yes. The bars are then <m>51-47=4</m> and <m>48-47=1</m> units tall.</p></feedback></choice>
+        <choice><statement><p>The vertical axis starts at 0 and ends at 60.</p></statement><feedback><p>That would be an honest graph, and the bars would look almost the same.</p></feedback></choice>
+        <choice><statement><p>The bars should be drawn so that they touch.</p></statement><feedback><p>Touching bars are for histograms. It wouldn't change how tall these look.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="pic-praxis-class">
+      <statement><p>A fifth-grade class measured a bean plant every Monday for eight weeks. The teacher wants students to choose a display that shows how the plant's height changed. Which display is most appropriate?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A circle graph with a piece for each week</p></statement><feedback><p>The heights aren't parts of one whole, so there's nothing for the full circle to stand for.</p></feedback></choice>
+        <choice><statement><p>A histogram of the eight heights</p></statement><feedback><p>That would show how many heights were in each interval, but it loses which week was which.</p></feedback></choice>
+        <choice><statement><p>A stem-and-leaf plot of the eight heights</p></statement><feedback><p>It keeps the heights, but it puts them in order of size and drops the weeks.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A line graph with weeks on the horizontal axis</p></statement><feedback><p>Yes. A line graph shows change over time, and steeper parts show faster growth.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

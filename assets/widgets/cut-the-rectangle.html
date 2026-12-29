@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut the Rectangle</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:440px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{margin:.2rem 0;justify-content:center;gap:8px 12px}
+#chips{display:grid;gap:6px;max-width:440px;margin:.4rem auto}
+#chips button{color:#23262B;border-color:#5B5F66;padding:.3rem .2rem;font-weight:600;min-height:48px}
+#chips button span{display:block;font-weight:400;font-size:.85rem;color:#5B5F66}
+#sum{text-align:center;min-height:3rem;margin:.4rem 0}
+#sum b{font-size:1.25rem;color:#B34A0E}
+#pic .grip{outline:none}#pic .grip:focus-visible circle{stroke:#23262B;stroke-width:4}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="which">Rectangle</label><select id="which"></select><button id="any">Surprise me</button></div>
+  <svg id="pic" viewBox="0 0 320 262" role="group"></svg>
+  <p class="dim" style="text-align:center">Tap a piece to count its tiles.</p>
+  <div id="chips" role="group" aria-label="Pieces"></div>
+  <p id="sum" aria-live="polite"></p>
+</main>
+<script>
+// A rectangle of a rows with b tiles in each. One cut down and one cut across, each on a grid line; a cut at the edge is no cut. MIT License.
+// Pieces are named by their place: 0 1 on top, 2 3 below. A piece's tiles are added to the sum only when it's been tapped.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, LIST = [[7, 18], [6, 49], [23, 47], [21, 51]];
+var FILL = [K.peach, K.mint, '#F6E3A6', '#D9DBDE'], X0 = 34, Y0 = 30, a = 7, b = 18, cx = 5, cy = 0, on = [false, false, false, false], s = 10, rng = Kit.rng();
+var under, gridG, topG, downGrip, acrossGrip;
+function grip(name, h) {
+  var g = Kit.svg('g', { 'class': 'grip', role: 'slider' }, $('pic'));
+  Kit.svg('circle', { r: 26, fill: 'transparent', stroke: 'none', 'class': 'big' }, g); Kit.svg('circle', { r: 13, fill: K.teal, stroke: '#fff', 'stroke-width': 2 }, g);
+  Kit.svg('path', { d: name === 'down' ? 'M-3 -4L-8 0L-3 4M3 -4L8 0L3 4' : 'M-4 -3L0 -8L4 -3M-4 3L0 8L4 3', fill: 'none', stroke: '#fff', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  Kit.drag(g, h); return g;
+}
+function lim(v, m) { return Math.max(0, Math.min(m, Math.round(v))); }
+function setup() {
+  Kit.clear($('pic')); s = Math.min(244 / b, 192 / a); $('pic').setAttribute('viewBox', '0 0 320 ' + (Y0 + a * s + 40));
+  under = Kit.svg('g', {}, $('pic')); gridG = Kit.svg('g', { 'pointer-events': 'none' }, $('pic')); topG = Kit.svg('g', { 'pointer-events': 'none' }, $('pic'));
+  var d = '', i; for (i = 1; i < b; i++) d += 'M' + (X0 + i * s) + ' ' + Y0 + 'v' + a * s; for (i = 1; i < a; i++) d += 'M' + X0 + ' ' + (Y0 + i * s) + 'h' + b * s;
+  Kit.svg('path', { d: d, stroke: '#A9793F', 'stroke-width': s < 8 ? .35 : .7, fill: 'none' }, gridG);
+  downGrip = grip('down', { move: function (x) { cx = lim((x - X0) / s, b); draw(); }, key: function (dx, dy, sh) { cx = lim(cx + dx * (sh ? 10 : 1), b); draw(); } });
+  acrossGrip = grip('across', { move: function (x, y) { cy = lim((y - Y0) / s, a); draw(); }, key: function (dx, dy, sh) { cy = lim(cy + dy * (sh ? 10 : 1), a); draw(); } });
+}
+function parts() {
+  var out = [], R = [[0, cy], [cy, a]], C = [[0, cx], [cx, b]];
+  R.forEach(function (r, i) { C.forEach(function (c, j) { if (r[1] > r[0] && c[1] > c[0]) out.push({ id: 2 * i + j, r: r[1] - r[0], c: c[1] - c[0], x: c[0], y: r[0] }); }); });
+  return out;
+}
+function tap(id) { on[id] = !on[id]; draw(); }
+function draw() {
+  var P = parts(), W = b * s, H = a * s;
+  Kit.clear(under); Kit.clear(topG); Kit.clear($('chips'));
+  P.forEach(function (p) { Kit.svg('rect', { 'class': 'piece', x: X0 + p.x * s, y: Y0 + p.y * s, width: p.c * s, height: p.r * s, fill: on[p.id] ? FILL[p.id] : '#fff', style: 'cursor:pointer', onclick: function () { tap(p.id); } }, under); });
+  Kit.svg('rect', { x: X0, y: Y0, width: W, height: H, fill: 'none', stroke: K.ink, 'stroke-width': 2 }, topG);
+  if (cx > 0 && cx < b) Kit.svg('line', { x1: X0 + cx * s, x2: X0 + cx * s, y1: Y0 - 5, y2: Y0 + H + 8, stroke: K.teal, 'stroke-width': 3 }, topG);
+  if (cy > 0 && cy < a) Kit.svg('line', { y1: Y0 + cy * s, y2: Y0 + cy * s, x1: X0 - 5, x2: X0 + W + 8, stroke: K.teal, 'stroke-width': 3 }, topG);
+  var lab = function (x, y, t) { Kit.svg('text', { x: x, y: y, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: K.orange }, topG, t); };
+  [[0, cx], [cx, b]].forEach(function (c) { if (c[1] > c[0]) lab(X0 + (c[0] + c[1]) / 2 * s, Y0 - 9, c[1] - c[0]); });
+  [[0, cy], [cy, a]].forEach(function (r) { if (r[1] > r[0]) lab(X0 - 16, Y0 + (r[0] + r[1]) / 2 * s + 6, r[1] - r[0]); });
+  downGrip.setAttribute('transform', 'translate(' + (X0 + cx * s) + ' ' + (Y0 + H + 20) + ')'); acrossGrip.setAttribute('transform', 'translate(' + (X0 + W + 20) + ' ' + (Y0 + cy * s) + ')');
+  [[downGrip, cx, b, 'Cut down: tiles to the left of it'], [acrossGrip, cy, a, 'Cut across: rows above it']].forEach(function (g) {
+    [['aria-label', g[3]], ['aria-valuemin', 0], ['aria-valuemax', g[2]], ['aria-valuenow', g[1]]].forEach(function (q) { g[0].setAttribute(q[0], q[1]); });
+  });
+  $('chips').style.gridTemplateColumns = cx > 0 && cx < b ? '1fr 1fr' : '1fr';
+  P.forEach(function (p) {                                   // the buttons sit in the same places as the pieces
+    var e = Kit.html('button', { 'data-id': p.id, 'aria-pressed': on[p.id], onclick: function () { tap(p.id); $('chips').querySelector('[data-id="' + p.id + '"]').focus(); } }, $('chips'), p.r + ' \u00d7 ' + p.c + (on[p.id] ? ' = ' + p.r * p.c : ''));
+    Kit.html('span', {}, e, on[p.id] ? 'counted' : 'not counted'); if (on[p.id]) e.style.background = FILL[p.id];
+  });
+  var got = P.filter(function (p) { return on[p.id]; }).map(function (p) { return p.r * p.c; }), t = got.reduce(function (x, y) { return x + y; }, 0);
+  $('sum').innerHTML = got.length ? got.join(' + ') + (got.length > 1 ? ' = ' : ' ') + (got.length > 1 ? '<b>' + t + '</b>' : '') + '<br>' + (got.length === P.length ? 'Every tile is counted.' : 'Some tiles aren\u2019t counted yet.') : 'No tiles counted yet.';
+  $('pic').setAttribute('aria-label', a + ' rows of ' + b + ' tiles, cut into ' + P.length + (P.length === 1 ? ' piece' : ' pieces'));
+}
+function load(r, c) {
+  a = r; b = c; cx = b > 40 ? 25 : 5; cy = 0; on = [false, false, false, false];
+  var v = r + 'x' + c, sel = $('which'); if (![].some.call(sel.options, function (o) { return o.value === v; })) { if (sel.options.length > LIST.length) sel.remove(LIST.length); Kit.html('option', { value: v }, sel, r + ' \u00d7 ' + c); }
+  sel.value = v; setup(); draw();
+}
+LIST.forEach(function (q) { Kit.html('option', { value: q.join('x') }, $('which'), q[0] + ' \u00d7 ' + q[1]); });
+$('which').onchange = function () { var q = this.value.split('x'); load(+q[0], +q[1]); };
+$('any').onclick = function () { var r, c; do { r = rng() < .5 ? rng.int(4, 9) : rng.int(12, 34); c = rng.int(13, 48); } while (c % 10 === 0 || r % 10 === 0 || (r === a && c === b) || r > c); load(r, c); };
+load(7, 18);
+window.selfTest = function () {                            // every cut of several rectangles: the pieces cover each tile once, and the sums are right
+  var bad = [];
+  for (var k = 0; k < 9; k++) {
+    if (k < 4) { $('which').value = LIST[k].join('x'); $('which').onchange(); } else $('any').click();
+    var tot = 0; for (var i = 0; i < a; i++) tot += b;       // by repeated addition
+    var step = k < 2 ? 1 : 5;
+    for (var y = 0; y <= a; y += y < 2 || y > a - 3 ? 1 : step) for (var x = 0; x <= b; x += x < 2 || x > b - 3 ? 1 : step) {
+      cx = x; cy = y; on = [false, false, false, false]; draw();
+      var n = (x > 0 && x < b ? 2 : 1) * (y > 0 && y < a ? 2 : 1), name = [a, b, x, y].join(' '), run = 0;
+      if ($('chips').children.length !== n) { bad.push(name + ': wrong number of pieces'); continue; }
+      var area = [].reduce.call(document.querySelectorAll('.piece'), function (t, r) { return t + r.getAttribute('width') * r.getAttribute('height'); }, 0) / (s * s);
+      if (Math.abs(area - tot) > .01) bad.push(name + ': pieces cover ' + area);
+      for (i = 0; i < n; i++) {
+        $('chips').children[i].click();
+        var m = $('chips').children[i].textContent.match(/\d+/g).map(Number), rep = 0; for (var j = 0; j < m[0]; j++) rep += m[1];
+        if (rep !== m[2]) bad.push(name + ': ' + m.join()); run += rep;
+        var done = /Every tile/.test($('sum').textContent), big = $('sum').querySelector('b');
+        if (done !== (i === n - 1)) bad.push(name + ': says done at the wrong time');
+        if (big && +big.textContent !== run) bad.push(name + ': sum ' + big.textContent);
+      }
+      if (run !== tot) bad.push(name + ': total ' + run + ', not ' + tot);
+    }
+  }
+  load(7, 18);
+  return bad;
+};
+</script>
+</body>
+</html>

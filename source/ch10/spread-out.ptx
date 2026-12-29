@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-spread-out">
+  <title>Spread Out</title>
+
+  <introduction>
+    <p>Two noodle places both have 4.0 stars. They cost the same, and they're equally close. Here are 20 ratings for each one.</p>
+    <figure xml:id="fig-two-stars">
+      <caption>Two restaurants with a mean of 4.0 stars</caption>
+      <image source="img/ch10b-two-stars.svg" width="100%">
+        <shortdescription>Steady Spoon: 2 fives, 16 fours, 2 threes. Wild Card Noodles: 15 fives and 5 ones.</shortdescription>
+      </image>
+    </figure>
+    <p>Where would you eat alone tonight, if you were feeling lucky? Where would you take your grandmother for her birthday?</p>
+  </introduction>
+
+  <subsection xml:id="spread-out-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-spread-out" label="play-spread-out">
+      <title>Same mean, different dinner</title>
+      <introduction>
+        <p>The drawing under each set of dots is called a <em>box plot</em>. Nobody has told you how it works yet. Move some dots, watch what it does, and see if you can figure it out.</p>
+        <figure xml:id="fig-spread-out">
+          <caption>Two restaurants, eight ratings each. Drag the dots, or use the arrow keys.</caption>
+          <interactive xml:id="int-spread-out" label="int-spread-out" iframe="widgets/spread-out.html" width="100%" aspect="4:6">
+            <shortdescription>Drag eight dots in each of two sets to meet challenges about the mean and the box plot, which redraws as you go</shortdescription>
+            <static>
+              <p>Draw two number lines from 0 to 10, and put 8 coins on each. To make the box plot, count in from the left: the box starts halfway between the 2nd and 3rd coins, its inside line is halfway between the 4th and 5th, and it ends halfway between the 6th and 7th. Lines stretch from the box out to the 1st and 8th coins. Now move the coins and try the tasks below.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Do the first challenge: two restaurants with a mean of 5, one with a wide box and one with a narrow box. What did you have to do to the ratings to stretch the box?</p></statement>
+        <hint><p>Move dots in pairs. If one goes left by 3, send another one right by 3, and the triangle won't budge.</p></hint>
+        <answer><p>One way: make every rating a 5 at A, and use 0, 0, 1, 1, 9, 9, 10 and 10 at B. Several people have to move toward <em>each</em> end. One isn't enough.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try <q>All whisker, no box.</q> How many of the eight dots does it take to make the range 10? What are the other dots doing?</p></statement>
+        <answer><p>Two dots are enough, one at 0 and one at 10. The other six can all sit at 5.</p></answer>
+      </task>
+      <task>
+        <statement><p>Check <q>Number the quarters,</q> and pull the dots around for a while. A box plot has four parts: two halves of the box and two whiskers. Make one part very long. Does it hold more dots now?</p></statement>
+        <answer><p>No. Every part always gets two of the eight dots. In a long part, those two are just farther apart.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try <q>Same box plot, different crowd.</q> Once you have it, look at the two means. Do it another way and look again. Suspicious?</p></statement>
+        <hint><p>The box starts halfway between the 2nd and 3rd dots. What can those two do without moving the halfway point?</p></hint>
+        <solution><p>One way is 0, 2, 2, 5, 5, 8, 8, 10 for A and 0, 1, 3, 3, 7, 7, 9, 10 for B. The two means always come out equal. With exactly eight values that's no accident, and the starred problem in Practice asks you why.</p></solution>
+      </task>
+    </exploration>
+
+    <p>The mean tells you where a set of numbers is <em>centered</em>. It says nothing about how far the numbers wander. For that, we need a way to measure spread.</p>
+  </subsection>
+
+  <subsection xml:id="spread-out-measure">
+    <title>How do you measure spread?</title>
+
+    <p>You met the <em>range</em> in <xref ref="sec-about-average" text="title"/>: the largest value minus the smallest. It's quick. But you just saw its weakness. Two people decide the range, and the rest of the crowd doesn't get a vote.</p>
+
+    <p>So here's a better idea. Ignore the strange people at both ends, and measure how much space the <em>middle half</em> takes up.</p>
+
+    <definition xml:id="def-quartiles">
+      <title>Quartiles and the interquartile range</title>
+      <statement>
+        <p><idx>quartile</idx><idx>interquartile range</idx>Put the values in order and find the median. The <term>first quartile</term>, Q1, is the median of the lower half of the list. The <term>third quartile</term>, Q3, is the median of the upper half. If the number of values is odd, leave the middle one out of both halves.</p>
+        <p>The <term>interquartile range</term>, or <term>IQR</term>, is the distance between them:
+          <md>\text{IQR} = \text{Q3} - \text{Q1}.</md></p>
+      </statement>
+    </definition>
+
+    <p>What happened to the second quartile? It's the median. The three quartiles cut the line of people into four equal groups, the way three cuts turn a loaf into four pieces.</p>
+
+    <example xml:id="ex-commute">
+      <title>Two ways to work</title>
+      <statement>
+        <p>Nadia timed 11 trips to work on the highway, in minutes, and 11 on back roads.</p>
+        <p><ul>
+          <li><p>Highway: 12, 13, 14, 14, 15, 16, 18, 27, 35, 38, 40</p></li>
+          <li><p>Back roads: 19, 20, 21, 21, 22, 22, 22, 23, 23, 24, 25</p></li>
+        </ul></p>
+        <p>Both have a mean of 22 minutes. Find the range and the IQR of each.</p>
+      </statement>
+      <solution>
+        <p>For the highway, the 6th of the 11 values is the median. That leaves five on each side.</p>
+        <image source="img/ch10b-line-up.svg" width="100%"><shortdescription>The 11 highway times in order. The 3rd, 14, is Q1. The 6th, 16, is the median. The 9th, 35, is Q3.</shortdescription></image>
+        <p>The range is <m>40-12=28</m> minutes, and the IQR is <m>35-14=21</m> minutes. For the back roads, Q1 is 21 and Q3 is 23. The range is <m>25-19=6</m>, and the IQR is only 2.</p>
+      </solution>
+    </example>
+
+    <p>So which road should Nadia take? It depends on when she has to be there. With 25 minutes, the back roads got her there every single time, and the highway made her late on 4 trips out of 11. But if she overslept and has 20 minutes, the back roads worked only twice, and the highway worked 7 times out of 11. When you need luck, spread is your friend.</p>
+
+    <p>(Some software finds quartiles by a slightly different rule, so its answers may not match yours. In this book, leave the middle one out.)</p>
+
+    <theorem xml:id="thm-iqr-steady">
+      <title>One Wild Value Can't Stretch the Box</title>
+      <statement><p>Take a list of six or more values, and replace the largest one with something even larger. The range grows by the whole amount. The IQR doesn't change at all.</p></statement>
+      <proof><p>The largest value was last in line, and it's still last in line, so nobody else moves. The range is measured to that last value, so it grows by exactly as much as the value did. But Q3 is the median of the upper half. The upper half has at least three values in it, so its middle isn't at the end. Q3 never looks at the last value, and Q1 is on the other side of the list.</p></proof>
+    </theorem>
+
+    <p>That's why the median and the IQR travel as a pair. Neither one cares whether the last person in line is a millionaire or a billionaire. The mean and the range both do.</p>
+  </subsection>
+
+  <subsection xml:id="spread-out-box">
+    <title>What does the box show, and what does it hide?</title>
+
+    <p><idx>box plot</idx><idx>five-number summary</idx>The smallest value, Q1, the median, Q3 and the largest value are called the <term>five-number summary</term>. A <term>box plot</term> is a picture of those five numbers. The box goes from Q1 to Q3, with a line inside at the median. The whiskers reach out to the smallest and largest values. (Some box plots draw outliers as separate dots.)</p>
+
+    <figure xml:id="fig-commute">
+      <caption>Nadia's 22 trips. Same mean, very different mornings.</caption>
+      <image source="img/ch10b-commute.svg" width="100%">
+        <shortdescription>Highway: 12, 14, 16, 35, 40. Back roads: 19, 21, 22, 23, 25. A dot plot sits above each box plot.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Two boxes on one number line make a quick comparison. Compare the medians to see who's usually faster. Compare the boxes to see who's more predictable. If one side of a box plot is stretched, like the right side of the highway's, the data are skewed that way.</p>
+
+    <p>Now for the mistake that nearly everybody makes. The right half of the highway box is almost ten times as long as the left half. Did more trips land there?</p>
+
+    <theorem xml:id="thm-quarters">
+      <title>The Quarters Theorem</title>
+      <statement><p>Each of the four parts of a box plot stands for about one fourth of the data, no matter how long it is.</p></statement>
+      <proof><p>The median cuts the line in half, with the same number of values on each side. Q1 cuts the lower half in half, and Q3 does the same to the upper half. Half of a half is a fourth. (We say <q>about</q> because 11 trips can't be split into four equal groups.) At no point did we ask how far apart the values were. That only decides where the cuts get <em>drawn</em>.</p></proof>
+    </theorem>
+
+    <p>So a long part doesn't mean <em>more</em>. It means <em>spread thin</em>. The same number of people are standing in a bigger room.</p>
+
+    <p>A box plot turns 11 trips, or 11 million, into five numbers. That's its power, and it's also the catch. Both of these restaurants have the box plot at the top:</p>
+
+    <figure xml:id="fig-same-box">
+      <caption>One box plot, two different crowds</caption>
+      <image source="img/ch10b-same-box.svg" width="92%">
+        <shortdescription>Box plot 0, 2, 5, 8, 10. Below it, dots at 0, 2, 2, 5, 5, 8, 8, 10 and dots at 0, 1, 3, 3, 7, 7, 9, 10.</shortdescription>
+      </image>
+    </figure>
+
+    <p>In the first crowd, two people gave the place a 5. In the second, nobody was within a point of the median. Clusters and gaps vanish inside a box. If you want to see those, use a dot plot or a histogram. If you want to compare several groups at a glance, use box plots.</p>
+  </subsection>
+
+  <subsection xml:id="spread-out-percentile">
+    <title>Can you miss most of the questions and beat almost everyone?</title>
+
+    <p><em>Extra.</em> You can skip this part and still follow the rest. (A few questions about percentiles will point you back here.) But if you'd like to see how anyone could do both, read on.</p>
+
+    <p>A trivia app has a famously cruel quiz. You get 12 of the 40 questions right. That's 30 <em>percent</em>. Then the app tells you that 1,800 of the 2,000 people who tried it scored 12 or lower. You're at the 90th <em>percentile</em>.</p>
+
+    <definition xml:id="def-percentile">
+      <title>Percentile</title>
+      <statement><p><idx>percentile</idx>A value is at the <term>90th percentile</term> of a group if about 90% of the group is at or below it. The same goes for any other percent.</p></statement>
+    </definition>
+
+    <p>A <em>percent correct</em> compares you with the quiz. A <em>percentile</em> compares you with other people. Neither one tells you the other. (Some reports count only the people strictly below you. In a big group, it hardly matters.)</p>
+
+    <p>You already know three percentiles by other names. Q1 is the 25th, the median is the 50th, and Q3 is the 75th.</p>
+  </subsection>
+
+  <subsection xml:id="spread-out-lens">
+    <title>Teacher's Lens</title>
+    <p>Many children first meet box plots around sixth grade, and many adults meet percentiles for the first time in a letter about their own child. Both are easy to misread.</p>
+
+    <activity xml:id="lens-spread-out" label="lens-spread-out">
+      <title>What are they reading?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo looks at the highway's box plot in <xref ref="fig-commute"/>. <q>Most of the trips are in the right side of the box. It's huge.</q></p></stack>
+          </sidebyside>
+          <p>Where might Theo have learned to read a graph this way? What would you show him?</p>
+        </statement>
+        <solution><p>From bar graphs and histograms, where bigger really does mean more. His rule is fine, but it belongs to another graph. Show him the dots above the box and have him count. Better yet, make a box plot out of people: line up 12 classmates in order of something like minutes of travel to school, have them stand at their numbers on a long number line on the floor, and use rope for the box. Then ask how many people are in each part.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>For the numbers 0, 1, 2, 2, 3, 5, 6 and 40, Rosa finds that the range is 40. <q>Quartiles cut it into four equal parts,</q> she says, <q>so they're at 10, 20 and 30.</q></p></stack>
+          </sidebyside>
+          <p>What did Rosa cut into fourths? What should be cut?</p>
+        </statement>
+        <solution><p>She cut the <em>number line</em> into fourths, and her arithmetic is right. Quartiles cut the <em>list of values</em> into fourths. Ask how many of the eight numbers land in each of her parts. She'll find seven in the first part, none in the next two, and one at the end. Then ask her to put two in each part. That gives Q1 of 1.5, a median of 2.5 and Q3 of 5.5.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ten children counted their winter hats: 0, 1, 1, 1, 1, 1, 1, 1, 1 and 6. Ada gets an IQR of 0. <q>Zero spread means everybody is the same. But we aren't.</q></p></stack>
+          </sidebyside>
+          <p>Did Ada make a mistake? What would you say?</p>
+        </statement>
+        <solution><p>Her calculation is right: Q1 and Q3 are both 1. And she's right to be bothered. An IQR of 0 says that the middle half are all the same. It keeps quiet about the ends. Ask her what she'd report so that nobody gets left out. She might give the range too, or just show the dot plot. One number almost never tells the whole story, and she has caught one in the act.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pat calls the school about a letter from the reading specialist. <q>It says my child is at the 65th percentile. In my day, a 65 was a D!</q></p></stack>
+          </sidebyside>
+          <p>What does the letter mean? Write two sentences you could say to a worried parent, without using the word <q>percentile.</q></p>
+        </statement>
+        <hint><p>See <xref ref="def-percentile"/>.</p></hint>
+        <solution><p>It means the child scored as high as or higher than about 65% of the children in the comparison group. You might say: <q>Picture 100 children the same age lined up by their scores. About 65 of them would be level with your child or behind.</q> Then ask what the parent sees at home. A parent who calls about a letter is a parent who cares.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="spread-out-check">
+    <title>Check Yourself</title>
+
+    <exercise label="sp-check-iqr">
+      <title>Seven numbers</title>
+      <statement><p>Find the IQR of 9, 3, 15, 6, 8, 12 and 5. <fillin mode="number" answer="7" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Q1 is 5 and Q3 is 12, so the middle half covers a distance of 7.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>That's the range, <m>15-3</m>. (It's also Q3.) The IQR goes from Q1 to Q3.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That's the median. It's a good start. Now find the medians of the three values on each side of it.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's Q1, or else you kept the 8 in both halves. In this book, leave the middle value out. Then subtract Q1 from Q3.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>Did you put the numbers in order first? The 15 can't be in the lower half.</p></feedback></test>
+          <feedback><p>Not yet. Put them in order, find the median, and then find the median of each half.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>In order: 3, 5, 6, 8, 9, 12, 15.</p></hint>
+      <solution><p>The median is 8. The lower half is 3, 5, 6, so Q1 is 5. The upper half is 9, 12, 15, so Q3 is 12. The IQR is <m>12-5=7</m>.</p></solution>
+    </exercise>
+
+    <exercise label="sp-check-long">
+      <title>A long whisker</title>
+      <statement><p>A box plot shows how long 200 people waited at a clinic. The right whisker is three times as long as the left whisker. What does that tell you?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>About three times as many people had long waits as had short waits.</p></statement><feedback><p>Length isn't a count here. How many of the 200 people does each whisker stand for?</p></feedback></choice>
+        <choice><statement><p>The longest wait was three times the shortest wait.</p></statement><feedback><p>The whiskers are measured from the box, not from zero. Waits of 10, 12, 14, 16 and 22 minutes would have whiskers like that.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The longest 50 or so waits are more spread out than the shortest 50 or so.</p></statement><feedback><p>Yes. Each whisker stands for about a fourth of the people. The long one has them scattered over more minutes.</p></feedback></choice>
+        <choice><statement><p>There must have been a mistake, since a box plot should be balanced.</p></statement><feedback><p>Real data are often lopsided, especially waiting times. A lopsided box plot is telling you so.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sp-check-typo">
+      <title>One extra zero</title>
+      <statement><p>Ten people report how many concerts they've been to. The largest answer is 40, but somebody types it in as 400. Which of these will change? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>The mean</p></statement><feedback><p>Yes. The total goes up by 360, so the mean goes up by 36.</p></feedback></choice>
+        <choice><statement><p>The median</p></statement><feedback><p>That person was last in line, and still is. The middle hasn't moved.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The range</p></statement><feedback><p>Yes. It's measured to the largest value, so it goes up by 360.</p></feedback></choice>
+        <choice><statement><p>The IQR</p></statement><feedback><p>Q3 is the middle of the five largest values. It doesn't look at the very last one.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sp-check-same">
+      <title>Twins?</title>
+      <statement correct="no"><p>If two sets of data have the same box plot, then they have the same dot plot.</p></statement>
+      <feedback><p>False. A box plot keeps only five numbers. In <xref ref="fig-same-box"/>, two different crowds share one box plot.</p></feedback>
+    </exercise>
+
+    <exercise label="sp-check-percentile">
+      <title>A mystery score</title>
+      <statement><p>Lena's score on a music theory test was at the 72nd percentile. What do you know?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Lena got 72% of the questions right.</p></statement><feedback><p>That's a percent correct. A percentile compares Lena with the other people who took the test.</p></feedback></choice>
+        <choice correct="yes"><statement><p>About 72% of the people who took it scored the same as Lena or lower.</p></statement><feedback><p>Yes. How many questions she got right is still a mystery.</p></feedback></choice>
+        <choice><statement><p>About 72% of the people who took it scored higher than Lena.</p></statement><feedback><p>It's the other way around. A high percentile means that most people are at or below you.</p></feedback></choice>
+        <choice><statement><p>Lena scored 72% as high as the best score.</p></statement><feedback><p>A percentile counts people. It doesn't compare scores with the top one.</p></feedback></choice>
+      </choices>
+      <hint><p>See <xref ref="def-percentile"/>.</p></hint>
+    </exercise>
+
+    <exercise label="sp-check-order">
+      <title>Recipe for an IQR</title>
+      <statement><p>Put these steps in order.</p></statement>
+      <blocks>
+        <block order="3"><p>Write the values from least to greatest.</p></block>
+        <block order="1"><p>Find the median of the whole list.</p></block>
+        <block order="4"><p>Look at just the values on each side of the median, and find the middle of each side.</p></block>
+        <block order="2"><p>Subtract Q1 from Q3.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="sp-check-match">
+      <title>Who's asking?</title>
+      <statement><p>Match each question with the number that answers it.</p></statement>
+      <cardsort>
+        <match><premise>How far apart are the very best and the very worst?</premise><response order="3">Range</response></match>
+        <match><premise>How much do the middle half of the values vary?</premise><response order="4">IQR</response></match>
+        <match><premise>What value has about a fourth of the data at or below it?</premise><response order="1">First quartile</response></match>
+        <match><premise>What would everyone get if they shared equally?</premise><response order="2">Mean</response></match>
+      </cardsort>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="spread-out-practice">
+    <title>Practice</title>
+
+    <exercise label="sp-messages">
+      <title>During the lecture</title>
+      <statement><p>Ten students admitted how many messages they sent during one lecture: 8, 2, 31, 0, 6, 3, 14, 2, 9, 5. Find the five-number summary, the range and the IQR, and draw a box plot. Which side is stretched, and what does that say about the class?</p></statement>
+      <answer><p>0, 2, 5.5, 9, 31; the range is 31, and the IQR is 7.</p></answer>
+      <solution><p>In order: 0, 2, 2, 3, 5, 6, 8, 9, 14, 31. The median is halfway between 5 and 6. The lower half is 0, 2, 2, 3, 5, so Q1 is 2. The upper half is 6, 8, 9, 14, 31, so Q3 is 9. The right side is stretched, mostly by one person. Half of the class sent between 2 and 9, and somebody was having a very eventful morning.</p></solution>
+    </exercise>
+
+    <exercise label="sp-headphones">
+      <title>Read the boxes</title>
+      <statement>
+        <image source="img/ch10b-headphones.svg" width="100%"><shortdescription>Alto: 18, 22, 24, 26, 30. Bravo: 10, 20, 25, 32, 40. Cello: 20, 21, 22, 23, 24.</shortdescription></image>
+        <p>A lab tested 60 pairs of each of three headphones.</p>
+        <p>(a) Which one has the highest median?</p>
+        <p>(b) About how many of the 60 Bravos lasted at least 20 hours?</p>
+        <p>(c) You're facing a 20-hour trip with no outlets. Which would you pack, and why?</p>
+        <p>(d) Which one gives you the best chance of 30 hours?</p>
+      </statement>
+      <answer><p>(a) Bravo (b) about 45 (c) Cello (d) Bravo</p></answer>
+      <solution><p>(b) Q1 for Bravo is 20, so about three fourths of them lasted 20 hours or more, and <m>\tfrac34\times60=45</m>. (c) Every Cello lasted at least 20 hours. Its median is the lowest of the three, and it's still the best choice for this trip. (d) Bravo's Q3 is 32, so more than a fourth of them made it to 30 hours. The best Alto just reached 30, and no Cello came close.</p></solution>
+    </exercise>
+
+    <exercise label="sp-match">
+      <title>Match them up</title>
+      <statement>
+        <image source="img/ch10b-match.svg" width="100%"><shortdescription>Dot plots 1 bunched in the middle, 2 in two clumps, 3 piled at the left. Box plots P, Q and R.</shortdescription></image>
+        <p>All three sets of dots have 12 values and a range of 8. Match each dot plot (1, 2, 3) with its box plot (P, Q, R). Explain how you knew. Then say which set has a mean that's greater than its median, without calculating.</p>
+      </statement>
+      <answer><p>1 and Q, 2 and R, 3 and P. Set 3 has a mean greater than its median.</p></answer>
+      <solution><p>Set 1 is bunched in the middle, so its box is short. Set 2 is two clumps, so the box has to reach from one clump to the other and leave tiny whiskers. Set 3 is crowded on the left with a tail to the right, and so is P. In set 3, the tail pulls the mean (about 3.3) above the median (2.5). The other two are symmetric, and their means and medians are both 5.</p></solution>
+    </exercise>
+
+    <exercise label="sp-made">
+      <title>Made to order</title>
+      <statement><p>Make up six whole numbers with a mean of 10 and</p>
+        <p>(a) a range of 0;</p>
+        <p>(b) a range of 20 and an IQR of 0;</p>
+        <p>(c) a range of 20 and an IQR of 20.</p></statement>
+      <hint><p>With six numbers, Q1 is the 2nd one and Q3 is the 5th.</p></hint>
+      <answer><p>(a) 10, 10, 10, 10, 10, 10 (b) 0, 10, 10, 10, 10, 20 (c) 0, 0, 0, 20, 20, 20</p></answer>
+      <solution><p>For (b), the 2nd and 5th numbers have to be the same, so all the numbers from the 2nd to the 5th are equal. For (c), the box has to fill up the whole range, so the first two are the same and so are the last two. Then the two in the middle have to add up to 20, so 0, 0, 7, 13, 20, 20 works too.</p></solution>
+    </exercise>
+
+    <exercise label="sp-raise">
+      <title>Two kinds of raise</title>
+      <statement><p>Seven people at a bookstore earn these hourly wages: $11, $12, $12, $13, $14, $16, $20. Find the mean, the median, the range and the IQR. Then find all four again if (a) everyone gets $2 more an hour, and (b) everyone gets a 10% raise. What does each kind of raise do to the spread? Explain why.</p></statement>
+      <answer><p>Before: $14, $13, $9, $4. (a) $16, $15, $9, $4 (b) $15.40, $14.30, $9.90, $4.40</p></answer>
+      <solution><p>Adding $2 slides every dot the same distance to the right. The center moves, but nobody gets farther from anybody else. A 10% raise multiplies every wage by 1.1, and it multiplies every <em>distance</em> by 1.1 too. The person making $20 gets $2, and the person making $11 gets $1.10, so the gap between them grows. Two raises can cost a store about the same and say different things.</p></solution>
+    </exercise>
+
+    <exercise label="sp-planes">
+      <title>Choose a pilot</title>
+      <statement><p>Your fourth graders are choosing one paper airplane for a contest. In six test throws, Kira's plane went 20, 21, 22, 22, 23 and 24 feet. Dev's went 8, 12, 19, 25, 32 and 36 feet.</p>
+        <p>(a) Compare their means and their ranges.</p>
+        <p>(b) In one contest, every plane gets one throw and has to cross a line at 18 feet. Whom would you send?</p>
+        <p>(c) In another, each plane gets three throws and only the longest one counts. Whom would you send?</p>
+        <p>(d) What would you ask the class so that <em>they</em> notice it depends on the contest?</p></statement>
+      <answer><p>(a) Both means are 22 feet. The ranges are 4 and 28. (b) Kira (c) Dev</p></answer>
+      <solution><p>(b) All six of Kira's throws crossed 18 feet, and only four of Dev's did. (c) Dev's plane has three throws longer than anything Kira's has done, and the bad throws won't count. (d) You might ask, <q>Can you make up a contest that Kira's plane would win? How about one for Dev's?</q> That gives children on both sides something to argue with.</p></solution>
+    </exercise>
+
+    <exercise label="sp-percent-percentile">
+      <title>Explain why</title>
+      <statement><p>Kofi got 38 out of 40 on a quiz, and he was at the 30th percentile. His sister got 14 out of 40 on a different quiz, and she was at the 96th percentile. Explain how both of those can be true. What must have been different about the two quizzes?</p></statement>
+      <hint><p>See <xref ref="def-percentile"/>.</p></hint>
+      <solution><p>Kofi's quiz must have been gentle, since about 70% of the people did even better than 95%. His sister's must have been brutal, since hardly anyone got more than 14 right. The percent correct depends on the questions. The percentile depends on the crowd.</p></solution>
+    </exercise>
+
+    <exercise label="sp-whole-school">
+      <title>A class and its school</title>
+      <statement><p>Every child in a school reports how many states they've visited. Explain why the range for the whole school can't be smaller than the range for Room 12. Is the same thing true for the IQR? Explain, or find an example that breaks it.</p></statement>
+      <hint><p>Try a tiny class with values of 0, 0, 10 and 10. Then add some more children.</p></hint>
+      <solution><p>Everyone in Room 12 is also in the school. Adding more people can only push the smallest value down or the largest value up, so the range can grow but never shrink. The IQR is different. If Room 12 has 0, 0, 10 and 10, then Q1 is 0, Q3 is 10, and the IQR is 10. If the rest of the school is eight children who all say 5, then the middle half of the school is all 5s, and the IQR is 0. A big crowd in the middle squeezes the box.</p></solution>
+    </exercise>
+
+    <exercise label="sp-eight" xml:id="sp-eight">
+      <title><m>\star</m> The box knows the mean</title>
+      <statement><p>A box plot for <em>eight</em> values has a five-number summary of 2, 6, 10, 15 and 24.</p>
+        <p>(a) Make up two different sets of eight numbers with that box plot. Find both means.</p>
+        <p>(b) Find a formula for the mean of any eight values from their five-number summary, and explain why it works.</p>
+        <p>(c) Show that with twelve values, the trick fails.</p></statement>
+      <hint><p>Q1 is halfway between the 2nd and 3rd values. So what do those two add up to?</p></hint>
+      <solution>
+        <p>(a) One set is 2, 6, 6, 10, 10, 15, 15, 24. Another is 2, 5, 7, 8, 12, 14, 16, 24. Both add up to 88, so both means are 11.</p>
+        <p>(b) Since Q1 is halfway between the 2nd and 3rd values, those two add up to 2 times Q1. In the same way, the 4th and 5th add up to 2 times the median, and the 6th and 7th to 2 times Q3. That accounts for everybody but the first and the last. So the total is
+        <md>
+          <mrow>\text{min} + 2\,\text{Q1} + 2\,\text{med}</mrow>
+          <mrow>{} + 2\,\text{Q3} + \text{max},</mrow>
+        </md>
+        and the mean is that total divided by 8.</p>
+        <p>(c) With twelve values, the 1st and 12th are pinned down, and so are three pairs. The 2nd, 5th, 8th and 11th are free to slide between their neighbors. For example, 2, 2, 6, 6, 6, 10, 10, 10, 15, 15, 15, 24 has a total of 121, and 2, 6, 6, 6, 10, 10, 10, 15, 15, 15, 24, 24 has a total of 143. Both have the same box plot.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="spread-out-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="sp-praxis-box">
+      <statement>
+        <image source="img/ch10b-ride.svg" width="100%"><shortdescription>Box plot from 4 to 40 minutes. The box goes from 10 to 26, with a line at 14.</shortdescription></image>
+        <p>The box plot shows the waiting times of 120 visitors to a park ride. Based on the box plot, about how many of the visitors waited 10 minutes or more?</p>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p>30</p></statement><feedback><p>That's about how many waited <em>less</em> than 10 minutes. The question asks for everyone else.</p></feedback></choice>
+        <choice><statement><p>60</p></statement><feedback><p>That's the number in the box. People in the right whisker waited more than 10 minutes, too.</p></feedback></choice>
+        <choice correct="yes"><statement><p>90</p></statement><feedback><p>Yes. The first quartile is 10, so about three fourths of the 120 visitors are at 10 or above.</p></feedback></choice>
+        <choice><statement><p>100</p></statement><feedback><p>That's what you'd get from lengths: 30 of the 36 minutes. In a box plot, each part stands for a fourth of the people, whatever its length.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sp-praxis-iqr">
+      <statement><p>What is the interquartile range of the data set 14, 30, 9, 21, 12, 25, 18, 16? <fillin mode="number" answer="10" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Q1 is 13, Q3 is 23, and <m>23-13=10</m>.</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>That's the range. The interquartile range uses the quartiles instead of the smallest and largest values.</p></feedback></test>
+          <test><numcmp value="17"/><feedback><p>That's the median. Now find the median of each half.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>Did you put the numbers in order first?</p></feedback></test>
+          <feedback><p>Put the eight numbers in order. Find the median of the lower four and the median of the upper four.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>In order: 9, 12, 14, 16, 18, 21, 25, 30. Q1 is halfway between 12 and 14, which is 13. Q3 is halfway between 21 and 25, which is 23. The IQR is 10.</p></solution>
+    </exercise>
+
+    <exercise label="sp-praxis-compare">
+      <statement><p>Two machines fill bags labeled 500 grams. For a sample from each machine, the mean is 500 grams. For Machine A, the interquartile range is 2 grams. For Machine B, it is 15 grams. Which statement is best supported by this information?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Machine B puts more in its bags than Machine A.</p></statement><feedback><p>On average they put in the same amount. The IQR measures how much the bags vary.</p></feedback></choice>
+        <choice><statement><p>Every bag from Machine A is within 2 grams of 500 grams.</p></statement><feedback><p>The IQR describes only the middle half. Some bags could be much farther off.</p></feedback></choice>
+        <choice><statement><p>Machine B's sample had more bags in it.</p></statement><feedback><p>A bigger IQR means values that are more spread out, not a longer list of them.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The middle half of Machine A's bags are more consistent than the middle half of Machine B's.</p></statement><feedback><p>Yes. The same center with a smaller IQR means that the middle half of the values are closer together.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="sp-praxis-class">
+      <statement><p>A sixth-grade class makes a box plot of the number of minutes each student spent on chores last week. The right whisker is much longer than the left. A student concludes that more students did a lot of chores than did only a few. Which question would best help the student rethink that conclusion?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>What was the greatest number of minutes anyone spent on chores?</p></statement><feedback><p>That's the end of the whisker. It doesn't get at what the <em>length</em> of a whisker means.</p></feedback></choice>
+        <choice correct="yes"><statement><p>If there are 24 of us, about how many students does each whisker stand for?</p></statement><feedback><p>Yes. It's about 6 for each one. That tells the student that length shows how spread out those 6 are, not how many there are.</p></feedback></choice>
+        <choice><statement><p>Did you use a ruler when you drew the box?</p></statement><feedback><p>The drawing may be perfect. It's the reading that needs another look.</p></feedback></choice>
+        <choice><statement><p>What is the mean number of minutes for the class?</p></statement><feedback><p>A box plot doesn't show the mean, and it wouldn't explain what a long whisker means.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

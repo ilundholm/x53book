@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Headline Machine</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:.4rem}.tabs button{flex:1;padding:.3rem;line-height:1.2}
+.tabs button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+svg{display:block;background:#fff;border:1px solid #E8C9B2;border-radius:12px;width:100%;max-width:480px;height:auto;margin:.3rem auto}
+.row{margin:.25rem 0}#head{font:inherit;font-weight:800;font-size:1.12rem;width:100%;min-height:44px;border:1.5px dashed #B9BDC3;border-radius:10px;padding:.2rem .6rem;background:#fff;color:#23262B}
+.row output{font-weight:700;min-width:2.6em;text-align:right}.row label.w{min-width:6.7em}
+.nums b{color:#B34A0E;font-size:1.15rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tabs"><button id="tabA">Slide the axis</button><button id="tabB">Slide the bins</button></div>
+  <section id="A">
+    <input id="head" maxlength="60" placeholder="Type your headline here" aria-label="Your headline">
+    <svg id="bars" viewBox="0 0 320 230" role="img"></svg>
+    <div class="row"><label class="w" for="lo">Axis starts at</label><input type="range" id="lo" min="0" max="408" step="4" value="0"><output id="loO"></output></div>
+    <div class="row"><label class="w" for="hi">Axis ends at</label><input type="range" id="hi" min="440" max="1240" step="40" value="480"><output id="hiO"></output></div>
+    <label class="chk"><input type="checkbox" id="crop"> Crop out the numbers</label>
+    <div class="nums"><p>Year 5 really is <b id="real"></b> times Year 1.</p><p>On this graph, its bar is <b id="looks"></b> times as tall.</p></div>
+  </section>
+  <section id="B" hidden>
+    <p class="dim">How fast are the 40 songs on this playlist? (beats per minute)</p>
+    <svg id="hist" viewBox="0 0 320 262" role="img"></svg>
+    <div class="row"><label class="w" for="w">Bin width</label><select id="w"><option>5</option><option>10</option><option>20</option><option selected>25</option></select></div>
+    <div class="row"><label class="w" for="s">Slide the bins</label><input type="range" id="s" min="0" max="24" value="0"></div>
+    <label class="chk"><input type="checkbox" id="raw"> Show all 40 songs as dots</label>
+    <p class="dim" id="bins" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+// One data set, many graphs: move a bar graph's axis, or a histogram's bins. All the data are made up. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color;
+var SOLD = [412, 418, 425, 431, 440];
+var BPM = [74, 79, 80, 80, 81, 81, 81, 82, 83, 83, 84, 84, 84, 85, 87, 87, 88, 88, 88, 88, 89, 90, 90, 91, 100, 103, 109, 112, 112, 113, 113, 114, 114, 115, 115, 116, 116, 116, 121, 123];
+function drawA() {
+  var lo = +$('lo').value, hi = +$('hi').value, s = Kit.clear($('bars')), Y = function (v) { return 190 - 174 * (v - lo) / (hi - lo); }, crop = $('crop').checked;
+  for (var k = 0; k <= 4; k++) {
+    var v = lo + (hi - lo) * k / 4;
+    Kit.svg('line', { x1: 46, x2: 314, y1: Y(v), y2: Y(v), stroke: k ? c.light : c.ink }, s);
+    if (!crop) Kit.svg('text', { x: 41, y: Y(v) + 5, 'font-size': 15, 'text-anchor': 'end', fill: c.ink, class: 'tick' }, s, v);
+  }
+  SOLD.forEach(function (v, i) {
+    Kit.svg('rect', { x: 56 + 52 * i, y: Y(v), width: 38, height: 190 - Y(v), fill: i === 4 ? c.bright : c.peach, stroke: c.ink, class: 'bar' }, s);
+    Kit.svg('text', { x: 75 + 52 * i, y: 207, 'font-size': 15, 'text-anchor': 'middle', fill: c.ink }, s, 'Yr ' + (i + 1));
+  });
+  Kit.svg('text', { x: 180, y: 223, 'font-size': 14.5, 'text-anchor': 'middle', fill: c.ink }, s, 'tickets sold to the spring play');
+  $('loO').textContent = lo; $('hiO').textContent = hi;
+  $('real').textContent = (SOLD[4] / SOLD[0]).toFixed(2); $('looks').textContent = ((SOLD[4] - lo) / (SOLD[0] - lo)).toFixed(2);
+  s.setAttribute('aria-label', 'Bar graph of tickets sold in five years: ' + SOLD.join(', ') + '. The axis runs from ' + lo + ' to ' + hi + '.');
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function binsFor(w, off) {                                    // [[left edge, count], ...]; a song on an edge goes in the bin to its right
+  var out = []; for (var e = 70 + off - w; e <= 123; e += w) if (e + w > 74) out.push([e, 0]);
+  BPM.forEach(function (x) { out.forEach(function (b) { if (x >= b[0] && x < b[0] + w) b[1]++; }); });
+  return out;
+}
+function X(v) { return 16 + 288 * (v - 50) / 98; }
+function drawB() {
+  var w = +$('w').value, off = +$('s').value, B = binsFor(w, off), s = Kit.clear($('hist')), top = Math.max.apply(null, B.map(function (b) { return b[1]; })), base = 176;
+  B.forEach(function (b) {
+    var h = 146 * b[1] / top, x = X(b[0]), wd = X(b[0] + w) - x;
+    Kit.svg('rect', { x: x, y: base - h, width: wd, height: h, fill: c.mint, stroke: c.ink, 'stroke-width': b[1] ? 1.3 : 0, class: 'bin' }, s);
+    if (b[1]) Kit.svg('text', { x: x + wd / 2, y: base - h - 5, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink, class: 'n' }, s, b[1]);
+  });
+  Kit.svg('line', { x1: 8, x2: 312, y1: base, y2: base, stroke: c.ink, 'stroke-width': 1.5 }, s);
+  var every = Math.ceil(36 / (288 * w / 98)), last = B[B.length - 1][0] + w;
+  for (var e = B[0][0], i = 0; e <= last; e += w, i++) {
+    Kit.svg('line', { x1: X(e), x2: X(e), y1: base, y2: base + 5, stroke: c.ink }, s);
+    if (i % every === 0) Kit.svg('text', { x: X(e), y: base + 20, 'font-size': 15, 'text-anchor': 'middle', fill: c.ink }, s, e);
+  }
+  if ($('raw').checked) { var seen = {}; BPM.forEach(function (v) { seen[v] = (seen[v] || 0) + 1; Kit.svg('circle', { cx: X(v), cy: 254 - 8 * (seen[v] - 1), r: 3.6, fill: c.orange, class: 'song' }, s); }); Kit.svg('line', { x1: 8, x2: 312, y1: 259, y2: 259, stroke: c.gray }, s); }
+  var list = B.map(function (b) { return b[0] + ' to ' + (b[0] + w) + ': ' + b[1]; }).join(', ');
+  s.setAttribute('aria-label', 'Histogram. ' + list);
+  $('bins').textContent = 'Bins start at ' + B[0][0] + ', ' + (B[0][0] + w) + ', and so on. A song on an edge goes in the bin to its right.';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+['lo', 'hi'].forEach(function (i) { $(i).oninput = drawA; }); $('crop').onchange = drawA;
+$('w').onchange = function () { $('s').max = +$('w').value - 1; $('s').value = 0; drawB(); }; $('s').oninput = drawB; $('raw').onchange = drawB;
+function tab(b) { $('A').hidden = b; $('B').hidden = !b; $('tabA').setAttribute('aria-pressed', !b); $('tabB').setAttribute('aria-pressed', b); if (window.fitFrame) requestAnimationFrame(fitFrame); }
+$('tabA').onclick = function () { tab(false); }; $('tabB').onclick = function () { tab(true); };
+drawA(); drawB(); tab(/bins/.test(location.search));
+window.selfTest = function () {
+  var bad = [], wasB = !$('B').hidden, box = function (e, a) { return +e.getAttribute(a); }; $('tabA').click();
+  for (var lo = 0; lo <= 408; lo += 4) [440, 480, 1240].forEach(function (hi) {
+    $('lo').value = lo; $('hi').value = hi; $('lo').oninput();
+    var b = document.querySelectorAll('.bar'), px = box(b[4], 'height') / box(b[0], 'height');
+    if (Math.abs(px - $('looks').textContent) > .006) bad.push('axis ' + lo + ': drawn ' + px + ', says ' + $('looks').textContent);
+    if ([].some.call(b, function (r) { return box(r, 'y') < 15.9 || box(r, 'height') <= 0; })) bad.push('a bar leaves the graph at ' + lo + ', ' + hi);
+    document.querySelectorAll('.tick').forEach(function (t) { if (t.textContent % 1) bad.push('axis label ' + t.textContent); });
+  });
+  if ($('real').textContent !== '1.07') bad.push('real ratio');
+  $('crop').click(); if (document.querySelector('.tick')) bad.push('crop'); $('crop').click(); $('lo').value = 0; $('hi').value = 480; drawA();
+  $('tabB').click(); if (!$('raw').checked) $('raw').click();
+  if (document.querySelectorAll('.song').length !== 40) bad.push('dots');
+  $('raw').click();
+  [5, 10, 20, 25].forEach(function (w) {
+    $('w').value = w; $('w').onchange();
+    for (var o = 0; o < w; o++) {
+      $('s').value = o; $('s').oninput(); if (+$('s').value !== o) bad.push('slider');
+      var t = 0; document.querySelectorAll('.n').forEach(function (e) { t += +e.textContent; }); if (t !== 40) bad.push('bins of ' + w + ' at ' + o + ' hold ' + t);
+      var r = document.querySelectorAll('.bin'); if (box(r[0], 'x') < 0 || box(r[r.length - 1], 'x') + box(r[r.length - 1], 'width') > 321) bad.push('bins of ' + w + ' at ' + o + ' leave the graph');
+    }
+  });
+  [[25, 0, '24,14,2'], [25, 10, '2,24,14'], [25, 15, '13,14,13']].forEach(function (q) { var g = binsFor(q[0], q[1]).map(function (b) { return b[1]; }).filter(Boolean).join(); if (g !== q[2]) bad.push('expected ' + q[2] + ', got ' + g); });
+  $('w').value = 25; $('w').onchange(); tab(wasB); return bad;
+};
+</script>
+</body>
+</html>

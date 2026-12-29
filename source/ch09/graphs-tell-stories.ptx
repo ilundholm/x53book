@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-graphs-tell-stories">
+  <title>Graphs Tell Stories</title>
+
+  <introduction>
+    <p>Below is a hallway, a person standing in it, and a graph. Your job is to walk that person up and down the hall so that their motion draws the graph. You get ten seconds.</p>
+    <p>There are four graphs to try. Fair warning: one of them has never been beaten.</p>
+  </introduction>
+
+  <subsection xml:id="graphs-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-graphs" label="play-graphs">
+      <title>Walk this graph</title>
+      <introduction>
+        <p>The graph shows how far the walker is from the door at each moment. Start the clock, and then drag the walker left and right along the hallway. If ten seconds feels rushed, choose a slower pace.</p>
+        <figure xml:id="fig-graphs">
+          <caption>Walk This Graph</caption>
+          <interactive xml:id="int-graphs" label="int-graphs" iframe="widgets/graphs-tell-stories.html" width="100%" aspect="4:5">
+            <shortdescription>Drag a walker along a hallway for ten seconds so that a distance-time graph of the motion matches a target</shortdescription>
+            <static>
+              <p>Tape a line on the floor and mark it every meter from 0 (the door) to 8. One person counts seconds out loud while another walks. Graph 1: start at 1, walk steadily to 5 in 4 seconds, stand still for 3 seconds, and walk back to 2 in 3 seconds. Graph 4 goes in straight pieces through (0, 1), (6.5, 3), (3.5, 5) and (10, 7), where the first number is seconds and the second is meters. Draw both, and try to walk them.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you walk Graph 1, say in words what you're going to do, as if you were giving directions to a friend over the phone. Then try it.</p></statement>
+        <answer><p>Start 1 meter from the door. Walk away from it at a steady pace for 4 seconds, until you're 5 meters away. Stand still for 3 seconds. Then walk back toward the door for 3 seconds, and stop 2 meters from it.</p></answer>
+      </task>
+      <task>
+        <statement><p>Walk Graphs 2 and 3. How does a graph tell you to speed up? To slow down? To turn around?</p></statement>
+        <hint><p>In Graph 3, what are you doing at the very top?</p></hint>
+        <solution><p>Steeper means faster, and flatter means slower. Uphill means away from the door, and downhill means toward it. You turn around at a peak or a valley. In Graph 3, you slow down as you reach the top, stop for an instant at 5 seconds, and speed up as you come back.</p></solution>
+      </task>
+      <task>
+        <statement><p>Now try Graph 4 at least three times. Try it one second at a time if you like. What's your best score? Why can't you do any better?</p></statement>
+        <hint><p>Where does the graph want you to be at 5 seconds?</p></hint>
+        <solution><p>Nobody can. At 5 seconds, the graph has you about 2.5 meters from the door, and also 4 meters from it, and also about 5.5 meters from it. You'd have to be in three places at once. (Even someone who could teleport would match only about three quarters of the graph.)</p></solution>
+      </task>
+      <task>
+        <statement><p>Choose <q>Yours</q> and make a walk of your own. Then make it the target, and hand it to somebody. What makes a graph hard to walk but still possible?</p></statement>
+        <answer><p>Quick turns, sudden stops, and changes from slow to fast are all hard. But as long as the graph shows just one place for each moment, somebody could walk it.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="graphs-function">
+    <title>Why was Graph 4 impossible?</title>
+
+    <p>It wasn't a matter of speed. Graph 4 breaks a rule that every real walk has to follow: at any one moment, you're in exactly one place.</p>
+
+    <figure xml:id="fig-three-places">
+      <caption>At 5 seconds, Graph 4 asks for three different places</caption>
+      <image source="img/ch09b-three-places.svg" width="90%">
+        <shortdescription>A zigzag graph crossed three times by a dashed vertical line at 5 seconds</shortdescription>
+      </image>
+    </figure>
+
+    <p>You can come back to the same place at two different times. That's no trouble at all, and you did it in Graph 1. But you can't be in two places at the same time. Mathematicians have a name for a relationship that behaves this way.</p>
+
+    <definition xml:id="def-function">
+      <title>Function</title>
+      <statement>
+        <p><idx>function</idx><idx>input</idx><idx>output</idx><idx>domain</idx>A <term>function</term> is a rule that gives exactly one <term>output</term> for each <term>input</term>. The set of all inputs that are allowed is called the <term>domain</term> of the function.</p>
+      </statement>
+    </definition>
+
+    <p>For a walk, the input is the time, and the output is the distance from the door. The domain is the 10 seconds that we watched. Ask where the walker was after 30 seconds, and the graph has nothing to say.</p>
+
+    <p>A vending machine is supposed to be a function. Press B4, and out come pretzels. Press B5, and out come pretzels again, because somebody loaded two slots with them. That's fine. The machine has a problem only if B4 gives you pretzels on Monday and gum on Tuesday. One input, two outputs: call the number on the sticker.</p>
+
+    <p>Inputs and outputs don't have to be numbers. <q>Person in, birthday out</q> is a function. Run it the other way, <q>birthday in, person out,</q> and it isn't, because plenty of birthdays are shared. So when you say that something is a function, always say which way it goes.</p>
+
+    <theorem xml:id="thm-vertical">
+      <title>The Vertical Line Test</title>
+      <statement><p><idx>vertical line test</idx>If inputs run along the horizontal axis, then a graph shows a function exactly when no vertical line crosses it more than once.</p></statement>
+      <proof>
+        <p>All the points on one vertical line have the same input. If a vertical line crosses the graph twice, then that input has two different outputs, so the graph doesn't show a function. If no vertical line crosses it twice, then no input has more than one output, and that's just what a function promises.</p>
+      </proof>
+    </theorem>
+
+    <p>In the hallway, the test sounds like this. Slide a vertical line across the graph, and at each moment ask, <q>Where are you?</q> You should never hear two answers.</p>
+  </subsection>
+
+  <subsection xml:id="graphs-read">
+    <title>What was the phone doing on Saturday?</title>
+
+    <p>Reading a graph means turning its shape back into a story. Here's one that you live with every day.</p>
+
+    <figure xml:id="fig-battery">
+      <caption>One phone's battery on a Saturday</caption>
+      <image source="img/ch09b-battery.svg" width="92%">
+        <shortdescription>Percent charged: 100 at 8 am, 60 at noon, 60 at 2 pm, 15 at 5 pm, 85 at 7 pm, and 35 at midnight</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="ex-battery">
+      <title>Read the battery</title>
+      <statement><p>Tell the story of this phone. When was it charging? When was it probably off? When was it being used the hardest?</p></statement>
+      <solution>
+        <p>From 8 am to noon, the battery went from 100% to 60%, losing 10 points an hour. From noon to 2 pm it didn't change, so the phone was probably off. From 2 pm to 5 pm it lost 45 points in 3 hours, or 15 points an hour. That's the hardest it was used. (A long video call? A map?) Then it was plugged in for two hours and gained 70 points. After that it went back to losing 10 points an hour.</p>
+        <p>To compare two pieces of the graph, compare how <em>steep</em> they are, not how high. The battery was fuller in the morning than in the afternoon, but it was draining faster in the afternoon.</p>
+      </solution>
+    </example>
+
+    <p><idx><h>graph</h><h>as a picture</h></idx>Notice what this graph is <em>not</em>. It isn't a picture of the phone, and nothing in the story went up or down a hill. A very common mistake is to see a graph as a picture of a road. A graph that rises and falls looks like a hill, so people say the walker climbed one. But the hallway was perfectly flat. The height of the graph is a <em>number</em>, and here's the question that keeps you honest: <q>What does higher mean on this graph?</q></p>
+  </subsection>
+
+  <subsection xml:id="graphs-three-ways">
+    <title>Can the same function wear different clothes?</title>
+
+    <p>A graph is one way to show a function. You could also use a table, a rule in words, or a rule in symbols. Suppose a boat rental charges 6 dollars, plus 4 dollars for every hour, for up to 5 hours.</p>
+
+    <p><ul>
+      <li><p><em>Words:</em> multiply the number of hours by 4, and then add 6.</p></li>
+      <li><p><em>Symbols:</em> <m>C=4h+6</m>, where <m>h</m> is the number of hours and <m>C</m> is the cost in dollars.</p></li>
+      <li><p><em>Table:</em> list some inputs with their outputs.</p></li>
+    </ul></p>
+
+    <table xml:id="table-boat">
+      <title>The cost of a boat</title>
+      <tabular halign="center" row-headers="yes">
+        <row bottom="medium"><cell>Hours</cell><cell>1</cell><cell>2</cell><cell>3</cell><cell>4</cell><cell>5</cell></row>
+        <row><cell>Dollars</cell><cell>10</cell><cell>14</cell><cell>18</cell><cell>22</cell><cell>26</cell></row>
+      </tabular>
+    </table>
+
+    <p>You already know how to go from a table to a rule. In <xref ref="sec-see-it-grow" text="title"/>, the size of an arch was the input, and the number of blocks was the output. Every pattern you colored was a function.</p>
+
+    <p>The rule <m>4h+6</m> will happily tell you that 100 hours costs 406 dollars, and that <m>-1</m> hour costs 2. The rule doesn't know about boats. <em>You</em> have to say what the domain is: no more than 5 hours, and nothing below 0. If they charge by the whole hour, the domain is only 1, 2, 3, 4 and 5, and the graph is five separate dots. If they charge by the minute, you can connect them. Before you draw a line between two dots, ask whether anything lives there.</p>
+  </subsection>
+
+  <subsection xml:id="graphs-lens">
+    <title>Teacher's Lens</title>
+    <p>Young children can read graphs long before they can calculate with them, especially if they get to walk them first.</p>
+
+    <activity xml:id="lens-graphs" label="lens-graphs">
+      <title>What do they see in the picture?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo looks at Graph 1. He says, <q>They climb up a hill, walk along the top, and go down the other side.</q></p></stack>
+          </sidebyside>
+          <p>What is Milo paying attention to? What would you have him <em>do</em>?</p>
+        </statement>
+        <solution><p>He's reading the shape in order, from left to right, and he sees that something goes up, stays level, and comes down. That's a good start. He's treating the graph as a drawing of the ground. Put tape on the floor and have him walk it while a friend counts seconds and another plots his distance from the door. Then ask, <q>Where on the graph are you standing still? Did you climb anything?</q> Feeling the flat part as <em>waiting</em> usually does it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa studies the graph below. <q>At 3 seconds, Jo is going faster,</q> she says, <q>because Jo's line is higher.</q></p></stack>
+          </sidebyside>
+          <image source="img/ch09b-two-walkers.svg" width="85%"><shortdescription>Jo's dashed line rises from 4 to 6 meters in 10 seconds. Sam's solid line rises from 0 to 8 meters.</shortdescription></image>
+          <p>Is Rosa right? What does Jo have more of at 3 seconds? What happens where the lines cross?</p>
+        </statement>
+        <solution><p>Jo has more <em>distance</em>, not more speed. In 10 seconds, Jo walks 2 meters and Sam walks 8, so Sam is faster the whole time. A good question for Rosa: <q>How far does each one go between 2 seconds and 4 seconds?</q> She can find that on the graph by looking at how much each line rises. Where the lines cross, Sam catches up with Jo. It's the <em>place</em> that's equal there, not the speed.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>The class is making function machines out of cardboard boxes. Ada asks, <q>My machine takes a word and gives back its first letter. Is that a function? Can I run it backward?</q></p></stack>
+          </sidebyside>
+          <p>What would you tell Ada?</p>
+        </statement>
+        <solution><p>Yes, it's a function. Every word has exactly one first letter, and nobody said it had to be about numbers. Then let Ada test the backward machine: put in B, and what comes out? <em>Banana</em>? <em>Bus</em>? There are many words for one letter, so backward it isn't a function. You could ask the class to invent a machine that <em>does</em> work both ways, such as <q>add 5.</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="graphs-check">
+    <title>Check Yourself</title>
+
+    <exercise label="gts-check-match">
+      <title>Translate the shapes</title>
+      <statement><p>A graph shows your distance from home over time. Match each piece of the graph with what you're doing.</p></statement>
+      <cardsort>
+        <match><premise>A steep line going up</premise><response order="2">Hurrying away from home</response></match>
+        <match><premise>A gentle line going up</premise><response order="5">Strolling away from home</response></match>
+        <match><premise>A flat line above the axis</premise><response order="4">Sitting at a friend's house</response></match>
+        <match><premise>A steep line going down</premise><response order="3">Racing back home</response></match>
+        <match><premise>A vertical line</premise><response order="1">Nothing a person can do</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="gts-check-battery">
+      <title>Low battery</title>
+      <statement><p>Look back at <xref ref="fig-battery"/>. During which stretch was the battery draining at the same rate as it did from 8 am to noon?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Noon to 2 pm</p></statement><feedback><p>The line is flat there, so the battery wasn't draining at all.</p></feedback></choice>
+        <choice><statement><p>2 pm to 5 pm</p></statement><feedback><p>It was draining then, but faster: 15 points an hour. Look for a piece that's just as steep as the first one.</p></feedback></choice>
+        <choice><statement><p>5 pm to 7 pm</p></statement><feedback><p>The graph is going up there, so the phone was charging.</p></feedback></choice>
+        <choice correct="yes"><statement><p>7 pm to midnight</p></statement><feedback><p>Yes. It lost 50 points in 5 hours, and in the morning it lost 40 points in 4 hours. Both are 10 points an hour, so the two pieces are parallel.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gts-check-four">
+      <title>Could you walk it?</title>
+      <statement>
+        <p>Time runs along the horizontal axis. Which of these graphs show a function? Choose all that apply.</p>
+        <image source="img/ch09b-four-graphs.svg" width="88%"><shortdescription>A is a wave from left to right. B is a curve that opens to the right. C is a flat line. D is an oval.</shortdescription></image>
+      </statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>A</p></statement><feedback><p>A is a function. It repeats some outputs, but every time has just one.</p></feedback></choice>
+        <choice><statement><p>B</p></statement><feedback><p>B isn't. Most vertical lines that touch it cross it twice.</p></feedback></choice>
+        <choice correct="yes"><statement><p>C</p></statement><feedback><p>C is a function. Its output never changes, like a person who stands still.</p></feedback></choice>
+        <choice><statement><p>D</p></statement><feedback><p>D isn't. You'd have to be on the top and the bottom of the oval at the same time.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gts-check-rule">
+      <title>Guess the machine</title>
+      <statement><p>A machine follows one rule. It turns 2 into 7, 5 into 16, and 9 into 28. What does it turn 12 into? <fillin mode="number" answer="37" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The rule is to multiply by 3 and add 1.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>Tripling is part of it. Test it: does tripling 2 give you 7?</p></feedback></test>
+          <test><numcmp value="40"/><feedback><p>You may have added 12 again, because the output went up by 12 last time. But that time the input went up by 4. How much did it go up this time?</p></feedback></test>
+          <test><numcmp value="31"/><feedback><p>It looks as though you added 3 to 28. The input went up by 3. How much does the output go up for each 1?</p></feedback></test>
+          <feedback><p>Not yet. From 2 to 5, the input goes up by 3 and the output goes up by 9. What does that say about each step of 1?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>The output goes up by 3 every time the input goes up by 1.</p></hint>
+      <solution><p>From 2 to 5, the output goes up 9 while the input goes up 3, so it goes up 3 for each 1. Tripling 2 gives 6, and the output is 7, so the rule is <m>3x+1</m>. Check: <m>3\cdot 5+1=16</m> and <m>3\cdot 9+1=28</m>. For 12, that's <m>36+1=37</m>.</p></solution>
+    </exercise>
+
+    <exercise label="gts-check-tf">
+      <title>Pretzels twice</title>
+      <statement correct="no"><p>If two different inputs give the same output, then the rule isn't a function.</p></statement>
+      <feedback><p>False. Two buttons can both give pretzels, and you can stand in the same spot at two different times. What isn't allowed is <em>one</em> input with two different outputs.</p></feedback>
+    </exercise>
+
+    <exercise label="gts-check-domain">
+      <title>What can go in?</title>
+      <statement><p>A pie costs 14 dollars, and a bakery can make at most 30 pies a day. The function <m>R=14p</m> gives the dollars it takes in on a day when it sells <m>p</m> pies. Which describes the domain?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Every number</p></statement><feedback><p>The rule <m>14p</m> would accept any number. But could the bakery sell <m>-3</m> pies, or 5,000?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The whole numbers from 0 to 30</p></statement><feedback><p>Yes. The input is a number of pies, and they're sold whole.</p></feedback></choice>
+        <choice><statement><p>Every number from 0 to 30, including fractions</p></statement><feedback><p>The ends are right. But the bakery sells whole pies.</p></feedback></choice>
+        <choice><statement><p>The multiples of 14 from 0 to 420</p></statement><feedback><p>Those are the possible <em>outputs</em>, in dollars. The domain is what goes in.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="graphs-practice">
+    <title>Practice</title>
+
+    <exercise label="gts-washer">
+      <statement>
+        <p>This graph shows the water in a washing machine during one load.</p>
+        <image source="img/ch09b-washer.svg" width="90%"><shortdescription>Water rises to 40 liters by 4 minutes, stays until 20, drops to 0 by 22, refills from 24 to 28, and drains from 36 to 38</shortdescription></image>
+        <p>(a) Tell the story of the load. How many times does the machine fill?</p>
+        <p>(b) Which is faster, filling or draining? How can you tell without doing any arithmetic?</p>
+        <p>(c) Find both rates, with units.</p>
+      </statement>
+      <answer><p>(a) It fills twice.</p>
+      <p>(b) Draining.</p>
+      <p>(c) It fills at 10 liters a minute and drains at 20 liters a minute.</p></answer>
+      <solution><p>(a) It fills for 4 minutes, washes with 40 liters until minute 20, and drains by minute 22. It fills again from minute 24 to 28, rinses, and drains by minute 38. Then it runs empty for the final spin.</p>
+        <p>(b) Draining. The pieces that go down are steeper than the ones that go up.</p>
+        <p>(c) Filling takes 4 minutes, and <m>40\div 4=10</m> liters a minute. Draining takes 2 minutes, and <m>40\div 2=20</m> liters a minute.</p></solution>
+    </exercise>
+
+    <exercise label="gts-rules">
+      <statement><p>Find a rule for each machine. Then make up one more input and its output.</p>
+        <p>(a) 0 gives 5, 1 gives 8, 2 gives 11, 10 gives 35</p>
+        <p>(b) 3 gives 9, 5 gives 25, 10 gives 100</p>
+        <p>(c) <em>ox</em> gives 2, <em>cat</em> gives 3, <em>giraffe</em> gives 7</p></statement>
+      <hint><p>In (a), the output for 0 is a gift. What is it telling you?</p></hint>
+      <solution><p>(a) Multiply by 3 and add 5: <m>3x+5</m>. For instance, 4 gives 17.</p>
+      <p>(b) Multiply the number by itself: <m>x^2</m>. For instance, 4 gives 16.</p>
+      <p>(c) Count the letters. For instance, <em>zebra</em> gives 5. A few examples never prove that there's only one rule, so someone else may have a different one that also fits.</p></solution>
+    </exercise>
+
+    <exercise label="gts-library">
+      <statement><p>You bike to the library, 3 miles away, in 15 minutes at a steady speed, and stay for half an hour. Then you bike for 10 minutes to a friend's house, 1 mile from home, and stop there for 10 minutes. You walk the last mile in 20 minutes. Sketch a graph of your distance from home, and label both axes.</p></statement>
+      <solution><p>Put minutes along the bottom and miles from home up the side. Use straight pieces from (0, 0) to (15, 3), across to (45, 3), down to (55, 1), across to (65, 1), and down to (85, 0). The last piece should be the least steep of the ones that slant, because walking is the slowest way you travel.</p></solution>
+    </exercise>
+
+    <exercise label="gts-directions">
+      <statement><p>Decide whether each rule is a function. If it isn't, give an input with more than one output.</p>
+        <p>(a) A number goes in, and it comes out rounded to the nearest ten.</p>
+        <p>(b) A multiple of ten goes in, and out comes a number that rounds to it.</p>
+        <p>(c) The name of a month goes in, and out comes the number of days in it.</p></statement>
+      <answer><p>(a) Yes. (b) No. (c) Not quite.</p></answer>
+      <solution><p>(a) It's a function. Every number rounds to just one ten, as long as we agree on what to do with a number that's exactly halfway.</p>
+      <p>(b) It isn't: 40 could give 38, 41, or many others.</p>
+      <p>(c) It almost is, but February gives 28 in some years and 29 in others. If the input is a month <em>and</em> a year, it's a function.</p></solution>
+    </exercise>
+
+    <exercise label="gts-domains">
+      <statement><p>Describe a sensible domain for each function. Would you connect the dots on its graph?</p>
+        <p>(a) The cost of <m>n</m> movie tickets in a theater with 120 seats</p>
+        <p>(b) The temperature outside your window at each moment of one day</p>
+        <p>(c) The area of a square, if you know the length of its side</p></statement>
+      <solution><p>(a) The whole numbers from 0 to 120. Don't connect the dots, because nobody can buy part of a ticket.</p>
+      <p>(b) All the times from 0 to 24 hours after midnight. Connect them, since there's a temperature at every moment.</p>
+      <p>(c) All positive numbers, including fractions. Connect them, since a side can have any length.</p></solution>
+    </exercise>
+
+    <exercise label="gts-horizontal">
+      <statement><p>We test a graph with vertical lines. A friend asks, <q>What about horizontal ones? If a horizontal line crosses the graph three times, isn't that just as bad?</q> Answer with a story about a walk.</p></statement>
+      <solution><p>It's not a problem. All the points on a horizontal line have the same <em>output</em>. If the line at 5 meters crosses the graph three times, the walker was 5 meters from the door at three different moments, perhaps from pacing back and forth. People do that all the time. Being in two places at one moment is what nobody can do.</p></solution>
+    </exercise>
+
+    <exercise label="gts-guess-my-rule">
+      <title>In a second-grade classroom</title>
+      <statement><p>You're playing <q>What's my rule?</q> You put in 4, and the machine gives 8. Half of the class shouts <q>double!</q> and the other half shouts <q>add 4!</q> Which half is right? Choose the next input, and explain your choice. Which input should you have avoided in the first place?</p></statement>
+      <solution><p>One example fits both rules, so nobody knows yet. Any other input will tell them apart. With 5, doubling gives 10 and adding 4 gives 9. Let the children predict what each rule would say <em>before</em> you show the output, because that's what makes it a test. The input 4 is the one to avoid, since it's the only number for which doubling and adding 4 agree. (Or start with it on purpose, and enjoy the argument.)</p></solution>
+    </exercise>
+
+    <exercise label="gts-crossing">
+      <statement><p>Two friends track their distance from the campus fountain. On one graph, their lines cross at 5:00. Priya says, <q>That's when they met.</q> Can we be sure? What <em>do</em> we know? Would your answer change if the graph showed distance from the door along a narrow hallway?</p></statement>
+      <hint><p>Where are all the places that are 100 yards from the fountain?</p></hint>
+      <solution><p>We only know that at 5:00 they were the same distance from the fountain. One could have been 100 yards north and the other 100 yards south. In a hallway with the door at one end, there's only one place at each distance, so there they really would have met. The graph shows a distance. It doesn't show a map.</p></solution>
+    </exercise>
+
+    <exercise label="gts-sensor">
+      <title><m>\star</m> The view from the other end</title>
+      <statement>
+        <p>A hallway is 8 meters long. One motion sensor sits at the door and makes this graph of a walk. A second sensor sits at the <em>other</em> end of the hallway and records the same walk.</p>
+        <image source="img/ch09b-sensor.svg" width="88%"><shortdescription>Distance from the door: 2 meters at 0 seconds, 5 at 3 seconds, 5 at 6 seconds, 1 at 8 seconds, and 1 at 10 seconds</shortdescription></image>
+        <p>(a) Draw the second sensor's graph. How are the two graphs related?</p>
+        <p>(b) If the first sensor reads <m>d</m>, what does the second one read?</p>
+        <p>(c) Where do the two graphs cross? What does that mean about the walker?</p>
+        <p>(d) Describe a walk for which both sensors make exactly the same graph.</p>
+      </statement>
+      <hint><p>Add the two readings at any moment. What do you get?</p></hint>
+      <solution><p>(a) The second graph goes from 6 at 0 seconds to 3 at 3 seconds, stays at 3 until 6 seconds, rises to 7 at 8 seconds, and stays there. It's the first graph flipped upside down across the horizontal line at 4 meters.</p>
+        <p>(b) The two readings always add up to 8, so the second one reads <m>8-d</m>.</p>
+        <p>(c) They cross when <m>d=8-d</m>, which means <m>d=4</m>. The walker is in the middle of the hallway. The walker goes 1 meter per second at first, so the first time is at 2 seconds. On the way back it's 2 meters per second, so the second time is at 6.5 seconds.</p>
+        <p>(d) The walker would have to be at 4 meters the whole time. The only such walk is standing still in the middle.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="graphs-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="gts-praxis-speed">
+      <statement>
+        <p>The graph shows a cyclist's distance from home. What was the cyclist's speed, in miles per <em>hour</em>, between minute 15 and minute 35? <fillin mode="number" answer="6" width="5"/></p>
+        <image source="img/ch09b-bike.svg" width="90%"><shortdescription>Miles from home: 0 at 0 minutes, 2 at 10 minutes, 2 at 15 minutes, 4 at 35 minutes, and 0 at 55 minutes</shortdescription></image>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 2 miles in 20 minutes is 6 miles in 60 minutes.</p></feedback></test>
+          <test><numcmp value="0.1"/><feedback><p>That's in miles per <em>minute</em>. How far would the cyclist go in a whole hour?</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>4 miles is the distance from <em>home</em> at minute 35. How many miles were covered during those 20 minutes?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>That's how many miles the cyclist went. It took 20 minutes. How many would it be in 60?</p></feedback></test>
+          <feedback><p>Not yet. How far did the cyclist go in those 20 minutes?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The distance went from 2 miles to 4 miles in 20 minutes. An hour is three times as long, so the speed was <m>3\times 2=6</m> miles per hour.</p></solution>
+    </exercise>
+
+    <exercise label="gts-praxis-pairs">
+      <statement><p>In each set of ordered pairs, the first number is the input and the second is the output. Which set is <em>not</em> a function?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>(1, 6), (2, 6), (3, 6), (4, 6)</p></statement><feedback><p>All the outputs are 6, and that's allowed. Each input has one output.</p></feedback></choice>
+        <choice><statement><p>(5, 1), (4, 2), (3, 3), (2, 4)</p></statement><feedback><p>The inputs are 5, 4, 3 and 2. Does any of them appear twice?</p></feedback></choice>
+        <choice correct="yes"><statement><p>(2, 7), (3, 9), (2, 8), (4, 11)</p></statement><feedback><p>Yes. The input 2 has two outputs, 7 and 8.</p></feedback></choice>
+        <choice><statement><p>(0, 0), (1, 1), (-1, 1), (2, 4)</p></statement><feedback><p>1 and <m>-1</m> share an output, which is fine. No input is repeated.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gts-praxis-flat">
+      <statement><p>A distance-time graph for a car trip has a horizontal segment from 2:00 to 2:30. A student says, <q>The car was on a flat road then.</q> Which response would best help the student interpret the graph?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Tell the student that horizontal lines have a slope of 0.</p></statement><feedback><p>That's true, but it doesn't connect the line with what the car was doing.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Ask how far the car had gone at 2:00, and how far it had gone at 2:30.</p></statement><feedback><p>Yes. The two distances are the same, so the student can see that the car wasn't moving.</p></feedback></choice>
+        <choice><statement><p>Ask the student to find where the road goes uphill.</p></statement><feedback><p>That goes along with the misconception that the graph is a picture of the road.</p></feedback></choice>
+        <choice><statement><p>Have the student redraw the graph with a larger scale.</p></statement><feedback><p>A bigger flat line is still a flat line. The student needs to think about what its height stands for.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="gts-praxis-rule">
+      <statement>
+        <p>Which rule fits all four columns of the table?</p>
+        <tabular halign="center" row-headers="yes">
+          <row bottom="medium"><cell><m>x</m></cell><cell>1</cell><cell>2</cell><cell>3</cell><cell>4</cell></row>
+          <row><cell><m>y</m></cell><cell>3</cell><cell>9</cell><cell>19</cell><cell>33</cell></row>
+        </tabular>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p><m>y=6x-3</m></p></statement><feedback><p>This fits the first two columns. Check <m>x=3</m>: it gives 15, not 19.</p></feedback></choice>
+        <choice><statement><p><m>y=3^x</m></p></statement><feedback><p>This fits the first two columns, but <m>3^3</m> is 27.</p></feedback></choice>
+        <choice><statement><p><m>y=x^2+2</m></p></statement><feedback><p>This gives 3 when <m>x=1</m>, but it gives 6 when <m>x=2</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>y=2x^2+1</m></p></statement><feedback><p>Yes: <m>2+1</m>, <m>8+1</m>, <m>18+1</m> and <m>32+1</m>. Always test every column.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

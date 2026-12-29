@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-odd-friends">
+  <title>Odd Friends</title>
+
+  <introduction>
+    <p>Pick any group chat you're in. For each person, count how many of the others in the chat they're friends with. Some of those counts may be odd. We've never seen your chat, but we know something about it: the number of people with an odd count is <em>even</em>.</p>
+    <p>Not usually. Always. You're welcome to try to prove us wrong.</p>
+  </introduction>
+
+  <subsection xml:id="odd-friends-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-odd-friends" label="play-odd-friends">
+      <title>Break this if you can</title>
+      <introduction>
+        <p>Here friendship goes both ways: if Ana is friends with Ben, then Ben is friends with Ana. Tap two people to make them friends. Tap the same two again to end it. (They'll be fine.)</p>
+        <figure xml:id="fig-odd-friends">
+          <caption>Odd Friends</caption>
+          <interactive xml:id="int-odd-friends" label="int-odd-friends" iframe="widgets/odd-friends.html?n=5" width="100%" aspect="4:5">
+            <shortdescription>A group chat of 2 to 9 people you connect yourself, with a count of the people who have an odd number of friends</shortdescription>
+            <static>
+              <p>Draw 5 dots for 5 people and draw lines between some of them. Next to each dot, write how many lines touch it. Circle the odd counts. How many did you circle? Try to get every total from 0 to 5.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with 5 people. Try to make a chat where exactly 2 people have an odd number of friends. Then try for exactly 4. Then exactly 1.</p></statement>
+        <hint><p>For 2, a single friendship will do.</p></hint>
+        <answer><p>2 and 4 can be done. 1 can't, and by the end of this page you'll know why.</p></answer>
+      </task>
+      <task>
+        <statement><p>With 6 people, can you arrange it so that <em>everyone</em> has an odd number of friends? What about with 7 people?</p></statement>
+        <answer><p>With 6, yes. With 7, no.</p></answer>
+        <solution><p>With 6 people, the quickest way is three separate pairs of friends, so everyone has 1. You could also make everybody friends with everybody, so each person has 5. With 7 people, all 7 would be odd, and 7 isn't an even number.</p></solution>
+      </task>
+      <task>
+        <statement><p>Make a messy chat. Now add or end one friendship at a time, and watch who changes shape. How many people change each time? What does that do to the orange number?</p></statement>
+        <hint><p>Try it with two circles, then with two squares, then with one of each.</p></hint>
+        <answer><p>Exactly two people change every time. The orange number goes up by 2, goes down by 2, or stays the same.</p></answer>
+      </task>
+      <task>
+        <statement><p>Use what you just saw to convince a friend that the orange number can never be odd.</p></statement>
+        <solution><p>Start with no friendships. Everyone has 0 friends, so nobody is odd and the number is 0. From there, each new friendship changes the number by 2 or not at all. If you start at 0 and move only by 2s, you never land on an odd number.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="odd-friends-why">
+    <title>How can we be sure about chats we've never seen?</title>
+
+    <p>You could test chats all afternoon. With 9 people there are <m>68{,}719{,}476{,}736</m> different ways to be friends, so you wouldn't finish. And there would still be chats with 10 people. We need an argument that handles all of them at once.</p>
+
+    <theorem xml:id="thm-odd-friends">
+      <title>The Odd Friends Theorem</title>
+      <statement><p><idx>handshake lemma</idx>In any group, the number of people who have an odd number of friends in the group is even.</p></statement>
+      <proof>
+        <p>Imagine building the group's friendships one at a time, starting from none. At the beginning everyone has 0 friends, so 0 people are odd. Zero is even, so the claim is true at the start.</p>
+        <p>Now add one friendship. It changes the counts of exactly two people, by one each, and that switches both of them between odd and even. There are three cases:</p>
+        <p><ul>
+          <li><p>Both were even. Now both are odd, so there are 2 more odd people.</p></li>
+          <li><p>Both were odd. Now both are even, so there are 2 fewer odd people.</p></li>
+          <li><p>One was odd and one was even. They trade places, and the number of odd people stays the same.</p></li>
+        </ul></p>
+        <p>In every case, an even number stays even. So it's still even after the last friendship, whatever the group looks like.</p>
+      </proof>
+    </theorem>
+
+    <p>Notice what the proof doesn't mention: how many people there are, who they are, or which friendships they have. That's why it covers your chat. Mathematicians call this fact the <em>handshake lemma</em>, because it also works for handshakes. At any party, the number of people who shook an odd number of hands is even.</p>
+  </subsection>
+
+  <subsection xml:id="odd-friends-even">
+    <title>What does <q>even</q> mean, anyway?</title>
+
+    <p>If you ask a second grader, you may hear that even numbers end in 0, 2, 4, 6 or 8. That's a good way to <em>spot</em> one. But it doesn't say what an even number <em>is</em>, so it can't help you explain anything. This can. (The whole numbers are 0, 1, 2, 3 and so on, and <m>2k</m> is short for <m>2\times k</m>.)</p>
+
+    <definition xml:id="def-even-odd">
+      <title>Even and odd</title>
+      <statement>
+        <p><idx>even number</idx><idx>odd number</idx>A whole number is <term>even</term> if you can put that many things into pairs with nothing left over. It's <term>odd</term> if you can make pairs with one left over.</p>
+        <p>In symbols, an even number can be written as <m>2k</m> and an odd number as <m>2k+1</m>, where <m>k</m> is a whole number (the number of pairs).</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="fig-pairs">
+      <caption>8 is 4 pairs, 7 is 3 pairs and one more, and 0 is 0 pairs</caption>
+      <image source="img/ch08-pairs.svg" width="90%">
+        <shortdescription>Eight tiles in 4 pairs, seven tiles in 3 pairs with one left over, and an empty box for zero</shortdescription>
+      </image>
+    </figure>
+
+    <p>Zero is even. It's no pairs with nothing left over, or <m>2\times 0</m>. Our proof needed that.</p>
+
+    <p>Now we can explain things. What happens when you add two odd numbers? Each one has a single tile without a partner. Push them together, and the two leftovers find each other.</p>
+
+    <figure xml:id="fig-odd-plus-odd">
+      <caption>7 + 5: the two leftover tiles make a pair</caption>
+      <image source="img/ch08-odd-plus-odd.svg" width="90%">
+        <shortdescription>Seven tiles and five tiles, each with one unpaired tile, slide together into six complete pairs</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-odd-odd">
+      <title>Odd plus odd</title>
+      <statement><p>The sum of any two odd numbers is even.</p></statement>
+      <proof>
+        <p>Call the numbers <m>2j+1</m> and <m>2k+1</m>, so one has <m>j</m> pairs and the other has <m>k</m> pairs. Then
+          <md>
+            <mrow>\amp (2j+1)+(2k+1)</mrow>
+            <mrow>\amp \quad = 2j+2k+2</mrow>
+            <mrow>\amp \quad = 2(j+k+1).</mrow>
+          </md>
+          That's 2 times a whole number, so it's even. In the picture, <m>j+k+1</m> counts the pairs: all the old ones, and the one new pair made from the two leftovers.</p>
+      </proof>
+    </theorem>
+
+    <p>The picture and the algebra are the same proof. We use two different letters because the two odd numbers might be different. If we'd called them both <m>2k+1</m>, we would have proved only that an odd number plus <em>itself</em> is even.</p>
+
+    <p>Multiplication works the same way. If you have rows with an even number of tiles in each, every row pairs up, so the whole rectangle does. <em>Even times anything is even.</em> For odd times odd, look at this one.</p>
+
+    <figure xml:id="fig-odd-times-odd">
+      <caption>5 rows of 7: everything finds a partner except one corner tile</caption>
+      <image source="img/ch08-odd-times-odd.svg" width="60%">
+        <shortdescription>A 5 by 7 rectangle of tiles covered by pairs, with a single tile left over in the bottom right corner</shortdescription>
+      </image>
+    </figure>
+
+    <p>In each row, pair off tiles until one is left. The leftovers make a column with an odd number of tiles. Pair those off, and exactly one tile is alone. So <em>odd times odd is odd</em>.</p>
+
+    <example xml:id="ex-parity-sum">
+      <title>Long sums</title>
+      <statement><p>Without adding, decide whether <m>31+48+75+12+97</m> is even or odd.</p></statement>
+      <solution><p>Even numbers have no leftovers, so ignore them. There are three odd numbers: 31, 75 and 97. That's three leftover tiles, which make one pair with one tile left. The sum is odd. (It's 263.)</p></solution>
+    </example>
+
+    <p>The same thinking works for any list: a sum is even exactly when it has an <em>even number of odd numbers</em> in it. The leftover tiles have to be able to pair up. (<q>Exactly when</q> makes two promises: if there's an even number of them, the sum is even, and if there isn't, it's not.)</p>
+
+    <p>That gives us a second proof of the Odd Friends Theorem. Add up everybody's number of friends. Each friendship gets counted twice, once by each friend, so the total is even. And a sum is even only when an even number of the numbers in it are odd.</p>
+  </subsection>
+
+  <subsection xml:id="odd-friends-examples">
+    <title>How many examples are enough?</title>
+
+    <exploration xml:id="play-eleven" label="play-eleven">
+      <title>A formula with a perfect record</title>
+      <introduction>
+        <p>Someone online says they've found a prime number machine. Pick a counting number <m>n</m>, multiply it by itself, add <m>n</m>, and add 11. The answer to <m>n\times n+n+11</m> is always prime, they say.</p>
+      </introduction>
+      <task>
+        <statement><p>Test <m>n=1</m>, 2, 3, 4 and 5. If you have a partner, split up <m>n=6</m> through 9 as well. How sure are you now, from 0 to 100 percent?</p></statement>
+        <answer><p>You get 13, 17, 23, 31, 41, 53, 67, 83 and 101. All nine are prime.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now test <m>n=10</m>. Then find another number that you <em>know</em> will fail, without testing anything in between.</p></statement>
+        <hint><p>Choose <m>n</m> so that all three parts are multiples of the same number.</p></hint>
+        <solution><p><m>10\times 10+10+11=121=11\times 11</m>, which isn't prime. And if <m>n=11</m>, then every part of <m>11\times 11+11+11</m> is a multiple of 11. It's <m>143=11\times 13</m>.</p></solution>
+      </task>
+    </exploration>
+
+    <p><idx>counterexample</idx>Nine successes in a row, and the claim is still false. One failure settled it. An example that shows a claim is false is called a <term>counterexample</term>, and you only ever need one.</p>
+
+    <p>So examples and proofs do different jobs. Examples help you guess what's true, and one of them can prove that a claim is <em>false</em>. But when a claim is about infinitely many numbers, no pile of examples can prove that it's <em>true</em>. For that you need a reason that works for all of them at once, like tiles pairing up.</p>
+  </subsection>
+
+  <subsection xml:id="odd-friends-lens">
+    <title>Teacher's Lens</title>
+    <p>Even and odd may be the first place children can prove something about <em>every</em> number. They don't need algebra to do it. They need tiles, and a teacher who asks, <q>Will that always happen?</q></p>
+
+    <activity xml:id="lens-odd-friends" label="lens-odd-friends">
+      <title>Is that a proof?</title>
+      <task>
+        <statement>
+          <p>A class is deciding whether odd plus odd is always even.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo: <q>I tried twenty of them, and they all worked. It's true.</q></p></stack>
+          </sidebyside>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo: <q>I made 7 and 9. They both have a tile with no buddy. So the two lonely ones are buddies. It doesn't matter how many buddies there were before.</q></p></stack>
+          </sidebyside>
+          <p>Who has proved it? What would you say to each of them?</p>
+        </statement>
+        <solution><p>Theo has good evidence, and he should keep testing things. But he's checked twenty sums out of infinitely many. Ask, <q>How do you know number twenty-one will work?</q> Milo used only one example, but his <em>reason</em> isn't about 7 and 9. His last sentence says that it would work for any two odd numbers, and that makes it a proof. You could ask him to show it with a cloth covering most of the tiles, so that only the lonely ones can be seen.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q>Zero isn't even or odd. It's nothing.</q></p></stack>
+          </sidebyside>
+          <p>Give Rosa two or three different reasons to change her mind. Which one do you think would convince her?</p>
+        </statement>
+        <solution><p>Go back to what the word means: with zero tiles, is anyone left without a partner? Or look at the pattern: counting back by twos, 6, 4, 2, the next number is 0. Or look at its neighbors: evens and odds take turns, and 1 is odd, so 0 has to be even. Or test it with a rule the class trusts: odd plus even is odd, and <m>7+0=7</m> is odd. Rosa likes rules, so the last one may suit her. Her comment is worth taking seriously, because zero really is a strange number.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat posts, <q>Two odds make an even, so whenever you add odd numbers you get an even number!</q></p></stack>
+          </sidebyside>
+          <p>Find the smallest counterexample you can. Then fix Pat's sentence so it's true.</p>
+        </statement>
+        <solution><p><m>1+1+1=3</m> is odd. Pat proved something about <em>two</em> odd numbers and then forgot the word <q>two.</q> A true version: when you add an <em>even number</em> of odd numbers, you get an even number.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="odd-friends-check">
+    <title>Check Yourself</title>
+
+    <exercise label="of-check-seven">
+      <title>Suspiciously tidy</title>
+      <statement><p>A classmate surveys a study group of 7 people and reports, <q>Everyone in the group is friends with exactly 3 of the others.</q> What can you say?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>That's possible, since 3 is less than 7.</p></statement><feedback><p>It does leave room for 3 friends each. But how many people would have an odd number of friends?</p></feedback></choice>
+        <choice><statement><p>You can't tell without knowing who's friends with whom.</p></statement><feedback><p>The theorem works for every group, so you don't need the details. How many people here have an odd count?</p></feedback></choice>
+        <choice><statement><p>It's impossible, because 3 is odd and nobody can have an odd number of friends.</p></statement><feedback><p>A person can have an odd number of friends. It's the number of <em>people</em> like that who come in an even number.</p></feedback></choice>
+        <choice correct="yes"><statement><p>There's a mistake somewhere, because 7 people would have an odd count.</p></statement><feedback><p>Yes. The number of people with an odd count has to be even, and 7 isn't.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="of-check-zero">
+      <title>The number nobody invited</title>
+      <statement correct="yes"><p>True or false: 0 is an even number.</p></statement>
+      <feedback><p>It's true. Zero things make zero pairs with nothing left over, and <m>0=2\times 0</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="of-check-always">
+      <title>Always even</title>
+      <statement><p>Which of these are even <em>every</em> time? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>the product of an even number and an odd number</p></statement><feedback><p>Always even: every row (or every column) splits into pairs.</p></feedback></choice>
+        <choice><statement><p>the product of two odd numbers</p></statement><feedback><p>Try <m>3\times 5</m>. Then find the lonely corner tile.</p></feedback></choice>
+        <choice><statement><p>the sum of an even number and an odd number</p></statement><feedback><p>One leftover tile has nobody to pair with, as in <m>4+3=7</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>the product of two whole numbers in a row, such as <m>8\times 9</m></p></statement><feedback><p>Always even, because one of the two numbers has to be even.</p></feedback></choice>
+        <choice><statement><p>the sum of three whole numbers in a row</p></statement><feedback><p>Sometimes: <m>1+2+3=6</m> is even, but <m>2+3+4=9</m> is odd.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="of-check-total">
+      <title>Counting friendships</title>
+      <statement><p>Everyone in a chat writes down how many friends they have there. The numbers add up to 26. How many friendships are there? <fillin mode="number" answer="13" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each friendship was counted twice, once by each friend.</p></feedback></test>
+          <test><numcmp value="26"/><feedback><p>If Ana and Ben are friends, who counted that friendship?</p></feedback></test>
+          <test><numcmp value="52"/><feedback><p>You doubled. The total of 26 has already counted each friendship twice.</p></feedback></test>
+          <feedback><p>Not yet. Draw a tiny chat with 2 friendships and add up everybody's counts.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each friendship adds 1 to two people's counts, so it adds 2 to the total. That makes <m>26\div 2=13</m> friendships.</p></solution>
+    </exercise>
+
+    <exercise label="of-check-counter">
+      <title>One is enough</title>
+      <statement><p>All four of these claims are false. Match each one with the number that proves it.</p></statement>
+      <cardsort>
+        <match><premise>Every prime number is odd.</premise><response order="3"><m>2</m></response></match>
+        <match><premise>Every multiple of 3 is odd.</premise><response order="4"><m>6</m></response></match>
+        <match><premise>Every odd number is a multiple of 3.</premise><response order="1"><m>7</m></response></match>
+        <match><premise>Every number that ends in 3 is prime.</premise><response order="2"><m>33</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="of-check-proof">
+      <title>Even plus odd</title>
+      <statement><p>These steps prove that an even number plus an odd number is odd. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="3"><p>Take any even number and any odd number.</p></block>
+        <block order="1"><p>We can write them as <m>2j</m> and <m>2k+1</m>, where <m>j</m> and <m>k</m> are whole numbers.</p></block>
+        <block order="4"><p>Their sum is <m>2j+2k+1</m>, which equals <m>2(j+k)+1</m>.</p></block>
+        <block order="2"><p>So the sum is some number of pairs with one left over, which means it's odd.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="odd-friends-practice">
+    <title>Practice</title>
+
+    <exercise label="of-quick">
+      <statement><p>Without working them out, decide whether each answer is even or odd.</p><p><ol marker="(a)">
+        <li><p><m>347+589</m></p></li>
+        <li><p><m>64\times 77</m></p></li>
+        <li><p><m>35\times 91+2</m></p></li>
+        <li><p><m>1+3+5+7+9+11+13</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) even; (b) even; (c) odd; (d) odd</p></answer>
+      <solution><p>(a) Odd plus odd is even.</p>
+      <p>(b) Even times anything is even.</p>
+      <p>(c) Odd times odd is odd, and adding 2 only adds a pair.</p>
+      <p>(d) There are seven odd numbers, so seven leftover tiles, which make three pairs and one alone: odd.</p></solution>
+    </exercise>
+
+    <exercise label="of-chat-picture">
+      <statement>
+        <p>This picture shows the friendships in a chat of six people. Find each person's number of friends. Who has an odd number? Then add up all six counts, and compare the total with the number of lines.</p>
+        <image source="img/ch08-chat.svg" width="60%"><shortdescription>Six people. Lines: Jo to Kai, Lena and Mo; Lena to Kai, Nia and Omar; Mo to Nia.</shortdescription></image>
+      </statement>
+      <answer><p>Jo 3, Kai 2, Lena 4, Mo 2, Nia 2, Omar 1. Jo and Omar are odd. The total is 14, twice the 7 lines.</p></answer>
+    </exercise>
+
+    <exercise label="of-draw-four">
+      <statement><p>Draw a chat of six people in which exactly four have an odd number of friends. Then change it, using just one more friendship, so that all six do.</p></statement>
+      <hint><p>To go from four odd people to six, which two people should become friends?</p></hint>
+      <solution><p>There are many answers. A short one: A and B are friends, C and D are friends, and E and F have no friends in the chat yet. Four people have 1 friend each. If E and F become friends, all six are odd. The new friendship has to join the two <em>even</em> people.</p></solution>
+    </exercise>
+
+    <exercise label="of-tournament">
+      <statement><p>Nine teams enter a pickleball league. The organizer wants every team to play exactly 5 games against other teams in the league. Explain why no schedule can do that. Then suggest a small change that would work, and say how many games there would be.</p></statement>
+      <hint><p>Each game is played by two teams. Think of a game as a friendship.</p></hint>
+      <solution><p>All nine teams would have an odd number of games, and 9 isn't even. Another way to see it: nine teams playing 5 games each is <m>9\times 5=45</m> team appearances, but each game uses two, and 45 is odd. If each team plays 4 games, there are <m>36\div 2=18</m> games. If a tenth team joins, each can play 5, for <m>50\div 2=25</m> games.</p></solution>
+    </exercise>
+
+    <exercise label="of-ones-digit">
+      <statement><p>You can tell whether 73,586 is even by looking only at the 6. Explain why the other digits don't matter. Picture that many sticks tied into bundles of ten, and use the bundles in your explanation.</p></statement>
+      <solution><p>The other digits count tens, hundreds, thousands and ten-thousands. Every ten can be split into 5 pairs, and the bigger bundles are made of tens, so all of those sticks can be paired off. Only the 6 loose ones are left to check, and 6 is even.</p></solution>
+    </exercise>
+
+    <exercise label="of-true-false">
+      <statement><p>Two of these claims are true, and two are false. Give a counterexample for each false one, and a reason for each true one.</p><p><ol marker="(a)">
+        <li><p>If the sum of two whole numbers is even, then both numbers are even.</p></li>
+        <li><p>If the product of two whole numbers is odd, then both numbers are odd.</p></li>
+        <li><p>The square of an odd number is odd.</p></li>
+        <li><p>If you double an odd number, you get a multiple of 4.</p></li>
+      </ol></p></statement>
+      <answer><p>(a) false; (b) true; (c) true; (d) false</p></answer>
+      <solution><p>(a) <m>3+5=8</m> is even, but 3 and 5 aren't.</p>
+      <p>(b) If either number were even, the product would be even.</p>
+      <p>(c) It's odd times odd.</p>
+      <p>(d) <m>2\times 3=6</m> isn't a multiple of 4. (In fact it never works: <m>2(2k+1)=4k+2</m> is always 2 more than a multiple of 4.)</p></solution>
+    </exercise>
+
+    <exercise label="of-neighbors">
+      <statement><p>A third grader notices, <q>When I add a number to the next number, I always get an odd number.</q> Explain why the child is right, first with tiles and then with algebra. What question could you ask to get the child from <q>I noticed</q> to <q>it has to</q>?</p></statement>
+      <solution><p>With tiles, put the two numbers in two rows. The second row has one more tile than the first. The rows match up in pairs, with that one extra left over. With algebra, <m>n+(n+1)=2n+1</m>, which is <m>n</m> pairs and one more. A good question is <q>Show me your two rows. Which part of your picture would change if you picked a bigger number, and which part would stay the same?</q></p></solution>
+    </exercise>
+
+    <exercise label="of-switches">
+      <statement><p>A stage has 12 lights, all off. Each cue flips exactly 2 of them (on to off, or off to on). After a long and confusing show, exactly 5 lights are on. The stage manager says somebody must have bumped a switch. How does the manager know?</p></statement>
+      <solution><p>Each cue changes the number of lights that are on by 2 more, 2 fewer or 0. It starts at 0, so it's always even. Five is odd, so something other than a cue flipped a light. This is the Odd Friends proof again, with lights in place of people.</p></solution>
+    </exercise>
+
+    <exercise label="of-plus-minus">
+      <title><m>\star</m> Tie Game, the rematch</title>
+      <statement>
+        <p>In Tie Game, the Boss Level of <xref ref="ch-adding-and-subtracting" text="type-global"/>, Round 1 was worth 1 point, Round 2 was worth 2, and so on, and somebody won every round. The game is a tie if both players end up with the same score. (That's all you need to know, even if you haven't played.) It takes a while to rule out ties by trying things. Now you have better tools.</p>
+        <p>(a) Prove in two sentences that a game with 101 rounds can't end in a tie.</p>
+        <p>(b) New rules: the rounds are worth 1, 3, 5, 7, and so on. Which numbers of rounds can you rule out in the same way? Can all of the other games end in a tie?</p>
+      </statement>
+      <hint><p>In a tie, the two scores are the same. What does that say about the total? For (b), don't trust the pattern until you've tried the shortest games.</p></hint>
+      <solution>
+        <p>(a) Here's one way. In a tie, the total is twice one player's score, so it's even. But 51 of the numbers from 1 to 101 are odd, and a sum with an odd number of odd numbers in it is odd.</p>
+        <p>(b) Now every round is worth an odd number of points. If the number of rounds is odd, then the total is odd, and there's no tie.</p>
+        <p>If the number of rounds is even, the total is even, so a tie isn't ruled out. That doesn't mean it can happen. With 2 rounds the total is 4, but the scores are 1 and 3. After that, every even number of rounds works. For 4 rounds, <m>1+7=3+5</m>. For 6 rounds, <m>7+11=1+3+5+9</m>. From there, add four rounds at a time. If one player wins the first and last of the four, and the other wins the middle two, a tie stays a tie.</p>
+        <p>So even and odd can prove that something is impossible. To show that it's possible, you still have to do it.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="odd-friends-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="of-praxis-expression">
+      <statement><p>If <m>n</m> is an odd whole number, which expression must be even?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>n+2</m></p></statement><feedback><p>Adding a pair to an odd number leaves it odd. Try <m>n=3</m>.</p></feedback></choice>
+        <choice><statement><p><m>2n+1</m></p></statement><feedback><p>This is <m>n</m> pairs and one more, so it's odd for every whole number.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>3n+1</m></p></statement><feedback><p>Yes. Odd times odd is odd, and one more makes it even. For example, <m>3\times 5+1=16</m>.</p></feedback></choice>
+        <choice><statement><p><m>n\times n</m></p></statement><feedback><p>Odd times odd is odd. Try <m>n=3</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="of-praxis-primes">
+      <statement><p>A student says, <q>The sum of two prime numbers is always even.</q> Which sum shows that the student is wrong?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>2+7</m></p></statement><feedback><p>Yes. Both numbers are prime, and the sum is 9. The student probably tested only odd primes.</p></feedback></choice>
+        <choice><statement><p><m>2+9</m></p></statement><feedback><p>The sum is odd, but 9 isn't prime, so the claim says nothing about it.</p></feedback></choice>
+        <choice><statement><p><m>3+5</m></p></statement><feedback><p>The sum is 8, which agrees with the student.</p></feedback></choice>
+        <choice><statement><p><m>2+2</m></p></statement><feedback><p>The sum is 4, which agrees with the student.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="of-praxis-reasoning">
+      <statement><p>Four students explain why the sum of two even numbers is always even. Which explanation works for <em>all</em> even numbers?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>I tried 4 and 6, 10 and 12, and 100 and 200, and they all came out even.</q></p></statement><feedback><p>This is good evidence, but it's about three pairs of numbers, not all of them.</p></feedback></choice>
+        <choice><statement><p><q>Even numbers are friendly, so they stay even.</q></p></statement><feedback><p>It's a nice thought, but it doesn't use what <q>even</q> means.</p></feedback></choice>
+        <choice><statement><p><q>The answer isn't odd, so it must be even.</q></p></statement><feedback><p>How does the student know it isn't odd? That's the very thing that needs explaining.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>Both numbers are all pairs. When you put them together, they're still all pairs.</q></p></statement><feedback><p>Yes. It uses the meaning of <q>even</q> and never depends on which numbers you chose.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="of-praxis-product">
+      <statement><p>The product of three whole numbers is odd. How many of the three numbers are odd? <fillin mode="number" answer="3" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. A single even number would make the whole product even.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>That would be enough for a <em>sum</em>. For a product, what would an even number do?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>Then the third number would be even. What's an even number times anything?</p></feedback></test>
+          <feedback><p>Not yet. Try a few products with one even number in them.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>If any of the three were even, the product would be even. So all 3 are odd.</p></solution>
+    </exercise>
+  </exercises>
+</section>

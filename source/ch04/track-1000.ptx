@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-track-1000">
+  <title>Track 1000</title>
+
+  <introduction>
+    <p>You made a playlist with only 7 songs, put it on repeat, and forgot about it. Two and a half days later it's still going, and track number 1000 is about to start. Which song is it?</p>
+    <p>You could listen to all 1000. Your roommates would like you not to.</p>
+  </introduction>
+
+  <subsection xml:id="trk-play">
+    <title>Play</title>
+
+    <exploration xml:id="trk-play-loop" label="trk-play-loop">
+      <title>Place your bet</title>
+      <introduction>
+        <p>Track 1 is song 1, track 7 is song 7, and track 8 is song 1 again. Bet on a song first. Then jump ahead until you land <em>exactly</em> on track 1000.</p>
+        <figure xml:id="trk-fig-loop">
+          <caption>Track 1000</caption>
+          <interactive xml:id="trk-int-loop" label="trk-int-loop" iframe="widgets/track-1000.html" width="100%" aspect="4:5">
+            <shortdescription>A ring of songs on repeat. Bet on one, then jump ahead by 1, 3, 7, 10, 70 or 100 tracks to reach track 1000.</shortdescription>
+            <static>
+              <p>Write the numbers 1 to 7 in a circle, and put a coin on 1. That's track 1. Move the coin ahead 1 song for each new track. Try a jump of 3 tracks, then 7, then 10, then 70. Which jumps can you do without touching the coin? Use what you find to get to track 1000 without counting.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Place a bet, and then get to track 1000 any way you like. What's playing? Were you right?</p></statement>
+        <answer><p>Song 6, <q>Quiet Hours.</q></p></answer>
+      </task>
+      <task>
+        <statement><p>Start over and watch the song each time you jump. Which two buttons never change it? Why not? The 10 button isn't one of them. What does it do to the song?</p></statement>
+        <hint><p>How many full trips around the loop is a jump of 70?</p></hint>
+        <answer><p>7 and 70, because they go around the loop a whole number of times. A jump of 10 goes around once and then moves 3 more songs.</p></answer>
+      </task>
+      <task>
+        <statement><p>Without the page: what's playing at track 71? Track 700? Track 703? Say how you know.</p></statement>
+        <answer><p>Song 1, song 7 and song 3.</p></answer>
+        <solution><p>Track 70 finishes the 10th trip around, so track 71 starts over with song 1. Track 700 finishes the 100th trip, so it's the <em>last</em> song, song 7. Three tracks later is song 3.</p></solution>
+      </task>
+      <task>
+        <statement><p>Delete a song, so that the loop has 6. Then add some, to make it 8. Predict the song at track 1000 for each loop before you check. Which prediction was harder to believe?</p></statement>
+        <hint><p>How many tracks are used up by full trips around the loop?</p></hint>
+        <answer><p>With 6 songs, it's song 4. With 8 songs, it's song 8.</p></answer>
+        <solution><p>With 6 songs, 166 full trips use <m>166\times 6=996</m> tracks, so track 1000 is 4 songs into the next one. With 8 songs, <m>125\times 8=1000</m> exactly. Nothing is left over, and track 1000 is the last song of the 125th trip.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Nobody cares how many times the playlist went around. The number that answers the question is the one people usually throw away.</p>
+  </subsection>
+
+  <subsection xml:id="trk-meaning">
+    <title>What is a remainder?</title>
+
+    <p>Think of the 1000 tracks as things to be put into groups of 7. That's measuring, from <xref ref="sec-sharing-or-measuring" text="title"/>. Make as many full groups as you can. There are 142 of them, which takes care of 994 tracks. Then 6 tracks are left, not enough for another group.</p>
+
+    <figure xml:id="trk-fig-loops">
+      <caption><m>1000 = 142\times 7 + 6</m></caption>
+      <image source="img/ch04-loops.svg" width="92%">
+        <shortdescription>A long bar for 142 full loops, which is 994 tracks, and then 6 more boxes. Track 1000 is the sixth.</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="trk-def-remainder">
+      <title>Quotient and remainder</title>
+      <statement>
+        <p><idx>remainder</idx><idx><h>quotient</h><h>with a remainder</h></idx>To divide a whole number by <m>d</m> with a remainder, make as many groups of <m>d</m> as you can. The number of full groups is the <term>quotient</term>. The number of things left over is the <term>remainder</term>. It can be 0, and it's always less than <m>d</m>.</p>
+        <p>We write <m>1000\div 7=142\text{ R }6</m>, and it means
+          <md>1000 = 142\times 7+6.</md></p>
+      </statement>
+    </definition>
+
+    <p>Why is the remainder always less than <m>d</m>? Because if you had 7 tracks left over, you could make another loop. You just weren't finished.</p>
+
+    <theorem xml:id="trk-thm-one-remainder">
+      <title>Only One Remainder</title>
+      <statement><p>If two people each divide the same number of things into groups of <m>d</m> and keep going until fewer than <m>d</m> are left, then they get the same quotient and the same remainder.</p></statement>
+      <proof>
+        <p>Suppose they didn't. Then one of them made more groups than the other. Each extra group holds <m>d</m> things. The person with fewer groups must still have all of those things sitting in the leftover pile, since both started with the same number. So that pile has at least <m>d</m> things in it. But we said that both kept going until fewer than <m>d</m> were left. That person stopped too soon.</p>
+        <p>So they made the same number of groups, and then what's left over has to match too.</p>
+      </proof>
+    </theorem>
+
+    <p>That's what makes remainders so useful. They don't depend on who's counting or in what order. Everything on a loop, such as playlists, days of the week, and whose turn it is to take out the trash, runs on remainders.</p>
+
+    <example xml:id="trk-ex-phone">
+      <title>Your phone won't tell you the remainder</title>
+      <statement><p>A calculator says that <m>1000\div 7</m> is 142.857142857. Where's the 6?</p></statement>
+      <solution>
+        <p>It isn't in there, at least not where you can see it. The part after the point describes a <em>piece</em> of a loop, not a number of songs. (No, the remainder isn't 857.) But the calculator did tell you the number of full loops, 142. Go back up:
+          <md>
+            <mrow>142\times 7 \amp = 994</mrow>
+            <mrow>1000-994 \amp = 6</mrow>
+          </md>
+          Multiply by the whole number part, subtract from what you had, and there's your remainder.</p>
+      </solution>
+    </example>
+
+    <example xml:id="trk-ex-hundred-days">
+      <title>One hundred days from now</title>
+      <statement><p>Today is Wednesday. Your friend gets back from a semester abroad in exactly 100 days. What day of the week is that?</p></statement>
+      <solution><p>The week is a loop of 7. Since <m>100=14\times 7+2</m>, the 14 full weeks bring you back to Wednesday, and then you take 2 more steps: Friday. (This time we counted steps <em>after</em> Wednesday, so a remainder of 0 would mean Wednesday itself. On the playlist we counted the tracks themselves, so a remainder of 0 meant the last song. Decide what 0 means before you trust your answer.)</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="trk-leftovers">
+    <title>What should you do with the leftovers?</title>
+
+    <p>On a worksheet, <m>30\div 4=7\text{ R }2</m> is the end of the problem. In real life, it's where the interesting part starts.</p>
+
+    <exploration xml:id="trk-play-thirty" label="trk-play-thirty">
+      <title>One division, four answers</title>
+      <introduction><p>Every one of these stories needs <m>30\div 4</m>. Answer each one with a single number.</p></introduction>
+      <task>
+        <statement><p>Thirty people from your hall are going to a concert, and each car holds 4. How many cars have to go?</p></statement>
+        <answer><p>8 cars. The last 2 people need a ride too.</p></answer>
+      </task>
+      <task>
+        <statement><p>You have 30 batteries, and every game controller takes 4. How many controllers can you run?</p></statement>
+        <answer><p>7 controllers. Two batteries go back in the drawer.</p></answer>
+      </task>
+      <task>
+        <statement><p>Four roommates split a 30-dollar pizza order evenly. How much does each one owe?</p></statement>
+        <answer><p>7.50 dollars. The last 2 dollars get split, too.</p></answer>
+      </task>
+      <task>
+        <statement><p>You deal 30 cards to 4 players until you can't go around again. The extras go face up in the middle. How many are in the middle?</p></statement>
+        <answer><p>2 cards.</p></answer>
+      </task>
+      <task>
+        <statement><p>What did you do with the 2 each time? What in the story told you to do that?</p></statement>
+        <solution><p>For cars, you <em>rounded up</em>, because nobody can be left behind. For batteries, you <em>dropped</em> it, because part of a set won't run anything. For dollars, you <em>shared</em> it, because money can be split. For cards, you <em>reported</em> it, because the leftovers were the question. The arithmetic can't tell you which one to do. Only the story can.</p></solution>
+      </task>
+    </exploration>
+
+    <p>So there are four things to do with a remainder: drop it, round up, share it, or report it. <idx><h>remainder</h><h>interpreting</h></idx>Notice that rounding up has nothing to do with rounding to the <em>nearest</em> number. If 29 people were going, you'd still need 8 cars, even though only 1 person would be in the last one.</p>
+  </subsection>
+
+  <subsection xml:id="trk-equal">
+    <title>Is 4 R 2 always the same as 4 R 2?</title>
+
+    <p>Try <m>14\div 3</m> and <m>22\div 5</m>. The first is 4 R 2. So is the second. Things equal to the same thing are equal to each other. So <m>14\div 3=22\div 5</m>?</p>
+
+    <p>Settle it with brownies. Fourteen brownies are shared by 3 people, and 22 brownies are shared by 5 people. Each person gets 4 whole brownies, with 2 brownies left on the plate. Now cut up those last 2. Which table would you rather sit at?</p>
+
+    <figure xml:id="trk-fig-same">
+      <caption>Both are <q>4 R 2.</q> They aren't the same amount of brownie.</caption>
+      <image source="img/ch04-same-4r2.svg" width="90%">
+        <shortdescription>Two shares, each with 4 whole brownies. The first has a larger extra piece than the second.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Two brownies for 3 people is a much bigger piece than two brownies for 5 people. So <m>14\div 3</m> is greater than <m>22\div 5</m>. The answer <q>4 R 2</q> tells you what's <em>left</em>. It doesn't say how many people are waiting for it. To compare two divisions, you need to know both.</p>
+
+    <p>That's why the safest way to write a remainder is with an equation that keeps the divisor in sight. Nobody would mix these up:
+      <md>
+        <mrow>14 \amp = 4\times 3+2</mrow>
+        <mrow>22 \amp = 4\times 5+2</mrow>
+      </md></p>
+  </subsection>
+
+  <subsection xml:id="trk-lens">
+    <title>Teacher's Lens</title>
+    <p>Remainders show you whether a child is thinking about the story or only about the symbols. Usually, one good question brings the story back.</p>
+
+    <activity xml:id="trk-lens-left" label="trk-lens-left">
+      <title>What about the extras?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>The class trip has 31 people, and each van holds 7. How many vans? Rosa works carefully and writes, <q>4 R 3 vans.</q></p></stack>
+          </sidebyside>
+          <p>What has Rosa done well? What would you ask her?</p>
+        </statement>
+        <solution><p>Her division is right, and she knows that 3 people are left over. But nobody can rent <q>4 R 3 vans.</q> She has finished the arithmetic and stopped before the question. Ask, <q>If you order 4 vans, tell me about the ride. Who's in them? Who's waving goodbye?</q> She'll get to 5 on her own. If this happens a lot, try asking for answers in a full sentence: <q>We need ___ vans because ___.</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo is dividing 50 by 6. He says, <q>7 sixes is 42, and that leaves 8. So it's 7 R 8.</q></p></stack>
+          </sidebyside>
+          <p>Is what Milo said true? What isn't finished? What could he look at to catch it himself next time?</p>
+        </statement>
+        <solution><p>Everything he said is true: <m>50=7\times 6+8</m>. He used multiplication to find a big chunk, which is a strong strategy. He stopped one group early. With 50 counters in rows of 6, the 8 left over would jump out at him. Ask, <q>Can you make anything else with those 8?</q> The habit to build is comparing the leftover with the group size. Since 8 isn't less than 6, there's another group hiding in it: <m>50=8\times 6+2</m>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>The 7-song loop again.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo: <q>Track 500 is song 3. So track 1000 is song 6. I just doubled it!</q></p></stack>
+          </sidebyside>
+          <p>Is that luck? Would doubling get him from track 1000 to track 2000?</p>
+        </statement>
+        <hint><p>What is 6 doubled? Is there a song with that number?</p></hint>
+        <solution><p>It isn't luck. <m>500=71\times 7+3</m>. Double everything, and you get 142 full loops and 6 more tracks. For 2000, double again: 284 full loops and 12 more tracks. There's no song 12, but 12 tracks is another full loop and 5 more, so track 2000 is song 5. Theo's shortcut works as long as he looks at the leftovers and asks whether they make a new loop. Praise the idea, and then give him track 2000 and watch what he does with the 12. (It's Milo's 8, all over again.)</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="trk-check">
+    <title>Check Yourself</title>
+
+    <exercise label="trk-check-ferris">
+      <title>Next in line</title>
+      <statement><p>A ride has 8 seats. There are 90 people in line, and no seat stays empty while somebody is waiting. How many of them will be on a ride that isn't full? <fillin mode="number" answer="2" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Eleven full rides take 88 people, and 2 are left.</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>That's how many rides are full. How many people are still waiting after that?</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>That's how many rides it takes to get everybody on. How many people are on the last one?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's how many <em>empty</em> seats the last ride has.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>If 10 people are left, there's enough for another full ride.</p></feedback></test>
+          <feedback><p>Not yet. How many full groups of 8 are there in 90, and how many people does that use?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>90=11\times 8+2</m>, so 2 people are on the last ride.</p></solution>
+    </exercise>
+
+    <exercise label="trk-check-match">
+      <title>Fifty-two divided by eight</title>
+      <statement><p>Each story uses <m>52\div 8=6\text{ R }4</m>. Match it with its answer.</p></statement>
+      <cardsort>
+        <match><premise>52 eggs go into cartons of 8. How many cartons are full?</premise><response order="2">6</response></match>
+        <match><premise>52 campers sleep 8 to a tent. How many tents do they need?</premise><response order="1">7</response></match>
+        <match><premise>A 52-foot hose is cut into 8 equal pieces. How many feet long is each?</premise><response order="4">6.5</response></match>
+        <match><premise>52 tiles are laid in rows of 8. How many go in the last, shorter row?</premise><response order="3">4</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="trk-check-biggest">
+      <title>The biggest leftover</title>
+      <statement><p>What is the largest remainder you can get when you divide by 9? <fillin mode="number" answer="8" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. One more, and you could make another group.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>With 9 left over, you could make another group of 9.</p></feedback></test>
+          <test><numcmp value="0"/><feedback><p>That's the smallest remainder.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>With 10 left over, you could make another group of 9 and still have 1.</p></feedback></test>
+          <feedback><p>Not yet. How many things can be left over before there are enough for another group of 9?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>If 9 or more were left, there'd be another group. So the largest is 8.</p></solution>
+    </exercise>
+
+    <exercise label="trk-check-equal">
+      <title>Same symbols, same number?</title>
+      <statement correct="no"><p>True or false: <m>7\div 2</m> and <m>13\div 4</m> are both <q>3 R 1,</q> so they're the same number.</p></statement>
+      <feedback><p>It's false. Share the last brownie. With 2 people, each gets half of it, for 3.5 in all. With 4 people, each gets only a fourth, for 3.25.</p></feedback>
+    </exercise>
+
+    <exercise label="trk-check-same-song">
+      <title>Play it again</title>
+      <statement><p>In the 7-song loop, which tracks play the same song as track 3? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>Track 10</p></statement><feedback><p>Yes. That's one loop later.</p></feedback></choice>
+        <choice><statement><p>Track 30</p></statement><feedback><p>Track 28 finishes a loop, so track 30 is song 2. Ending in 0 or containing a 3 doesn't matter here.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Track 73</p></statement><feedback><p>Yes. It's 70 tracks later, which is 10 full loops.</p></feedback></choice>
+        <choice><statement><p>Track 103</p></statement><feedback><p>That's 100 tracks later, and 100 isn't a whole number of loops. It moves you 2 songs ahead.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="trk-check-days">
+      <title>Mark your calendar</title>
+      <statement><p>Today is Saturday. What day of the week will it be 60 days from now?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Saturday</p></statement><feedback><p>That's right for 56 days, which is exactly 8 weeks. Keep going.</p></feedback></choice>
+        <choice><statement><p>Monday</p></statement><feedback><p>You went 2 days past Saturday. How many days are left after 8 full weeks?</p></feedback></choice>
+        <choice><statement><p>Tuesday</p></statement><feedback><p>So close. If you counted Saturday as day 1, start again and count Sunday as day 1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Wednesday</p></statement><feedback><p>Yes. <m>60=8\times 7+4</m>, and 4 days after Saturday is Wednesday.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="trk-practice">
+    <title>Practice</title>
+
+    <exercise label="trk-prac-routine">
+      <statement><p>Find each quotient and remainder. Then write an equation like <m>14=4\times 3+2</m> for each one.</p><p><ol marker="(a)">
+        <li><p><m>47\div 5</m></p></li>
+        <li><p><m>100\div 8</m></p></li>
+        <li><p><m>365\div 7</m></p></li>
+        <li><p><m>1234\div 10</m></p></li>
+      </ol></p><p>One of them needs no work at all. Which one, and why?</p></statement>
+      <answer><p>(a) 9 R 2, <m>47=9\times 5+2</m>.</p>
+      <p>(b) 12 R 4, <m>100=12\times 8+4</m>.</p>
+      <p>(c) 52 R 1, <m>365=52\times 7+1</m>.</p>
+      <p>(d) 123 R 4, <m>1234=123\times 10+4</m>. The last one is already bundled by tens, so you can read off 123 tens and 4 ones.</p></answer>
+    </exercise>
+
+    <exercise label="trk-prac-write">
+      <statement><p>Write four stories for <m>26\div 4</m>: one whose answer is 6, one whose answer is 7, one whose answer is 6.5, and one whose answer is 2. Try to use a setting from your own week.</p></statement>
+      <answer><p>One set: 26 plates are stacked 4 to a shelf; how many shelves are full? (6) How many shelves have plates on them? (7) A 26-mile relay is split evenly among 4 runners; how far does each one run? (6.5 miles) 26 players make teams of 4; how many are left to keep score? (2)</p></answer>
+    </exercise>
+
+    <exercise label="trk-prac-read">
+      <statement>
+        <p>Write an equation with a remainder that matches this picture. Then a friend says, <q>I see 3 groups and 5 left over, so it's also a picture of 29 things shared by 3 people, which is 8 R 5.</q> What would you tell your friend?</p>
+        <image source="img/ch04-leftover-read.svg" width="85%"><shortdescription>Three loops with 8 dots in each, and 5 dots below them</shortdescription></image>
+      </statement>
+      <answer><p><m>29=3\times 8+5</m>, so <m>29\div 8=3\text{ R }5</m>.</p></answer>
+      <solution><p>As groups of 8, it's finished: 3 groups, with 5 left, and 5 isn't enough for another 8. As sharing among 3 people, it's <em>not</em> finished. With 5 dots left, everyone can have one more, which leaves 2. So <m>29\div 3=9\text{ R }2</m>. The equation <m>29=3\times 8+5</m> is true either way, but a remainder has to be less than the divisor.</p></solution>
+    </exercise>
+
+    <exercise label="trk-prac-birthday">
+      <title>Explain why</title>
+      <statement><p>Pundit Pat makes a prediction: <q>My birthday is on a Tuesday this year, so next year it'll be on a Wednesday.</q> It sounds like a wild guess, but Pat is probably right. Explain why with a remainder. When would it skip to Thursday instead?</p></statement>
+      <solution><p>An ordinary year has 365 days, and <m>365=52\times 7+1</m>. The 52 full weeks bring Pat back to a Tuesday, and the 1 day left over makes it Wednesday. A leap year has 366 days, so there are 2 days left over. If a February 29 falls between this birthday and the next one, it skips to Thursday.</p></solution>
+    </exercise>
+
+    <exercise label="trk-prac-bigger">
+      <title>Explain why</title>
+      <statement><p>Find two different division problems whose answers are both 5 R 3. Which quotient is greater, if the last 3 things get shared too? How can you tell without calculating?</p></statement>
+      <solution><p>One pair is <m>23\div 4</m> and <m>53\div 10</m>. In both, each share has 5 wholes. In the first, 3 leftover things are shared by 4 people, and in the second, 3 leftover things are shared by 10. Fewer people means a bigger piece for each, so <m>23\div 4</m> is greater. In general, the one with the smaller divisor wins. (The divisor has to be at least 4. Why?)</p></solution>
+    </exercise>
+
+    <exercise label="trk-prac-phone">
+      <statement><p>You have 2000 stickers to pack in envelopes of 23. A calculator says 86.9565217. How many envelopes will be full, and how many stickers will be left over? Someone says, <q>9.565, so about 10 left.</q> Where did that come from, and what's wrong with it?</p></statement>
+      <answer><p>86 full envelopes and 22 stickers left over</p></answer>
+      <solution><p>There are 86 full envelopes, and <m>86\times 23=1978</m>, which leaves <m>2000-1978=22</m> stickers. The friend read the digits after the point as if they counted stickers. They describe a part of an <em>envelope</em>. The .9565 says that the last envelope is almost full, and that fits: 22 out of 23.</p></solution>
+    </exercise>
+
+    <exercise label="trk-prac-beads">
+      <statement>
+        <p>A string of beads repeats this pattern: circle, circle, square, diamond. What shape is bead 75? How many circles are among the first 75 beads?</p>
+        <image source="img/ch04-beads.svg" width="90%"><shortdescription>Beads on a string: circle, circle, square, diamond, repeating</shortdescription></image>
+      </statement>
+      <answer><p>A square; 38 circles</p></answer>
+      <solution><p>The pattern is 4 beads long, and <m>75=18\times 4+3</m>. Bead 75 is the third bead of the pattern, a square. Each of the 18 full patterns has 2 circles, for 36, and the 3 extra beads include 2 more circles: 38.</p></solution>
+    </exercise>
+
+    <exercise label="trk-prac-class">
+      <title>In a fourth-grade classroom</title>
+      <statement><p>You're putting 27 children into groups of 4 for a science project. In your room, what would you <em>really</em> do with the remainder? Give two different choices. Then write the question you'd ask your students so that they get to decide, and say what mathematics they'd be doing while they argue about it.</p></statement>
+      <solution><p><m>27=6\times 4+3</m>. You could make 6 groups of 4 and one group of 3, or you could make 3 of the groups have 5 children and have 6 groups in all: <m>3\times 5+3\times 4=27</m>. A question might be, <q>We have 27 people, and the project needs about 4 in a group. How should we split up, and why is your way fair?</q> While they argue, children are dividing, checking that nobody is missing, and learning that the answer to a real problem isn't always the number that the arithmetic ends with.</p></solution>
+    </exercise>
+
+    <exercise label="trk-prac-star">
+      <title><m>\star</m> There's no escape</title>
+      <statement><p>Ask three friends for a secret whole number each.</p><p><ol marker="(a)">
+        <li><p>Explain why you can always find two of the three numbers with an even sum, no matter what they picked.</p></li>
+        <li><p>In the 7-song loop, how many tracks do you have to listen to before you can be <em>sure</em> that some song has played twice? They don't have to be in a row. You drop in at random times.</p></li>
+        <li><p>Explain why any 8 whole numbers include two whose difference is a multiple of 7.</p></li>
+      </ol></p></statement>
+      <hint><p>For (a), think about each number's remainder when you divide by 2. How many different remainders are there?</p></hint>
+      <solution><p>(a) Divide by 2, and the remainder can only be 0 or 1. With three numbers and only two possible remainders, two of the numbers must match. If both have remainder 0, both are even, and so is the sum. If both have remainder 1, the two extras make a pair, and the sum is even again.</p>
+      <p>(b) 8. Seven visits could happen to catch seven different songs, but the eighth has to repeat one.</p>
+      <p>(c) Think of the 8 numbers as track numbers. Two of them play the same song, so they have the same remainder. Getting from the smaller to the larger takes you around the loop a whole number of times, so the difference is a multiple of 7.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="trk-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="trk-praxis-tables">
+      <statement><p>A school is setting up tables for a dinner for 170 guests. Each table seats 12 people. What is the least number of tables the school needs? <fillin mode="number" answer="15" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Fourteen tables seat 168, and the last 2 guests need a table.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>Fourteen tables seat <m>14\times 12=168</m> guests. What about the others?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>That's how many guests are left after the full tables.</p></feedback></test>
+          <feedback><p>Not yet. Try <m>170\div 12</m>, and then ask what the remainder means here.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>170=14\times 12+2</m>. After 14 full tables, 2 guests still need seats, so 15 tables are needed.</p></solution>
+    </exercise>
+
+    <exercise label="trk-praxis-drop">
+      <statement><p>In which situation is the answer to <m>75\div 8</m> found by ignoring the remainder?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>75 students ride in vans that hold 8 each. How many vans are needed?</p></statement><feedback><p>The last 3 students need a van too, so this one rounds up to 10.</p></feedback></choice>
+        <choice><statement><p>Eight friends split a 75-dollar bill equally. How much does each one pay?</p></statement><feedback><p>If they ignored the remainder, they'd be 3 dollars short.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Each badge takes 8 inches of ribbon. How many badges can be made from 75 inches?</p></statement><feedback><p>Yes. There are 9 badges, and the 3 inches left over aren't enough for another one.</p></feedback></choice>
+        <choice><statement><p>75 plants are set in rows of 8. How many are in the row that isn't full?</p></statement><feedback><p>Here the remainder, 3, <em>is</em> the answer.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="trk-praxis-student">
+      <statement><p>A student writes <m>38\div 5=6\text{ R }8</m>. Which response would best help the student find and understand the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Ask the student to memorize the multiples of 5.</p></statement><feedback><p>The student's multiplication is fine: <m>6\times 5=30</m>. The trouble is somewhere else.</p></feedback></choice>
+        <choice><statement><p>Tell the student that the correct answer is 7 R 3.</p></statement><feedback><p>That fixes this one answer, but it doesn't give the student a way to catch the next one.</p></feedback></choice>
+        <choice><statement><p>Ask the student to subtract 30 from 38 again.</p></statement><feedback><p>The subtraction is correct. Compare the 8 with the 5.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Ask the student whether the 8 things left over could make another group.</p></statement><feedback><p>Yes. The student will see that a group of 5 fits in the 8, and has a question to ask every time.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="trk-praxis-dividend">
+      <statement><p>When a whole number is divided by 9, the quotient is 12 and the remainder is 5. What is the number?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>69</p></statement><feedback><p>That's <m>12\times 5+9</m>. Which number is the size of each group?</p></feedback></choice>
+        <choice correct="yes"><statement><p>113</p></statement><feedback><p>Yes: <m>12\times 9+5=108+5</m>.</p></feedback></choice>
+        <choice><statement><p>108</p></statement><feedback><p>That's the 12 full groups. What about the ones left over?</p></feedback></choice>
+        <choice><statement><p>153</p></statement><feedback><p>That's <m>9\times 17</m>, which counts the 5 leftovers as if they were 5 more groups.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

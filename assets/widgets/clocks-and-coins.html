@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jump Line</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{gap:8px;margin:.4rem 0}
+#tabs button{flex:1 1 0}#tabs button[aria-pressed=true]{background:#1F6670;color:#fff;border-color:#1F6670}
+#story{font-weight:600;min-height:3em;margin:.3rem 0}
+#top{display:flex;align-items:center;justify-content:center;gap:18px;min-height:88px}#now{font-size:1.9rem;font-weight:800;color:#8F3A09;white-space:nowrap}#clock{width:86px;height:86px;flex:none}
+#line{width:100%;max-width:520px;height:auto;display:block;margin:.2rem auto .4rem;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#jumps{display:grid;gap:7px}#jumps button{padding:.2rem 0;white-space:nowrap}
+#answer{align-items:center}#answer input{font:inherit;width:2.7em;min-height:44px;border-radius:10px;border:1.5px solid #B9BDC3;text-align:center}
+#say{min-height:3em;margin:.3rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row" id="tabs" role="group" aria-label="Time or money"></div>
+  <p id="story"></p>
+  <div id="top"><svg id="clock" viewBox="0 0 86 86" role="img"></svg><span id="now" aria-live="polite"></span></div>
+  <svg id="line" viewBox="0 12 320 100" role="img"></svg>
+  <div id="jumps" role="group" aria-label="Jumps"></div>
+  <div class="row"><button id="undo">Undo</button><button id="again">Restart</button><button id="next" class="main">Next</button></div>
+  <div class="row" id="answer"><label><input id="h" type="number" min="0" max="23" inputmode="numeric" aria-label="hours"> h</label><label><input id="m" type="number" min="0" max="59" inputmode="numeric" aria-label="minutes"> min</label><button id="check">Check</button></div>
+  <div class="row" id="arrive"><button id="here">I&rsquo;m there</button></div>
+  <p id="say" aria-live="polite"></p>
+</main>
+<script>
+// Jump along a line of time (forward or back) or money (forward), and compare your number of jumps with the fewest possible. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, SVG = $('line');
+var AM = function (h, m) { return h * 60 + m; };
+var TIME = [                                                           // t: jump to a time and say how long; by: jump a given amount and stop
+  { s: AM(19, 45), t: AM(21, 55), text: 'A movie starts at 7:45 p.m. and ends at 9:55 p.m. Jump from start to end. How long is it?' },
+  { s: AM(10, 50), t: AM(14, 38), text: 'A bus leaves at 10:50 a.m. and arrives at 2:38 p.m. How long is the ride?' },
+  { s: AM(30, 10), by: -170, text: 'Your flight leaves at 6:10 a.m. You need 2 hours and 50 minutes before that. When do you wake up?' },
+  { s: AM(22, 52), t: AM(30, 20), text: 'You fall asleep at 10:52 p.m., and the alarm goes off at 6:20 a.m. How much sleep is that?' },
+  { s: AM(9, 20), by: 295, text: 'A runner starts at 9:20 a.m. and finishes in 4 hours and 55 minutes. What time is it then?' }
+];
+var US = [1, 5, 10, 25, 100, 500, 1000], CASH = [
+  { s: 1335, t: 2000, coins: US, text: 'Lunch costs $13.35. You pay with a $20 bill. Jump from the price up to $20.' },
+  { s: 762, t: 2000, coins: US, text: 'A thrift-store lamp costs $7.62. You pay with a $20 bill. Count up the change.' },
+  { s: 841, t: 1001, coins: US, text: 'A snack costs $8.41. You hand over a $10 bill and a penny. Why the penny? Count up to $10.01.' },
+  { s: 370, t: 400, coins: [1, 10, 25, 100], text: 'In this country there are no nickels. A bus ride costs $3.70, and you pay $4. Count up the change.' }
+];
+var mode = 0, at = 0, pos, log, over;
+function L() { return (mode ? CASH : TIME)[at]; }
+function goal() { return L().t !== undefined ? L().t : L().s + L().by; }
+function clockText(v) { v = ((v % 1440) + 1440) % 1440; var h = Math.floor(v / 60), m = v % 60; return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' a.m.' : ' p.m.'); }
+function cash(v) { return '$' + (v / 100).toFixed(2); }
+function label(j) { var a = Math.abs(j), s = j < 0 ? '\u2212' : '+'; return mode ? (a < 100 ? a + '\u00a2' : '$' + a / 100) : s + (a === 60 ? '1 h' : a + ' min'); }
+function fewest(d) {                                                   // fewest jumps for a change of d
+  d = Math.abs(d); var best = 1e9, h, t;
+  if (!mode) { for (h = 0; h <= d / 60 + 2; h++) for (t = -7; t <= 7; t++) best = Math.min(best, h + Math.abs(t) + Math.abs(d - 60 * h - 10 * t)); return best; }
+  var f = [0], v; for (v = 1; v <= d; v++) { f[v] = 1e9; L().coins.forEach(function (k) { if (k <= v) f[v] = Math.min(f[v], f[v - k] + 1); }); } return f[d];
+}
+function drawClock() {
+  var g = Kit.clear($('clock')), i, a, P = function (deg, r) { var t = deg * Math.PI / 180; return [43 + r * Math.sin(t), 43 - r * Math.cos(t)]; };
+  $('clock').style.display = mode ? 'none' : ''; if (mode) return;
+  Kit.svg('circle', { cx: 43, cy: 43, r: 40, fill: c.white, stroke: c.ink, 'stroke-width': 2 }, g);
+  for (i = 0; i < 12; i++) { a = P(30 * i, 38); var b = P(30 * i, i % 3 ? 34 : 30); Kit.svg('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c.ink, 'stroke-width': i % 3 ? 1.2 : 2.4 }, g); }
+  a = P(pos / 2, 20); Kit.svg('line', { x1: 43, y1: 43, x2: a[0], y2: a[1], stroke: c.ink, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g);
+  a = P(pos * 6, 32); Kit.svg('line', { x1: 43, y1: 43, x2: a[0], y2: a[1], stroke: c.orange, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, g);
+  $('clock').setAttribute('aria-label', 'Clock showing ' + clockText(pos));
+}
+function draw() {
+  var g = Kit.clear(SVG), Y = 80, all = [L().s, pos], p = L().s, lo, hi, u, v, i;
+  if (L().t !== undefined) all.push(L().t); log.forEach(function (j) { p += j; all.push(p); });
+  lo = Math.min.apply(null, all); hi = Math.max.apply(null, all);
+  if (mode) { v = hi - lo; u = v <= 60 ? 10 : v <= 300 ? 50 : v <= 900 ? 100 : 500; lo -= v * .08; hi += v * .08; }
+  else { u = 60; if (L().by) { lo = Math.min(lo, L().s - 180); hi = Math.max(hi, L().s + (L().by > 0 ? 330 : 0)); } lo = Math.floor((lo - 5) / 60) * 60; hi = Math.ceil((hi + 5) / 60) * 60; if (hi - lo > 600) u = 120; }
+  var X = function (t) { return 16 + 288 * (t - lo) / (hi - lo); };
+  Kit.svg('line', { x1: 4, x2: 316, y1: Y, y2: Y, stroke: c.ink, 'stroke-width': 1.6 }, g);
+  for (v = Math.ceil(lo / u) * u; v <= hi; v += u) {
+    Kit.svg('line', { x1: X(v), x2: X(v), y1: Y - 6, y2: Y + 6, stroke: c.ink, 'stroke-width': 1.3 }, g);
+    Kit.svg('text', { x: X(v), y: Y + 24, 'text-anchor': 'middle', 'font-size': 14.5, fill: c.ink }, g, mode ? (v % 100 || u < 100 ? cash(v) : '$' + v / 100) : (v / 60 % 12 || 12));
+  }
+  p = L().s;
+  log.forEach(function (j) {
+    var a = X(p), b = X(p + j), w = Math.abs(b - a), h = Math.min(44, 8 + w * .55); p += j;
+    Kit.svg('path', { 'class': 'arc', d: 'M' + a + ' ' + Y + 'Q' + (a + b) / 2 + ' ' + (Y - 2 * h) + ' ' + b + ' ' + Y, fill: 'none', stroke: j > 0 ? c.teal : c.orange, 'stroke-width': 2, 'stroke-dasharray': j > 0 ? null : '4 3' }, g);
+    if (w > 26) Kit.svg('text', { x: (a + b) / 2, y: Y - h - 4, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: j > 0 ? c.teal : c.orange }, g, label(j).replace('+', ''));
+  });
+  if (L().t !== undefined) Kit.svg('path', { d: 'M' + X(L().t) + ' ' + Y + 'v-30h12l-4 5l4 5h-12', fill: c.gold, stroke: c.ink, 'stroke-width': 1.3 }, g);
+  Kit.svg('circle', { cx: X(L().s), cy: Y, r: 4.5, fill: c.white, stroke: c.ink, 'stroke-width': 2 }, g);
+  Kit.svg('circle', { cx: X(pos), cy: Y, r: 6.5, fill: c.bright, stroke: c.ink, 'stroke-width': 1.5 }, g);
+  SVG.setAttribute('aria-label', (mode ? 'Money' : 'Time') + ' line. Start ' + say(L().s) + '. Now at ' + say(pos) + '. Jumps so far: ' + (log.length || 'none') + '.');
+  $('now').textContent = say(pos); drawClock();
+  $('undo').disabled = !log.length;
+  $('answer').style.display = !mode && L().t !== undefined ? '' : 'none'; $('arrive').style.display = L().by ? '' : 'none';
+  $('check').disabled = !mode && pos !== goal();
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function say(v) { return mode ? cash(v) : clockText(v); }
+function count() { var n = log.length, f = fewest(goal() - L().s); return 'You used ' + n + (n === 1 ? ' jump. ' : ' jumps. ') + (n === f ? 'Nobody can do it in fewer.' : 'It can be done in ' + f + '.'); }
+function jump(j) {
+  if (mode && pos + j > goal()) { $('say').textContent = 'That would go past ' + cash(goal()) + '. Try something smaller.'; return; }
+  if (!mode && Math.abs(pos + j - L().s) > 900) return;
+  log.push(j); pos += j; draw();
+  if (pos === goal() && L().t !== undefined) {
+    if (mode) { var by = {}, t = 0; log.forEach(function (k) { by[k] = (by[k] || 0) + 1; t += k; }); $('say').textContent = 'The change is ' + cash(t) + '. ' + count().replace(/jump/g, 'coin or bill').replace('coin or bills', 'coins and bills'); }
+    else $('say').textContent = 'You\u2019re there. ' + count() + ' How much time passed?';
+  } else $('say').textContent = '';
+}
+function here() {
+  if (pos === goal()) $('say').textContent = 'Yes, ' + clockText(pos) + ' it is. ' + count();
+  else { var d = Math.abs(pos - L().s), h = Math.floor(d / 60), m = d % 60; $('say').textContent = 'Not yet. So far you\u2019ve gone ' + (pos < L().s ? 'back ' : 'forward ') + h + ' h ' + m + ' min.'; }
+}
+function check() {
+  var h = +$('h').value || 0, m = +$('m').value || 0, d = goal() - L().s, H = Math.floor(d / 60), M = d % 60, t;
+  if (60 * h + m === d) t = 'Yes, ' + H + ' h ' + M + ' min.';
+  else if (100 * h + m - (100 * H + M) === 40) t = 'You\u2019re 40 minutes over. Did an hour turn into 100 minutes somewhere?';
+  else if (h === H + 1 && m === M) t = 'One hour too many. Did you count a jump back as a jump forward?';
+  else t = 'Not yet. Add the jumps forward, and take away the jumps back.';
+  $('say').textContent = t; if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function load(md, i) {
+  mode = md; at = i; pos = L().s; log = []; $('h').value = $('m').value = ''; $('say').textContent = ''; $('story').textContent = L().text;
+  Kit.clear($('tabs')); ['Time', 'Money'].forEach(function (t, k) { Kit.html('button', { 'aria-pressed': String(k === mode), onclick: function () { load(k, 0); } }, $('tabs'), t); });
+  var js = mode ? L().coins : [-60, -10, -1, 60, 10, 1]; Kit.clear($('jumps')); $('jumps').style.gridTemplateColumns = 'repeat(' + (mode ? 4 : 3) + ',1fr)';
+  js.forEach(function (j) { Kit.html('button', { 'aria-label': 'Jump ' + label(j), onclick: function () { jump(j); } }, $('jumps'), label(j)); });
+  draw();
+}
+$('undo').onclick = function () { pos -= log.pop(); $('say').textContent = ''; draw(); };
+$('again').onclick = function () { load(mode, at); }; $('next').onclick = function () { load(mode, (at + 1) % (mode ? CASH : TIME).length); };
+$('check').onclick = check; $('here').onclick = here;
+load(0, 0);
+
+window.selfTest = function () {
+  var bad = [], key = [[130, '9:55 p.m.'], [228, '2:38 p.m.'], [-170, '3:20 a.m.'], [448, '6:20 a.m.'], [295, '2:15 p.m.']];
+  function bfs(steps, d, lo, hi) {                                     // shortest list of jumps, found by searching
+    var from = {}, q = [0], i = 0; from[0] = null;
+    while (i < q.length) { var v = q[i++]; if (v === d) break; steps.forEach(function (s) { var w = v + s; if (w >= lo && w <= hi && !(w in from)) { from[w] = [v, s]; q.push(w); } }); }
+    var out = []; for (var x = d; from[x]; x = from[x][0]) out.push(from[x][1]); return out;
+  }
+  TIME.forEach(function (l, i) {
+    load(0, i); var d = goal() - l.s, best = bfs([60, 10, 1, -60, -10, -1], d, -700, 700), B = $('jumps').children;
+    if (d !== key[i][0]) bad.push(['amount', i, d]);
+    best.forEach(function (j) { B[[-60, -10, -1, 60, 10, 1].indexOf(j)].click(); });
+    if ($('now').textContent !== key[i][1]) bad.push(['clock', i, $('now').textContent]);
+    if (l.by) $('here').click();
+    if (!/Nobody can/.test($('say').textContent)) bad.push(['fewest', i, best.length, $('say').textContent]);
+    if (SVG.querySelectorAll('.arc').length !== best.length) bad.push('arcs');
+    if (!l.by) for (var h = 0; h < 13; h++) for (var m = 0; m < 60; m += 1) { $('h').value = h; $('m').value = m; $('check').click(); if (/^Yes/.test($('say').textContent) !== (h * 60 + m === d)) bad.push(['answer', i, h, m]); }
+    B[5].click(); B[2].click(); if (l.by) { $('here').click(); if (!new RegExp('used ' + (best.length + 2) + ' jumps. It can be done in ' + best.length).test($('say').textContent)) bad.push(['count', $('say').textContent]); }
+    var hands = $('clock').querySelectorAll('line[stroke-linecap]'), ang = function (e) { return (Math.atan2(e.getAttribute('x2') - 43, 43 - e.getAttribute('y2')) * 180 / Math.PI + 360) % 360; }, T = ((pos % 720) + 720) % 720;
+    if (Math.abs(ang(hands[0]) - T / 2) > .01 || Math.abs(ang(hands[1]) - T % 60 * 6) > .01) bad.push(['hands', i]);
+  });
+  CASH.forEach(function (l, i) {
+    load(1, i); var d = l.t - l.s, best = bfs(l.coins, d, 0, d);
+    best.forEach(function (j) { $('jumps').children[l.coins.indexOf(j)].click(); });
+    if (pos !== l.t || !/Nobody can/.test($('say').textContent) || $('say').textContent.indexOf(cash(d)) < 0) bad.push(['cash', i, $('say').textContent]);
+    $('jumps').children[0].click(); if (pos !== l.t) bad.push('went past');
+  });
+  load(1, 0); for (var d = 1; d < 100; d++) { var n = 0, r = d;[25, 10, 5, 1].forEach(function (k) { n += Math.floor(r / k); r %= k; }); if (fewest(d) !== n) bad.push(['largest first', d]); }
+  load(1, 3); if (fewest(30) !== 3) bad.push('30 cents without nickels');
+  load(0, 0); return bad;
+};
+</script>
+</body>
+</html>

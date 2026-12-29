@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-05">
+  <title>Boss Level: Fix the Calendar</title>
+
+  <introduction>
+    <p>Your calendar has a fraction problem. It's had one for more than two thousand years, and people have been arguing about the right fraction ever since. Today it's your turn. You'll need this whole chapter, a calculator, and 30 to 45 minutes.</p>
+  </introduction>
+
+  <exploration xml:id="boss5-calendar" label="boss5-calendar">
+    <title>The year that won't come out even</title>
+    <introduction>
+      <p>On average, Earth takes about 365.2422 days to go once through all four seasons. A calendar can't have 0.2422 of a day in it. Every year on the wall has to be a whole number of days.</p>
+      <figure xml:id="fig-boss5-extra">
+        <caption>The part of a day that doesn't fit</caption>
+        <image source="img/ch05-extra.svg" width="88%">
+          <shortdescription>A strip for one whole day, shaded from the left to 0.2422 of its length, a little less than a fourth</shortdescription>
+        </image>
+      </figure>
+      <p>So some years get an extra day, February 29. The question is, <em>what fraction of the years</em> should be leap years?</p>
+    </introduction>
+    <task>
+      <title>Do nothing and see what happens</title>
+      <statement><p>Suppose that every year had exactly 365 days. How far off would the calendar be after 1,000 years? After about how many years would July land in the middle of winter (in the northern half of the world)?</p></statement>
+      <hint><p>Each year, the calendar starts the new year 0.2422 of a day too soon, so it gets farther and farther ahead of the seasons. Half a year is about 182 days.</p></hint>
+      <solution><p>After 1,000 years, it's off by <m>1000\times0.2422=242.2</m> days, about eight months. To be off by half a year, it needs about <m>182\div0.2422\approx750</m> years. So a calendar without leap years would slowly carry the Fourth of July into the snow.</p></solution>
+    </task>
+    <task>
+      <title>A fraction of what?</title>
+      <statement><p>Say that <m>L</m> out of every <m>N</m> years are leap years. Explain why the <em>average</em> year on the calendar is <m>365+\frac LN</m> days long. What's the whole in the fraction <m>\frac LN</m>? Then write the ideal value of <m>\frac LN</m> as a decimal, as a percent, and as a fraction.</p></statement>
+      <solution><p>In <m>N</m> years there are <m>L</m> extra days. Share those <m>L</m> days equally among the <m>N</m> years, and each year gets <m>L\div N=\frac LN</m> of a day. We can look at the fraction in two ways: it's a fraction of the <em>years</em> (how many of them are leap years), and it's also a fraction of a <em>day</em> (how much extra time each year gets, on average). We want it to be about 0.2422, or 24.22%, or <m>\frac{2422}{10{,}000}=\frac{1211}{5000}</m>.</p></solution>
+    </task>
+    <task>
+      <title>The first fix</title>
+      <statement><p>In 45 BC, Julius Caesar's new calendar made every fourth year a leap year. Is <m>\frac14</m> too much or too little? How many days off is it after 1,000 years? In 1582, church leaders wanted spring to begin on the same date that it had in about the year 325. How many days would they have to drop to make up for the years in between?</p></statement>
+      <solution><p><m>\frac14=0.25</m>, which is too much, by <m>0.25-0.2422=0.0078</m> of a day each year. That's 7.8 days in 1,000 years. From 325 to 1582 is 1,257 years, and <m>1257\times0.0078\approx9.8</m>. So they had to drop about 10 days, and they did. In Rome that year, the day after Thursday, October 4 was Friday, October 15.</p></solution>
+    </task>
+    <task>
+      <title>Climb by combining</title>
+      <statement><p>Let's look for a better fraction. The target, 0.2422, is between <m>\frac15</m> and <m>\frac14</m>. Combine them (add the tops, and add the bottoms). Decide which side of your new fraction the target is on, and combine again. Keep squeezing until you get a fraction within 0.0003 of the target. Make a table with each fraction, its decimal, and <q>too low</q> or <q>too high.</q></p></statement>
+      <hint><p>The first combination is <m>\frac{1+1}{5+4}=\frac29\approx0.2222</m>, and it's too low. So the target is between <m>\frac29</m> and <m>\frac14</m>.</p></hint>
+      <solution>
+        <tabular halign="center">
+          <row header="yes" bottom="medium"><cell>Combine</cell><cell>Get</cell><cell>Decimal</cell><cell>Too ...</cell></row>
+          <row><cell><m>\frac15, \frac14</m></cell><cell><m>\frac29</m></cell><cell>0.2222</cell><cell>low</cell></row>
+          <row><cell><m>\frac29, \frac14</m></cell><cell><m>\frac3{13}</m></cell><cell>0.2308</cell><cell>low</cell></row>
+          <row><cell><m>\frac3{13}, \frac14</m></cell><cell><m>\frac4{17}</m></cell><cell>0.2353</cell><cell>low</cell></row>
+          <row><cell><m>\frac4{17}, \frac14</m></cell><cell><m>\frac5{21}</m></cell><cell>0.2381</cell><cell>low</cell></row>
+          <row><cell><m>\frac5{21}, \frac14</m></cell><cell><m>\frac6{25}</m></cell><cell>0.2400</cell><cell>low</cell></row>
+          <row><cell><m>\frac6{25}, \frac14</m></cell><cell><m>\frac7{29}</m></cell><cell>0.2414</cell><cell>low</cell></row>
+          <row><cell><m>\frac7{29}, \frac14</m></cell><cell><m>\frac8{33}</m></cell><cell>0.2424</cell><cell>high</cell></row>
+        </tabular>
+        <image source="img/ch05-climb.svg" width="94%"><shortdescription>A number line with 5/21, 6/25 and 7/29 approaching 0.2422 from the left, 8/33 just past it, and 1/4 far to the right</shortdescription></image>
+        <p><m>\frac8{33}\approx0.24242</m> is only about 0.0002 too high. A calendar with 8 leap years out of every 33 would be off by a little over 2 days after 10,000 years. The old rule is off by 78.</p>
+      </solution>
+    </task>
+    <task>
+      <title>A rule that people can remember</title>
+      <statement>
+        <p>Eight out of 33 is a wonderful fraction and a terrible rule. (Quick: is 2035 a leap year?) The people who fixed the calendar in 1582 chose something else, and it's the rule we still use. Every year that's a multiple of 4 is a leap year, except that a multiple of 100 isn't, unless it's also a multiple of 400.</p>
+        <p>Were 1900 and 2000 leap years? Will 2100 be one? What fraction of the years does this rule make leap years? Write it as a fraction and as a percent. How far off is it after 10,000 years?</p>
+      </statement>
+      <hint><p>Look at a block of 400 years. How many multiples of 4 are in it? How many of those get taken away?</p></hint>
+      <solution><p>1900 wasn't a leap year, 2000 was, and 2100 won't be. In 400 years there are 100 multiples of 4, because <m>\frac14=\frac{100}{400}</m>. There are 4 multiples of 100, and 3 of them lose their leap day. That leaves <m>100-3=97</m>, so the fraction is <m>\frac{97}{400}=0.2425</m>, or 24.25%. It's too high by 0.0003 of a day each year, and that's 3 days in 10,000 years.</p></solution>
+    </task>
+    <task>
+      <title>Beat the calendar</title>
+      <statement><p>Keep combining, starting from <m>\frac7{29}</m> and <m>\frac8{33}</m>. After three more combinations you'll reach <m>\frac{31}{128}</m>. How close is it? Then find a rule for it that's <em>easier</em> to say than the one we have now.</p></statement>
+      <hint><p>For the rule, rename <m>\frac14</m> with a denominator of 128. How is <m>\frac{31}{128}</m> different?</p></hint>
+      <solution>
+        <p>The next three are <m>\frac{15}{62}\approx0.24194</m>, <m>\frac{23}{95}\approx0.24211</m> and <m>\frac{31}{128}=0.2421875</m>, all a little too low. The last one misses the target by just 0.0000125. That's one day in 80,000 years.</p>
+        <p>Now rename: <m>\frac14=\frac{32}{128}</m>. So <m>\frac{31}{128}</m> is one leap year short of the every-fourth-year rule. Here's the calendar: every multiple of 4 is a leap year, <em>except for multiples of 128</em>. That's it. It has only one exception, and it's more than 20 times as accurate as the calendar on your phone.</p>
+      </solution>
+    </task>
+    <task>
+      <title>So why don't we use it?</title>
+      <statement><p>Argue about it with a partner. One of you defends <m>\frac{97}{400}</m>, and the other defends <m>\frac{31}{128}</m>. What is each fraction good for? Which would you choose, if the whole world would go along with it?</p></statement>
+      <solution><p>You could say that <m>\frac{31}{128}</m> is closer and has fewer exceptions. But try telling whether 2176 is a multiple of 128 without paper. (It is.) With <m>\frac{97}{400}</m>, you only need to look at the last digits of the year. We write numbers in base ten, so hundreds are friendly, and that's the same reason that we like percents. There's another good point: the lengths of the day and the year change very slowly, so nobody needs a calendar that's right for 80,000 years. The best name for a number, and the best fraction for a job, depends on who has to use it.</p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> Your own planet</title>
+      <statement><p>On the made-up planet Quill, the seasons repeat every 300.3748 days. Find a simple fraction for its leap years. Then invent a rule that a six-year-old on Quill could remember, with only one exception. How many years will it take for your calendar to be off by a day?</p></statement>
+      <hint><p>You've seen a number very close to 0.3748 a lot lately. How is that fraction related to <m>\frac12</m>?</p></hint>
+      <solution><p>0.3748 is close to <m>0.375=\frac38</m>. Since <m>\frac12=\frac48</m>, we need one fewer leap year out of every 8 than <q>every other year</q> would give us. The rule: every even year is a leap year, except for multiples of 8. In each block of 8 years, the leap years are the 2nd, 4th and 6th. It's too high by 0.0002 of a day each year, so it's off by one day after 5,000 years.</p></solution>
+    </task>
+    <conclusion>
+      <p>Climbing a tree of fractions to close in on a stubborn decimal is a real technique. A French clockmaker named Achille Brocot published it in 1861. He needed gears whose numbers of teeth were as close as possible to an awkward ratio, and you can't cut a gear with two and a half teeth. The mathematician Moritz Stern had found the same tree a few years earlier while studying whole numbers for their own sake, and today it's named for both of them. All it takes is Pundit Pat's bad way of adding fractions, put to good use.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss5-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss5-teach-it" label="boss5-teach-it">
+      <title>Ten minutes of fractions</title>
+      <introduction>
+        <p>Plan a 10-minute activity about fractions for a third-grade class. Many third graders have only seen fractions as shaded shapes, so your job is to help them see a fraction as a <em>number</em> or as an amount <em>of something</em>. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Clothesline.</em> Two children hold the ends of a string, at 0 and 1. The others get folded cards that say <m>\frac12, \frac14, \frac34, \frac13, \frac24</m> and <m>\frac54</m>, and hang them where they belong. One of those cards needs a friend's shoulder. Another needs a longer string.</p></li>
+          <li><p><em>Half of what?</em> Every child gets a strip of paper and tears off exactly half. But you've quietly handed out strips of three different lengths. Hold up the halves.</p></li>
+          <li><p><em>One strip, many names.</em> Children fold a strip into halves and color one half. They fold it again, and again, and keep a list of names for the colored part.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will children predict before they fold, tear or hang anything? What will you ask at the end that can't be answered with one word?</p></statement>
+        <solution><p>Plans vary. A strong one has a moment of surprise that the children discover themselves, such as two cards that want the same spot, or two halves that don't match. A good last question for <em>Half of what?</em> is <q>We all tore off half. Why don't our pieces match, and did anybody make a mistake?</q></p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child hangs <m>\frac14</m> to the right of <m>\frac12</m>, because 4 is more than 2. Hand them two equal strips, and have them fold one into halves and one into fourths. <q>Which piece is longer?</q></p></li>
+            <li><p>A child spaces the cards evenly, in order, without thinking about distance. Ask, <q>How could we check that this is halfway?</q> (Fold the string.)</p></li>
+            <li><p>A child folds unequal parts and still calls them fourths. Ask, <q>If these were pieces of a sandwich, would you care which one you got?</q></p></li>
+            <li><p>A child says that <m>\frac54</m> isn't a real fraction. Ask the class to count by fourths out loud, and don't stop at <m>\frac44</m>.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss5-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss5-readers">
+      <title>Who read more?</title>
+      <statement><p>Ada has read <m>\frac34</m> of a 40-page book. Theo has read <m>\frac12</m> of a 90-page book. Who has read the larger fraction? Who has read more pages? Whose job is it to say which one matters?</p></statement>
+      <answer><p>Ada read the larger fraction. Theo read more pages, 45 to 30.</p></answer>
+      <solution><p>One fourth of 40 is 10, so Ada has read 30 pages. Half of 90 is 45. The fractions have different wholes, so the larger fraction can be the smaller amount. Which one matters depends on the question. <q>Who's closer to finishing?</q> is about the fractions, and <q>Who read more this week?</q> is about the pages.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-boxes">
+      <title>Rebuild the whole</title>
+      <statement>
+        <p>These 6 boxes are <m>\frac34</m> of a chocolate bar. Draw the whole bar. Then draw <m>\frac54</m> of the bar, and <m>\frac18</m> of the bar.</p>
+        <image source="img/ch05-six-boxes.svg" width="80%"><shortdescription>A row of 6 equal boxes</shortdescription></image>
+      </statement>
+      <answer><p>8 boxes; 10 boxes; 1 box</p></answer>
+      <solution><p>The 6 boxes are 3 copies of <m>\frac14</m>, so each fourth is 2 boxes. Four fourths is 8 boxes, and five fourths is 10. Since the bar has 8 boxes, one box is <m>\frac18</m> of it.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-close-four">
+      <title>Too close to call</title>
+      <statement><p>Put these in order from least to greatest: 0.07, <m>\frac3{40}</m>, 7.2%, <m>\frac1{15}</m>. Which kind of name did you use?</p></statement>
+      <answer><p><m>\frac1{15}</m>, 0.07, 7.2%, <m>\frac3{40}</m></p></answer>
+      <solution><p>As decimals, <m>\frac3{40}=0.075</m>, <m>7.2\%=0.072</m> and <m>\frac1{15}=0.0\overline6</m>, which is less than 0.07. You could also use percents: about 6.7%, 7%, 7.2% and 7.5%.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-missing">
+      <title>Two missing numbers</title>
+      <statement><p>Find the missing numbers: <m>\frac{14}{21}=\frac{?}{15}</m> and <m>\frac{9}{?}=60\%</m>. For each one, name the simplest form that helped you.</p></statement>
+      <answer><p>10 and 15</p></answer>
+      <solution><p><m>\frac{14}{21}</m> groups by 7 into <m>\frac23</m>. Then split each third into 5 to get <m>\frac{10}{15}</m>. And <m>60\%=\frac{60}{100}=\frac35</m>. Split each fifth into 3 to get <m>\frac9{15}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-gap">
+      <title>In the gap</title>
+      <statement><p>Find two fractions between <m>\frac57</m> and <m>\frac34</m>, using two different methods. Then use decimals to check that they're both inside.</p></statement>
+      <answer><p>For example, <m>\frac8{11}</m> and <m>\frac{41}{56}</m></p></answer>
+      <solution><p>Combining gives <m>\frac{5+3}{7+4}=\frac8{11}</m>. With a common denominator, they're <m>\frac{20}{28}</m> and <m>\frac{21}{28}</m>, or <m>\frac{40}{56}</m> and <m>\frac{42}{56}</m>, and <m>\frac{41}{56}</m> is in the middle. As decimals, the ends are about 0.714 and 0.75. The two new ones are about 0.727 and 0.732.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-chatbot">
+      <title>Grade the chatbot</title>
+      <statement><p>A chatbot explains, <q><m>\frac37</m> is greater than <m>\frac5{12}</m>, because <m>\frac37</m> is only 4 pieces away from a whole, and <m>\frac5{12}</m> is 7 pieces away.</q> Is its conclusion right? Is its reason? Find two fractions where the same reasoning gives a wrong answer.</p></statement>
+      <solution><p>The conclusion is right: <m>3\times12=36</m> and <m>5\times7=35</m>, so <m>\frac37</m> is ahead by one eighty-fourth. The reason is bad. Seventh-size pieces and twelfth-size pieces aren't the same, so counting them doesn't tell you which gap is bigger. For example, <m>\frac13</m> is 2 pieces away from 1 and <m>\frac58</m> is 3 pieces away, but <m>\frac58</m> is greater. The method works only if the pieces are the same size, or if both fractions are missing the <em>same number</em> of pieces.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-ribbon">
+      <title>Explain why</title>
+      <statement><p>Eight children share 5 feet of ribbon equally. One child says that each piece is <m>\frac58</m>. Another says it's 0.625. Another says it's 12.5%. Another says it's <m>7\frac12</m>. Explain how all four can be right.</p></statement>
+      <hint><p>Add the missing words to each answer. (There are 12 inches in a foot.)</p></hint>
+      <solution><p>Each piece is <m>5\div8=\frac58</m> of a <em>foot</em>, and that's 0.625 of a foot. It's <m>\frac18</m>, or 12.5%, of <em>all the ribbon</em>. And 5 feet is 60 inches, so it's <m>60\div8=7\frac12</m> <em>inches</em>. The ribbon is the same. The wholes are a foot, all the ribbon, and an inch.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-creases">
+      <title><m>\star</m> Two kinds of folds</title>
+      <statement>
+        <p>A strip of paper is folded in half three times and then opened flat. Then the same strip is folded into thirds. How many creases does it have now? Which two creases are closest together, and what fraction of the strip is between them? Into how many equal parts would you have to cut a strip so that <em>all</em> of these creases land on your cuts?</p>
+        <image source="img/ch05-both-folds.svg" width="92%"><shortdescription>A strip with solid lines at every eighth, and dashed lines at one third and two thirds</shortdescription></image>
+      </statement>
+      <hint><p>Give every crease a name with the same denominator.</p></hint>
+      <answer><p>9 creases. <m>\frac13</m> and <m>\frac38</m> are <m>\frac1{24}</m> apart (and so are <m>\frac58</m> and <m>\frac23</m>). 24 parts.</p></answer>
+      <solution><p>There are 7 creases at eighths and 2 at thirds, and none of them match. In twenty-fourths, the eighths are at 3, 6, 9, 12, 15, 18 and 21, and the thirds are at 8 and 16. The closest are 8 and 9, and by symmetry 15 and 16, each pair 1 twenty-fourth apart. The number of equal parts has to be a multiple of both 8 and 3, and the smallest one is 24.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss5-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss5-praxis-greatest">
+      <statement><p>Which number is the greatest?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>54%</p></statement><feedback><p>54% is 0.54, and there are two numbers here that are more than 0.55 or equal to it.</p></feedback></choice>
+        <choice><statement><p>0.55</p></statement><feedback><p>Close! Compare it with <m>\frac59</m>, by dividing 5 by 9.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac59</m></p></statement><feedback><p>Yes. <m>\frac59=0.555\ldots</m>, a little more than 0.55.</p></feedback></choice>
+        <choice><statement><p><m>\frac{11}{21}</m></p></statement><feedback><p>It has the largest numbers in it, but it's only slightly more than a half, about 0.52.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss5-praxis-percent">
+      <statement><p>What percent of 40 is 16? <fillin mode="number" answer="40" width="5"/> %</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>\frac{16}{40}=\frac4{10}=\frac{40}{100}</m>.</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>16% would mean 16 out of 100, and this is 16 out of 40.</p></feedback></test>
+          <test><numcmp value="0.4"/><feedback><p>0.4 is the decimal. How many hundredths is it?</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>16 is 4 <em>tenths</em> of 40. How many hundredths is that?</p></feedback></test>
+          <test><numcmp value="6.4"/><feedback><p>That's 16% of 40. Here, 16 is the part, and we want the percent.</p></feedback></test>
+          <test><numcmp value="250"/><feedback><p>That's 40 as a percent of 16. The whole is 40.</p></feedback></test>
+          <feedback><p>Not yet. Write 16 out of 40 as a fraction, and rename it with a denominator of 100.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\frac{16}{40}=\frac25=\frac{40}{100}</m>, or 40%.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-praxis-line">
+      <statement><p>A student marks <m>\frac23</m> on a number line that goes from 0 to 3. The student puts the point at 2 and explains, <q>I cut the line into 3 equal parts and took 2 of them.</q> Which statement best describes the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student doesn't know that the parts have to be equal.</p></statement><feedback><p>The student says that the parts are equal, and they are. Which length got cut?</p></feedback></choice>
+        <choice><statement><p>The student switched the numerator and the denominator.</p></statement><feedback><p>The student used 3 parts and took 2, which is the right way around.</p></feedback></choice>
+        <choice><statement><p>The student counted marks when the spaces should be counted.</p></statement><feedback><p>Two spaces from 0 is where the student landed, so the counting was fine.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student used the whole line as the whole. It should be the distance from 0 to 1.</p></statement><feedback><p>Yes. The student found two thirds <em>of the line</em>. On a number line, the whole is always the distance from 0 to 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss5-praxis-common">
+      <statement><p>Which pairs show <m>\frac34</m> and <m>\frac56</m> renamed correctly with a common denominator? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>\frac9{12}</m> and <m>\frac{10}{12}</m></p></statement><feedback><p><m>\frac9{12}</m> and <m>\frac{10}{12}</m> are right. Split fourths by 3 and sixths by 2.</p></feedback></choice>
+        <choice><statement><p><m>\frac3{12}</m> and <m>\frac5{12}</m></p></statement><feedback><p>In <m>\frac3{12}</m> and <m>\frac5{12}</m>, only the denominators changed, so the amounts got smaller.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{18}{24}</m> and <m>\frac{20}{24}</m></p></statement><feedback><p><m>\frac{18}{24}</m> and <m>\frac{20}{24}</m> are right. It doesn't have to be the smallest common denominator.</p></feedback></choice>
+        <choice><statement><p><m>\frac{11}{12}</m> and <m>\frac{11}{12}</m></p></statement><feedback><p><m>\frac{11}{12}</m> comes from adding 8 to 3 and 4, and 6 to 5 and 6. Adding the same number to the top and bottom changes the amount.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss5-praxis-reading">
+      <statement><p>A class set a goal of reading 24 books together. They've reached 125% of their goal. How many books have they read? <fillin mode="number" answer="30" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 100% is 24 books, and 25% more is 6.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's the extra 25%. How many books is 100%?</p></feedback></test>
+          <test><numcmp value="18"/><feedback><p>That's 75% of the goal. They went <em>past</em> their goal.</p></feedback></test>
+          <test><numcmp value="149"/><feedback><p>You added 24 and 125, but 125% isn't 125 books. It's a percent <em>of 24</em>.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>It isn't one extra book. What's 25% of 24?</p></feedback></test>
+          <feedback><p>Not yet. Draw a strip for the goal of 24 books, cut it into fourths, and add one more fourth.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>125% is <m>\frac54</m>. One fourth of 24 is 6, and five of those is 30.</p></solution>
+    </exercise>
+
+    <exercise label="boss5-praxis-reason">
+      <statement><p>A student claims that <m>\frac5{11}</m> is less than <m>\frac47</m> and wants to explain it without finding a common denominator. Which explanation is correct?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>Elevenths are smaller than sevenths, so any number of elevenths is less than any number of sevenths.</q></p></statement><feedback><p>The first part is true, but <m>\frac{10}{11}</m> is more than <m>\frac17</m>. The number of pieces matters, too.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>5 is less than half of 11, and 4 is more than half of 7.</q></p></statement><feedback><p>Yes. The two fractions are on opposite sides of <m>\frac12</m>, so there's no need for a common denominator.</p></feedback></choice>
+        <choice><statement><p><q>11 is greater than 7, so <m>\frac5{11}</m> has to be less.</q></p></statement><feedback><p>A bigger denominator settles it only when the numerators are equal. Try this reasoning on <m>\frac{10}{11}</m> and <m>\frac47</m>.</p></feedback></choice>
+        <choice><statement><p><q>5 is 6 less than 11, and 4 is only 3 less than 7.</q></p></statement><feedback><p>That counts the missing pieces, but the pieces aren't the same size.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

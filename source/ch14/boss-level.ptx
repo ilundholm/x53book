@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-14">
+  <title>Boss Level: Weigh the Moons</title>
+
+  <introduction>
+    <p>Every circle you've met in this chapter came with a <m>\pi</m>. Curved edges seem to demand it. On this page you'll meet a pair of moons whose edges are nothing <em>but</em> curves, and you'll find out exactly how much area they have. Then you'll have to explain the answer, because nobody is going to believe you.</p>
+    <p>Set aside 30 to 45 minutes. You'll want a compass, or a few round lids. Triangles, circles, perimeter, moving pieces and the Pythagorean theorem all get a turn.</p>
+  </introduction>
+
+  <exploration xml:id="boss14-moons" label="boss14-moons">
+    <title>Two moons and a triangle</title>
+    <introduction>
+      <p>Here's how to make the moons. Draw a half circle, and pick any point on the curve. Join it to the two ends to make a triangle. Now draw a half circle on each of the triangle's two shorter sides, facing out. Each one sticks out past the big half circle, and the part that sticks out is a moon.</p>
+      <p>Cut the moons and the triangle out of the same sheet of metal, and put them on a scale. Which side goes down?</p>
+      <figure xml:id="boss14-fig-moons">
+        <caption>Weigh the Moons</caption>
+        <interactive xml:id="boss14-int-moons" label="boss14-int-moons" iframe="widgets/moon-balance.html" width="100%" aspect="4:5">
+          <shortdescription>A triangle in a half circle with a moon on each shorter side, a movable corner, and a scale that weighs the moons against the triangle</shortdescription>
+          <static>
+            <p>Draw the picture large on heavy paper, with a big half circle 20 centimeters across. Cut out the two moons and the triangle. Hang the moons from one end of a ruler and the triangle from the other end, and balance the ruler on a pencil.</p>
+            <image source="img/ch14b-moons.svg" width="85%"><shortdescription>A right triangle with sides 8 and 6 inside a half circle, and a moon outside each of those two sides</shortdescription></image>
+          </static>
+        </interactive>
+      </figure>
+    </introduction>
+    <task>
+      <title>Place your bet</title>
+      <statement><p>Bet first. Then drag the corner along the curve and try to tip the scale. Watch the three numbers under it. What do you notice about each moon? What do you notice about both of them together?</p></statement>
+      <answer><p>You can't tip it. Each moon changes, and so does the triangle, but the two moons together always match the triangle.</p></answer>
+    </task>
+    <task>
+      <title>Why is the corner always square?</title>
+      <statement><p>The triangle always seems to have a right angle at the corner you drag. Explain why. (Give a copy of the triangle a half turn around the center of the big half circle. What do the two triangles make together?)</p></statement>
+      <hint><p>How far is each corner from the center? What does that tell you about the diagonals of the four-sided shape?</p></hint>
+      <solution><p>The triangle and its half-turned copy make a parallelogram, the same trick that gives the area formula for a triangle. The parallelogram's diagonals cross at the center. All four corners are on the circle, one radius from the center, so the two diagonals are the same length: two radii. A parallelogram whose diagonals are equal is a rectangle. (One side of it makes two triangles with the same three side lengths, one with each diagonal. So two angles that are next to each other match, and they add up to <m>180^\circ</m>, so each is <m>90^\circ</m>.) The corner you're dragging is a corner of that rectangle.</p></solution>
+    </task>
+    <task>
+      <title>Catch it with numbers</title>
+      <statement>
+        <p>Suppose that the two shorter sides are 8 and 6 units.</p>
+        <image source="img/ch14b-moons.svg" width="80%"><shortdescription>A right triangle with sides 8 and 6 inside a half circle, and a moon outside each of those two sides</shortdescription></image>
+        <p>There's no formula for a moon, so use what you know. Find the areas of the triangle and of all three half circles. Then find the area of the two moons together. Leave <m>\pi</m> in your work and see what becomes of it.</p>
+      </statement>
+      <hint><p>The triangle and the two smaller half circles make one big shape. What do you cut away from it to leave just the moons?</p></hint>
+      <solution>
+        <p>The long side is <m>\sqrt{64+36}=10</m>. The triangle has an area of <m>\frac12\times 8\times 6=24</m>. The half circles have radii of 4, 3 and 5, so their areas are <m>8\pi</m>, <m>4.5\pi</m> and <m>12.5\pi</m>.</p>
+        <image source="img/ch14b-moon-parts.svg" width="90%"><shortdescription>A triangle with two half circles on it, minus one big half circle, leaves the two moons</shortdescription></image>
+        <p>Start with the triangle and the two smaller half circles, and take away the big half circle. What's left is the moons:
+        <md>
+          <mrow>24+8\pi+4.5\pi-12.5\pi</mrow>
+          <mrow>=24.</mrow>
+        </md>
+        The <m>\pi</m>s cancel completely. The moons have an area of exactly 24 square units, the same as the triangle.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Explain it to someone who doesn't believe you</title>
+      <statement><p>Was it luck, or something about 6 and 8? Explain why the moons and the triangle match for <em>every</em> right triangle. Try to do it with words and pictures, and as few numbers as you can.</p></statement>
+      <hint><p>The Pythagorean theorem is about squares on the sides. What would it say about half circles on the sides?</p></hint>
+      <solution>
+        <p>A half circle fills the same fraction of the square on its straight edge, whatever its size. The squares on the two shorter sides add up to the square on the long side. So the two smaller half circles add up to the big half circle.</p>
+        <p>Now take the shape made of the triangle and the two smaller half circles. Remove the big half circle, and the moons are left. But the big half circle has exactly as much area as the two smaller ones. So you added two half circles to a triangle and then took away the same amount. The area that's left has to be what you started with: the triangle. The pieces moved around, but the total didn't care.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Now walk around them</title>
+      <statement><p>Use the 6, 8 and 10 triangle again. An ant walks all the way around the edge of both moons. Another ant walks around the triangle. The areas are equal. Are the trips?</p></statement>
+      <hint><p>The outside edges of the moons are the two smaller half circles. What are the inside edges, put together?</p></hint>
+      <solution><p>Not even close. The outside edges are half circles of length <m>4\pi</m> and <m>3\pi</m>. Together, the inside edges are the whole curve of the big half circle, <m>5\pi</m>. That's <m>12\pi\approx 37.7</m> units, and the triangle is only <m>8+6+10=24</m> units around. Here's where the <m>\pi</m> went. It's still there in the perimeter. In fact, each curve is <m>\frac{\pi}2</m> times as long as the side it stands on, so the moons' trip is always about 1.57 times the triangle's.</p></solution>
+    </task>
+    <task>
+      <title>Put it on the map</title>
+      <statement>
+        <p>Turn the picture so that the square corner is at the origin and the other corners are at <m>(8,0)</m> and <m>(0,6)</m>.</p>
+        <image source="img/ch14b-moon-map.svg" width="88%"><shortdescription>The triangle with corners (0, 0), (8, 0) and (0, 6), a moon to its left and a moon below it, and the point (4, 3)</shortdescription></image>
+        <p>The center of the big half circle is <m>(4,3)</m>.</p>
+        <p>(a) Show that it's the same distance from all three corners.</p>
+        <p>(b) Where does the big half circle cross the line <m>y=3</m>? Where does the half circle on the left side cross it? So how thick is the left moon at its thickest?</p>
+        <p>(c) Before you work it out, guess which moon is thicker. Then find out.</p>
+      </statement>
+      <hint><p>On the line <m>y=3</m>, the centers are at <m>(4,3)</m> and <m>(0,3)</m>. Go left by one radius from each.</p></hint>
+      <solution><p>(a) From <m>(4,3)</m>, each corner is 4 across and 3 up or down, so each distance is <m>\sqrt{16+9}=5</m>.</p>
+      <p>(b) The big half circle has a radius of 5, so it crosses at <m>(-1,3)</m>. The left one has a radius of 3 and is centered at <m>(0,3)</m>, so it crosses at <m>(-3,3)</m>. The left moon is 2 units thick there.</p>
+      <p>(c) Look at the line <m>x=4</m>. The bottom half circle has a radius of 4 and its center at <m>(4,0)</m>, so it reaches <m>(4,-4)</m>. The big one reaches <m>(4,-2)</m>. So the bottom moon is 2 units thick, too. The moons have different lengths and different areas, but they're equally thick.</p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> Four moons to order</title>
+      <statement>
+        <p>Draw a rectangle and the circle through its four corners. Then draw a half circle on each side, facing out. Now you have four moons.</p>
+        <image source="img/ch14b-four-moons.svg" width="75%"><shortdescription>A rectangle with a circle through its corners and a moon outside each of its four sides</shortdescription></image>
+        <p>(a) What's the area of the four moons together?</p>
+        <p>(b) A jeweler wants four moons with a total area of exactly 120 square millimeters, using a rectangle whose sides <em>and</em> diagonal are whole numbers of millimeters. Find one.</p>
+        <p>(c) Explain why the two kinds of moons in one picture are always equally thick.</p>
+      </statement>
+      <hint><p>Cut the rectangle along a diagonal. For (c), find how far each half circle sticks out from the center of the rectangle.</p></hint>
+      <solution><p>(a) A diagonal cuts the rectangle into two right triangles, and it cuts the circle into two half circles. Each triangle matches its own two moons, so the four moons together match the rectangle.</p>
+      <p>(b) You need two sides that multiply to 120 and a whole-number diagonal. The rectangle 8 by 15 works, since <m>64+225=289=17^2</m>. (It's tempting to try 10 by 12, but <m>100+144=244</m> isn't a perfect square.)</p>
+      <p>(c) Say that the sides are <m>a</m> and <m>b</m>. Walk from the center of the rectangle straight out through the middle of a side <m>b</m>. It's <m>\frac a2</m> to the side, and then <m>\frac b2</m> more to the edge of the half circle. Go the other way, through a side <m>a</m>, and it's <m>\frac b2</m> and then <m>\frac a2</m>. That's the same total. The circle is the same distance from the center in every direction, so what sticks out past it is the same, too.</p></solution>
+    </task>
+    <conclusion>
+      <p>A moon like this is called a <em>lune</em>. About 2,400 years ago, Hippocrates of Chios (not the doctor) found the exact area of the lunes on a right triangle with two equal legs. About 1,000 years ago, Ibn al-Haytham showed that the two lunes match the triangle for <em>every</em> right triangle. Think about what they'd found: a shape with curved edges, turned exactly into one with straight edges. For more than 2,000 years, people hoped to do the same thing with a whole circle, using only a compass and a straightedge. In 1882, Ferdinand von Lindemann proved that it can't be done, because of what kind of number <m>\pi</m> is. The circle keeps its <m>\pi</m>. The moons let theirs go.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-14-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-14-teach-it" label="boss-14-teach-it">
+      <title>Ten minutes of around and inside</title>
+      <introduction>
+        <p>Plan a 10-minute activity for a third-grade class that's just meeting area and perimeter in the same week. That's when the two get tangled. Your activity should make children <em>feel</em> the difference, before anybody says <q>length times width.</q> Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Ribbon or paint?</em> Read out jobs, such as painting a door, putting lights around a window, mowing a field or walking the edge of a pool. Children trace a circle in the air if the job goes around, and wipe a flat hand across if it covers.</p></li>
+          <li><p><em>Whose shoe is bigger?</em> Partners trace a shoe on grid paper. They find out how many squares it covers, and lay a string around the edge. Does the shoe with the longest string always cover the most squares?</p></li>
+          <li><p><em>Tables for a party.</em> Give each pair 6 square tiles. Each tile is a table, and one person sits on each open side. Arrange the tables (whole sides touching) to seat the most people. Then seat the fewest.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will children predict? What will they have in their hands? What question will you end with?</p></statement>
+        <solution><p>Plans vary. A strong one has children doing two different <em>actions</em> for the two ideas, such as tracing and covering, and gets materials out within two minutes. It keeps one of the quantities the same while the other changes, or makes the two disagree. With the tables, for example, the area is always 6 tiles, but the seats go from 14 (in a line) down to 10 (in a 2 by 3 block). A good last question is <q>You all used 6 tables. Why didn't you all get the same number of seats?</q></p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child who counts the <em>squares</em> along the edge to find the distance around, and gets too few because a corner square has two outside sides. Have them run a finger along the edge and count each side that it touches.</p></li>
+            <li><p>A child who says <q>bigger</q> without saying which kind. Ask, <q>Bigger to walk around, or bigger to paint?</q></p></li>
+            <li><p>A child who counts the partly covered squares in the shoe as whole ones, or skips them. Ask, <q>Could two of these little bits make one whole square?</q></p></li>
+            <li><p>A child who says that a line of tables seats more people because it's <q>longer.</q> That's a good start. Ask where the seats went when the tables were pushed together.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-14-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss14-trapezoid">
+      <title>Around and inside</title>
+      <statement><p>Plot <m>(0,0)</m>, <m>(10,0)</m>, <m>(7,4)</m> and <m>(0,4)</m>, and connect them in order. Name the shape, and find its area and its perimeter.</p></statement>
+      <answer><p>A trapezoid; area 34 square units, perimeter 26 units</p></answer>
+      <solution><p>The top and bottom are parallel, with lengths 7 and 10, and they're 4 apart. The area is <m>\frac{10+7}2\times 4=34</m>. The slanted side goes 3 across and 4 up, so it's 5 long. The perimeter is <m>10+5+7+4=26</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss14-rhombus">
+      <title>A tilted diamond</title>
+      <statement><p>A rhombus has diagonals of 10 and 24 centimeters. Find its area, its perimeter, and the distance between two opposite sides. (Round the last one to the nearest tenth.)</p></statement>
+      <hint><p>The diagonals of a rhombus cross at their middles, at right angles. For the last part, a rhombus is a parallelogram, and you know its area.</p></hint>
+      <answer><p>120 square centimeters; 52 centimeters; about 9.2 centimeters</p></answer>
+      <solution><p>The diagonals cut the rhombus into 4 right triangles with legs of 5 and 12. The area is <m>4\times\frac12\times 5\times 12=120</m>. Each side is <m>\sqrt{25+144}=13</m>, so the perimeter is 52. As a parallelogram with base 13, it has a height of <m>120\div 13\approx 9.2</m>, and that's the distance between opposite sides.</p></solution>
+    </exercise>
+
+    <exercise label="boss14-field">
+      <title>One lap</title>
+      <statement>
+        <p>A field is a rectangle, 80 meters by 50 meters, with a half circle on each of the 50-meter ends.</p>
+        <p>(a) How long is one lap around the outside?</p>
+        <p>(b) How much grass seed do you need, if one bag covers 500 square meters?</p>
+        <image source="img/ch14b-field.svg" width="85%"><shortdescription>A rectangle 80 meters by 50 meters with a half circle on each 50-meter end</shortdescription></image>
+      </statement>
+      <answer><p>(a) <m>160+50\pi\approx 317</m> meters; (b) 12 bags</p></answer>
+      <solution><p>The two half circles make one whole circle with a radius of 25 meters.</p>
+      <p>(a) The lap is two straight sides and one circumference: <m>160+50\pi\approx 317.1</m> meters. (The dashed 50-meter lines are inside.)</p>
+      <p>(b) The area is <m>80\times 50+625\pi\approx 5963</m> square meters. That's a little under 12 bags' worth, so buy 12.</p></solution>
+    </exercise>
+
+    <exercise label="boss14-round-yard">
+      <title>The best yard of all</title>
+      <statement><p>You have 60 feet of fence. In <xref ref="sec-one-fence-many-yards" text="title"/>, the best <em>rectangle</em> was a square. How much area does the square give you? Now bend the same fence into a circle. How much do you get? About what percent more is that?</p></statement>
+      <hint><p>For the circle, 60 feet is the circumference. What's the radius?</p></hint>
+      <answer><p>225 square feet for the square; about 286.5 square feet for the circle, about 27% more</p></answer>
+      <solution><p>The square is 15 by 15, so its area is 225. For the circle, <m>2\pi r=60</m>, so <m>r=\frac{30}{\pi}\approx 9.55</m> feet. Unroll it: the row is 30 feet wide (half of the fence) and <m>r</m> tall. So the area is <m>30\times\frac{30}{\pi}=\frac{900}{\pi}\approx 286.5</m> square feet. That's <m>\frac{286.5}{225}\approx 1.27</m> times as much. (No other shape beats the circle, but proving that takes harder math than ours.)</p></solution>
+    </exercise>
+
+    <exercise label="boss14-equilateral">
+      <title>No height given</title>
+      <statement><p>An equilateral triangle has sides of 10 inches. Find its height and its area. Give exact answers, and then round to the nearest tenth.</p></statement>
+      <hint><p>Fold it in half.</p></hint>
+      <answer><p>Height <m>\sqrt{75}\approx 8.7</m> inches; area <m>5\sqrt{75}\approx 43.3</m> square inches</p></answer>
+      <solution><p>Folding on a line of symmetry makes a right triangle with a hypotenuse of 10 and a leg of 5. The other leg is the height: <m>\sqrt{100-25}=\sqrt{75}</m>. The area is <m>\frac12\times 10\times\sqrt{75}=5\sqrt{75}</m>. (A tempting wrong answer is <m>\frac12\times 10\times 10=50</m>. That uses a slanted side as if it were the height.)</p></solution>
+    </exercise>
+
+    <exercise label="boss14-student">
+      <title>Right answer, shaky reason</title>
+      <statement><p>A fifth grader cuts a small right triangle, with legs of 3 and 4 inches, off one corner of a 12 by 9 inch sheet of paper. They say, <q>I took some away, so the area got smaller and the perimeter got smaller.</q> Check both claims. What would you say about their reason? Suggest a cut to try next that would make them think again.</p></statement>
+      <solution><p>Both claims are true this time. The area went from 108 to <m>108-6=102</m> square inches. The perimeter lost the 3 and the 4 and gained the cut edge, which is 5, so it went from 42 to 40 inches. It's shorter because cutting the corner is a shortcut. But <q>I took some away</q> explains only the area. Ask the student to try cutting a 3 by 4 <em>rectangle</em> out of the corner. The area drops by 12, but the perimeter is still 42. Then have them cut a notch into the middle of a side. Now the area is smaller and the perimeter is <em>longer</em>. Ask, <q>So what does decide whether the perimeter changes?</q></p></solution>
+    </exercise>
+
+    <exercise label="boss14-height">
+      <title>How close does it pass?</title>
+      <statement><p>A straight road goes through the points <m>(6,2)</m> and <m>(2,5)</m> on a map. You're at <m>(0,0)</m>. Each unit is a mile.</p>
+      <p>(a) Find the area of the triangle that you and the two points make.</p>
+      <p>(b) How far apart are the two points?</p>
+      <p>(c) What's the shortest distance from you to the road?</p></statement>
+      <hint><p>For (c), the shortest path meets the road at a right angle. In the triangle, what is it called?</p></hint>
+      <answer><p>(a) 13 square miles; (b) 5 miles; (c) 5.2 miles</p></answer>
+      <solution><p>(a) Put the triangle in a 6 by 5 box. Take away half of a 6 by 2 (6), half of a 4 by 3 (6) and half of a 2 by 5 (5). That leaves <m>30-17=13</m>.</p>
+      <p>(b) The points are 4 apart one way and 3 the other, so the distance is 5.</p>
+      <p>(c) The shortest distance is the height of the triangle when the road is the base. Since <m>\frac12\times 5\times h=13</m>, <m>h=5.2</m> miles. You measured the distance to a slanted line by finding an area.</p></solution>
+    </exercise>
+
+    <exercise label="boss14-ring">
+      <title><m>\star</m> One measurement</title>
+      <statement>
+        <p>A path goes around a round fountain, and it's the same width all the way. You want to know the area of the path, but you can't get to the center of the fountain, and you have no idea how wide the fountain is. All you have is this: the longest straight board that lies flat on the path, just touching the water's edge, is 10 meters long. Find the area of the path exactly.</p>
+        <image source="img/ch14b-ring-path.svg" width="62%"><shortdescription>A ring-shaped path around a round fountain, with a 10-meter board lying across the path and just touching the water</shortdescription></image>
+      </statement>
+      <hint><p>Draw a line from the center to the middle of the board, and another to one end of it. What kind of triangle do you see?</p></hint>
+      <answer><p><m>25\pi</m> square meters</p></answer>
+      <solution><p>Say that the fountain's radius is <m>r</m> and the outer radius of the path is <m>R</m>. The board touches the water at its middle, and the line from the center to that point is perpendicular to the board. So <m>r</m>, half of the board and <m>R</m> make a right triangle, with <m>R</m> as the hypotenuse:
+      <md>r^2+5^2=R^2.</md>
+      The area of the path is the big circle minus the fountain, <m>\pi R^2-\pi r^2=\pi(R^2-r^2)</m>. But <m>R^2-r^2</m> is 25. So the area is <m>25\pi\approx 78.5</m> square meters, whether the fountain is tiny or enormous. (With no fountain at all, the board is the diameter of a circle with a radius of 5, and its area is <m>25\pi</m>.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-14-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss14-praxis-ell">
+      <statement><p>A polygon has vertices, in order, at <m>(0,0)</m>, <m>(7,0)</m>, <m>(7,3)</m>, <m>(4,3)</m>, <m>(4,5)</m> and <m>(0,5)</m>. What is its perimeter, in units? <fillin mode="number" answer="24" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>7+3+3+2+4+5=24</m>. It's the same as for a full 7 by 5 rectangle.</p></feedback></test>
+          <test><numcmp value="29"/><feedback><p>That's the area, in square units. The perimeter is the distance around.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>It looks as if you missed the two sides that make the inside corner. Trace the whole edge.</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>That's the area of a full 7 by 5 rectangle. The question asks for the distance around this shape.</p></feedback></test>
+          <feedback><p>Not yet. The polygon has six sides. Find the length of each one from the coordinates.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>In order, the sides are 7, 3, 3, 2, 4 and 5, for 24 units in all.</p></solution>
+    </exercise>
+
+    <exercise label="boss14-praxis-triangle">
+      <statement><p>A triangular banner has a base of 14 inches and a height of 9 inches. How many square inches of cloth does it take?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>23</p></statement><feedback><p>That adds the two lengths. Area counts squares, so think of a 14 by 9 rectangle first.</p></feedback></choice>
+        <choice correct="yes"><statement><p>63</p></statement><feedback><p>Yes. It's half of a 14 by 9 rectangle.</p></feedback></choice>
+        <choice><statement><p>126</p></statement><feedback><p>That's the whole 14 by 9 rectangle. Two of the banners would have that area.</p></feedback></choice>
+        <choice><statement><p>252</p></statement><feedback><p>That doubles the rectangle. The banner is <em>half</em> of it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss14-praxis-square">
+      <statement><p>A square has the same area as a rectangle that is 9 centimeters by 4 centimeters. What is the perimeter of the square, in centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>6</p></statement><feedback><p>That's the length of one side of the square. How far is it all the way around?</p></feedback></choice>
+        <choice><statement><p>26</p></statement><feedback><p>That's the perimeter of the rectangle. Equal areas don't mean equal perimeters.</p></feedback></choice>
+        <choice><statement><p>36</p></statement><feedback><p>That's the area of each shape, in square centimeters.</p></feedback></choice>
+        <choice correct="yes"><statement><p>24</p></statement><feedback><p>Yes. The area is 36, so each side of the square is 6, and <m>4\times 6=24</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss14-praxis-parallelogram">
+      <statement><p>A parallelogram has vertices at <m>(1,1)</m>, <m>(6,1)</m>, <m>(8,5)</m> and <m>(3,5)</m>. What is its area, in square units?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>10</p></statement><feedback><p>That's half of it. A diagonal cuts the parallelogram into two triangles with this area.</p></feedback></choice>
+        <choice><statement><p>18</p></statement><feedback><p>That's 2 times the base plus 2 times the height, more like a perimeter. Area is base times height.</p></feedback></choice>
+        <choice correct="yes"><statement><p>20</p></statement><feedback><p>Yes. The base is 5, and the height, measured straight up, is 4.</p></feedback></choice>
+        <choice><statement><p>28</p></statement><feedback><p>That's the 7 by 4 box around it. The box has empty triangles at two of its corners.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss14-praxis-class">
+      <statement><p>A 4 by 3 rectangle is drawn on grid paper. A student counts the 10 squares that touch the inside edge of the rectangle and says, <q>The perimeter is 10.</q> Which statement best describes the student's error?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The student counted squares along the edge, but each corner square has two sides on the perimeter.</p></statement><feedback><p>Yes. The perimeter counts unit lengths, and there are 14. The four corner squares each account for two of them.</p></feedback></choice>
+        <choice><statement><p>The student found the area and called it the perimeter.</p></statement><feedback><p>The area is 12, because there are 2 more squares in the middle.</p></feedback></choice>
+        <choice><statement><p>The student added only two of the four sides.</p></statement><feedback><p>That would give <m>4+3=7</m>.</p></feedback></choice>
+        <choice><statement><p>The student counted the squares incorrectly. There are 14 of them.</p></statement><feedback><p>There really are 10 squares along the edge. It's what they counted, not how.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss14-praxis-floor">
+      <statement><p>A room is 12 feet by 10 feet. New flooring costs $3 per square foot. A built-in cabinet covers a 4-foot by 3-foot part of the floor, and that part gets no flooring. What will the flooring cost?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>$108</p></statement><feedback><p>That's the number of square feet to cover. Each one costs $3.</p></feedback></choice>
+        <choice><statement><p>$132</p></statement><feedback><p>That's $3 for each foot of the room's <em>perimeter</em>. Flooring covers the inside.</p></feedback></choice>
+        <choice correct="yes"><statement><p>$324</p></statement><feedback><p>Yes: <m>120-12=108</m> square feet at $3 each.</p></feedback></choice>
+        <choice><statement><p>$360</p></statement><feedback><p>That covers the whole room, even under the cabinet.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appendix xml:id="appendix-sources">
+  <title>Sources and Thanks</title>
+
+  <introduction>
+    <p>Nobody invents mathematics alone. We wrote the words, problems, pictures and interactives in this book ourselves. But many of the ideas underneath are old, shared and well loved, and some have names attached. Here are the people and places we'd like to thank, and where you can go for more.</p>
+  </introduction>
+
+  <section xml:id="sources-nrich">
+    <title>More problems like these</title>
+    <p>NRICH, at the University of Cambridge, has spent decades making free problems that are worth your time. It's where we'd send you next. Reading NRICH shaped what we think a good problem is. We haven't copied any of its pages, and it hasn't endorsed this book. If you liked one of ours, try its cousin:</p>
+    <p><ul>
+      <li><p>After <xref ref="sec-mind-reader" text="title"/>: <url href="https://nrich.maths.org/problems/legs-eleven" visual="nrich.maths.org/problems/legs-eleven">Legs Eleven</url></p></li>
+      <li><p>After <xref ref="sec-break-it-to-make-it" text="title"/>: <url href="https://nrich.maths.org/problems/largest-product" visual="nrich.maths.org/problems/largest-product">Largest Product</url></p></li>
+      <li><p>After <xref ref="sec-always-one-between" text="title"/>: <url href="https://nrich.maths.org/problems/farey-sequences-0" visual="nrich.maths.org/problems/farey-sequences-0">Farey Sequences</url></p></li>
+      <li><p>After <xref ref="sec-the-rope-trick" text="title"/>: <url href="https://nrich.maths.org/problems/twisting-and-turning" visual="nrich.maths.org/problems/twisting-and-turning">Twisting and Turning</url>, which has a video</p></li>
+      <li><p>After <xref ref="sec-tear-it-up" text="title"/>: <url href="https://nrich.maths.org/problems/diminishing-returns" visual="nrich.maths.org/problems/diminishing-returns">Diminishing Returns</url> and <url href="https://nrich.maths.org/problems/tiny-nines" visual="nrich.maths.org/problems/tiny-nines">Tiny Nines</url></p></li>
+      <li><p>After <xref ref="sec-every-shade-of-orange" text="title"/>: <url href="https://nrich.maths.org/problems/mixing-paints" visual="nrich.maths.org/problems/mixing-paints">Mixing Paints</url></p></li>
+      <li><p>After <xref ref="sec-goal-rush" text="title"/>: <url href="https://nrich.maths.org/problems/whos-winner" visual="nrich.maths.org/problems/whos-winner">Who's the Winner?</url></p></li>
+    </ul></p>
+  </section>
+
+  <section xml:id="sources-people">
+    <title>People whose ideas we borrowed</title>
+    <p><dl width="medium">
+      <li><title>Tangles you can untie with fractions</title><p>John Conway discovered the link between tangles and fractions, and performed the trick that opens <xref ref="sec-the-rope-trick" text="title"/>.</p></li>
+      <li><title>Numbers drawn as dots</title><p>Brent Yorgey designed the factorization diagrams behind <xref ref="sec-number-necklaces" text="title"/>, and Stephen Von Worley set them in motion. Both are from 2012. Our drawings and our program are our own.</p></li>
+      <li><title>Zooming by tens</title><p>Kees Boeke's book <pubtitle>Cosmic View</pubtitle> (1957) and Charles and Ray Eames's film <pubtitle>Powers of Ten</pubtitle> (1977) came long before <xref ref="sec-really-big-really-small" text="title"/>. Watch the film.</p></li>
+      <li><title>How children learn to count</title><p>Rochel Gelman and C. R. Gallistel, <pubtitle>The Child's Understanding of Number</pubtitle> (1978), is the source of the counting principles in <xref ref="sec-counting-is-harder-than-it-looks" text="title"/>.</p></li>
+      <li><title>What children think the equal sign means</title><p>Karen Falkner, Linda Levi and Thomas Carpenter, <pubtitle>Teaching Children Mathematics</pubtitle>, 1999. See <xref ref="sec-the-balance" text="title"/>. The kinds of story problems in <xref ref="sec-what-is-the-story" text="title"/> also come from research by Carpenter and his colleagues.</p></li>
+      <li><title>Students and professors</title><p>John Clement, Jack Lochhead and George Monk, <pubtitle>The American Mathematical Monthly</pubtitle>, 1981. See <xref ref="sec-say-it-in-symbols" text="title"/>.</p></li>
+      <li><title>Reading a graph on three levels</title><p>Frances Curcio, <pubtitle>Journal for Research in Mathematics Education</pubtitle>, 1987. See <xref ref="sec-picture-it" text="title"/>.</p></li>
+      <li><title>Fake coin flips</title><p>Ruma Falk and Clifford Konold, <pubtitle>Psychological Review</pubtitle>, 1997. See <xref ref="sec-in-the-long-run" text="title"/>.</p></li>
+      <li><title>One straight cut</title><p>Erik Demaine, Martin Demaine and Anna Lubiw proved in the late 1990s that you can fold a sheet so that one cut makes any straight-sided shape at all. That's the theorem behind the last page of <xref ref="ch-shapes" text="type-global"/>.</p></li>
+    </dl></p>
+  </section>
+
+  <section xml:id="sources-classics">
+    <title>Classics</title>
+    <p>Some puzzles have been passed around for so long that nobody can say for certain who started them: the lockers, the tangram, the vanishing square, the penny that doubles, the counting-out circle, the broken stick. We've told them in our own way. You should, too, when you tell them to children.</p>
+  </section>
+
+  <section xml:id="sources-tools">
+    <title>How this book was made</title>
+    <p>The author planned the book with Claude, an AI system made by Anthropic, and Claude wrote the first draft of the text, the problems, the pictures and the interactives. Computer programs rechecked the answers wherever that was possible, and a separate pass worked every problem without seeing the key. The author is responsible for what's here. If you find a mistake, that's a gift, so please send it in.</p>
+    <p>The book is written in <pretext/>, a free system for writing textbooks. Its question boxes come from the Runestone project, and its formulas are drawn by MathJax.</p>
+  </section>
+
+  <section xml:id="sources-accessibility">
+    <title>Accessibility</title>
+    <p>We want everyone to be able to use this book. Every picture and interactive has a written description. Formulas can be read aloud by a screen reader. Every interactive is meant to work with a keyboard as well as a mouse or a finger, and none of them needs color alone to make sense. The menu at the bottom of the page changes the text size, the font and the colors, and it can read the page to you.</p>
+    <p>We've tested these pages with software. We haven't yet tested them with people who use screen readers every day, and that's the test that counts. If something gets in your way, please tell your instructor or the author. It's a mistake in the book, and we'll fix it.</p>
+  </section>
+</appendix>

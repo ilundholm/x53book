@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-every-shade-of-orange">
+  <title>Every Shade of Orange</title>
+
+  <introduction>
+    <p>You dyed a hoodie in the bathroom sink, and it came out the perfect orange. You posted a picture. Now eleven friends want one <em>exactly</em> like it, and one of them has already started without you.</p>
+  </introduction>
+
+  <subsection xml:id="eso-play">
+    <title>Play</title>
+
+    <exploration xml:id="eso-play-match" label="eso-play-match">
+      <title>Match the hoodie</title>
+      <introduction>
+        <p>The left half of the hoodie is the target. The right half is dyed with whatever is in your cup. You can add drops, but you can't take any out. Every cup you try is also marked on the map: red across, yellow up.</p>
+        <figure xml:id="fig-eso-match">
+          <caption>Match the Hoodie</caption>
+          <interactive xml:id="int-eso" label="int-eso" iframe="widgets/every-shade-of-orange.html" width="100%" aspect="4:5">
+            <shortdescription>Add drops of red and yellow dye until your half of a hoodie matches the target half, while a map records every cup you try</shortdescription>
+            <static>
+              <p>Use food coloring and water, or red and yellow blocks. A target cup has 2 red and 3 yellow. Your roommate has already put 4 red and 3 yellow in your cup, and nothing comes back out. What should you add? On graph paper, with red across and yellow up, mark every cup you try. Then mark all the other cups that would match the target.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Match hoodies 1 and 2. After each match, press <q>Double it.</q> What happens to the amount of dye? What happens to the color?</p></statement>
+        <answer><p>There's twice as much dye, and the color doesn't change.</p></answer>
+      </task>
+      <task>
+        <statement><p>In hoodies 3 and 4, your roommate got there first. Match them anyway. How many drops did <em>you</em> have to add?</p></statement>
+        <hint><p>If it's too red, the only thing you can do is add yellow. But what if you add too much?</p></hint>
+        <answer><p>For hoodie 3, 3 drops of yellow, which makes 4 red and 6 yellow. For hoodie 4, 2 drops of red and 4 drops of yellow, which makes 6 red and 8 yellow.</p></answer>
+      </task>
+      <task>
+        <statement><p>Where on the map are the dots that match? Now color in the whole map. Where would you go for a paler (more yellow) orange that still has <em>more</em> drops of red than your cup has now?</p></statement>
+        <answer><p>They're evenly spaced on a straight line from the corner, where both amounts are 0. For a paler shade, go up and to the right, onto a steeper line. A cup with 4 red and 10 yellow has more red than a cup with 2 red and 3 yellow, but it's paler.</p></answer>
+      </task>
+      <task>
+        <statement><p>Match a hoodie, and then add one drop of <em>each</em> color. You treated the two colors exactly the same. Does it still match? Try it with a few hoodies.</p></statement>
+        <answer><p>It doesn't match anymore.</p></answer>
+      </task>
+    </exploration>
+
+    <p>We made one honest simplification. The page works out each color from just one thing: the <em>fraction</em> of the drops that are red. Real dye also depends on the fabric, the water and how long you wait.</p>
+  </subsection>
+
+  <subsection xml:id="eso-ratio">
+    <title>What stays the same when the color does?</title>
+
+    <p>Say your perfect hoodie took 4 capfuls of red and 6 capfuls of yellow. For two hoodies, that's 8 and 12. One thing doesn't change: for every 2 capfuls of red, there are 3 of yellow.</p>
+
+    <definition xml:id="def-eso-ratio">
+      <title>Ratio</title>
+      <statement>
+        <p><idx>ratio</idx>A <term>ratio</term> compares two amounts by multiplying. If the amounts are <q><m>a</m> of this for every <m>b</m> of that,</q> we say that the ratio is <m>a</m> to <m>b</m>, and write <m>a:b</m>.</p>
+        <p><idx><h>ratio</h><h>equivalent</h></idx>Two ratios are <term>equivalent</term> if you can get from one to the other by multiplying both numbers by the same positive number. So <m>{4:6}</m> and <m>{2:3}</m> are equivalent.</p>
+      </statement>
+    </definition>
+
+    <p>The order matters. Red to yellow is <m>{2:3}</m>, and yellow to red is <m>{3:2}</m>. Mix them up, and you get a different hoodie.</p>
+
+    <figure xml:id="fig-eso-parts">
+      <caption>One strip, several true sentences</caption>
+      <image source="img/ch07-parts.svg" width="90%">
+        <shortdescription>A strip of 5 equal boxes: 2 parts red, marked R, and 3 parts yellow, marked Y</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>part-to-part ratio</idx><idx>part-to-whole ratio</idx>Red to yellow is a <term>part-to-part</term> ratio, <m>{2:3}</m>. Red to <em>all of the dye</em> is a <term>part-to-whole</term> ratio, <m>{2:5}</m>. So <m>\frac25</m> of the dye is red.</p>
+
+    <p>The ratio <m>{2:3}</m> has a fraction <m>\frac23</m> hiding in it, too. It doesn't mean that <m>\frac23</m> of the <em>dye</em> is red. It means that there's <m>\frac23</m> as much red as <em>yellow</em>. As always, ask: of <em>what?</em></p>
+
+    <p>So how much do you need for all twelve hoodies? <idx>ratio table</idx>A <term>ratio table</term> keeps track. You're allowed to multiply a column by any number, and to add two columns together.</p>
+
+    <table xml:id="table-eso-twelve">
+      <title>Capfuls of dye for 1, 2, 10 and 12 hoodies</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Hoodies</cell><cell>1</cell><cell>2</cell><cell>10</cell><cell>12</cell></row>
+        <row><cell>Red</cell><cell>4</cell><cell>8</cell><cell>40</cell><cell>48</cell></row>
+        <row><cell>Yellow</cell><cell>6</cell><cell>12</cell><cell>60</cell><cell>72</cell></row>
+      </tabular>
+    </table>
+
+    <p>The 10 column is ten times the first one. The 12 column is the 10 and the 2 poured together. Why don't those moves change the color?</p>
+
+    <figure xml:id="fig-eso-tub">
+      <caption>Pouring together three cups of the same shade</caption>
+      <image source="img/ch07-tub.svg" width="90%">
+        <shortdescription>Three strips with 2 R and 3 Y each, and a tub with the same 15 boxes regrouped: 6 R and 9 Y</shortdescription>
+      </image>
+    </figure>
+
+    <p>If every cup is <m>\frac25</m> red, so is the tub. Or think of the strip of 5 boxes again. Multiplying both amounts by 10, or by <m>\frac12</m>, changes how much each box holds. It doesn't change how many boxes there are, so <m>\frac25</m> of the dye is still red. Equivalent ratios make the same shade.</p>
+
+    <example xml:id="ex-eso-left">
+      <title>Working with what you have</title>
+      <statement><p>(a) You have only 14 capfuls of red left. How much yellow goes with it?</p>
+      <p>(b) For the big tub, you want 60 capfuls of dye in all. How much of each?</p></statement>
+      <solution>
+        <p>(a) Two parts are red, so 14 capfuls is 2 parts, and each part is 7. Yellow is 3 parts: <m>3\times7=21</m> capfuls.</p>
+        <p>(b) Now the 60 is all 5 parts, so each part is 12. That's 24 capfuls of red and 36 of yellow. First ask whether the number you're given is a part or the whole.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="eso-adding">
+    <title>Why does adding the same amount change the shade?</title>
+
+    <p>Your friend's batch has 4 red and 6 yellow, a match. They want a little more, so they add 2 capfuls of each. Will the new batch be redder, paler or the same? Decide, and then look at the map.</p>
+
+    <figure xml:id="fig-eso-map">
+      <caption>Circles match the hoodie. Squares started from a match and added 2 of each.</caption>
+      <image source="img/ch07-map.svg" width="88%">
+        <shortdescription>Circles at (2,3), (4,6), (6,9) on a line from 0. Adding 2 and 2 leads off it, toward the line for 1 to 1</shortdescription>
+      </image>
+    </figure>
+
+    <p>Look at what they poured in. Two red and two yellow is a <m>{1:1}</m> mixture, and that's <em>redder</em> than the hoodie. So the tub gets redder, and if your friend keeps going, it will creep closer and closer to <m>{1:1}</m>.</p>
+
+    <theorem xml:id="thm-eso-between">
+      <title>The Pouring Theorem</title>
+      <statement><p>If you pour together two mixtures of red and yellow that have different shades, the new shade is always between them.</p></statement>
+      <proof>
+        <p>Suppose that <m>\frac25</m> of the paler one is red. The other one is redder, so more than <m>\frac25</m> of <em>it</em> is red. In the tub, some of the liquid is exactly <m>\frac25</m> red and the rest is more than that. So altogether, more than <m>\frac25</m> of the tub is red. The new shade is redder than the paler one.</p>
+        <p>Now start from the redder mixture. Some of the tub is exactly that red, and the rest is less, so the tub is paler than the redder one. The same argument works for any two shades.</p>
+      </proof>
+    </theorem>
+
+    <p><em>Multiplying</em> both by the same number is like pouring in more of the same shade. <em>Adding</em> the same number to both is like pouring in <m>{1:1}</m>. It leaves the color alone only if the color was <m>{1:1}</m> to begin with.</p>
+  </subsection>
+
+  <subsection xml:id="eso-tops">
+    <title>When can you add the parts?</title>
+
+    <p>In <xref ref="sec-the-better-shooter" text="title"/>, Nia made 1 of 5 shots and then 6 of 8, and we added the tops and the bottoms to get 7 of 13. For a season record, that was exactly right. Should it work for dye?</p>
+
+    <p>Two friends pour their leftover dye into one tub. Jug A is labeled <q>1 red to 2 yellow.</q> Jug B is labeled <q>3 red to 1 yellow.</q> Pundit Pat has the answer right away: <q>1 plus 3 is 4 red. 2 plus 1 is 3 yellow. The tub is 4 to 3.</q></p>
+
+    <p>Say the jugs are the same size, and both are full. Cut them into pieces that are all alike, and count.</p>
+
+    <figure xml:id="fig-eso-jugs">
+      <caption>A part of Jug A is a third of a jug. A part of Jug B is a fourth of a jug.</caption>
+      <image source="img/ch07-jugs.svg" width="94%">
+        <shortdescription>Jug A cut into 3 parts and into 12 cups, 4 of them red. Jug B cut into 4 parts and into 12 cups, 9 of them red.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Together, that's 13 cups of red and 11 of yellow. Pat's <m>{4:3}</m> is too red. But Pat added correctly, so what went wrong?</p>
+
+    <exploration xml:id="eso-play-jugs" label="eso-play-jugs">
+      <title>Pat reads the labels</title>
+      <task>
+        <statement><p>Somebody turns Jug A around. The label on the back says <q>10 red to 20 yellow.</q> It's the same jug, with the same dye in it. What does Pat say now?</p></statement>
+        <answer><p>10 plus 3 is 13 red, and 20 plus 1 is 21 yellow, so <m>{13:21}</m>. Pat's tub was mostly red a minute ago, and now it's mostly yellow.</p></answer>
+      </task>
+      <task>
+        <statement><p>So what does Pat need to know that no label says? Choose amounts of A and B that would make <m>{4:3}</m> exactly right.</p></statement>
+        <hint><p>What if the numbers on the labels were actual cups?</p></hint>
+        <answer><p>How much is in each jug. With 3 cups of A and 4 cups of B, the labels are real counts of cups, and <m>{4:3}</m> is right. (With 30 cups of A and 4 of B, it's <m>{13:21}</m>.)</p></answer>
+      </task>
+    </exploration>
+
+    <p>Pat's sum is right for <em>some</em> amounts, so it's always between the two shades, and it always sounds reasonable. The Pouring Theorem tells you where the new shade <em>can</em> be. Only the amounts tell you where it <em>is</em>.</p>
+
+    <p>Nia's numbers were <em>counts</em> of real shots, and every shot is the same size as every other shot. The numbers on a jug are a <em>ratio</em>, and a part of one jug may not be the size of a part of the other. So add the tops and add the bottoms only when the numbers count actual things of the same size. If all you have is a ratio, choose real amounts first. Then count.</p>
+  </subsection>
+
+  <subsection xml:id="eso-lens">
+    <title>Teacher's Lens</title>
+    <p>Children meet adding years before multiplying, so they go back to it when they aren't sure. In ratio problems, an additive answer is often <em>close</em>, and that makes it hard to notice.</p>
+
+    <activity xml:id="eso-lens-act" label="eso-lens-act">
+      <title>Is it the same shade?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>A recipe for purple uses 2 cups of blue for every 5 cups of red. Milo wants to use 6 cups of blue. <q>That's 4 more blue, so I need 4 more red. 9 cups.</q></p></stack>
+          </sidebyside>
+          <p>What is Milo keeping the same? What could he try that would make him doubt his answer?</p>
+        </statement>
+        <solution><p>He's keeping the <em>difference</em> the same: 3 more red than blue. That's a real pattern, and he did the arithmetic correctly. But it isn't what makes a color. Ask him to go the other way: <q>What if we took away 2 cups of each?</q> By his rule, 0 cups of blue and 3 cups of red would be the same purple. Then have him build the recipe with blocks, and build it again next to that. Six blue is 3 recipes, so he needs 15 red.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>A class has 3 left-handed students for every 7 right-handed students. Rosa writes, <q>The left-handed students are <m>\frac37</m> of the class.</q></p></stack>
+          </sidebyside>
+          <p>What does <m>\frac37</m> describe? What would you ask her to draw?</p>
+        </statement>
+        <solution><p><m>\frac37</m> compares the left-handed students with the <em>right-handed</em> ones. There are <m>\frac37</m> as many. Rosa knows that a ratio can be written as a fraction, and it can, but the whole for her sentence is the class. Have her draw 3 boxes and 7 boxes in one row, and ask her to put her hands around <q>the class.</q> There are 10 boxes, so <m>\frac3{10}</m> of the class is left-handed.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Which is redder, 3 red to 4 yellow or 5 red to 7 yellow? Ada says, <q>Double the first one. That's 6 to 8. Take away 5 to 7, and there's 1 to 1 left over. So the first one is redder.</q></p></stack>
+          </sidebyside>
+          <p>Ada is right. But why does her last sentence follow? Check it another way, too.</p>
+        </statement>
+        <solution><p>Doubling doesn't change the shade, so she can use <m>{6:8}</m> in place of <m>{3:4}</m>. She's seeing <m>{6:8}</m> as <m>{5:7}</m> with <m>{1:1}</m> poured in. Since <m>{1:1}</m> is redder than <m>{5:7}</m>, the Pouring Theorem says that <m>{6:8}</m> is between them, so it's redder than <m>{5:7}</m>. To check, use the fraction that's red: <m>\frac37=\frac{36}{84}</m> and <m>\frac5{12}=\frac{35}{84}</m>. That's very close, and she did it without a common denominator. A good next question: <q>What if there had been 1 red and 2 yellow left over?</q> (That's paler than <m>{5:7}</m>, so the answer would flip.)</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="eso-check">
+    <title>Check Yourself</title>
+
+    <exercise label="eso-check-whole">
+      <title>Which fraction?</title>
+      <statement><p>A mixture is 3 parts blue to 5 parts white. What fraction of the mixture is blue?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac35</m></p></statement><feedback><p>There's <m>\frac35</m> as much blue as <em>white</em>. The question asks about the whole mixture.</p></feedback></choice>
+        <choice><statement><p><m>\frac58</m></p></statement><feedback><p>That's the fraction that's white.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac38</m></p></statement><feedback><p>Yes. There are 8 parts in all, and 3 of them are blue.</p></feedback></choice>
+        <choice><statement><p><m>\frac13</m></p></statement><feedback><p>Blue is 3 parts, but out of how many parts in all?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="eso-check-red">
+      <title>Use it up</title>
+      <statement><p>A shade of orange is 4 red to 7 yellow. You have 20 capfuls of red. How many capfuls of yellow do you need? <fillin mode="number" answer="35" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 20 is 5 times 4, so you need 5 times 7.</p></feedback></test>
+          <test><numcmp value="23"/><feedback><p>It looks as though you added 16 to both. What shade did you pour in when you did that?</p></feedback></test>
+          <test><numcmp value="28"/><feedback><p>That's 4 times 7. How many times as much red do you have as the recipe calls for?</p></feedback></test>
+          <test><numcmp value="55"/><feedback><p>That's all of the dye, red and yellow together. How much of it is yellow?</p></feedback></test>
+          <feedback><p>Not yet. If 4 parts are 20 capfuls, how big is one part?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Four parts are 20 capfuls, so one part is 5. Yellow is 7 parts: 35 capfuls.</p></solution>
+    </exercise>
+
+    <exercise label="eso-check-same">
+      <title>Find the twins</title>
+      <statement><p>Which cups are the same shade as 6 red and 9 yellow? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>10 red and 15 yellow</p></statement><feedback><p>Yes. Both are 2 to 3.</p></feedback></choice>
+        <choice><statement><p>7 red and 10 yellow</p></statement><feedback><p>This has 1 more of each. Adding the same amount doesn't keep the shade.</p></feedback></choice>
+        <choice><statement><p>9 red and 6 yellow</p></statement><feedback><p>The order matters. This one has more red than yellow.</p></feedback></choice>
+        <choice correct="yes"><statement><p>1 red and 1.5 yellow</p></statement><feedback><p>Yes. Divide both amounts by 6. A ratio doesn't need whole numbers.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="eso-check-order">
+      <title>From pale to red</title>
+      <statement><p>Put these mixtures in order, from the least red to the reddest. Each one gives red to yellow.</p></statement>
+      <blocks>
+        <block order="3"><p>1 to 4</p></block>
+        <block order="5"><p>2 to 5</p></block>
+        <block order="1"><p>3 to 6</p></block>
+        <block order="4"><p>4 to 7</p></block>
+        <block order="2"><p>5 to 5</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="eso-check-true">
+      <title>True or false?</title>
+      <statement correct="no"><p>A tub is 3 red to 8 yellow. If you pour in 5 more capfuls of each color, the shade gets paler.</p></statement>
+      <feedback><p>False. You're pouring in a <m>{1:1}</m> mixture, which is redder than <m>{3:8}</m>, so the tub gets redder. It becomes <m>{8:13}</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="eso-check-match">
+      <title>Say it another way</title>
+      <statement><p>Match each ratio of red to yellow with a sentence about it.</p></statement>
+      <cardsort>
+        <match><premise><m>{1:3}</m></premise><response order="4">One fourth of the dye is red.</response></match>
+        <match><premise><m>{3:1}</m></premise><response order="3">There's three times as much red as yellow.</response></match>
+        <match><premise><m>{1:2}</m></premise><response order="1">One third of the dye is red.</response></match>
+        <match><premise><m>{2:1}</m></premise><response order="2">One third of the dye is yellow.</response></match>
+      </cardsort>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="eso-practice">
+    <title>Practice</title>
+
+    <exercise label="eso-table">
+      <title>Fill in the table</title>
+      <statement>
+        <p>A trail mix has the same ratio of nuts to raisins in every batch. Complete the table. Then find the ratio in its smallest whole numbers.</p>
+        <tabular halign="center" row-headers="yes">
+          <row bottom="medium"><cell>Cups of nuts</cell><cell>6</cell><cell>3</cell><cell></cell><cell>15</cell></row>
+          <row><cell>Cups of raisins</cell><cell>8</cell><cell></cell><cell>20</cell><cell></cell></row>
+        </tabular>
+      </statement>
+      <answer><p>4 raisins with 3 nuts, 15 nuts with 20 raisins, and 20 raisins with 15 nuts. The ratio is <m>{3:4}</m>.</p></answer>
+      <solution><p>Half of the first column is 3 and 4. Five times <em>that</em> is 15 and 20. The last two columns turn out to be the same batch, asked about in two ways.</p></solution>
+    </exercise>
+
+    <exercise label="eso-beads">
+      <title>Read the bracelet</title>
+      <statement>
+        <p>This is part of a long string of beads. The pattern keeps going. T is teal, and G is gray.</p>
+        <image source="img/ch07-beads.svg" width="90%"><shortdescription>Ten beads on a string: T, T, T, G, G, T, T, T, G, G</shortdescription></image>
+        <p>Write a part-to-part ratio and a part-to-whole ratio for the pattern. A bracelet uses 40 beads. How many are teal? Another bracelet uses 18 <em>teal</em> beads. How many beads does it have in all?</p>
+      </statement>
+      <answer><p>For example, teal to gray is <m>{3:2}</m>, and teal to all is <m>{3:5}</m>. The first bracelet has 24 teal beads. The second has 30 beads in all.</p></answer>
+      <solution><p>The pattern repeats every 5 beads. Forty beads is 8 repeats, with <m>8\times3=24</m> teal. Eighteen teal beads is 6 repeats, and that's <m>6\times5=30</m> beads.</p></solution>
+    </exercise>
+
+    <exercise label="eso-redder">
+      <title>Which is redder?</title>
+      <statement><p>Which is redder, 3 red to 5 yellow or 5 red to 8 yellow? Find out in two different ways.</p></statement>
+      <answer><p>5 red to 8 yellow</p></answer>
+      <solution><p><em>Same amount of red.</em> <m>{3:5}</m> is <m>{15:25}</m>, and <m>{5:8}</m> is <m>{15:24}</m>. With the same red and less yellow, the second is redder. <em>The Pouring Theorem.</em> <m>{5:8}</m> is <m>{3:5}</m> with <m>{2:3}</m> poured in, and <m>{2:3}</m> is redder than <m>{3:5}</m> (it's <m>{6:9}</m>, and <m>{3:5}</m> is <m>{6:10}</m>). You could also compare the fractions that are red, <m>\frac38</m> and <m>\frac5{13}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="eso-playlist">
+      <title>Explain why</title>
+      <statement><p>A 30-song playlist has 3 fast songs for every 2 slow ones. Lena adds 6 fast songs and 4 slow songs. Omar takes the original and adds 5 of each. Without counting every song, explain whose playlist still has the same ratio, and which way the other one changed.</p></statement>
+      <solution><p>Lena's is still <m>{3:2}</m>, because the songs she added were in the ratio <m>{6:4}</m>, which is the same mix. Omar added a <m>{1:1}</m> mix, which has a smaller share of fast songs than <m>{3:2}</m>, so his playlist is a little slower than it was. (The original has 18 fast and 12 slow. Lena's has <m>{24:16}</m>, and Omar's has <m>{23:17}</m>.)</p></solution>
+    </exercise>
+
+    <exercise label="eso-trip">
+      <title>Field trip</title>
+      <statement><p>A school's rule for field trips is 2 adults for every 15 children. You're taking 90 children. How many adults do you need? On the morning of the trip, 15 children are sick, and so is one adult. Do you still meet the rule? A coworker says, <q>You can lose one adult for every child who's absent.</q> What's wrong with that?</p></statement>
+      <answer><p>12 adults. Yes: 75 children need 10 adults, and you have 11.</p></answer>
+      <solution><p>Ninety children is 6 groups of 15, so you need <m>6\times2=12</m> adults. Seventy-five children is 5 groups, so you need 10, and you have 11. Your coworker is subtracting the same amount from both parts. If 11 children were absent, 11 of the 12 adults could stay home, and one adult would be watching 79 children.</p></solution>
+    </exercise>
+
+    <exercise label="eso-rescue">
+      <title>Rescue the cup</title>
+      <statement><p>The target is 2 red to 3 yellow. Your cup has 5 red and 4 yellow. You can only add whole drops. What's the smallest number of drops that will fix it? Explain how you know that nothing smaller works.</p></statement>
+      <hint><p>List the cups that match the target. Which one is the first that has at least 5 red and at least 4 yellow?</p></hint>
+      <answer><p>6 drops: 1 red and 5 yellow</p></answer>
+      <solution><p>The matching cups are <m>{2:3}</m>, <m>{4:6}</m>, <m>{6:9}</m>, <m>{8:12}</m> and so on. The first two don't have enough red to hold the 5 you already have. So aim for <m>{6:9}</m>, and add 1 red and 5 yellow.</p></solution>
+    </exercise>
+
+    <exercise label="eso-rent">
+      <title>Three rooms</title>
+      <statement><p>Three roommates agree to split $1,440 in rent by the size of their bedrooms, which are in the ratio <m>3:4:5</m>. What does each one pay? One of them says, <q>We should each just pay a third.</q> Who would like that idea, and who wouldn't?</p></statement>
+      <answer><p>$360, $480 and $600</p></answer>
+      <solution><p>There are <m>3+4+5=12</m> parts, so each part is <m>1440\div12=120</m> dollars. The three shares are $360, $480 and $600. An equal split would be $480 each. That's cheaper for the person with the largest room, more expensive for the person with the smallest, and the same for the one in the middle.</p></solution>
+    </exercise>
+
+    <exercise label="eso-clubs">
+      <title>Two clubs merge</title>
+      <statement><p>The hiking club has 2 first-year students for every 3 older students, and 20 members in all. The climbing club has 5 first-years for every 3 older students, and 16 members in all. Nobody is in both. The clubs merge. Pat says the ratio is <m>{7:6}</m>. What is it really? Why didn't Pat's method work, even though it worked for Nia's free throws?</p></statement>
+      <answer><p><m>{1:1}</m></p></answer>
+      <solution><p>The hiking club has 8 first-years and 12 older students. The climbing club has 10 and 6. Together, that's 18 and 18. Pat added numbers from two ratios whose parts are different sizes: a part of the hiking club is 4 people, and a part of the climbing club is 2. Nia's numbers were actual shots.</p></solution>
+    </exercise>
+
+    <exercise label="eso-jug-orders">
+      <title><m>\star</m> Orders from two jugs</title>
+      <statement><p>You have plenty of Jug A (1 red to 2 yellow) and Jug B (3 red to 1 yellow), and nothing else.</p>
+      <p>(a) Which of these can you make: <m>{1:1}</m>, <m>{4:1}</m>, <m>{1:3}</m>, <m>{2:1}</m>?</p>
+      <p>(b) For each one that you can make, find how many cups of A and of B to use.</p></statement>
+      <hint><p>What does the Pouring Theorem say about the shades you can get? For (b), it may help to cut every cup into twelfths.</p></hint>
+      <answer><p>Only <m>{1:1}</m> and <m>{2:1}</m>. For <m>{1:1}</m>, use 3 cups of A and 2 of B. For <m>{2:1}</m>, use 1 cup of A and 4 of B.</p></answer>
+      <solution>
+        <p>(a) Jug A is <m>\frac13</m> red, and Jug B is <m>\frac34</m> red, so every mix is between those. <m>{4:1}</m> is <m>\frac45</m> red, which is too red. <m>{1:3}</m> is <m>\frac14</m> red, which is too pale. But <m>\frac12</m> and <m>\frac23</m> are in between.</p>
+        <p>(b) In twelfths of a cup, a cup of A has 4 red and 8 yellow, so it has 4 more yellow than red. A cup of B has 9 red and 3 yellow, 6 more red than yellow. For <m>{1:1}</m>, those have to balance: 3 cups of A (12 extra yellow) and 2 cups of B (12 extra red). For <m>{2:1}</m>, the fraction is <m>\frac8{12}</m>. A cup of A is short by 4 twelfths, and a cup of B is over by 1 twelfth, so it takes 4 cups of B to make up for each cup of A. Check: <m>4+4\times9=40</m> red and <m>8+4\times3=20</m> yellow.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="eso-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="eso-praxis-class">
+      <statement><p>The ratio of dogs to cats at a shelter is 5 to 4. There are 36 of these animals in all. How many are cats? <fillin mode="number" answer="16" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. There are 9 parts, so each part is 4 animals.</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>That's how many are dogs.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>It looks as though you divided 36 by 4. But 36 is all of the parts together. How many parts are there?</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's the size of one part. Cats are 4 parts.</p></feedback></test>
+          <feedback><p>Not yet. How many equal parts make up all 36 animals?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>5+4=9</m> parts, and <m>36\div9=4</m> animals in each. Cats are <m>4\times4=16</m>.</p></solution>
+    </exercise>
+
+    <exercise label="eso-praxis-table">
+      <statement><p>A student says that <m>{8:10}</m> is equivalent to <m>{5:7}</m>. Which question would best help the student find the mistake?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>If you put together two batches of 5 to 7, what would you have?</p></statement><feedback><p>Yes. That's 10 to 14, which shows how equivalent ratios really grow. With 10 of the second thing in both, the student can start to see that 8 to 10 is a different mix.</p></feedback></choice>
+        <choice><statement><p>What is the difference between 8 and 5?</p></statement><feedback><p>The student is probably already thinking about differences. This question points them back to the same mistake.</p></feedback></choice>
+        <choice><statement><p>Can you write the ratios as 10:8 and 7:5 instead?</p></statement><feedback><p>Reversing both ratios doesn't change whether they're equivalent, so nothing new comes to light.</p></feedback></choice>
+        <choice><statement><p>Did you remember to write the units?</p></statement><feedback><p>Labels are a good habit, but the student's mistake is adding 3 to both numbers.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="eso-praxis-concrete">
+      <statement><p>A mixture for a garden bed uses 2 buckets of sand, 3 buckets of compost and 7 buckets of soil. What fraction of the mixture is compost?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac37</m></p></statement><feedback><p>That compares the compost with only the soil.</p></feedback></choice>
+        <choice><statement><p><m>\frac13</m></p></statement><feedback><p>It's one of three <em>ingredients</em>, but the ingredients aren't in equal amounts.</p></feedback></choice>
+        <choice><statement><p><m>\frac39</m></p></statement><feedback><p>That compares the compost with everything else. The compost is part of the whole, too.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac14</m></p></statement><feedback><p>Yes. There are 12 buckets, and <m>\frac3{12}=\frac14</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="eso-praxis-lemon">
+      <statement><p>Four pitchers of lemonade are made from cups of lemon juice and cups of water. Which one has the strongest lemon taste?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2 juice, 6 water</p></statement><feedback><p>That's 1 to 3, or <m>\frac14</m> juice.</p></feedback></choice>
+        <choice><statement><p>4 juice, 11 water</p></statement><feedback><p>This has the most juice, but it also has the most water. It's <m>\frac4{15}</m> juice, which is less than <m>\frac27</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>2 juice, 5 water</p></statement><feedback><p>Yes. It's <m>\frac27</m> juice. For 4 cups of juice, it would have only 10 cups of water.</p></feedback></choice>
+        <choice><statement><p>1 juice, 4 water</p></statement><feedback><p>This has the least water, but it has the least juice, too. It's only <m>\frac15</m> juice.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

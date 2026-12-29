@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-09">
+  <title>Boss Level: No Scraps Left</title>
+
+  <introduction>
+    <p>Somebody donates two boxes of fabric squares, one dark and one light, with exactly the same number in each. You'd like to use up all of it. That turns out to be a much stranger wish than it sounds. Set aside 30 to 45 minutes, find a partner, and bring graph paper and two colors.</p>
+  </introduction>
+
+  <exploration xml:id="boss-quilt" label="boss-quilt">
+    <title>The quilt with nothing left over</title>
+    <introduction>
+      <p>A campus group sews small quilts for a children's hospital. Every quilt is a rectangle of same-size squares. The squares around the edge are dark, and all of the squares inside are light.</p>
+      <figure xml:id="fig-quilt">
+        <caption>A quilt that's 5 squares wide and 7 squares long</caption>
+        <image source="img/ch09b-quilt.svg" width="85%">
+          <shortdescription>A 5 by 7 rectangle of squares, with 20 dark squares around the edge and 15 light squares inside</shortdescription>
+        </image>
+      </figure>
+      <p>This one has 20 squares in its border and 15 inside, so 5 light squares would be left in the box. The group wants every quilt, all by itself, to have <em>exactly as many</em> squares inside as in its border. Are there any? How many? And how would you know that you'd found them all?</p>
+    </introduction>
+    <task>
+      <title>Hunt first</title>
+      <statement><p>Sketch at least four quilts of different sizes, and count both colors in each. Can you find one with more light squares than dark? Can you find one where the two are equal? Keep a list of everything you try, even the ones that don't work.</p></statement>
+      <hint><p>A quilt has to be at least 3 wide to have any inside at all.</p></hint>
+      <solution><p>Big quilts have more inside than border. A 10 by 10 has 36 in the border and 64 inside. Small ones have more border: a 4 by 4 has 12 and 4. So it seems as if they should balance somewhere in between. If you found one that's equal, keep it to yourself for a minute, and let's see whether there are others.</p></solution>
+    </task>
+    <task>
+      <title>Count it your way</title>
+      <statement><p>Let <m>w</m> be the width and <m>L</m> be the length, both measured in squares. Write an expression for the number of squares inside. Then write <em>two</em> expressions for the number in the border that come from two different ways of seeing it, and explain why they have to be equivalent.</p></statement>
+      <hint><p>The inside is a rectangle, too. How wide is it?</p></hint>
+      <solution>
+        <p>The border takes up one square at each end, so the inside is <m>w-2</m> by <m>L-2</m>, with <m>(w-2)(L-2)</m> squares.</p>
+        <p>Here are some ways to see the border:</p>
+        <p><ul>
+          <li><p>Two full-length rows, and what's left of the two sides: <m>2L+2(w-2)</m>.</p></li>
+          <li><p>All four sides, but the corners were counted twice: <m>2L+2w-4</m>.</p></li>
+          <li><p>Everything, minus the inside: <m>wL-(w-2)(L-2)</m>.</p></li>
+        </ul></p>
+        <p>They're equivalent because they all count the same squares. For the 5 by 7 quilt, each one gives 20.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Hold the width still</title>
+      <statement><p>Two variables at once are a lot to handle, so make every quilt 5 wide for now. When you add one more column to its length, how many dark squares do you add? How many light ones? Write an equation that says that the border and the inside are equal, and solve it.</p></statement>
+      <hint><p>Start from the 5 by 7 quilt, which is 5 light squares short. How much does each new column help?</p></hint>
+      <solution>
+        <p>A new column has 5 squares: 2 dark ones at the ends and 3 light ones between them. So each new column gains 1 for the light side. The 5 by 7 quilt is 5 short, so 5 more columns should do it. In symbols, the inside is <m>3(L-2)</m> and the border is <m>2L+6</m>:
+          <md>
+            <mrow>3(L-2) \amp= 2L+6</mrow>
+            <mrow>3L-6 \amp= 2L+6</mrow>
+            <mrow>L \amp= 12</mrow>
+          </md></p>
+        <p>A 5 by 12 quilt has <m>3\cdot 10=30</m> squares inside and <m>2\cdot 12+6=30</m> in its border. That's one with nothing left over!</p>
+      </solution>
+    </task>
+    <task>
+      <title>Skinny quilts</title>
+      <statement><p>Now try quilts that are 3 wide, and quilts that are 4 wide. Show that you'll never find a balanced one, no matter how long you make it. The two widths fail in different ways. What's the difference?</p></statement>
+      <solution>
+        <p>In a quilt 4 wide, each new column adds 2 dark and 2 light. The two sides grow at the same rate, so the gap never changes. The inside is <m>2(L-2)=2L-4</m> and the border is <m>2L+4</m>. Setting them equal gives <m>-4=4</m>, so there's no solution. The inside is always exactly 8 behind.</p>
+        <p>In a quilt 3 wide, each new column adds 2 dark squares and only 1 light one. The inside is <m>L-2</m> and the border is <m>2L+2</m>. This equation <em>does</em> have a solution, <m>L=-4</m>, but nobody can sew a quilt with a length of <m>-4</m>. The longer it gets, the farther behind the inside falls.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Draw the race</title>
+      <statement>
+        <p>Let the <em>lead</em> be the number of squares inside minus the number in the border. The 5 by 7 quilt has a lead of <m>-5</m>, and we're looking for a lead of 0. Make a table of the lead for widths 3, 4, 5, 6, 7 and 8, with lengths from 3 to 8. Then graph the lead against the length, one line for each width, all on the same axes.</p>
+        <p>What do you notice about the six lines? There's something here that you'd never guess from the tables of numbers alone.</p>
+      </statement>
+      <hint><p>You don't have to count every quilt. Find two leads for each width, and use the fact that the lead changes at a constant rate.</p></hint>
+      <solution>
+        <p>All six lines go through one point!</p>
+        <image source="img/ch09b-quilt-lines.svg" width="92%"><shortdescription>Six lines labeled by width, 3 to 8, all crossing at length 4 and lead negative 8; three reach zero at whole lengths</shortdescription></image>
+        <p>At length 4, every quilt has a lead of <m>-8</m>, whatever its width. Look again at the last task, and it makes sense. A quilt with a <em>length</em> of 4 is a quilt with a <em>width</em> of 4, turned sideways. And we know that those are always 8 behind.</p>
+        <p>The slope of each line is the number of light squares in a new column minus the 2 dark ones, which is <m>(w-2)-2=w-4</m>. So width 3 slopes down, width 4 is flat, and wider quilts climb faster and faster.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Find them all</title>
+      <statement><p>Use the point that all the lines share, along with the slopes, to write one expression for the lead of <em>any</em> quilt. When is it 0? Use what you know about whole numbers to find every balanced quilt, and explain how you know there aren't any more.</p></statement>
+      <hint><p>Start at length 4, where the lead is <m>-8</m>. Then take <m>L-4</m> steps, and each one adds <m>w-4</m>.</p></hint>
+      <solution>
+        <p>Starting from <m>-8</m> and taking <m>L-4</m> steps of size <m>w-4</m>, the lead is
+          <md>(w-4)(L-4)-8.</md>
+          (Test it on the 5 by 7 quilt: <m>1\cdot 3-8=-5</m>.) The lead is 0 when
+          <md>(w-4)(L-4)=8.</md></p>
+        <p>So we need two whole numbers with a product of 8. The pairs are <m>1\times 8</m> and <m>2\times 4</m>. (Two negative numbers can also make 8. But a quilt is at least 3 wide and 3 long, so neither number can be less than <m>-1</m>, and <m>-1\times -1</m> is only 1.)</p>
+        <p>Add 4 to each number to get back to the quilts: 5 by 12, and 6 by 8. Turning them sideways doesn't make new ones. Out of all the rectangles there are, <em>exactly two</em> are balanced.</p>
+        <image source="img/ch09b-quilt-two.svg" width="92%"><shortdescription>A 5 by 12 quilt with 30 border squares and 30 inside, and a 6 by 8 quilt with 24 of each</shortdescription></image>
+      </solution>
+    </task>
+    <task>
+      <title>At least as many</title>
+      <statement><p>A second group doesn't mind having dark squares left over. They just want <em>at least</em> as many light squares in each quilt as dark ones. For quilts that are 7 wide, which lengths work? What about quilts that are 13 wide?</p></statement>
+      <solution><p>For width 7, we need <m>3(L-4)-8\ge 0</m>. So <m>3(L-4)\ge 8</m>, which gives <m>L-4\ge 2\tfrac23</m> and <m>L\ge 6\tfrac23</m>. Lengths are whole numbers, so any length of 7 or more works. For width 13, <m>9(L-4)\ge 8</m> gives <m>L\ge 4\tfrac89</m>, so any length of 5 or more works. No width will ever let a length of 4 work, because at length 4 the lead is stuck at <m>-8</m>.</p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> Twice as light</title>
+      <statement><p>Another donor sends <em>twice</em> as many light squares as dark ones. Now which quilts, each one by itself, leave nothing over? There are four of them.</p></statement>
+      <hint><p>Set <m>(w-2)(L-2)</m> equal to twice the border. Can you turn your equation into <q>something times something equals a number</q>? Look at the equation from the original problem and guess what the 4s will turn into.</p></hint>
+      <solution>
+        <p>The equation is <m>(w-2)(L-2)=2(2w+2L-4)</m>. Multiply out both sides:
+          <md>
+            <mrow>wL-2w-2L+4 \amp= 4w+4L-8</mrow>
+            <mrow>wL-6w-6L \amp= -12</mrow>
+          </md></p>
+        <p>The left side is almost <m>(w-6)(L-6)</m>, which is <m>wL-6w-6L+36</m>. Add 36 to both sides:
+          <md>(w-6)(L-6)=24.</md></p>
+        <p>The factor pairs of 24 are <m>1\times 24</m>, <m>2\times 12</m>, <m>3\times 8</m> and <m>4\times 6</m>. Add 6 to each number: 7 by 30, 8 by 18, 9 by 14, and 10 by 12. (Two negatives can't work here either, since neither can be less than <m>-3</m>, and <m>-3\times -3</m> is only 9.) Check the last one: the border has <m>20+24-4=40</m> squares, and the inside has <m>8\times 10=80</m>.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>Look at what you used. You saw one border several ways, and you turned a picture into an equation. You met an equation with no solution, and one whose solution made no sense in the story. You graphed a family of lines. In the end, a question about fabric became a question about the factors of 8. That's what algebra is for: it lets you look at a problem in new clothes until you recognize it.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-09-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-09-teach-it" label="boss-09-teach-it">
+      <title>Ten minutes of algebra, no letters needed</title>
+      <introduction>
+        <p>Plan a 10-minute activity for a third-grade class that gets them thinking algebraically. They haven't used variables yet, and they don't need to. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Human balance.</em> A student holds out both arms like a scale. Two others read cards such as <m>6+3</m> and <m>5+4</m>, one for each arm, and the scale tips or stays level. Then hold up <m>8+5</m> and <m>\underline{\quad}+6</m>, and ask the class what would keep it level.</p></li>
+          <li><p><em>Be the graph.</em> Tape a line on the floor. One student walks while a partner counts to 10, and the rest of the class draws the motion in the air. Then draw a simple graph on the board, and ask for a volunteer to walk it.</p></li>
+          <li><p><em>How do you see it?</em> Show a plus sign made of 5 tiles, and then one with longer arms made of 9 tiles. Students color a copy to show how they counted. Then they predict the next size, and a much bigger one.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will students predict or decide before they find out? What will they make or write down? What one question will you ask at the end?</p></statement>
+        <solution><p>Plans vary. A strong one has a decision that everybody makes, not just the volunteer. (Thumbs up for level, sideways for tipped.) It also has something that students make, and a final question about <em>why</em>. For the balance, you might ask, <q>How could you tell without adding?</q> For the plus signs, try <q>Whose way of seeing makes size 10 the easiest to figure out?</q></p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A student who writes 13 in the blank of <m>8+5=\underline{\quad}+6</m>. Put 13 and 6 on one arm, and ask the scale what it thinks.</p></li>
+            <li><p>A student who walks a graph that goes up by walking toward the board, or by standing on a chair. Ask, <q>What does higher mean on this graph?</q></p></li>
+            <li><p>A student who says that the plus sign <q>goes up by 4</q> and stops there. That's a real rule. Ask where the 4 new tiles went, and then ask about size 10.</p></li>
+            <li><p>A student who notices that <m>6+5</m> balances <m>7+4</m> because <q>you moved one over.</q> Stop and let the class hear it, and ask whether that always works.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-09-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss09-lights">
+      <title>Lights along a path</title>
+      <statement><p>To light a garden path, you set up a pole at the start. Then for each section of the path, you add one more pole and hang 3 lanterns between it and the last one. How many pieces (poles and lanterns together) do you need for <m>n</m> sections? Write the expression in two ways. If you have 80 pieces of the right kinds, how many sections can you build?</p></statement>
+      <answer><p><m>4n+1</m>, or <m>(n+1)+3n</m>; 19 sections</p></answer>
+      <solution><p>Each section adds 1 pole and 3 lanterns, so with the first pole that's <m>4n+1</m>. Or count the poles and the lanterns separately: <m>(n+1)+3n</m>. For 80 pieces, <m>4n+1\le 80</m> gives <m>n\le 19.75</m>. So you can build 19 sections with 77 pieces, and 3 are left over.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-solve">
+      <title>Four to solve</title>
+      <statement><p>Solve each one. Say how many solutions there are.</p>
+        <p>(a) <m>4(x-1)=2x+10</m></p>
+        <p>(b) <m>7-2x\ge 15</m></p>
+        <p>(c) <m>3x+2=3(x+1)-1</m></p>
+        <p>(d) <m>x+6=x-6</m></p></statement>
+      <answer><p>(a) 7 (b) <m>x\le -4</m> (c) every number (d) none</p></answer>
+      <solution><p>(a) <m>4x-4=2x+10</m>, so <m>2x=14</m> and <m>x=7</m>, just one solution.</p>
+      <p>(b) Subtract 7 to get <m>-2x\ge 8</m>, and divide by <m>-2</m> to get <m>x\le -4</m>. There are infinitely many.</p>
+      <p>(c) The right side is <m>3x+3-1=3x+2</m>, the same as the left side, so every number works.</p>
+      <p>(d) Subtracting <m>x</m> leaves <m>6=-6</m>, which is never true, so there are no solutions.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-candles">
+      <title>Two candles</title>
+      <statement><p>A tall candle is 24 cm high and burns down 2 cm an hour. A wide candle is 18 cm high and burns down 1.25 cm an hour. They're lit at the same time. Write a rule for each height, and sketch both graphs. When are the candles the same height? Which one burns out first?</p></statement>
+      <answer><p>After 8 hours, when both are 8 cm tall. The tall one burns out first.</p></answer>
+      <solution><p>After <m>t</m> hours, the heights in centimeters are <m>24-2t</m> and <m>18-1.25t</m>. They're equal when <m>24-2t=18-1.25t</m>. Add <m>2t</m> and subtract 18 to get <m>6=0.75t</m>, so <m>t=8</m>. Both are then 8 cm tall. The tall candle burns out after 12 hours. The wide one lasts <m>18\div 1.25=14.4</m> hours.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-row">
+      <title>Explain why</title>
+      <statement><p>Pick any three whole numbers in a row and add them. The total is always 3 times the middle number. Explain why, using a variable. Does something like this happen with five numbers in a row? With four?</p></statement>
+      <hint><p>What if you let <m>n</m> be the <em>middle</em> number instead of the first?</p></hint>
+      <solution><p>Let <m>n</m> be the middle number. Then the three are <m>n-1</m>, <m>n</m> and <m>n+1</m>. The <m>-1</m> and the <m>+1</m> cancel, so the total is <m>3n</m>. With five in a row, the extras are <m>-2</m>, <m>-1</m>, 1 and 2, and they cancel, too, so the total is <m>5n</m>.</p>
+        <p>With four in a row there's no middle number. Starting from <m>n</m>, the total is <m>n+(n+1)+(n+2)+(n+3)=4n+6</m>. That's 2 more than <m>4(n+1)</m>, so it's never even a multiple of 4.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-elevator">
+      <title>Going up</title>
+      <statement><p>An elevator waits at floor 1 for 5 seconds, takes 9 seconds to go up to floor 4 at a steady speed, waits there for 10 seconds, and then goes down to floor 2 at the same speed. Graph the floor against the time. How long does the whole trip take? Is <q>time in, floor out</q> a function? What about <q>floor in, time out</q>?</p></statement>
+      <answer><p>30 seconds; yes; no</p></answer>
+      <solution><p>Going up 3 floors takes 9 seconds, so each floor takes 3 seconds, and going down 2 floors takes 6. The trip lasts <m>5+9+10+6=30</m> seconds. The graph goes from (0, 1) to (5, 1), up to (14, 4), across to (24, 4), and down to (30, 2). At every moment the elevator is in one place, so <q>time in, floor out</q> is a function. The other way isn't. Put in floor 4, and there are 10 whole seconds of answers.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-student">
+      <title>In a fifth-grade classroom</title>
+      <statement><p>A machine turns 3 into 7, 4 into 9, and 5 into 11. A student writes, <q>Rule: add 4, then add 5, then add 6.</q> What did the student do correctly? What makes this hard to use as a rule? What would you ask next?</p></statement>
+      <solution><p>The student compared each input with its output, which is the right place to look, and the arithmetic is correct. But this rule changes every time, so it can't tell you what happens to 20 until you've worked through all the inputs in between. Ask, <q>Can you find one set of directions that works for all three?</q> A useful nudge is to ask how the <em>outputs</em> change when the input goes up by 1. They go up by 2, so doubling must be part of it, and the rule is to double and add 1. You can also show the student that the two descriptions agree: <m>2x+1</m> is <m>x+(x+1)</m>, and <m>x+1</m> is 4, 5, 6.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-reading">
+      <title>Finish the book</title>
+      <statement><p>You've read 45 pages of a 320-page book, and your book club meets in 12 days. Write and solve an inequality for the number of pages, <m>p</m>, that you need to read each day. On the graph of pages read against days, what do the 45 and the <m>p</m> look like?</p></statement>
+      <answer><p><m>45+12p\ge 320</m>; at least 23 pages a day</p></answer>
+      <solution><p><m>12p\ge 275</m>, so <m>p\ge 22.9\ldots</m> If you read a whole number of pages each day, you need at least 23. That gets you to <m>45+276=321</m> pages, so you'll finish with a page to spare. On the graph, 45 is the starting value, where the line meets the vertical axis. The <m>p</m> is the slope, in pages per day.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-rules">
+      <title><m>\star</m> One, two, four</title>
+      <statement><p>A list begins 1, 2, 4. Find three sensible rules that give three <em>different</em> fourth numbers. For each one, write the rule in words, and give the first six numbers. Then find an explicit rule for at least two of them. Could the list be linear?</p></statement>
+      <hint><p>You know lists that multiply, lists that have constant second differences, and lists that repeat.</p></hint>
+      <solution><p>It can't be linear, since the changes are 1 and 2. Here are three possibilities:</p>
+        <p><ul>
+          <li><p><em>Double each time:</em> 1, 2, 4, 8, 16, 32. The <m>n</m>th number is <m>2^{n-1}</m>.</p></li>
+          <li><p><em>Add 1, then 2, then 3, and so on:</em> 1, 2, 4, 7, 11, 16. The second differences are all 1. To reach the <m>n</m>th number, you start at 1 and add <m>1+2+\cdots+(n-1)</m>, so it's <m>1+\dfrac{n(n-1)}{2}</m>.</p></li>
+          <li><p><em>Repeat the core 1, 2, 4:</em> 1, 2, 4, 1, 2, 4.</p></li>
+        </ul></p>
+        <p>The three rules agree for as long as we can see. That's why a good question about a pattern says how the pattern works, or asks for more than one answer.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-09-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss09-praxis-solve">
+      <statement><p>What value of <m>x</m> makes <m>3(2x-5)=4x+9</m> true? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Both sides are 57.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>It looks as though you started with <m>6x-5</m>. The 3 multiplies the 5, too.</p></feedback></test>
+          <test><numcmp value="-3"/><feedback><p>It looks as though you got <m>2x=-6</m>. To undo <q>minus 15,</q> do you add 15 or subtract it?</p></feedback></test>
+          <test><numcmp value="24"/><feedback><p>That's <m>2x</m>. What is <m>x</m>?</p></feedback></test>
+          <feedback><p>Not yet. Put your number into both sides and compare.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>6x-15=4x+9</m>, so <m>2x=24</m> and <m>x=12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-praxis-equivalent">
+      <statement><p>Which expression is equivalent to <m>5n-2(n-4)</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>3n-8</m></p></statement><feedback><p>Taking away 2 groups of <m>n-4</m> gives back 8. Test your choice with <m>n=10</m>.</p></feedback></choice>
+        <choice><statement><p><m>3n-4</m></p></statement><feedback><p>The 2 multiplies both parts of <m>n-4</m>. Then check the sign.</p></feedback></choice>
+        <choice><statement><p><m>3n^2-12n</m></p></statement><feedback><p>This subtracts <m>5n-2</m> first and then multiplies. Multiplication by the 2 comes before the subtraction.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>3n+8</m></p></statement><feedback><p>Yes: <m>5n-2n+8</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss09-praxis-words">
+      <statement><p>Which inequality represents <q>5 less than twice a number is at least 17</q>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>5-2n\ge 17</m></p></statement><feedback><p>This takes twice the number away from 5. What's <q>5 less than 20</q>?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>2n-5\ge 17</m></p></statement><feedback><p>Yes. Start with twice the number, take away 5, and the result is 17 or more.</p></feedback></choice>
+        <choice><statement><p><m>2n-5\le 17</m></p></statement><feedback><p>The left side is right. But <q>at least 17</q> means 17 or <em>more</em>.</p></feedback></choice>
+        <choice><statement><p><m>2(n-5)\ge 17</m></p></statement><feedback><p>This takes 5 away before doubling. The 5 is taken from <q>twice a number.</q></p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss09-praxis-linear">
+      <statement><p>Each list gives the outputs of a function for the inputs 1, 2, 3 and 4. Which list could come from a linear function?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>3, 6, 12, 24</p></statement><feedback><p>The changes are 3, 6 and 12. This one doubles.</p></feedback></choice>
+        <choice><statement><p>2, 5, 10, 17</p></statement><feedback><p>The changes are 3, 5 and 7. They grow steadily, but a line needs them to be equal.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10, 7, 4, 1</p></statement><feedback><p>Yes. The output changes by <m>-3</m> every time.</p></feedback></choice>
+        <choice><statement><p>1, 1, 2, 3</p></statement><feedback><p>The changes are 0, 1 and 1. A line can't be flat and then start to climb.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss09-praxis-pattern">
+      <statement><p>Figure 1 of a pattern is made of 7 tiles. Each figure after that has 6 more tiles than the one before it. How many tiles are in Figure 30? <fillin mode="number" answer="181" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It takes 29 steps of 6 to get from Figure 1 to Figure 30.</p></feedback></test>
+          <test><numcmp value="187"/><feedback><p>That's Figure 31. How many steps is it from Figure 1 to Figure 30?</p></feedback></test>
+          <test><numcmp value="180"/><feedback><p>That's <m>6\times 30</m>. Try the same method on Figure 1. Does it give 7?</p></feedback></test>
+          <test><numcmp value="210"/><feedback><p>That's <m>7\times 30</m>. Do Figure 2's tiles come in two groups of 7?</p></feedback></test>
+          <feedback><p>Not yet. Find Figures 2 and 3, and count how many 6s have been added to the first 7.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>7+29\times 6=181</m>. The rule for Figure <m>n</m> is <m>6n+1</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss09-praxis-class">
+      <statement><p>A student claims that the graphs of <m>y=2x+1</m> and <m>y=2x+5</m> will cross if you draw them far enough. Which explanation best addresses the student's misconception?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Both outputs go up by 2 at every step, so the second one always stays 4 ahead.</p></statement><feedback><p>Yes. It uses the constant rate to show why the gap can never close.</p></feedback></choice>
+        <choice><statement><p>The second graph is steeper, so it moves away from the first one.</p></statement><feedback><p>Both slopes are 2, so neither line is steeper.</p></feedback></choice>
+        <choice><statement><p>Two graphs can cross only if they have the same starting value.</p></statement><feedback><p>Lines with different starting values cross all the time. <m>y=x</m> and <m>y=2x-3</m> cross at <m>x=3</m>.</p></feedback></choice>
+        <choice><statement><p>The lines don't cross anywhere on the graph paper, so they never will.</p></statement><feedback><p>The student is asking about what happens <em>beyond</em> the paper. We need a reason that covers every <m>x</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

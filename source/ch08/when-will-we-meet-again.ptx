@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-when-will-we-meet-again">
+  <title>When Will We Meet Again?</title>
+
+  <introduction>
+    <p>You're waiting to turn, with your signal blinking. So is the car ahead of you. For a moment the two lights blink together. Then they drift, get completely out of step, and slowly drift back. If you've ever caught yourself watching this and rooting for them, this section is for you.</p>
+  </introduction>
+
+  <subsection xml:id="meet-again-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-lights" label="play-lights">
+      <title>Two lights</title>
+      <introduction>
+        <p>Two lights blink together at the start. After that, Light A blinks every 4 beats and Light B blinks every 6. Guess when they'll blink together again <em>before</em> you press Start. (Turn on the sound if the people around you won't mind.)</p>
+        <figure xml:id="fig-lights">
+          <caption>Two Lights. Each block shows one wait between blinks.</caption>
+          <interactive xml:id="int-lights" label="int-lights" iframe="widgets/when-will-we-meet-again.html?a=4&amp;b=6" width="100%" aspect="4:5">
+            <shortdescription>Two lights that blink on beats you choose, from 1 to 16, and stop the next time they blink together</shortdescription>
+            <static>
+              <p>With a partner, count beats out loud together. One of you claps on every 4th beat, and the other taps the table on every 6th. On what beat do you both make a sound?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Run 4 and 6. How close was your guess? If you guessed 24, so do plenty of people. What did you do to get 24, and why isn't it the answer?</p></statement>
+        <solution><p>They meet at beat 12. Many people multiply 4 by 6. The lights really do blink together at beat 24, but they've already met once by then.</p></solution>
+      </task>
+      <task>
+        <statement><p>Try 8 and 9, 8 and 12, 5 and 7, 6 and 9, and 5 and 10. For which pairs does multiplying give the right answer? For which do the lights meet early? Guess what makes the difference, and test your guess on two more pairs.</p></statement>
+        <hint><p>Which pairs have a factor in common, besides 1?</p></hint>
+        <answer><p>Multiplying works for 8 and 9 (beat 72) and for 5 and 7 (beat 35). The others meet early, at 24, 18 and 10. The ones that meet early have a common factor bigger than 1.</p></answer>
+      </task>
+      <task>
+        <statement><p>Set Light B to 12. Of the partners 7, 8, 9, 10 and 11 for Light A, which will have the shortest wait, and which the longest? Predict, then check.</p></statement>
+        <answer><p>The shortest is 8, which meets 12 at beat 24. The longest is 11, which takes 132 beats.</p></answer>
+      </task>
+      <task>
+        <statement><p>Run 8 and 12. Light A blinks 3 times and Light B blinks 2 times. Could a pair of lights ever meet for the first time after 6 blinks and 4 blinks? Explain.</p></statement>
+        <hint><p>What would have been happening halfway there?</p></hint>
+        <solution><p>No. If 6 of A's waits take as long as 4 of B's, then 3 of A's waits take as long as 2 of B's. So the lights would already have met, halfway there. Whenever the two counts have a common factor, there was an earlier meeting. So at the first meeting, the counts never have a common factor except 1.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="meet-again-lcm">
+    <title>What are the lights looking for?</title>
+
+    <p>A light that blinks every 8 beats blinks on the multiples of 8. A light that blinks every 12 beats blinks on the multiples of 12. They're together on the numbers that are in both lists.</p>
+
+    <figure xml:id="fig-trains">
+      <caption>Three 8s are as long as two 12s</caption>
+      <image source="img/ch08b-trains.svg" width="95%">
+        <shortdescription>A row of three blocks of length 8 above a row of two blocks of length 12. Both rows end at 24.</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="def-lcm">
+      <title>Least common multiple</title>
+      <statement><p><idx>least common multiple</idx><idx>LCM</idx>A <term>common multiple</term> of two counting numbers is a number that's a multiple of both. The smallest one is their <term>least common multiple</term>, or <term>LCM</term>. For example, the LCM of 8 and 12 is 24.</p></statement>
+    </definition>
+
+    <p>To find an LCM without much writing, list the multiples of the <em>larger</em> number, and stop at the first one that the smaller number goes into. For 8 and 12: is 12 a multiple of 8? No. Is 24? Yes. Done.</p>
+
+    <p>What happens after beat 24? The two lights have just blinked together, which is how they started. So the whole show plays over again, and they meet at 48, 72, 96, and so on. That means <em>every common multiple is a multiple of the LCM</em>. It also settles a question from <xref ref="sec-quick-tests" text="title"/>. If a number is a multiple of 4 and of 6, it doesn't have to be a multiple of 24. But it does have to be a multiple of 12.</p>
+
+    <p>You've been using LCMs for years, whenever you added fractions. To add <m>\frac58</m> and <m>\frac1{12}</m>, you need pieces that fit into both eighths and twelfths. The LCM tells you the biggest pieces that will do it, twenty-fourths:
+      <md>\frac58+\frac1{12}=\frac{15}{24}+\frac{2}{24}=\frac{17}{24}.</md></p>
+  </subsection>
+
+  <subsection xml:id="meet-again-gcf">
+    <title>What if you're splitting, not repeating?</title>
+
+    <p>Here's a different kind of problem. You're running field day for 48 fourth graders and 60 fifth graders. You want identical teams: every team has the same number of fourth graders, and every team has the same number of fifth graders. Nobody sits out. What's the largest number of teams you can make?</p>
+
+    <p>If there are 5 teams, the fourth graders can't be split evenly. The number of teams has to be a factor of 48 <em>and</em> a factor of 60.</p>
+
+    <definition xml:id="def-gcf">
+      <title>Greatest common factor</title>
+      <statement><p><idx>greatest common factor</idx><idx>GCF</idx>A <term>common factor</term> of two counting numbers is a number that's a factor of both. The largest one is their <term>greatest common factor</term>, or <term>GCF</term>.</p></statement>
+    </definition>
+
+    <p>You could list all ten factors of 48 and all twelve factors of 60. Or you could notice something about the difference.</p>
+
+    <theorem xml:id="thm-difference">
+      <title>Look at the difference</title>
+      <statement><p>Any common factor of two numbers is also a factor of their difference.</p></statement>
+      <proof><p>Suppose 48 fourth graders and 60 fifth graders both line up in rows of <m>d</m>, with every row full. Take away as many full rows of fifth graders as there are rows of fourth graders. The fifth graders who are left are still in full rows of <m>d</m>, and there are <m>60-48=12</m> of them. So <m>d</m> is a factor of 12. The same argument works for any two numbers.</p></proof>
+    </theorem>
+
+    <p>So the GCF of 48 and 60 has to be a factor of 12. And 12 itself works, since <m>48=12\times 4</m> and <m>60=12\times 5</m>. You can make 12 teams, each with 4 fourth graders and 5 fifth graders. We never listed anything.</p>
+
+    <p><idx><h>fraction</h><h>simplest form</h></idx>There's a fraction in that answer. Since both numbers are made of 12s,
+      <md>\frac{48}{60}=\frac{4\times 12}{5\times 12}=\frac45.</md>
+      Dividing the top and bottom by their GCF puts a fraction in <term>simplest form</term> in one step. If you divide by a smaller common factor, you'll still get there. It just takes more steps.</p>
+  </subsection>
+
+  <subsection xml:id="meet-again-recipes">
+    <title>Can you see both answers at once?</title>
+
+    <p>Write out the prime factorizations and line up the matching primes.</p>
+
+    <figure xml:id="fig-recipes">
+      <caption>The primes in 48 and in 60. Shaded columns are shared.</caption>
+      <image source="img/ch08b-recipes.svg" width="90%">
+        <shortdescription>48 is 2, 2, 2, 2, 3 and 60 is 2, 2, 3, 5. Two columns of 2s and one column of 3s are shared.</shortdescription>
+      </image>
+    </figure>
+
+    <p>A common factor can use only primes that <em>both</em> numbers have. The biggest one uses all of the shared columns: <m>2\times 2\times 3=12</m>. That's the GCF.</p>
+
+    <p>A common multiple needs enough primes to build <em>either</em> number. The smallest one uses each column once, and nothing extra: <m>2\times 2\times 2\times 2\times 3\times 5=240</m>. That's the LCM.</p>
+
+    <p>With exponents, compare one prime at a time. The GCF takes the smaller exponent, and the LCM takes the larger. (<m>5^0</m> means no 5s at all, so it's worth 1.)
+      <md>
+        <mrow>48 \amp = 2^4\times 3\times 5^0</mrow>
+        <mrow>60 \amp = 2^2\times 3\times 5</mrow>
+        <mrow>\text{GCF} \amp = 2^2\times 3\times 5^0=12</mrow>
+        <mrow>\text{LCM} \amp = 2^4\times 3\times 5=240</mrow>
+      </md></p>
+
+    <theorem xml:id="thm-gcf-lcm">
+      <title>Nothing gets lost</title>
+      <statement><p>For any two counting numbers <m>a</m> and <m>b</m>,
+        <md>\text{GCF}\times\text{LCM}=a\times b.</md></p></statement>
+      <proof><p>Count the tiles in the picture. All the tiles together multiply to <m>a\times b</m>. Now deal them out again. From each shared column, give one tile to the GCF and the other to the LCM. From every other column, give the only tile to the LCM. The GCF gets one tile from each shared column, and the LCM gets one tile from every column, which is just what they need. Every tile was used once, so the product is still <m>a\times b</m>.</p></proof>
+    </theorem>
+
+    <p>Check it: <m>12\times 240=2880</m>, and <m>48\times 60=2880</m>. This also explains the lights. Multiplying the two beats gives the right answer exactly when the GCF is 1. Otherwise they meet early, and the GCF tells you how many times too long your guess was.</p>
+  </subsection>
+
+  <subsection xml:id="meet-again-which">
+    <title>Which one does the question want?</title>
+
+    <p>The hard part of a word problem is usually deciding what to look for. Don't hunt for the words <q>greatest</q> and <q>least.</q> Ask what's happening.</p>
+
+    <p><ul>
+      <li><p>Is something <em>repeating</em> or piling up until two things match? You're building up multiples, so the answer is at least as big as both numbers. That's a <em>common multiple</em>.</p></li>
+      <li><p>Are you <em>splitting</em> amounts you already have into equal parts? You're breaking numbers down, so the answer is no bigger than either number. That's a <em>common factor</em>.</p></li>
+    </ul></p>
+
+    <exploration xml:id="play-cicadas" label="play-cicadas">
+      <title>Thirteen and seventeen</title>
+      <introduction>
+        <p>Some cicadas in the eastern United States live underground for years, and then nearly all of the ones in an area crawl out in the same spring, in enormous numbers. Some groups do it every 13 years. Others do it every 17 years. In 2024, a 13-year group and a 17-year group came out in the same spring.</p>
+      </introduction>
+      <task>
+        <statement><p>Those two groups are on fixed schedules. In what year will both come out together again? When was the time before 2024?</p></statement>
+        <hint><p>Is this repeating or splitting?</p></hint>
+        <solution><p>It's repeating, so we want the LCM of 13 and 17. They share no factor except 1, so it's <m>13\times 17=221</m> years. The next time is <m>2024+221=2245</m>. The last time was <m>2024-221=1803</m>, when Thomas Jefferson was president.</p></solution>
+      </task>
+      <task>
+        <statement><p>Imagine a predator whose numbers peak every 2, 3, 4, 5 or 6 years, starting in a year when the cicadas come out. For each cycle, how long is it until a peak year and a cicada year fall together again, if the cicadas come every 12 years? What if they come every 13?</p></statement>
+        <answer><p>Every 12 years: 12, 12, 12, 60 and 12 years. Every 13 years: 26, 39, 52, 65 and 78 years.</p></answer>
+      </task>
+      <task>
+        <statement><p>What advantage might a prime number of years give a cicada?</p></statement>
+        <solution><p>12 has a lot of factors, so a predator on a 2-, 3-, 4- or 6-year cycle would be there for every single 12-year cicada party. A prime such as 13 shares no factor with any smaller cycle, so the bad years are as rare as they can be. That's one idea scientists have suggested for why these cycles are prime. It's hard to test, and it isn't settled.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="meet-again-lens">
+    <title>Teacher's Lens</title>
+    <p>Fourth and fifth graders can find a GCF or an LCM long before they can say which one a story needs. Pictures of the story help more than key words do.</p>
+
+    <activity xml:id="lens-meet-again" label="lens-meet-again">
+      <title>What is the story doing?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo says, <q>The LCM of 6 and 10 is 60. You just multiply. It worked for 3 and 5 and for 4 and 7.</q></p></stack>
+          </sidebyside>
+          <p>Is 60 a common multiple of 6 and 10? What would you have Theo try next?</p>
+        </statement>
+        <solution><p>60 is a common multiple, so part of his answer is right, and multiplying will always give <em>a</em> common multiple. But 30 comes first. Have him lay out trains of 6 and 10, or clap the two rhythms, and watch for the first match. Then ask him to sort 3 and 5, 4 and 7, and 6 and 10 by whether his shortcut works. He's close to a real discovery: it works when the numbers have no common factor except 1.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat has a tip for parents: <q>If the problem says <em>most</em> or <em>greatest</em>, find the GCF. If it says <em>least</em> or <em>smallest</em>, find the LCM. Works every time!</q></p></stack>
+          </sidebyside>
+          <p>Try Pat's tip on this one: <q>Campus shuttles leave for the library every 8 minutes and for downtown every 12 minutes. You just missed both at the same moment. What's the <em>greatest</em> number of minutes you could wait before both leave together again?</q> What went wrong?</p>
+        </statement>
+        <solution><p>Pat's tip gives the GCF, which is 4. But neither shuttle even leaves at minute 4. Departures repeat, so this is a common multiple question, and the answer is 24 minutes. A word like <q>greatest</q> can be in any story. Have children act out or draw the story, and ask whether the answer should be bigger or smaller than the numbers.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>Why isn't there a <em>greatest</em> common multiple, or a <em>least</em> common factor?</q></p></stack>
+          </sidebyside>
+          <p>How would you answer her?</p>
+        </statement>
+        <solution><p>Let her look. The lights keep meeting forever, so the common multiples never stop, and there's no greatest one. There <em>is</em> a least common factor, but it's 1 every time, so it doesn't tell you anything. Only two of the four combinations are worth a name.</p></solution>
+      </task>
+      <task>
+        <statement><p>You want one story to introduce the GCF to fourth graders. Which pair of numbers would you start with: 12 and 18, 7 and 9, or 5 and 20? What does each pair show, and what does it hide?</p></statement>
+        <solution><p>12 and 18 is a good start. There are several common factors (1, 2, 3 and 6), so <q>greatest</q> means something. With 7 and 9 the only common factor is 1, which is a fine surprise for later but a confusing first example. With 5 and 20 the GCF is one of the numbers, so children may decide that the GCF is just the smaller number.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="meet-again-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ma-check-lights">
+      <title>Nine and twelve</title>
+      <statement><p>Two lights blink together. One blinks every 9 beats, and the other every 12. On what beat will they next blink together? <fillin mode="number" answer="36" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. That's four 9s and three 12s.</p></feedback></test>
+          <test><numcmp value="108"/><feedback><p>They are together at 108, but not for the first time. 9 and 12 share a factor, so they meet early.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's the GCF. Has either light blinked by beat 3?</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>You added. Is 21 a multiple of 9?</p></feedback></test>
+          <test><numcmp value="72"/><feedback><p>That's their second meeting. When was the first?</p></feedback></test>
+          <feedback><p>Not yet. Go through the multiples of 12 until you find one that 9 goes into.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The multiples of 12 are 12, 24, 36, and so on. The first one that's also a multiple of 9 is 36.</p></solution>
+    </exercise>
+
+    <exercise label="ma-check-which">
+      <title>Splitting or repeating?</title>
+      <statement><p>Which of these questions need a <em>greatest common factor</em>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>You have 40 red beads and 56 gold beads. What's the most identical bracelets you can make with none left over?</p></statement><feedback><p>The bracelets split the beads, so the number of bracelets is a factor of 40 and of 56.</p></feedback></choice>
+        <choice><statement><p>Practice is every 4 days and laundry is every 10 days. Both are today. When do they next land on the same day?</p></statement><feedback><p>The practice and laundry days repeat, so that one needs a common multiple.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A floor is 90 inches by 126 inches. What's the largest square tile that covers it with no cutting?</p></statement><feedback><p>The tile's side has to divide both 90 and 126, so it's a common factor.</p></feedback></choice>
+        <choice><statement><p>Tickets come in books of 6 and wristbands in packs of 15. What's the smallest number of each you can buy to have the same number of both?</p></statement><feedback><p>The books and packs pile up until the totals match, so that one needs a common multiple.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ma-check-pairs">
+      <title>First meetings</title>
+      <statement><p>Match each pair of numbers with its LCM.</p></statement>
+      <cardsort>
+        <match><premise>6 and 9</premise><response order="4">18</response></match>
+        <match><premise>7 and 14</premise><response order="1">14</response></match>
+        <match><premise>5 and 8</premise><response order="2">40</response></match>
+        <match><premise>10 and 12</premise><response order="3">60</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="ma-check-smaller">
+      <title>How big can it be?</title>
+      <statement correct="no"><p>True or false: the GCF of two different counting numbers is always smaller than both of them.</p></statement>
+      <feedback><p>It's false. The GCF of 4 and 12 is 4, because 4 is a factor of itself. The GCF can equal the smaller number, but it can't be bigger than that.</p></feedback>
+    </exercise>
+
+    <exercise label="ma-check-primes">
+      <title>Only the recipes</title>
+      <statement><p>Suppose <m>a=2^3\times 3\times 7</m> and <m>b=2^2\times 3^2</m>. What's the GCF of <m>a</m> and <m>b</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>2^3\times 3^2\times 7</m></p></statement><feedback><p>This has enough primes to build either number, so it's the LCM.</p></feedback></choice>
+        <choice><statement><p><m>2\times 3</m></p></statement><feedback><p>Those primes are shared, but there's another 2 that both numbers have.</p></feedback></choice>
+        <choice><statement><p><m>2^5\times 3^3\times 7</m></p></statement><feedback><p>Adding the exponents multiplies the two numbers together.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>2^2\times 3</m></p></statement><feedback><p>Yes. Both numbers have two 2s and one 3, and nothing else in common.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ma-check-neighbors">
+      <title>Next-door neighbors</title>
+      <statement><p>These steps prove that 1 is the only common factor of two whole numbers in a row, such as 35 and 36. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="4"><p>Suppose <m>d</m> is a common factor of a number and the next number.</p></block>
+        <block order="2"><p>Then <m>d</m> is also a factor of the difference between those two numbers.</p></block>
+        <block order="1"><p>That difference is 1, so <m>d</m> is a factor of 1.</p></block>
+        <block order="3"><p>The only factor of 1 is 1 itself, so <m>d=1</m>.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="meet-again-practice">
+    <title>Practice</title>
+
+    <exercise label="ma-compute">
+      <statement><p>Find the GCF and the LCM of each pair. Use a different method each time if you can.</p><p><ol marker="(a)">
+        <li><p>18 and 24</p></li>
+        <li><p>14 and 15</p></li>
+        <li><p>9 and 36</p></li>
+        <li><p><m>2^3\times 3\times 5</m> and <m>2^2\times 3^3</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) 6 and 72; (b) 1 and 210; (c) 9 and 36; (d) 12 and 1,080</p></answer>
+      <solution><p>(a) The difference is 6, and 6 is a factor of both, so the GCF is 6. Then the LCM is <m>18\times 24\div 6=72</m>.</p>
+      <p>(b) They're neighbors, so the GCF is 1 and the LCM is <m>14\times 15=210</m>.</p>
+      <p>(c) 9 is a factor of 36, so the GCF is 9 and the LCM is 36.</p>
+      <p>(d) The GCF is <m>2^2\times 3=12</m>, and the LCM is <m>2^3\times 3^3\times 5=1080</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ma-stories">
+      <statement><p>For each story, say whether things are repeating or splitting. Then answer the question.</p><p><ol marker="(a)">
+        <li><p>Dev waters the plants every 6 days, and Priya cleans the kitchen every 8 days. They did both today. In how many days will both chores land on the same day again?</p></li>
+        <li><p>You have ribbons 84 cm and 60 cm long. You want to cut both into equal pieces, all the same length, with nothing wasted. What's the longest the pieces can be?</p></li>
+        <li><p>Thank-you cards come in boxes of 10 and envelopes in packs of 8. What's the smallest number of each you can buy to come out even?</p></li>
+        <li><p>A choir has 36 altos and 27 tenors. They'll stand in rows with the same number in every row, and no row mixes altos and tenors. What's the largest number that can be in a row?</p></li>
+      </ol></p></statement>
+      <answer><p>(a) repeating, 24 days.</p>
+      <p>(b) splitting, 12 cm.</p>
+      <p>(c) repeating, 40 cards and 40 envelopes (4 boxes and 5 packs).</p>
+      <p>(d) splitting, 9 in a row</p></answer>
+    </exercise>
+
+    <exercise label="ma-read-recipes">
+      <statement>
+        <p>This picture shows the prime factors of two numbers, <m>A</m> and <m>B</m>, lined up in columns. Find both numbers, their GCF and their LCM. Then draw a picture like this for 40 and 28, and use it to find their GCF and LCM.</p>
+        <image source="img/ch08b-recipe-read.svg" width="75%"><shortdescription>A is 2, 2, 3, 7. B is 2, 3, 3. One column of 2s and one column of 3s are shared.</shortdescription></image>
+      </statement>
+      <answer><p><m>A=84</m> and <m>B=18</m>, with GCF 6 and LCM 252. For 40 and 28, the GCF is 4 and the LCM is 280.</p></answer>
+      <solution><p><m>A=2\times 2\times 3\times 7=84</m> and <m>B=2\times 3\times 3=18</m>. The shared columns give <m>2\times 3=6</m>. All the columns give <m>2\times 2\times 3\times 3\times 7=252</m>. For 40 and 28, two columns of 2s are shared. The extra tiles are a 2 and a 5 for 40, and a 7 for 28. So the GCF is 4 and the LCM is <m>4\times 2\times 5\times 7=280</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ma-missing">
+      <statement><p>Two numbers have GCF 4 and LCM 120. One of them is 24. What's the other? How do you know there's only one answer?</p></statement>
+      <hint><p>What's the product of the two numbers?</p></hint>
+      <answer><p>20</p></answer>
+      <solution><p>The product of the two numbers is <m>4\times 120=480</m>, so the other one is <m>480\div 24=20</m>. The product decides it, so nothing else can work. Check: the GCF of 24 and 20 is 4, and their LCM is 120.</p></solution>
+    </exercise>
+
+    <exercise label="ma-simplify">
+      <statement><p>Three students simplify <m>\frac{84}{126}</m>. Jonah divides the top and bottom by 2, then by 3, then by 7. Mei divides by 42. Luis divides by 6 and calls it finished. What does each student get? What would you say to each one?</p></statement>
+      <answer><p>Jonah and Mei both get <m>\frac23</m>. Luis gets <m>\frac{14}{21}</m>.</p></answer>
+      <solution><p>Jonah and Mei both get <m>\frac23</m>. Jonah found the GCF in pieces, since <m>2\times 3\times 7=42</m>, and that's a perfectly good way to do it. Luis has an equal fraction, but 14 and 21 still share a 7. You could ask him, <q>How can you check whether there's anything left to divide by?</q> Then have all three compare what they divided by in all.</p></solution>
+    </exercise>
+
+    <exercise label="ma-extremes">
+      <statement><p>When is the LCM of two different numbers equal to the larger number? When is it equal to their product? Explain both answers using blinking lights.</p></statement>
+      <solution><p>It equals the larger number when the larger is a multiple of the smaller. Then every blink of the slow light is also a blink of the fast one, so they meet the very next time the slow one blinks. It equals the product when the GCF is 1. By the time they meet, the fast light has to have blinked as many times as the slow light's number of beats, because the two counts can't be reduced any further.</p></solution>
+    </exercise>
+
+    <exercise label="ma-three-lights">
+      <statement><p>Three lights blink every 4, 6 and 10 beats. They start together. When do all three blink together again? Is the GCF of the three numbers times their LCM equal to <m>4\times 6\times 10</m>?</p></statement>
+      <hint><p>When do the first two meet? Now treat that as a single light.</p></hint>
+      <answer><p>At beat 60. No: <m>2\times 60=120</m>, but the product is 240.</p></answer>
+      <solution><p>The lights for 4 and 6 are together every 12 beats. That acts like a light with beat 12, and the LCM of 12 and 10 is 60. The GCF of all three is 2, and <m>2\times 60</m> is only 120. With two numbers, each column in the picture has one tile or two. With three numbers a column can have three tiles, and then the GCF and LCM can't use them all up. Here all three numbers have a 2, so one of those 2s is left out.</p></solution>
+    </exercise>
+
+    <exercise label="ma-class-story">
+      <statement><p>A fifth-grade class is asked to write a story problem whose answer is the LCM of 6 and 9. One student writes, <q>I have 6 apples and 9 oranges. What is the LCM?</q> What does the student understand about word problems, and what's missing? Write a story of your own that would help.</p></statement>
+      <solution><p>The student knows that a story needs numbers and a question. But nothing in the story makes anyone <em>need</em> a common multiple. You could ask, <q>What's happening to the apples?</q> In a story for the LCM, two things have to repeat or pile up until they match. For example: <q>One ride at the fair leaves every 6 minutes, and another leaves every 9 minutes. They just left together. How long until that happens again?</q> (18 minutes.)</p></solution>
+    </exercise>
+
+    <exercise label="ma-near-miss">
+      <title><m>\star</m> Near misses</title>
+      <statement><p>Run 6 and 10, and look at how far apart the blinks of Light A and Light B are. List the blinks for each light up to beat 30. What's the closest they come without blinking together? Try 5 and 8, 8 and 12, and 9 and 15. Make a conjecture about the closest near miss. Then prove as much of it as you can.</p></statement>
+      <hint><p>A near miss is the difference between a multiple of one number and a multiple of the other.</p></hint>
+      <solution>
+        <p>For 6 and 10, the blinks are 6, 12, 18, 24, 30 and 10, 20, 30. The closest near miss is 2 beats (10 and 12, or 18 and 20). For 5 and 8 it's 1 (15 and 16). For 8 and 12 it's 4. For 9 and 15 it's 3. The conjecture: the closest near miss is the GCF.</p>
+        <p>Here's part of a proof. Suppose the GCF is <m>g</m>. Then both numbers are multiples of <m>g</m>, so every blink of either light is on a multiple of <m>g</m>. Two different multiples of <m>g</m> are at least <m>g</m> apart, so no near miss is ever closer than <m>g</m>. The other half says that a miss of exactly <m>g</m> always happens somewhere, as long as the two beats are different. That's true too, but it's harder, and it's one of the first big theorems in a number theory course.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="meet-again-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ma-praxis-gcf">
+      <statement><p>What is the greatest common factor of 36 and 84?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>4</p></statement><feedback><p>4 is a common factor, but both numbers are also multiples of 3.</p></feedback></choice>
+        <choice><statement><p>6</p></statement><feedback><p>6 is a common factor. Divide both numbers by 6 and see if they still share something.</p></feedback></choice>
+        <choice correct="yes"><statement><p>12</p></statement><feedback><p>Yes. <m>36=12\times 3</m> and <m>84=12\times 7</m>, and 3 and 7 share nothing more.</p></feedback></choice>
+        <choice><statement><p>252</p></statement><feedback><p>That's the least common multiple. A factor of 36 can't be bigger than 36.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ma-praxis-story">
+      <statement><p>A librarian has 72 mystery books and 90 biographies to give to classrooms. Every classroom must get the same number of mysteries and the same number of biographies, and all the books must be given away. What is the greatest number of classrooms that can receive books? <fillin mode="number" answer="18" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each classroom gets 4 mysteries and 5 biographies.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>9 classrooms would work, but each would get 8 and 10 books. Could those be split again?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>6 classrooms would work, but it isn't the greatest number. Each would get 12 and 15 books.</p></feedback></test>
+          <test><numcmp value="360"/><feedback><p>That's the LCM. There aren't even 360 books. Are the books repeating or being split?</p></feedback></test>
+          <feedback><p>Not yet. The number of classrooms has to be a factor of 72 and of 90.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The books are being split, so we want the GCF of 72 and 90. Their difference is 18, and 18 is a factor of both: <m>72=18\times 4</m> and <m>90=18\times 5</m>. So 18 classrooms.</p></solution>
+    </exercise>
+
+    <exercise label="ma-praxis-student">
+      <statement><p>To find the least common multiple of 4 and 10, a student writes 4, 8, 12, 16, 20, 24 and 10, 20, 30. The student answers, <q>2.</q> Which is the most likely explanation?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The student listed multiples correctly but then gave the greatest common factor.</p></statement><feedback><p>Yes. The lists are just right, and 20 is in both. The student may have mixed up the two names at the last step.</p></feedback></choice>
+        <choice><statement><p>The student can't list multiples of 4 and 10.</p></statement><feedback><p>Check the lists again. They're correct.</p></feedback></choice>
+        <choice><statement><p>The student stopped each list too soon.</p></statement><feedback><p>Both lists go far enough to show 20, so there was no need to go on.</p></feedback></choice>
+        <choice><statement><p>The student multiplied 4 and 10.</p></statement><feedback><p>That would have given 40.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ma-praxis-three">
+      <statement><p>What is the least common multiple of 6, 8 and 9?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>24</p></statement><feedback><p>24 is a multiple of 6 and 8. Is it a multiple of 9?</p></feedback></choice>
+        <choice correct="yes"><statement><p>72</p></statement><feedback><p>Yes. You need three 2s for the 8 and two 3s for the 9, and those take care of the 6.</p></feedback></choice>
+        <choice><statement><p>144</p></statement><feedback><p>That's a common multiple, but there's a smaller one.</p></feedback></choice>
+        <choice><statement><p>432</p></statement><feedback><p>That's the product of all three, which is a common multiple but far from the least.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

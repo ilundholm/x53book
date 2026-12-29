@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-balance">
+  <title>The Balance</title>
+
+  <introduction>
+    <p>Quick, before you read another line: what number goes in the blank?
+      <md>8+4=\underline{\qquad}+5</md>
+      A great many children in elementary school say 12. That answer isn't careless, and it has very little to do with adding. It's about the smallest, quietest symbol on the page.</p>
+  </introduction>
+
+  <subsection xml:id="the-balance-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-the-balance" label="play-the-balance">
+      <title>What's in the bag?</title>
+      <introduction>
+        <p>Every bag on this scale is sealed, and every bag holds the same number of blocks. (The bags themselves weigh nothing. It's a very expensive scale.) You can take things off the pans or add matching ones. If the scale tips, make it level again. Find out what one bag holds.</p>
+        <figure xml:id="fig-the-balance">
+          <caption>The Balance</caption>
+          <interactive xml:id="int-the-balance" label="int-the-balance" iframe="widgets/the-balance.html" width="100%" aspect="4:5">
+            <shortdescription>A pan balance with sealed bags and blocks; add or remove items and keep it level to find what one bag holds</shortdescription>
+            <static>
+              <p>Seal the same secret number of paper clips into each of several envelopes. Put 3 envelopes and 2 loose clips on one side of the table, and 1 envelope and enough loose clips to match on the other. (If each envelope holds 4, that takes 10.) Challenge a friend to find the secret number by taking the same thing away from both sides.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Solve Puzzle 1. What did you do first? Find somebody who did something else first. Did you end up in the same place?</p></statement>
+        <answer><p>Each bag holds 4 blocks, whatever order you use.</p></answer>
+      </task>
+      <task>
+        <statement><p>Solve Puzzles 2 through 5. One or two of them may surprise you.</p></statement>
+        <hint><p>A block can be cut in half. A bag can be empty.</p></hint>
+        <answer><p>Puzzle 2: 2 blocks. Puzzle 3: <m>5\tfrac12</m>. Puzzle 4: the bag is empty, so 0. Puzzle 5: <m>3\tfrac12</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Make a list of moves that always keep a level scale level. Then try to break your list. Is there anything on it that could fail?</p></statement>
+        <answer><p>Do the same thing to both pans: add the same amount, take away the same amount, or keep the same fraction (half of each side, a third of each side).</p></answer>
+      </task>
+      <task>
+        <statement><p>The page writes a line for every level position. In Puzzle 1, the lines all look different. What's the same about all of them?</p></statement>
+        <solution><p>The number 4 makes every one of them true. The lines look different, but they all tell the same truth about the bag, and the last line says it most plainly.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="the-balance-equal">
+    <title>What does the equal sign say?</title>
+
+    <p>The number that goes in the blank at the top of this section is 7, because <m>8+4</m> is 12 and <m>7+5</m> is 12. In a 1999 report, Karen Falkner, Linda Levi and Thomas Carpenter described giving that problem to children in first through sixth grade. Most of the children wrote 12 or 17.</p>
+
+    <p>Those answers make sense if you think about what the children had seen. Page after page, the equal sign came right before a blank, and the blank was where the answer went. So the sign seems to mean <q>now write the answer.</q> Do that and you get 12. Add everything in sight, and you get 17. A calculator doesn't help, since its <m>=</m> key really does mean <q>go.</q></p>
+
+    <definition xml:id="def-equation">
+      <title>Equation</title>
+      <statement>
+        <p><idx>equal sign</idx><idx>equation</idx><idx><h>equation</h><h>solution of</h></idx>The <term>equal sign</term> says that the two sides are the same number. An <term>equation</term> is a statement that two expressions are equal. A <term>solution</term> of an equation is a number that makes it true when you put it in place of the variable, and to <term>solve</term> an equation is to find all of its solutions.</p>
+      </statement>
+    </definition>
+
+    <p>An expression is like a phrase, and an equation is like a sentence. <m>3b+2</m> names a number, the way <q>my tallest cousin</q> names a person. You can't call it true or false. But <m>3b+2=14</m> claims something, so it can be true or false, depending on <m>b</m>.</p>
+
+    <p>That means an equation doesn't need an answer on the right, or even an operation. All of these are equations, and all but the last are true:
+      <md>
+        <mrow>12 \amp= 7+5</mrow>
+        <mrow>9 \amp= 9</mrow>
+        <mrow>6+3 \amp= 10-1</mrow>
+        <mrow>6+3 \amp= 9+1</mrow>
+      </md></p>
+
+    <p>The man who made up the symbol would agree. In 1557, Robert Recorde, a Welsh doctor and textbook writer, got tired of writing <q>is equal to</q> over and over. He used a pair of parallel lines instead, because, he said, no two things can be more equal.</p>
+  </subsection>
+
+  <subsection xml:id="the-balance-moves">
+    <title>Why are you allowed to do that?</title>
+
+    <p>Here's Puzzle 1, move by move. You may have been taught to solve an equation by writing lines like these. Now you can see what they're reporting.</p>
+
+    <figure xml:id="fig-balance-steps">
+      <caption>Take a bag from each side, take 2 blocks from each side, keep half of each side</caption>
+      <image source="img/ch09-balance-steps.svg" width="95%">
+        <shortdescription>Four level balances showing 3b+2=b+10, then 2b+2=10, then 2b=8, then b=4</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-balance">
+      <title>The Balance Principle</title>
+      <statement><p><idx>Balance Principle</idx>If you add the same number to both sides of an equation, subtract the same number from both sides, or multiply or divide both sides by the same number <em>other than 0</em>, then the new equation has exactly the same solutions as the old one.</p></statement>
+      <proof>
+        <p>Suppose a number makes the old equation true. Then its two sides are the same number, and doing the same thing to the same number gives the same result. So the new equation is true, too. No solutions get lost.</p>
+        <p>Could a <em>new</em> solution sneak in? No, because each of these moves can be undone. If you added 5, subtract 5. If you divided by 3, multiply by 3. Undoing is also a legal move, so anything that makes the new equation true makes the old one true as well.</p>
+      </proof>
+    </theorem>
+
+    <p>Multiplying by 0 is left out because it's the one move you can't undo. It turns every equation, even <m>3=5</m>, into <m>0=0</m>.</p>
+
+    <example xml:id="ex-beyond-scale">
+      <title>When the scale runs out</title>
+      <statement><p>Solve <m>5x-8=2x+7</m>.</p></statement>
+      <solution>
+        <p>You can't put <q>minus 8 blocks</q> on a pan, but the Balance Principle still works, because it's about numbers and not about blocks.</p>
+        <p><md>
+          <mrow>5x-8 \amp= 2x+7</mrow>
+          <mrow>3x-8 \amp= 7 \quad\text{(subtract }2x)</mrow>
+          <mrow>3x \amp= 15 \quad\text{(add 8)}</mrow>
+          <mrow>x \amp= 5 \quad\text{(divide by 3)}</mrow>
+        </md></p>
+        <p>Check in the <em>first</em> line: <m>5\cdot 5-8=17</m> and <m>2\cdot 5+7=17</m>. It balances. We chose to add 8 because it undoes the <q>minus 8.</q></p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="the-balance-none">
+    <title>Does every equation have an answer?</title>
+
+    <exploration xml:id="play-fill" label="play-fill">
+      <title>Now you fill the bags</title>
+      <introduction>
+        <p>This time the bags are open. You choose how many blocks go in each one, from 0 to 12. You can also change what's on the pans. The strip at the bottom remembers which side was heavier.</p>
+        <figure xml:id="fig-fill">
+          <caption>The Balance, with open bags</caption>
+          <interactive xml:id="int-fill" label="int-fill" iframe="widgets/the-balance.html?mode=fill" width="100%" aspect="4:5">
+            <shortdescription>Choose how many blocks go in every bag and see which side of the balance is heavier; the pans can be changed</shortdescription>
+            <static>
+              <p>Make a table for <m>3b+2</m> and <m>b+10</m> with <m>b</m> from 0 to 12. Mark whether the left side is less than, equal to, or greater than the right. Then change the numbers and the bags, and try to make a table that never balances and one that always does.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Slide through all the numbers from 0 to 12. Describe what the strip looks like. Why does the scale switch sides only once?</p></statement>
+        <solution><p>It shows <m>\lt</m> for 0 through 3, <m>=</m> at 4, and <m>\gt</m> from 5 on. The left pan has two more bags than the right, so every block you add to each bag gives the left side 2 more blocks than the right side gets. The left side starts out behind, catches up and pulls ahead. It can't come back.</p></solution>
+      </task>
+      <task>
+        <statement><p>Change the pans so that <em>no</em> number balances. How can you be sure that 1000 wouldn't work, either?</p></statement>
+        <hint><p>What if neither side ever catches up?</p></hint>
+        <answer><p>Put the same number of bags on both pans, but different numbers of blocks. For example, <m>2b+5=2b+3</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Change the pans so that <em>every</em> number balances.</p></statement>
+        <answer><p>Put the same number of bags <em>and</em> the same number of blocks on both pans.</p></answer>
+      </task>
+      <task>
+        <statement><p>Make an equation that does have a solution, but whose strip never shows an equal sign. Where is the solution hiding?</p></statement>
+        <solution><p>The solution could be between two whole numbers. For <m>3b+2=b+9</m>, the strip switches from <m>\lt</m> at 3 to <m>\gt</m> at 4, and the solution is <m>3\tfrac12</m>. It could also be more than 12, or less than 0, where no bag can go.</p></solution>
+      </task>
+    </exploration>
+
+    <p><idx><h>equation</h><h>with no solution</h></idx><idx><h>equation</h><h>true for every number</h></idx>Try solving <m>2b+5=2b+3</m> with legal moves. Take two bags off each side, and you're left with <m>5=3</m>. That isn't a mistake. It's a message: the original equation is true exactly when 5 is 3, which is never. So there's <term>no solution</term>. With <m>2b+3=2b+3</m>, you're left with <m>3=3</m>, which is true no matter what was in the bags. So <em>every number</em> is a solution.</p>
+
+    <p>Those are the only possibilities for an equation like this. If the two sides have different numbers of <m>x</m>'s, there's exactly one solution, because one side gains on the other at a steady pace and passes it only once. If they have the same number of <m>x</m>'s, there's either none or all of them, and the numbers left over decide which.</p>
+  </subsection>
+
+  <subsection xml:id="the-balance-lens">
+    <title>Teacher's Lens</title>
+    <p>What a child believes about the equal sign stays hidden until you ask the right question. A page of <m>8+4=\underline{\quad}</m> will never show you.</p>
+
+    <activity xml:id="lens-the-balance" label="lens-the-balance">
+      <title>What does the sign mean to them?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo had 5 stickers, got 3, and then got 2 more. He writes <m>5+3=8+2=10</m>.</p></stack>
+          </sidebyside>
+          <p>Milo's answer is right. What's wrong with what he wrote, and why does it matter?</p>
+        </statement>
+        <solution><p>He wrote down the story in the order it happened, using <m>=</m> to mean <q>and then I got.</q> But his line also claims that <m>5+3</m> equals <m>8+2</m>, and it doesn't. It matters because soon he'll need the equal sign to mean something exact. Praise the thinking, then ask him to read just the front part, <m>5+3=8+2</m>, and say whether the two sides are the same. Two lines fix it: <m>5+3=8</m> and <m>8+2=10</m>. So does an arrow.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa marks <m>9=4+5</m> <q>false.</q> She says, <q>It's backwards. The answer goes last.</q></p></stack>
+          </sidebyside>
+          <p>What would you show Rosa? Write three true-or-false equations you'd like to hear her talk about.</p>
+        </statement>
+        <solution><p>Rosa has a rule about where answers go, probably from seeing only one kind of equation. Put 9 blocks on one side of a balance and 4 and 5 on the other. Then turn the balance around. Is it still level? Good equations to discuss include <m>7=7</m> (no operation at all), <m>6+2=2+6</m>, and <m>4+3=7+1</m>, which is false but tempting. Ask her to decide, and then to convince you.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat says, <q>Algebra is about moving things. Take the number across the equal sign and flip its sign. Done!</q></p></stack>
+          </sidebyside>
+          <p>For <m>x+6=10</m>, Pat's method gives <m>x=10-6</m>. Does the 6 really move? What could go wrong for someone who only knows Pat's version?</p>
+        </statement>
+        <solution><p>Nothing moves. We subtract 6 from both sides, and on the left it leaves 0, so the 6 seems to jump across. Pat's shortcut works for adding and subtracting. But a student who only knows <q>move it and flip it</q> may turn <m>3x=12</m> into <m>x=12-3</m>, since there's no sense of <em>what's being undone</em>. The balance shows why it should be <q>keep a third of each side.</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="the-balance-check">
+    <title>Check Yourself</title>
+
+    <exercise label="bal-check-blank">
+      <title>Fill it in</title>
+      <statement><p><m>14+9=</m> <fillin mode="number" answer="11" width="5"/> <m>+\,12</m></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Both sides are 23.</p></feedback></test>
+          <test><numcmp value="23"/><feedback><p>That's <m>14+9</m>, but there's still a 12 on the right side. What makes the two sides the same?</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>That's all three numbers added together. The equal sign splits the line into two sides. What is each side worth?</p></feedback></test>
+          <feedback><p>Not yet. Find the value of the left side first. The right side has to match it.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Try it without adding: 12 is 3 more than 9.</p></hint>
+      <solution><p>The left side is 23, and <m>11+12=23</m>. Or notice that 12 is 3 more than 9, so the blank must be 3 less than 14.</p></solution>
+    </exercise>
+
+    <exercise label="bal-check-which">
+      <title>Phrase or sentence?</title>
+      <statement><p>Which of these is an expression and <em>not</em> an equation?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>8=8</m></p></statement><feedback><p>It's short, but it does claim that two things are equal. It's an equation, and a true one.</p></feedback></choice>
+        <choice><statement><p><m>6=2+3</m></p></statement><feedback><p>This is an equation that happens to be false. Being false doesn't stop it from being a statement.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>4(n-1)+7</m></p></statement><feedback><p>Right. It names a number, but it doesn't say anything about that number, so it can't be true or false.</p></feedback></choice>
+        <choice><statement><p><m>x=3x-10</m></p></statement><feedback><p>There's an equal sign with an expression on each side, so it's an equation. (It's true when <m>x</m> is 5.)</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bal-check-tf">
+      <title>True or false?</title>
+      <statement correct="yes"><p>The equation <m>6+7=5+9-1</m> is true.</p></statement>
+      <feedback><p>It's true. Both sides are 13. If you said false because <m>6+7</m> isn't 5, you read the equal sign as <q>the answer comes next.</q> Compare the two whole sides.</p></feedback>
+    </exercise>
+
+    <exercise label="bal-check-solve">
+      <title>Bags on both sides</title>
+      <statement><p>Solve <m>6x+5=2x+33</m>. <m>x=</m> <fillin mode="number" answer="7" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Both sides are 47 when <m>x=7</m>.</p></feedback></test>
+          <test><numcmp value="3.5"/><feedback><p>It looks as though you got <m>8x=28</m>. To clear the <m>2x</m> from the right side, what do you do to <em>both</em> sides?</p></feedback></test>
+          <test><numcmp value="9.5"/><feedback><p>It looks as though you got <m>4x=38</m>. Think of the 5 as blocks on the left pan. How do you get rid of them?</p></feedback></test>
+          <test><numcmp value="28"/><feedback><p>You're at <m>4x=28</m>, so 28 is what <em>four</em> bags hold.</p></feedback></test>
+          <feedback><p>Not yet. Put your number in for both <m>x</m>'s. Which side is heavier?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Take 2 bags off each pan first.</p></hint>
+      <solution><p>Subtract <m>2x</m> from both sides: <m>4x+5=33</m>. Subtract 5: <m>4x=28</m>. Divide by 4: <m>x=7</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bal-check-match">
+      <title>How many solutions?</title>
+      <statement><p>Match each equation with its solutions.</p></statement>
+      <cardsort>
+        <match><premise><m>3b+4=3b+9</m></premise><response order="3">No number works</response></match>
+        <match><premise><m>2b+10=b+10+b</m></premise><response order="1">Every number works</response></match>
+        <match><premise><m>4b+1=b+1</m></premise><response order="4">Only 0 works</response></match>
+        <match><premise><m>5b=2b+6</m></premise><response order="2">Only 2 works</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="bal-check-order">
+      <title>Put it in order</title>
+      <statement><p>These lines solve <m>7x-3=4x+18</m> by clearing the <m>x</m>'s from the right side first. Drag them into order.</p></statement>
+      <blocks>
+        <block order="4"><p><m>{7x-3=4x+18}</m></p></block>
+        <block order="2"><p><m>{3x-3=18}</m></p></block>
+        <block order="5"><p><m>{3x=21}</m></p></block>
+        <block order="1"><p><m>{x=7}</m></p></block>
+        <block order="3"><p>Check: <m>49-3=46</m> and <m>28+18=46</m></p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="the-balance-practice">
+    <title>Practice</title>
+
+    <exercise label="bal-relational">
+      <statement><p>Fill in each blank <em>without</em> working out either side. Say how you knew.</p>
+        <p>(a) <m>37+46=\underline{\quad}+40</m></p>
+        <p>(b) <m>5\times 18=10\times\underline{\quad}</m></p>
+        <p>(c) <m>93-28=\underline{\quad}-30</m></p></statement>
+      <hint><p>In (a), 40 is 6 less than 46. What has to happen to 37 so that the total stays the same?</p></hint>
+      <answer><p>(a) 43 (b) 9 (c) 95</p></answer>
+      <solution><p>(a) 40 is 6 less than 46, so the other number has to be 6 more than 37: 43.</p>
+      <p>(b) 10 is twice 5, so the other number has to be half of 18: 9.</p>
+      <p>(c) We're taking away 2 more, so we need to start with 2 more: 95. A child who can do this is already thinking algebraically.</p></solution>
+    </exercise>
+
+    <exercise label="bal-read">
+      <statement>
+        <p>Write the equation this balance shows. Then find what's in each bag, and draw the balance after each move.</p>
+        <image source="img/ch09-balance-read.svg" width="75%"><shortdescription>A level balance with 4 bags and 3 blocks on the left, 2 bags and 9 blocks on the right</shortdescription></image>
+      </statement>
+      <answer><p><m>4b+3=2b+9</m>, and <m>b=3</m>.</p></answer>
+      <solution><p>Take 2 bags from each side: <m>2b+3=9</m>. Take 3 blocks from each side: <m>2b=6</m>. Keep half of each side: <m>b=3</m>. Check: <m>4\cdot 3+3=15</m> and <m>2\cdot 3+9=15</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bal-solve-three">
+      <statement><p>Solve each equation, and check your answer in the original.</p>
+        <p>(a) <m>7x+2=4x+23</m></p>
+        <p>(b) <m>10-2x=x+1</m></p>
+        <p>(c) <m>\dfrac{x}{3}+2=9</m></p></statement>
+      <answer><p>(a) 7 (b) 3 (c) 21</p></answer>
+      <solution><p>(a) Subtract <m>4x</m>: <m>3x+2=23</m>. Subtract 2: <m>3x=21</m>. So <m>x=7</m>, and both sides are 51.</p>
+        <p>(b) Add <m>2x</m>: <m>10=3x+1</m>. Subtract 1: <m>9=3x</m>. So <m>x=3</m>, and both sides are 4.</p>
+        <p>(c) Subtract 2: <m>\frac{x}{3}=7</m>. Multiply by 3: <m>x=21</m>, and <m>7+2=9</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bal-sort">
+      <statement><p>A friend says, <q><m>x+2=5</m> is a false equation, because <m>x+2</m> isn't 5. It's <m>x+2</m>.</q> Explain what's going on. What makes this equation different from <m>4+2=5</m>?</p></statement>
+      <solution><p><m>4+2=5</m> is false, and nothing can change that. But <m>x+2=5</m> isn't true or false until we know what number <m>x</m> is. It's true when <m>x</m> is 3 and false for every other number. Solving it means asking which numbers would make it true.</p></solution>
+    </exercise>
+
+    <exercise label="bal-design">
+      <statement><p>Finish the equation <m>4x+6=\underline{\qquad}</m> in three ways, using at least one <m>x</m> on the right side each time, so that it has (a) exactly one solution, (b) no solutions, and (c) every number as a solution.</p></statement>
+      <solution><p>Many answers work.</p>
+      <p>(a) <m>4x+6=2x+10</m> has the solution 2. Any number of <m>x</m>'s other than 4 will give exactly one solution.</p>
+      <p>(b) <m>4x+6=4x+1</m> has none.</p>
+      <p>(c) <m>4x+6=2x+6+2x</m> is true for every number, because the right side is the left side in a different order.</p></solution>
+    </exercise>
+
+    <exercise label="bal-student">
+      <title>In a sixth-grade classroom</title>
+      <statement><p>To solve <m>4x+6=22</m>, a student writes <m>10x=22</m> on the next line. What was the student thinking? Use bags and blocks to show what went wrong, and write a question you could ask.</p></statement>
+      <hint><p>If each bag holds 1 block, how many blocks are on the left? What if each bag holds 5?</p></hint>
+      <solution><p>The student added <m>4+6</m> and kept the <m>x</m>, perhaps because the plus sign looked like an order to add. But 4 bags and 6 loose blocks aren't 10 bags. A good question: <q>If each bag held 5, how many blocks would be in <m>4x+6</m>? How many in <m>10x</m>?</q> The first is 26 and the second is 50. The solution is <m>x=4</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bal-scooter">
+      <statement><p>One scooter company charges 2 dollars to start a scooter and 30 cents a minute to ride. Another charges 5 dollars to start and 15 cents a minute. For what length of ride do they cost the same? Write an equation, solve it, and say who should use which.</p></statement>
+      <hint><p>Work in cents if you'd like to avoid decimals.</p></hint>
+      <solution><p>Let <m>m</m> be the number of minutes. In cents, <m>200+30m=500+15m</m>. Subtract <m>15m</m>: <m>200+15m=500</m>. Subtract 200: <m>15m=300</m>. So <m>m=20</m>, and either ride costs 8 dollars. For rides under 20 minutes, the first company is cheaper. For longer rides, the second one is.</p></solution>
+    </exercise>
+
+    <exercise label="bal-zero">
+      <statement><p>Someone <q>solves</q> <m>x+3=8</m> by multiplying both sides by 0, and announces that every number is a solution. Which part of the proof of the Balance Principle breaks down? Explain it to a friend.</p></statement>
+      <solution><p>The first part is fine: 5 makes <m>x+3=8</m> true, and it makes <m>0=0</m> true as well. The second part breaks. That part says we can undo the move, but you can't undo multiplying by 0. Once both sides are 0, there's no way to tell what they used to be. So the new equation lets in extra solutions, such as 100, that never worked in the old one.</p></solution>
+    </exercise>
+
+    <exercise label="bal-rigged">
+      <title><m>\star</m> The rigged scale</title>
+      <statement><p>A scale at a yard sale isn't fair. One of its pans is heavier than the other, though nobody knows by how much. You put 3 identical bags on the left pan, and it takes 26 blocks on the right to make it level. You switch sides: with the 3 bags on the right, it takes only 16 blocks on the left.</p>
+        <p>(a) Which pan is heavier, and by how many blocks? How much is in each bag?</p>
+        <p>(b) Find a rule that gives an object's true weight from its two readings on any scale like this, and explain why it works.</p></statement>
+      <hint><p>Let <m>p</m> be the extra weight of the left pan, in blocks, and let <m>w</m> be the weight of the 3 bags. Write an equation for each reading.</p></hint>
+      <solution><p>(a) The first reading says <m>w+p=26</m>. The second says <m>16+p=w</m>, so <m>w</m> is <m>p</m> more than 16 and <m>p</m> less than 26. That puts it exactly in the middle: <m>w=21</m> and <m>p=5</m>. The left pan is heavier by 5 blocks, and each bag holds <m>21\div 3=7</m>.</p>
+        <p>(b) Average the two readings. One reading is too high by <m>p</m> and the other is too low by <m>p</m>, so the errors cancel when you add them: <m>(w+p)+(w-p)=2w</m>. Half of the total is the true weight, even if you never find out what <m>p</m> is.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="the-balance-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="bal-praxis-solve">
+      <statement><p>What value of <m>y</m> makes <m>7y-4=3y+12</m> true? <fillin mode="number" answer="4" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Both sides are 24.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>It looks as though you got <m>4y=8</m>. To undo <q>minus 4,</q> do you add 4 or subtract it?</p></feedback></test>
+          <test><numcmp value="1.6"/><feedback><p>It looks as though you got <m>10y=16</m>. The <m>3y</m> has to be subtracted from both sides.</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>That's <m>4y</m>. What is one <m>y</m>?</p></feedback></test>
+          <feedback><p>Not yet. Put your number into both sides and compare.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Subtract <m>3y</m> from both sides to get <m>4y-4=12</m>. Add 4 to get <m>4y=16</m>, so <m>y=4</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bal-praxis-student">
+      <statement><p>A second grader is asked to complete <m>9+6=\underline{\quad}+7</m> and writes 15 in the blank. Which statement best describes the student's thinking?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student doesn't know the sum of 9 and 6.</p></statement><feedback><p>The student found that sum correctly. It's 15.</p></feedback></choice>
+        <choice><statement><p>The student added all three of the numbers.</p></statement><feedback><p>That would have given 22.</p></feedback></choice>
+        <choice><statement><p>The student thinks that addition can be done in any order.</p></statement><feedback><p>That's true of addition, and it doesn't explain the 15.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student sees the equal sign as a signal to write the answer.</p></statement><feedback><p>Yes. The student wrote the answer to <m>9+6</m> and didn't compare the two sides. The blank should be 8.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bal-praxis-many">
+      <statement><p>How many solutions does <m>3x+8=x+5+2x</m> have?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>None</p></statement><feedback><p>Yes. The right side is <m>3x+5</m>, so both sides have the same number of <m>x</m>'s, and 8 isn't 5.</p></feedback></choice>
+        <choice><statement><p>Exactly one</p></statement><feedback><p>Gather the <m>x</m>'s on the right side. How many are on each side?</p></feedback></choice>
+        <choice><statement><p>Exactly two</p></statement><feedback><p>An equation of this kind has none, exactly one, or every number.</p></feedback></choice>
+        <choice><statement><p>Infinitely many</p></statement><feedback><p>That would happen if both sides were the same expression. Compare the numbers without an <m>x</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bal-praxis-same">
+      <statement><p>Which equation has the same solution as <m>6x+8=20</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>3x+8=10</m></p></statement><feedback><p>The <m>6x</m> and the 20 were cut in half, but the 8 wasn't. <q>Half of each side</q> means half of everything on it.</p></feedback></choice>
+        <choice><statement><p><m>14x=20</m></p></statement><feedback><p>The 6 counts <m>x</m>'s and the 8 counts ones, so they can't be added together.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>3x+4=10</m></p></statement><feedback><p>Yes. Everything on both sides was cut in half, and <m>x=2</m> solves both equations.</p></feedback></choice>
+        <choice><statement><p><m>6x=28</m></p></statement><feedback><p>The 8 was taken from the left side but added to the right side.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

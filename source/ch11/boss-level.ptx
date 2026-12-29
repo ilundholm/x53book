@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-11">
+  <title>Boss Level: The Fire Alarm</title>
+
+  <introduction>
+    <p>A game gets interrupted, and there's a prize on the table. Who gets what? People have argued about this question for hundreds of years, and you have everything you need to settle it. Set aside 30 to 45 minutes, find a partner, and bring a coin.</p>
+  </introduction>
+
+  <exploration xml:id="boss-fire-alarm" label="boss-fire-alarm">
+    <title>Sixty-four tickets and a fire alarm</title>
+    <introduction>
+      <p>Imani and Cole are at an arcade with 64 prize tickets that they won together. They agree to flip a coin for them. On heads, Imani wins the round. On tails, Cole does. The first to win 4 rounds gets all 64 tickets.</p>
+      <p>Imani is ahead, 2 rounds to 1, when the fire alarm goes off. (It's burnt popcorn. Everyone is fine.) The arcade closes for the night, and the game will never be finished. How should they split the tickets?</p>
+      <figure xml:id="fig-fire-alarm">
+        <caption>The score when the alarm rang</caption>
+        <image source="img/ch11-fire-alarm.svg" width="78%">
+          <shortdescription>Two rows of four circles. Imani has two filled in and Cole has one filled in.</shortdescription>
+        </image>
+      </figure>
+    </introduction>
+    <task>
+      <title>Argue first</title>
+      <statement>
+        <p>Here are three proposals. <em>Pat:</em> Imani is winning, so Imani gets all 64. <em>Cole:</em> nobody won, so it's 32 each. <em>Imani:</em> split them by rounds won so far, 2 to 1, so I get two thirds.</p>
+        <p>Which do you like best? For each one, invent a different score, still with nobody at 4, where that proposal would be hard to defend. Then write down your own split for a score of 2 to 1.</p>
+      </statement>
+      <hint><p>Try each rule on a score of 1 to 0 and on a score of 3 to 0.</p></hint>
+      <solution><p>After just one flip, with a score of 1 to 0, Pat's rule <em>and</em> Imani's rule both hand over all 64 tickets. That's a lot for one flip out of a game that needs at least four. At 3 to 0, Cole's rule gives them 32 each, though Imani needs only one more head and Cole needs four tails in a row. Each rule looks at the past, or ignores the score completely. None of them asks what was about to happen.</p></solution>
+    </task>
+    <task>
+      <title>Finish the game anyway</title>
+      <statement><p>How many more rounds does Imani need? How many does Cole need? What's the greatest number of rounds the game could still last? Use a coin to finish the game 20 times, always starting from 2 to 1. What percent of the time does Imani win? Combine your results with other people's if you can.</p></statement>
+      <hint><p>You can stop each game as soon as somebody reaches 4.</p></hint>
+      <solution><p>Imani needs 2 and Cole needs 3. If neither has won after 3 more rounds, then Imani has won 1 of them and Cole has won 2, so the score is 3 to 3 and the next round decides it. That's 4 more rounds at the most. With 20 games, you might see almost anything from 50% to 90% for Imani. With a few hundred, you'll settle near 69%.</p></solution>
+    </task>
+    <task>
+      <title>Count the stories</title>
+      <statement><p>Imagine that they <em>always</em> flip exactly 4 more times, even if somebody has already won. How many stories are there? In how many does Imani win the prize? Turn your answer into a fair split of the 64 tickets. And why is it all right to imagine flips that would never have happened?</p></statement>
+      <hint><p>Imani wins if at least 2 of the 4 flips are heads. List the 16 ways the flips could go, or use the triangle in the Practice of <xref ref="sec-goal-rush" text="title"/>.</p></hint>
+      <solution>
+        <p>There are <m>2^4=16</m> equally likely stories. Imani wins with 2, 3 or 4 heads, and that's <m>6+4+1=11</m> of them. Cole wins the other 5. So Imani's chance is <m>\tfrac{11}{16}</m>, and a fair split is <m>\tfrac{11}{16}\times64=44</m> tickets for Imani and 20 for Cole.</p>
+        <p>The extra flips can't change who won. Once Imani has 2 more heads, Cole can't get 3 tails in what's left of 4 flips. We add the pretend flips so that all 16 stories are the same length and <em>equally likely</em>. Without them, HH would sit in the list next to HTTT as if they had the same chance, and they don't: <m>\tfrac14</m> and <m>\tfrac{1}{16}</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <title>One flip at a time</title>
+      <statement>
+        <p>Here's a completely different way to see it. Suppose the alarm had rung with the score at 3 to 3. The split should be 32 and 32. Now suppose it rang at 3 to 2, with Imani ahead. One more flip would lead to one of two places: Imani wins all 64, or it's 3 to 3 and Imani's share is 32. Those are equally likely, so Imani's share should be halfway between, which is 48.</p>
+        <p>Use that idea to fill in the rest of the table of Imani's fair shares. Do you get the same answer for 2 to 1 that you got by counting stories?</p>
+        <table xml:id="table-shares">
+          <title>Imani's fair share of 64 tickets</title>
+          <tabular halign="center" row-headers="yes">
+            <row header="yes" bottom="medium"><cell>Rounds won</cell><cell>Cole 3</cell><cell>Cole 2</cell><cell>Cole 1</cell><cell>Cole 0</cell></row>
+            <row><cell>Imani 3</cell><cell>32</cell><cell>48</cell><cell>?</cell><cell>?</cell></row>
+            <row><cell>Imani 2</cell><cell>?</cell><cell>?</cell><cell>?</cell><cell>?</cell></row>
+            <row><cell>Imani 1</cell><cell>?</cell><cell>?</cell><cell>?</cell><cell>?</cell></row>
+            <row><cell>Imani 0</cell><cell>?</cell><cell>?</cell><cell>?</cell><cell>?</cell></row>
+          </tabular>
+        </table>
+      </statement>
+      <hint><p>If Imani wins the next flip, move up one row. If Cole wins it, move one column to the left. Moving off the top is worth 64, and moving off the left side is worth 0.</p></hint>
+      <solution>
+        <p>Each number is the average of the one above it and the one to its left.</p>
+        <tabular halign="center" row-headers="yes">
+          <row header="yes" bottom="medium"><cell></cell><cell>Cole 3</cell><cell>Cole 2</cell><cell>Cole 1</cell><cell>Cole 0</cell></row>
+          <row><cell>Imani 3</cell><cell>32</cell><cell>48</cell><cell>56</cell><cell>60</cell></row>
+          <row><cell>Imani 2</cell><cell>16</cell><cell>32</cell><cell>44</cell><cell>52</cell></row>
+          <row><cell>Imani 1</cell><cell>8</cell><cell>20</cell><cell>32</cell><cell>42</cell></row>
+          <row><cell>Imani 0</cell><cell>4</cell><cell>12</cell><cell>22</cell><cell>32</cell></row>
+        </tabular>
+        <p>At 2 to 1, Imani's share is the average of 56 and 32, which is 44. That's the same answer as before, by a different road. Every entry is an <em>expected value</em>: what the unfinished game is worth to Imani at that moment.</p>
+      </solution>
+    </task>
+    <task>
+      <title>What's a flip worth?</title>
+      <statement><p>Use your table. How many tickets is it worth to win the very first flip of the game? How many tickets is it worth to win the flip at 3 to 3? It's the same coin. Why isn't it the same value?</p></statement>
+      <solution><p>Before the first flip, the share is 32. After winning it, the score is 1 to 0 and the share is 42, a gain of 10 tickets. At 3 to 3, winning takes you from 32 to 64, a gain of 32. The coin is the same, but early flips can still be undone by later ones, and the last one can't. It's no accident that everyone holds their breath at the end of a close game.</p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> An unfair coin</title>
+      <statement><p>Suppose it wasn't a coin at all but a game of skill, and Imani wins each round with probability <m>\tfrac35</m>. What's Imani's fair share at 3 to 3? At 2 to 1? How does your averaging rule have to change?</p></statement>
+      <hint><p>Imagine 5 typical flips from the same score. In 3 of them you move up, and in 2 of them you move left.</p></hint>
+      <solution>
+        <p>The two directions aren't equally likely anymore, so use an expected value instead of a plain average: <m>\tfrac35</m> of the number above plus <m>\tfrac25</m> of the number to the left.</p>
+        <p>As fractions of the prize, the shares are 0.6 at 3 to 3, then <m>0.6+0.4\times0.6=0.84</m> at 3 to 2, and <m>0.6+0.4\times0.84=0.936</m> at 3 to 1. In the next row, 2 to 3 is <m>0.6\times0.6=0.36</m>, 2 to 2 is <m>0.6\times0.84+0.4\times0.36=0.648</m>, and 2 to 1 is <m>0.6\times0.936+0.4\times0.648=0.8208</m>.</p>
+        <p>So Imani's share is about 38 tickets at 3 to 3, and about 53 tickets at 2 to 1.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>This is a famous question, usually called the <em>problem of points</em>. In 1654, Blaise Pascal and Pierre de Fermat worked it out in a series of letters, and many people count those letters as the beginning of the mathematics of chance. Counting imaginary rounds and working backward one round at a time are both ideas they discussed. You've now done both.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-11-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-11-teach-it" label="boss-11-teach-it">
+      <title>Ten minutes of chance</title>
+      <introduction>
+        <p>Plan a 10-minute activity about chance for a fifth-grade class. Children this age have plenty of experience with games and not much with probability, so let them play first and name things later. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>What's in the bag?</em> Put 8 tiles in two colors into a paper bag. Students draw one tile at a time, record it, and put it back. After every 10 draws, they revise their guess about what's inside.</p></li>
+          <li><p><em>Pick your number.</em> Eleven students each take a number from 2 to 12. When two dice add up to your number, take a step forward. First to 5 steps wins. Then everyone picks again, and this time numbers can be shared.</p></li>
+          <li><p><em>Would you take this deal?</em> Show Anchor and Bolt from <xref ref="sec-fair-or-not" text="title"/>. Students choose one, race a partner, and then argue about whether the game is fair.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to play and record, and 2 minutes to talk. What prediction will students make before they start? What will they write down? What one question will you ask at the end?</p></statement>
+        <solution><p>Plans vary. A strong one has a prediction that students commit to, a record that the whole class can see (such as a dot plot on the board), and a final question that asks for a reason, such as <q>Why did so many people switch to 6, 7 and 8?</q> A question like <q>Did everyone have fun?</q> can wait until recess.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A student who says a color or a number is <q>due.</q> Ask how the bag or the dice would know.</p></li>
+            <li><p>A student who's sure about the bag after 3 draws. Ask, <q>How would you feel about that guess if the next 5 were the other color?</q></p></li>
+            <li><p>A student who counts colors instead of tiles (<q>two colors, so half and half</q>). Ask what the bag would look like if that were true, and whether the draws agree.</p></li>
+            <li><p>A student whose number never comes up and who is getting discouraged. Offer a switch, and ask how they'll choose the new number.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-11-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss11-tiles">
+      <title>Tiles in a bag</title>
+      <statement><p>A bag holds 20 tiles, some orange and the rest teal. The probability of drawing an orange one is 0.35. How many of each are there? If you draw two tiles and don't put the first one back, what's the probability that both are orange?</p></statement>
+      <answer><p>7 orange and 13 teal; <m>\tfrac{21}{190}\approx11\%</m></p></answer>
+      <solution><p><m>0.35\times20=7</m> orange tiles, so 13 are teal. For two orange tiles, multiply along the path: <m>\tfrac{7}{20}\times\tfrac{6}{19}=\tfrac{42}{380}=\tfrac{21}{190}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-cone">
+      <title>Surprise me</title>
+      <statement><p>An ice cream shop has 2 kinds of cones, 6 flavors and 4 toppings. You say <q>surprise me,</q> and they choose one of each at random. How many different surprises are there? What's the probability that you get mint with sprinkles, if that's one of the flavors and one of the toppings?</p></statement>
+      <answer><p>48; <m>\tfrac{2}{48}=\tfrac{1}{24}</m></p></answer>
+      <solution><p>There are <m>2\times6\times4=48</m> equally likely surprises. Mint with sprinkles can come in either cone, so that's 2 of the 48. You could also multiply <m>\tfrac16\times\tfrac14=\tfrac{1}{24}</m> and ignore the cone.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-anchor-die">
+      <title>Anchor against a die</title>
+      <statement><p>Anchor always spins 3. Your friend rolls an ordinary die instead. High number wins, and a tie counts for nobody. Find the probability that your friend wins, that Anchor wins, and that they tie. If ties are played over, what fraction of the finished rounds does your friend win?</p></statement>
+      <answer><p><m>\tfrac12</m>, <m>\tfrac13</m> and <m>\tfrac16</m>; <m>\tfrac35</m></p></answer>
+      <solution><p>The die beats 3 with a 4, 5 or 6 (<m>\tfrac36</m>), loses with a 1 or 2 (<m>\tfrac26</m>), and ties with a 3 (<m>\tfrac16</m>). When ties are played over, only five faces matter, and your friend wins with 3 of them: <m>\tfrac35</m>. That's exactly as good against Anchor as Bolt is.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-cup">
+      <title>Cup toss</title>
+      <statement><p>A group tossed a paper cup 80 times. It landed on its side 62 times, right side up 11 times and upside down 7 times. (These results are made up.) Find the experimental probability of landing on its side. About how many times should they expect that in 500 tosses? Why can't they find a theoretical probability here by counting outcomes?</p></statement>
+      <answer><p>77.5%; about 390</p></answer>
+      <solution><p><m>\tfrac{62}{80}=0.775</m>, and <m>0.775\times500=387.5</m>, or about 390. There are three ways to land, but nothing tells us they're equally likely, and the results say they aren't. So experimenting is the best way to estimate.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-guess">
+      <title>Pop quiz</title>
+      <statement><p>You guess on all 5 questions of a true-or-false quiz. What's the probability that you get every one right? What's the probability that you get at least one right? What's the probability of exactly 3 right?</p></statement>
+      <hint><p>One of these uses the complement. For another, think of a 3 to 2 soccer score.</p></hint>
+      <answer><p><m>\tfrac{1}{32}</m>, <m>\tfrac{31}{32}</m> and <m>\tfrac{10}{32}=\tfrac{5}{16}</m></p></answer>
+      <solution><p>There are <m>2^5=32</m> equally likely stories of right and wrong. One of them is all right. One is all wrong, so the other 31 have at least one right. And 10 of them have exactly 3 right, for the same reason that there are 10 ways to win a soccer match 3 to 2.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-lottery">
+      <title>Explain why</title>
+      <statement><p>A lottery draws 6 different numbers from 1 to 50. Your uncle would never play 1, 2, 3, 4, 5, 6, <q>because that would never come up.</q> Is he right? What <em>is</em> he noticing? Write what you'd say to him.</p></statement>
+      <solution><p>That set is exactly as likely as any other set of 6 numbers. It's just as true that <em>his</em> favorite six will <q>never come up,</q> since the chance is tiny for every set. What he's noticing is that a mixed-up set is typical and a neat row is rare. That's correct, because there are millions of mixed-up sets and only a few neat ones. But he has to play one particular set, not all of the mixed-up ones.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-card">
+      <title>Club fundraiser</title>
+      <statement><p>A club shuffles ten cards numbered 1 to 10. You pay $1 and draw one card. If the number is a multiple of 4, you win $3. What's the expected value of a draw? How much should the club expect to make from 150 plays? Change the prize to make the price fair.</p></statement>
+      <answer><p>$0.60; $60; a $5 prize</p></answer>
+      <solution><p>The multiples of 4 are 4 and 8, so the chance is <m>\tfrac{2}{10}=\tfrac15</m>, and a draw is worth <m>\tfrac15\times\$3=\$0.60</m>. The club keeps $0.40 per play, or <m>150\times\$0.40=\$60</m>. For a fair price, <m>\tfrac15</m> of the prize has to be $1, so the prize would be $5.</p></solution>
+    </exercise>
+
+    <exercise label="boss11-series">
+      <title><m>\star</m> Going the distance</title>
+      <statement><p>Many championship series are played until one team wins 4 games. If each game is a toss-up, what's the probability that a series goes the full 7 games? Which is more likely, a 6-game series or a 7-game series?</p></statement>
+      <hint><p>A series goes to game 7 exactly when the score is 3 to 3 after 6 games.</p></hint>
+      <solution><p>There are <m>2^6=64</m> stories for the first 6 games, and 20 of them are 3 to 3. So the probability of 7 games is <m>\tfrac{20}{64}=\tfrac{5}{16}</m>, or about 31%. For a 6-game series, the score is 3 to 2 after 5 games, one way or the other, and then the leader wins. That's <m>\tfrac{20}{32}\times\tfrac12=\tfrac{5}{16}</m> again. It's an exact tie! There's a quick reason: once a series stands at 3 to 2, the next game either ends it in 6 or sends it to 7, and those are equally likely.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-11-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss11-praxis-not">
+      <statement><p>A spinner has 12 equal sections: 5 red, 4 blue and 3 yellow. What is the probability that the arrow does <em>not</em> land on blue?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac13</m></p></statement><feedback><p>That's the probability that it <em>does</em> land on blue.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac12</m></p></statement><feedback><p>That compares the 4 blue sections with the 8 others. Compare the 8 with all 12.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac23</m></p></statement><feedback><p>Yes: <m>1-\tfrac{4}{12}=\tfrac{8}{12}=\tfrac23</m>.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac{5}{12}</m></p></statement><feedback><p>That's the probability of red. Yellow isn't blue, either.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss11-praxis-code">
+      <statement><p>A locker code is one of the letters A through E followed by two digits from 0 to 9. The digits may repeat. How many different codes are possible? <fillin mode="number" answer="500" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>5\times10\times10=500</m>.</p></feedback></test>
+          <test><numcmp value="450"/><feedback><p>That would be right if the digits had to be different. Here they may repeat.</p></feedback></test>
+          <test><numcmp value="405"/><feedback><p>There are 10 digits from 0 to 9, not 9.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>You added. For each letter, how many ways are there to finish the code?</p></feedback></test>
+          <test><numcmp value="100"/><feedback><p>That's how many ways there are to choose the two digits. What about the letter?</p></feedback></test>
+          <feedback><p>Not yet. How many choices are there for each of the three spots?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>5\times10\times10=500</m></p></solution>
+    </exercise>
+
+    <exercise label="boss11-praxis-both">
+      <statement><p>A jar holds 5 green beads and 3 yellow beads. Two beads are drawn at random without replacement. What is the probability that both are yellow?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac{9}{64}</m></p></statement><feedback><p>That's the answer <em>with</em> replacement. After one yellow bead is gone, what's left?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac{3}{28}</m></p></statement><feedback><p>Yes: <m>\tfrac38\times\tfrac27=\tfrac{6}{56}=\tfrac{3}{28}</m>.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac{3}{32}</m></p></statement><feedback><p>The second fraction should have 7 on the bottom. There's one bead fewer in the jar.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac38</m></p></statement><feedback><p>That's the probability for the first bead only.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss11-praxis-groups">
+      <statement><p>Three groups of students each flip a fair coin, and each group finds its percent of heads. Which group is most likely to have a result between 45% and 55%?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The group that flips 10 times</p></statement><feedback><p>With 10 flips, only exactly 5 heads would work. That happens about a quarter of the time.</p></feedback></choice>
+        <choice><statement><p>The group that flips 50 times</p></statement><feedback><p>Better than 10 flips, but results still vary quite a bit. More flips would help.</p></feedback></choice>
+        <choice><statement><p>The groups are all equally likely, because the coin is fair.</p></statement><feedback><p>The coin is the same, but the experimental percent varies more when there are fewer flips.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The group that flips 500 times</p></statement><feedback><p>Yes. The more flips there are, the closer the experimental probability tends to be to 50%.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss11-praxis-ev">
+      <statement><p>On a spinner, the probability of winning $1 is <m>\tfrac12</m>, the probability of winning $4 is <m>\tfrac14</m>, and the probability of winning $8 is <m>\tfrac14</m>. What is the expected value of one spin?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>$3.50</p></statement><feedback><p>Yes: <m>0.50+1.00+2.00=3.50</m>.</p></feedback></choice>
+        <choice><statement><p>$4.00</p></statement><feedback><p>That's the middle prize. Weigh each prize by how often it comes up.</p></feedback></choice>
+        <choice><statement><p>$4.33</p></statement><feedback><p>That's the plain average of 1, 4 and 8. But $1 comes up twice as often as each of the others.</p></feedback></choice>
+        <choice><statement><p>$13.00</p></statement><feedback><p>That's the sum of the prizes. Nobody wins all three on one spin.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss11-praxis-class">
+      <statement><p>While playing a board game, a student rolls a 4 three times in a row and says, <q>There's no way I'll get another 4 now. The other numbers need a turn.</q> Which statement best describes the student's misconception?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student believes that the die has more than one face with a 4.</p></statement><feedback><p>If the student believed that, they'd expect <em>more</em> 4s, not fewer.</p></feedback></choice>
+        <choice><statement><p>The student confuses the probability of a 4 with the number of faces on the die.</p></statement><feedback><p>Nothing here is about the number of faces. Listen for what the student thinks past rolls do to the next one.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student believes that earlier rolls change the chances on the next roll.</p></statement><feedback><p>Yes. The rolls are independent, so the probability of a 4 is still <m>\tfrac16</m>. This is the gambler's fallacy.</p></feedback></choice>
+        <choice><statement><p>The student believes that the result of a roll is impossible to predict.</p></statement><feedback><p>The student is making a very confident prediction. What is it based on?</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

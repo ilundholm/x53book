@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-twice-as-big">
+  <title>Twice as Big</title>
+
+  <introduction>
+    <p>A small town loves its small stone statue. So the town votes to build another one just like it, only twice as tall, and the mayor doubles the budget.</p>
+    <p>The mayor is about to have a very bad week.</p>
+  </introduction>
+
+  <subsection xml:id="twice-play">
+    <title>Play</title>
+
+    <exploration xml:id="tb-play-giant" label="tb-play-giant">
+      <title>Grow a giant</title>
+      <introduction>
+        <p>The statue is 5 feet tall, and it's made of 11 stone blocks. Answer two questions for the town. Then you can make the statue as tall as you like, until something goes wrong.</p>
+        <figure xml:id="tb-fig-giant">
+          <caption>Grow a Giant</caption>
+          <interactive xml:id="tb-int-giant" label="tb-int-giant" iframe="widgets/twice-as-big.html" width="100%" aspect="1:1">
+            <shortdescription>Predict how many blocks a statue twice and three times as tall needs, then scale it up and watch height, paint, stone and load</shortdescription>
+            <static>
+              <p>Build the small statue from 11 cubes. Then build one that's twice as tall, twice as wide and twice as deep. How many cubes did it take? How many squares are on the outside of each one, counting the bottoms of the feet?</p>
+              <image source="img/ch15-statue.svg" width="75%"><shortdescription>A statue made of 11 blocks, beside a copy that's twice as tall, twice as wide and twice as deep</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Predict the number of blocks for the statue that's twice as tall, and for the one that's 3 times as tall. How close were you?</p></statement>
+        <answer><p>88 blocks and 297 blocks. That's 8 times and 27 times as many as the first statue.</p></answer>
+      </task>
+      <task>
+        <statement><p>Slide the height around, with the legs left at their usual width. Watch the bars for height, paint and stone. How are the three numbers related? Test your idea on 10 feet, 20 feet and 40 feet.</p></statement>
+        <hint><p>Compare the paint and the stone when the height bar says <m>\times 2</m>, <m>\times 4</m> and <m>\times 8</m>.</p></hint>
+        <answer><p>If the height is multiplied by some number, the paint gets multiplied by that number twice, and the stone gets multiplied by it three times.</p></answer>
+      </task>
+      <task>
+        <statement><p>With legs of the usual width, how tall can the statue get before it cracks? Now widen the legs as far as they'll go. How tall can it get? What does it remind you of?</p></statement>
+        <answer><p>20 feet with the usual legs, and 30 feet with the widest ones. By then it's built less like a person and more like an elephant.</p></answer>
+      </task>
+      <task>
+        <statement><p>The big statue is the same shape as the small one. Its feet got bigger, too. So why do its legs crack when the small one's don't?</p></statement>
+        <hint><p>If the statue is 4 times as tall, how many times as much stone is there? How many times as much area do its feet have?</p></hint>
+        <solution><p>At 4 times the height, there's 64 times as much stone, but the feet cover only 16 times as much ground. So each square foot has to hold up <m>64\div 16=4</m> times as much. The taller the statue, the worse it gets.</p></solution>
+      </task>
+    </exploration>
+
+    <p>The mayor budgeted for 22 blocks. The town needs 88. Nobody did the arithmetic wrong. They just never asked, <q>Twice as big in what way?</q></p>
+  </subsection>
+
+  <subsection xml:id="twice-powers">
+    <title>Twice as what?</title>
+
+    <p><idx>scale factor</idx><idx>similar figures</idx>When you enlarge or shrink something without changing its shape, every length gets multiplied by the same number. That number is the <term>scale factor</term>, and the two figures are called <term>similar</term>. Our tall statue has a scale factor of 2, because it's twice as tall, twice as wide <em>and</em> twice as deep.</p>
+
+    <figure xml:id="tb-fig-powers">
+      <caption>Scale everything by 2, and then by 3, and count the pieces.</caption>
+      <image source="img/ch15-powers.svg" width="92%">
+        <shortdescription>A segment, a square and a cube, each scaled by 1, 2 and 3. Lengths 1, 2, 3; areas 1, 4, 9; volumes 1, 8, 27.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="tb-thm-scale">
+      <title>The scaling rules</title>
+      <statement>
+        <p>If you scale a figure by a factor of <m>k</m>, then
+        <ul>
+          <li><p>every length is multiplied by <m>k</m>,</p></li>
+          <li><p>every area is multiplied by <m>k^2</m>, and</p></li>
+          <li><p>every volume is multiplied by <m>k^3</m>.</p></li>
+        </ul></p>
+      </statement>
+      <proof>
+        <p>The first line is what scaling means. For the second, start with one small square whose sides are 1 unit long. After scaling, its sides are <m>k</m> units long, so its area is <m>k\times k=k^2</m>. Now take any shape and cover it with tiny squares, using smaller and smaller squares near a curved edge. Every tiny square's area gets multiplied by the same <m>k^2</m>, so the total does, too.</p>
+        <p>The third line works the same way with cubes. A unit cube turns into a cube that's <m>k</m> by <m>k</m> by <m>k</m>, with a volume of <m>k^3</m>. Fill any solid with tiny cubes. Each one gets <m>k^3</m> times as big, so the whole solid does.</p>
+      </proof>
+    </theorem>
+
+    <p>Notice what the proof <em>doesn't</em> need. It never asks what the shape is. A statue, a pear, a puddle: the rules are the same, and you don't need a formula for the area of a pear.</p>
+
+    <example xml:id="tb-ex-photo">
+      <title>A photo and a pan</title>
+      <statement>
+        <p>(a) You enlarge a 4 by 6 inch photo to 8 by 12. How many times as much ink does it use?</p>
+        <p>(b) A brownie recipe fills an 8 by 8 inch pan. You're doubling the recipe, so you get out a 16 by 16 inch pan. What's going to go wrong?</p>
+      </statement>
+      <solution>
+        <p>(a) The scale factor is 2, so the area is <m>2^2=4</m> times as big: 96 square inches instead of 24. That's 4 times the ink.</p>
+        <p>(b) The pan is <em>4</em> times as big, but you have only twice the batter. The brownies will be half as thick, and they'll dry out. To keep the same thickness, you need 128 square inches of pan, not 256. Two of the old pans would work. So would one square pan that's about <m>11.3</m> inches on a side, since <m>11.3^2</m> is about 128.</p>
+      </solution>
+    </example>
+
+    <p>Going the other way, a scale factor less than 1 shrinks things, and the rules don't change. A model car built at a scale of 1 to 24 has <m>\tfrac1{24}</m> of the real car's length. Its paint would cover <m>\tfrac1{576}</m> of the real car's area, because <m>24^2=576</m>. And it would take 13,824 of the models to fill the space of one real car, because <m>24^3=13{,}824</m>.</p>
+  </subsection>
+
+  <subsection xml:id="twice-giants">
+    <title>Why aren't there any giants?</title>
+
+    <p>Suppose a giant is shaped just like a person, but 10 times as tall. It's made of <m>10^3=1000</m> times as much giant. How strong are its legs?</p>
+
+    <p>A thick rope is stronger than a thin one, no matter how long they are. In the same way, what a leg can hold up depends on the area you'd see if you sliced straight across it. That's an <em>area</em>, so it's only <m>10^2=100</m> times as big. A hundred times the strength has to hold up a thousand times the weight. Each square inch of bone carries 10 times what it was built for, and that's before the giant tries to stand on one foot.</p>
+
+    <p>Galileo worked this out in a book he published in 1638. He even included a drawing of a bone that's three times as long as usual and thick enough to do its job. It looks clumsy and badly out of proportion. Big animals really are built that way. An elephant isn't a large mouse. Its legs are like pillars.</p>
+
+    <p>Run it backward, and small things look very different. Shrink an animal to half its height, and it has <m>\tfrac14</m> of the skin but only <m>\tfrac18</m> of the insides. So for its size, it has twice as much skin to lose heat through. That's part of the reason why a mouse eats all day long, and why babies need hats.</p>
+  </subsection>
+
+  <subsection xml:id="twice-one-way">
+    <title>What if it only grows in one direction?</title>
+
+    <exploration xml:id="tb-play-tub" label="tb-play-tub">
+      <title>The popcorn upgrade</title>
+      <introduction>
+        <p>A theater sells popcorn in a tub shaped like a cylinder. For the same extra charge, you can have a tub that's twice as tall or one that's twice as wide.</p>
+        <image source="img/ch15-tubs.svg" width="88%"><shortdescription>A small cylinder, one that's twice as tall and just as wide, and one that's twice as wide and just as tall</shortdescription></image>
+      </introduction>
+      <task>
+        <statement><p>Which upgrade gets you more popcorn? How many times as much as the small tub does each one hold? Explain it to a friend who doesn't like formulas.</p></statement>
+        <hint><p>For the tall one, imagine stacking two small tubs. For the wide one, think about the layer of popcorn at the bottom.</p></hint>
+        <solution><p>Take the wide one. The tall tub is two small tubs stacked up, so it holds 2 times as much. In the wide tub, each layer is a circle that's been scaled by 2 in every direction across the floor, so each layer has 4 times as much. The number of layers is the same, so it holds 4 times as much.</p></solution>
+      </task>
+      <task>
+        <statement><p>What if a tub were twice as tall <em>and</em> twice as wide? What do 2, 4 and 8 have to do with the number of directions that grew?</p></statement>
+        <answer><p>It would hold 8 times as much. Each direction that doubles multiplies the volume by 2: height is one direction, and width counts as two, side to side and front to back.</p></answer>
+      </task>
+    </exploration>
+
+    <p>So <m>k^3</m> isn't magic. A volume has three directions in it, and each one that gets stretched by <m>k</m> puts in one factor of <m>k</m>. Stretch one direction and the volume is multiplied by <m>k</m>. Stretch two and it's <m>k^2</m>.</p>
+
+    <example xml:id="tb-ex-shrink">
+      <title>The shrinking snack box</title>
+      <statement><p>A snack box measures 20 by 10 by 5 centimeters. The company quietly makes it 10% smaller in every direction and keeps the price the same. The new box looks almost like the old one. How much less does it hold?</p></statement>
+      <solution>
+        <p>Each length is multiplied by 0.9, so the scale factor is 0.9. The volume is multiplied by
+        <md>0.9\times 0.9\times 0.9=0.729.</md>
+        The old box held <m>1000</m> cubic centimeters, and the new one holds 729. That's 27.1% less, from a change that's hard to see. (Check: <m>18\times 9\times 4.5=729</m>.)</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="twice-lens">
+    <title>Teacher's Lens</title>
+    <p>Nearly everybody's first instinct is that if you double one thing, you double everything. It isn't carelessness. It's a rule that works beautifully for lengths, prices and miles, used in a place where it doesn't belong.</p>
+
+    <activity xml:id="tb-lens-scale" label="tb-lens-scale">
+      <title>Doubling everything</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa is making a 2 by 3 by 4 box twice as big in every direction. <q>The old one holds 24 cubes, so the new one holds 48.</q></p></stack>
+          </sidebyside>
+          <p>What is Rosa assuming? What could she build that would surprise her?</p>
+        </statement>
+        <solution><p>She's assuming that when the edges double, the volume doubles, and her arithmetic with that assumption is fine. Have her double <em>one</em> edge with blocks. Now it holds 48, just as she said. Then ask, <q>Did we double every direction yet?</q> Two more doublings take it to 96 and then 192. Her rule was right for each step. She stopped two steps early.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada says, <q><m>k^3</m> is supposed to be bigger than <m>k^2</m>. But when I shrink something in half, I get <m>\tfrac18</m> and <m>\tfrac14</m>, and <m>\tfrac18</m> is <em>smaller</em>.</q></p></stack>
+          </sidebyside>
+          <p>Is something wrong? What would you say?</p>
+        </statement>
+        <solution><p>Nothing is wrong. Ada has noticed that multiplying by a number less than 1 makes things smaller, so doing it three times shrinks them more than doing it twice. When things grow, volume grows the fastest. When they shrink, volume shrinks the fastest, too. You might ask her, <q>For what scale factor would they be equal?</q> (When <m>k=1</m>, nothing changes at all.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pat, on the radio: <q>Our new cereal box is 25% bigger in every direction. That's 25% more cereal!</q></p></stack>
+          </sidebyside>
+          <p>For once, Pat is selling something short. How much more cereal is it really?</p>
+        </statement>
+        <solution><p>The scale factor is 1.25, and <m>1.25^3=1.953125</m>. That's about 95% more, which is almost twice as much cereal. (If Pat adds the three increases and says 75%, that's still too low. Each stretch acts on a box that has already been stretched.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You want third or fourth graders to discover for themselves that doubling the sides of a shape takes 4 copies to fill it. You have square tiles, and you have pattern blocks with triangles and rhombuses. What would you have them build first? Second? What question would you save for the end?</p>
+          <p><image source="img/ch15-triangles.svg" width="92%"><shortdescription>One triangle, a triangle twice as wide made of 4 copies, and a triangle three times as wide made of 9 copies</shortdescription></image></p>
+        </statement>
+        <solution><p>Start with squares, where nobody can get lost: build a bigger square, then the next one, and record 1, 4, 9. Children often say, <q>That's just because it's a square.</q> So do triangles second. Getting 1, 4 and 9 again is the surprise that makes them want a reason. Save this for the end: <q>What do you think would happen with a shape that we <em>can't</em> fill with little copies of itself, like a circle?</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="twice-check">
+    <title>Check Yourself</title>
+
+    <exercise label="tb-check-five">
+      <title>A bigger bear</title>
+      <statement><p>A sculptor makes a clay bear, and then a larger one with the same shape that's 5 times as tall. How many times as much clay does the larger bear need? <fillin mode="number" answer="125" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>5\times 5\times 5</m>, once for each direction.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That would only make it taller. It's 5 times as wide and 5 times as deep, too.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>That's how many times as much paint it needs. Clay fills the inside.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>There are three directions, but the 5s multiply. They don't add.</p></feedback></test>
+          <feedback><p>Not yet. Picture one small cube of clay from the first bear. How big is it in the second one?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Clay is volume, so it's multiplied by <m>5^3=125</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tb-check-match">
+      <title>What happened to the box?</title>
+      <statement><p>Match each change with what it does to the volume of a box.</p></statement>
+      <cardsort>
+        <match><premise>double the height only</premise><response order="3"><m>\times 2</m></response></match>
+        <match><premise>double the length and the width</premise><response order="4"><m>\times 4</m></response></match>
+        <match><premise>double all three edges</premise><response order="1"><m>\times 8</m></response></match>
+        <match><premise>triple the length and double the height</premise><response order="5"><m>\times 6</m></response></match>
+        <match><premise>double one edge and cut another in half</premise><response order="2">no change</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="tb-check-map">
+      <title>Read the map</title>
+      <statement><p>On a map, 1 inch stands for 3 miles. A forest covers 5 square inches of the map. How many square miles is the forest? <fillin mode="number" answer="45" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each square inch stands for a square that's 3 miles by 3 miles.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>Draw one square inch of the map. It's 3 miles wide. How tall is it, and how many square miles fit in it?</p></feedback></test>
+          <test><numcmp value="225"/><feedback><p>Square the 3, but not the 5. There are 5 square inches, and each one stands for the same amount of land.</p></feedback></test>
+          <test><numcmp value="135"/><feedback><p>You used <m>3^3</m>. A forest on a map is an area, so there are only two directions.</p></feedback></test>
+          <feedback><p>Not yet. How many square miles does one square inch stand for?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>One square inch stands for <m>3\times 3=9</m> square miles, so 5 of them stand for 45.</p></solution>
+    </exercise>
+
+    <exercise label="tb-check-perimeter">
+      <title>Around the outside</title>
+      <statement correct="yes"><p>True or false: if you enlarge a polygon so that its area is 9 times as big, its perimeter is 3 times as big.</p></statement>
+      <feedback><p>It's true. An area that's 9 times as big means that the scale factor is 3, because <m>3^2=9</m>. Perimeter is a length, so it's multiplied by 3.</p></feedback>
+    </exercise>
+
+    <exercise label="tb-check-meatball">
+      <title>One big meatball</title>
+      <statement><p>You have enough meat for 64 small meatballs, but you'd rather make big ones that are twice as wide. How many big ones can you make?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>8</p></statement><feedback><p>Yes. Each big one uses 8 times as much meat, and <m>64\div 8=8</m>.</p></feedback></choice>
+        <choice><statement><p>16</p></statement><feedback><p>That would work for flat cookies, which grow in two directions. A ball grows in three.</p></feedback></choice>
+        <choice><statement><p>32</p></statement><feedback><p>That's right only if a big one uses twice as much meat. It's twice as wide, twice as tall and twice as deep.</p></feedback></choice>
+        <choice><statement><p>56</p></statement><feedback><p>It looks as if you took 8 away from 64. The 8 tells how many small ones make one big one.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tb-check-legs">
+      <title>The next giant</title>
+      <statement><p>A giant is 6 times as tall as a person and exactly the same shape. Compared with the person, how much weight does each square inch of the giant's leg bones hold up?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The same amount, because the giant's bones are bigger, too</p></statement><feedback><p>The bones are bigger, but not by enough. Compare 36 times the area with 216 times the weight.</p></feedback></choice>
+        <choice><statement><p>36 times as much</p></statement><feedback><p>That's how many times as much area the bones have. The weight is spread over it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>6 times as much</p></statement><feedback><p>Yes: <m>216\div 36=6</m>. In general it's <m>k^3\div k^2=k</m>.</p></feedback></choice>
+        <choice><statement><p>216 times as much</p></statement><feedback><p>That's the whole weight. It's shared by a larger area of bone.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="twice-practice">
+    <title>Practice</title>
+
+    <exercise label="tb-box-double">
+      <statement><p>A box is 3 by 4 by 5 inches. Find its volume and its surface area. Then scale the box by 2 and find both again, first by using the new edges, and then by using the scaling rules.</p></statement>
+      <answer><p>60 cubic inches and 94 square inches; then 480 cubic inches and 376 square inches</p></answer>
+      <solution><p>The first box has <m>V=60</m> and a surface area of <m>2(12+15+20)=94</m>. The new box is 6 by 8 by 10, with <m>V=480</m> and a surface area of <m>2(48+60+80)=376</m>. By the rules, <m>60\times 2^3=480</m> and <m>94\times 2^2=376</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tb-draw-l">
+      <statement><p>On grid paper, draw an L made of 3 squares. Then draw it scaled by 2. How many squares does the big one have? Now cut the big L into copies of the small L. How many do you need, and how do they fit?</p></statement>
+      <hint><p>Put one copy right in the middle of the corner.</p></hint>
+      <answer><p>12 squares, which make 4 copies of the small L</p></answer>
+      <solution><p>Each square turns into a 2 by 2 block, so there are <m>3\times 4=12</m> squares. That's enough for 4 small Ls. Put one in the inside corner, taking one square from each of the three 2 by 2 blocks. What's left of each block is 3 squares in the shape of an L.</p></solution>
+    </exercise>
+
+    <exercise label="tb-model-car">
+      <statement><p>A model car is built at a scale of 1 to 24. The model is 8 inches long and holds 2 cubic inches of water in its trunk. How long is the real car, in feet? How many cubic feet does the real trunk hold?</p></statement>
+      <hint><p>There are <m>12^3=1728</m> cubic inches in a cubic foot.</p></hint>
+      <answer><p>16 feet long, with a trunk of 16 cubic feet</p></answer>
+      <solution><p>The length is <m>8\times 24=192</m> inches, or 16 feet. The trunk is <m>2\times 24^3=27{,}648</m> cubic inches, and <m>27{,}648\div 1728=16</m> cubic feet. (Or notice that 24 inches is 2 feet, so each model inch stands for 2 real feet. Then each cubic inch stands for <m>2^3=8</m> cubic feet.)</p></solution>
+    </exercise>
+
+    <exercise label="tb-soup">
+      <statement><p>You make a small pot of soup, and your aunt makes a pot that's the same shape and 3 times as wide and tall. Both are boiling hot when you turn off the stove. Explain why your aunt's soup is still warm long after yours is cold.</p></statement>
+      <hint><p>Heat is stored in the soup, and it escapes through the outside.</p></hint>
+      <solution><p>Her pot has <m>3^3=27</m> times as much soup, so it holds 27 times as much heat. But it has only <m>3^2=9</m> times as much outside for the heat to escape through. Each square inch of her pot has to let out 3 times as much heat, so cooling takes longer.</p></solution>
+    </exercise>
+
+    <exercise label="tb-add-two">
+      <statement><p>A class is enlarging a 3 by 5 inch drawing. One group wants the short side to be 6 inches, so they make it 6 by 8. They explain, <q>We added 3 to the short side, so we added 3 to the long side.</q> What will the picture look like? What do the students understand, and how could you help them see the problem without telling them?</p></statement>
+      <solution><p>The picture will look squashed. The short side is twice as long as it was, but the long side isn't. (It should be 10.) The students do understand that both sides have to change by <q>the same amount.</q> They're using adding, when the shape stays the same only with multiplying. Ask them to draw a simple face on the 3 by 5, copy it onto the 6 by 8, and compare. Or ask what their rule would do to a 1 by 3 drawing: adding 3 makes it 4 by 6, which is a much fatter shape.</p></solution>
+    </exercise>
+
+    <exercise label="tb-planet">
+      <statement><p>The diameter of one ball is 4 times the diameter of another.</p>
+      <p>(a) How many times as much leather covers the larger ball?</p>
+      <p>(b) How many times as much air is inside? You don't need a formula for a sphere. Explain why not.</p></statement>
+      <answer><p>(a) 16; (b) 64</p></answer>
+      <solution><p>Any two balls have the same shape, so the larger one is the smaller one scaled by 4. Leather is area: <m>4^2=16</m>. Air is volume: <m>4^3=64</m>. The rules work for every shape, so it doesn't matter that we haven't found a formula for this one.</p></solution>
+    </exercise>
+
+    <exercise label="tb-backward">
+      <statement><p>Two vases have the same shape. The larger one holds 27 times as much water as the smaller one. The smaller vase took 40 square inches of gold leaf to cover. How much does the larger one take?</p></statement>
+      <hint><p>Find the scale factor first.</p></hint>
+      <answer><p>360 square inches</p></answer>
+      <solution><p>Volume is multiplied by <m>k^3=27</m>, so <m>k=3</m>. Area is multiplied by <m>3^2=9</m>, and <m>9\times 40=360</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tb-fair-price">
+      <statement><p>A bakery sells a round cake that's 6 inches across for $12, and one that's 12 inches across, with the same height, for $36. Your friend says the larger one is a bad deal: <q>It's twice as wide, so it should cost twice as much.</q> What would you say? Which cake is the better deal, and what would the large one cost if the price per bite were the same?</p></statement>
+      <answer><p>The large cake is the better deal. At the same price per bite, it would cost $48.</p></answer>
+      <solution><p>The cake grew in two directions and not the third, so it's 4 times as much cake, not 2 and not 8. Four small cakes would cost $48, so $36 is a good price. If the large cake were twice as tall as well, it would be 8 times as much.</p></solution>
+    </exercise>
+
+    <exercise label="tb-double-cube">
+      <title><m>\star</m> The picky oracle</title>
+      <statement><p>An old Greek legend says that a city was told to double the size of an altar shaped like a cube. The builders doubled every edge, and that didn't count.</p>
+      <p>(a) How many times too big was it?</p>
+      <p>(b) About how many times as long should each edge have been? Use a calculator, and find the answer to two decimal places by guessing and checking.</p>
+      <p>(c) Would the same number work for doubling the volume of a statue? Of a pear? Why?</p></statement>
+      <hint><p>You want a number that gives 2 when you multiply three copies of it together.</p></hint>
+      <answer><p>(a) 4 times too big; (b) about 1.26; (c) yes, for any shape</p></answer>
+      <solution><p>(a) Doubling the edges makes the volume 8 times as big, when they wanted 2 times. So it was 4 times too big.</p>
+      <p>(b) <m>1.25^3\approx 1.953</m> is a bit low, and <m>1.26^3\approx 2.0004</m> is a hair high. The exact answer, the cube root of 2, starts out 1.2599. So a cube that's only about 26% wider holds twice as much, which is why it's so hard to judge volume by looking.</p>
+      <p>(c) Scaling by <m>k</m> multiplies the volume of every shape by <m>k^3</m>, so 1.26 or so does the job for all of them.</p>
+      <p>Greek mathematicians wanted to draw that length exactly, using only a compass and a straightedge. Nobody could. In 1837, Pierre Wantzel proved that it can't be done.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="twice-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="tb-praxis-half">
+      <statement><p>A rectangle has a perimeter of 20 inches and an area of 24 square inches. Every side is cut to half its length. What are the new perimeter and area?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>10 inches and 12 square inches</p></statement><feedback><p>The perimeter is right. The area has two directions, and both of them got cut in half.</p></feedback></choice>
+        <choice><statement><p>5 inches and 6 square inches</p></statement><feedback><p>The area is right. Perimeter is a length, so it's only cut in half once.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10 inches and 6 square inches</p></statement><feedback><p>Yes. The perimeter is multiplied by <m>\tfrac12</m>, and the area by <m>\tfrac14</m>. (It goes from 4 by 6 to 2 by 3.)</p></feedback></choice>
+        <choice><statement><p>10 inches and 3 square inches</p></statement><feedback><p>You multiplied the area by <m>\tfrac18</m>. That's the rule for volume.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tb-praxis-cylinder">
+      <statement><p>The radius of a cylinder is tripled, and its height stays the same. The volume of the new cylinder is how many times the volume of the original? <fillin mode="number" answer="9" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The base grows in two directions, and the height doesn't change.</p></feedback></test>
+          <test><numcmp value="27"/><feedback><p>That would be right if the height were tripled, too.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's what would happen if only the height were tripled. What does tripling the radius do to the area of the base?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>Tripling twice multiplies by <m>3\times 3</m>, not <m>3+3</m>.</p></feedback></test>
+          <feedback><p>Not yet. Start with the area of the base.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The area of the base is <m>\pi r^2</m>, so tripling <m>r</m> multiplies it by 9. The height is the same, so the volume is multiplied by 9, too.</p></solution>
+    </exercise>
+
+    <exercise label="tb-praxis-cube">
+      <statement><p>A cube has edges of 4 centimeters. A second cube has a surface area that's 4 times as large. What is the volume of the second cube in cubic centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>64</p></statement><feedback><p>That's the volume of the first cube.</p></feedback></choice>
+        <choice><statement><p>128</p></statement><feedback><p>The edges double, but that doesn't mean the volume doubles.</p></feedback></choice>
+        <choice><statement><p>256</p></statement><feedback><p>That's 4 times the first volume. If the area is 4 times as large, how long are the edges?</p></feedback></choice>
+        <choice correct="yes"><statement><p>512</p></statement><feedback><p>Yes. The scale factor is 2, so the edges are 8 centimeters, and <m>8^3=512</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tb-praxis-class">
+      <statement><p>A student says that if you double the sides of a square garden, you'll need twice as much grass seed. Which activity would best help the student rethink this?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Have the student recite the formula for the area of a square.</p></statement><feedback><p>The student may know the formula already. It hasn't been connected to this question.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Have the student lay out a square garden with tiles, then one with sides twice as long, and compare the numbers of tiles.</p></statement><feedback><p>Yes. The student will see four copies of the first garden, and seed is spread over area.</p></feedback></choice>
+        <choice><statement><p>Have the student measure the distance around both gardens with string.</p></statement><feedback><p>The string really will be twice as long, so this could make the student more sure of the wrong idea.</p></feedback></choice>
+        <choice><statement><p>Have the student solve several more problems about doubling lengths.</p></statement><feedback><p>Doubling works for lengths. The student needs to see what happens to an area.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

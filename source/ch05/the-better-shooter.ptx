@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-better-shooter">
+  <title>The Better Shooter</title>
+
+  <introduction>
+    <p>Nia and Theo kept track of their free throws for two weeks. Their coach has one trophy for the better shooter. Theo shot better the first week, and he shot better the second week, too. So this should be the shortest meeting of the year. It isn't.</p>
+  </introduction>
+
+  <subsection xml:id="bsh-play">
+    <title>Play</title>
+
+    <exploration xml:id="bsh-play-trophy" label="bsh-play-trophy">
+      <title>One trophy</title>
+      <introduction>
+        <figure xml:id="fig-bsh-trophy">
+          <caption>One Trophy. A star marks the better record in each pair.</caption>
+          <interactive xml:id="bsh-int" label="bsh-int" iframe="widgets/the-better-shooter.html" width="100%" aspect="4:5">
+            <shortdescription>Pick the better of two free throw shooters, see their combined records, and then change the records yourself</shortdescription>
+            <static>
+              <p>Week 1: Nia made 1 out of 5, and Theo made 2 out of 8. Week 2: Nia made 6 out of 8, and Theo made 4 out of 5. Decide who gets the trophy. Then use two colors of chips to lay out all 13 of Nia's shots and all 13 of Theo's, and decide again. To invent your own records, add and take away chips.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Vote before you calculate anything. Then look at all 13 shots that each of them took. Who would you give the trophy to now?</p></statement>
+        <answer><p>People argue about this one. Theo had the better record in each week, but Nia made 7 of 13 shots and Theo made 6 of 13.</p></answer>
+      </task>
+      <task>
+        <statement><p>Make sure that we didn't cheat. Without a calculator, convince a friend that Theo really was better in Week 1. Then do Week 2.</p></statement>
+        <hint><p>For Week 1, Theo made 2 out of 8. That's like making 1 out of every how many? For Week 2, look at the <em>misses</em>.</p></hint>
+        <solution><p>In Week 1, Theo made 2 out of 8, which is like 1 out of every 4. Nia made only 1 out of 5. In Week 2, Theo missed 1 out of 5, and Nia missed 2 out of 8, which is like missing 1 out of every 4. Missing 1 in 5 is better than missing 1 in 4.</p></solution>
+      </task>
+      <task>
+        <statement><p>So Theo won both weeks and lost the season. How is that possible? Look at where each of them took most of their shots.</p></statement>
+        <hint><p>Which week was the harder one for both players?</p></hint>
+        <answer><p>Week 1 went badly for both of them, and Theo took 8 of his 13 shots that week. Nia took only 5 shots in the bad week, and 8 in the good one.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now set the records yourself. Can you make somebody win both weeks and lose overall in fewer than 26 shots? (That's all the shots, from both people.) Keep going. What's the fewest you can find?</p></statement>
+        <hint><p>Press <q>Start small.</q> One player can have a perfect week with a single shot.</p></hint>
+        <solution><p>It can be done with 9 shots. For example, in Week 1 Nia makes 0 of 1 and Theo makes 1 of 3. In Week 2 Nia makes 3 of 4 and Theo makes 1 of 1. Theo is ahead both weeks, but overall Nia is 3 for 5 and Theo is 2 for 4. (We had a computer try every possible set of records, as long as each player shoots at least once a week. Nothing smaller works.)</p></solution>
+      </task>
+      <task>
+        <statement><p>Suppose that Nia and Theo always take the same number of shots as each other: 6 each in Week 1, say, and 9 each in Week 2. Can the flip still happen? Why or why not?</p></statement>
+        <solution><p>No. If they take the same number of shots in a week, then the better record belongs to the one who made more. Winning both weeks means making more both weeks, and so more in all, out of the same total. The flip needs weeks of different sizes.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="bsh-whole">
+    <title>A fraction of what?</title>
+
+    <p>All six records in that story are fractions, and every one of them is correct. The trouble starts when you forget to ask, <q>A fraction of <em>what?</em></q></p>
+
+    <figure xml:id="fig-bsh-records">
+      <caption>Every shot, drawn the same size</caption>
+      <image source="img/ch05-records.svg" width="100%">
+        <shortdescription>Nia: 1 of 5 boxes filled, then 6 of 8, for 7 of 13. Theo: 2 of 8, then 4 of 5, for 6 of 13.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Theo's <m>\frac45</m> is a fraction of 5 shots. Nia's <m>\frac68</m> is a fraction of 8 shots. The fractions at the end are fractions of 13. The thing that a fraction is a fraction <em>of</em> is called the <em>whole</em>, and a fraction by itself doesn't tell you how big its whole is.</p>
+
+    <p>So let's build fractions from the beginning, with the whole up front. Start with something you'll call 1. It could be a sandwich, a strip of paper, a mile, or 8 shots. Cut it into equal parts. One part is a <em>unit fraction</em>, and every other fraction is made of copies of it.</p>
+
+    <definition xml:id="def-bsh-fraction">
+      <title>Fraction</title>
+      <statement>
+        <p><idx>whole</idx><idx><h>fraction</h><h>unit</h></idx><idx>unit fraction</idx>Choose a <term>whole</term>, and let <m>b</m> be a counting number. If you cut the whole into <m>b</m> equal parts, each part is <m>\frac1b</m> of the whole. That's a <term>unit fraction</term>.</p>
+        <p><idx>fraction</idx><idx>numerator</idx><idx>denominator</idx>The <term>fraction</term> <m>\frac ab</m> is the amount you get by putting together <m>a</m> copies of <m>\frac1b</m>. The top number is the <term>numerator</term> (how many parts), and the bottom number is the <term>denominator</term> (what size parts).</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="fig-bsh-six-eighths">
+      <caption>Nia's second week. The whole is 8 shots, so each shot is <m>\frac18</m> of the whole.</caption>
+      <image source="img/ch05-six-eighths.svg" width="92%">
+        <shortdescription>A strip labeled the whole, 8 shots, cut into 8 equal boxes. Six are shaded and labeled 6 copies of one eighth.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Here's a good habit for reading a fraction out loud: treat the denominator like a noun. <q>Three fifths</q> works like <q>three apples.</q> The fifths are the things, and you have three of them. The size of the thing matters as much as how many you have, and children who hear it that way have a head start.</p>
+
+    <p>One detail does a lot of work: the parts have to be <em>equal</em>. That means the same amount, not the same shape.</p>
+
+    <figure xml:id="fig-bsh-fair">
+      <caption>In which square is exactly <m>\frac14</m> shaded?</caption>
+      <image source="img/ch05-fair-parts.svg" width="92%">
+        <shortdescription>A: 3 pieces, large triangle shaded. B: 2 small squares and 2 wide strips, 1 square shaded. C: 4 strips, a narrow one shaded.</shortdescription>
+      </image>
+    </figure>
+
+    <p>It's only square B. Its four pieces don't look alike, but each one is half of a half, so all four have the same area. Square A has 3 pieces, but the shaded one takes up half of the square. Square C has 4 pieces, but the shaded one is too skinny to be a fair share. Counting pieces isn't enough.</p>
+
+    <exploration xml:id="bsh-play-whole" label="bsh-play-whole">
+      <title>One picture, three right answers</title>
+      <introduction>
+        <p>Three pans of cornbread came out of the oven, and each one was cut into 4 equal pieces. The shaded pieces are what's left.</p>
+        <figure xml:id="fig-bsh-pans">
+          <caption>How much is left?</caption>
+          <image source="img/ch05-which-whole.svg" width="88%">
+            <shortdescription>Three squares, each cut into 4. All 4 parts of the first are shaded, 2 parts of the second, and none of the third.</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Rosa says that <m>\frac64</m> is left. Theo says <m>\frac6{12}</m>. Ada says <m>\frac68</m>. All three of them can be right. What whole is each one thinking of?</p></statement>
+        <solution><p>For Rosa, the whole is one pan. Each piece is <m>\frac14</m> of a pan, and there are 6. For Theo, the whole is all the cornbread that was baked, so each piece is <m>\frac1{12}</m> of it. For Ada, the whole could be two pans. (Maybe the last pan was for the neighbors, and she isn't counting it.)</p></solution>
+      </task>
+      <task>
+        <statement><p>Which answer would you give to somebody who asks, <q>Is there enough for me to bring one pan to the potluck?</q> Which one would you give to somebody who asks, <q>Did people like it?</q></p></statement>
+        <answer><p>For the potluck, <m>\frac64</m> of a pan is the useful one, because it's more than 1 pan. For the second question, half of all the cornbread is gone, so <m>\frac6{12}</m> makes more sense.</p></answer>
+      </task>
+      <task>
+        <statement><p>Choose a whole that would make the shaded amount equal to exactly 1. Choose another that would make it <m>\frac12</m>.</p></statement>
+        <answer><p>Call 6 pieces (a pan and a half) the whole, and the shaded amount is 1. Call all 12 pieces the whole, and it's <m>\frac12</m>.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="bsh-line">
+    <title>Can a fraction be more than 1?</title>
+
+    <p>Rosa's <m>\frac64</m> makes some people uneasy. If you learned that a fraction is <q>part of a whole,</q> then 6 out of 4 sounds impossible. How do you eat 6 pieces of something that was cut into 4?</p>
+
+    <p>Read the definition again, though. It says to make copies of <m>\frac14</m>, and nothing in it tells you to stop at four copies. If you run out of pan, get another pan. On a number line, it looks even more ordinary.</p>
+
+    <figure xml:id="fig-bsh-line">
+      <caption>Seven jumps of <m>\frac14</m>, starting from 0</caption>
+      <image source="img/ch05-line-seven.svg" width="96%">
+        <shortdescription>A line from 0 to 2 cut into fourths, with seven equal jumps from 0 that land on seven fourths, one mark before 2</shortdescription>
+      </image>
+    </figure>
+
+    <p>On a number line, the whole is the <em>distance</em> from 0 to 1. Cut that distance into <m>b</m> equal lengths, and take <m>a</m> of them, starting at 0. The place where you land is <m>\frac ab</m>. So a fraction isn't only a shaded shape. It's a number, with its own spot on the line, right in there with 0, 1 and 2.</p>
+
+    <p><idx>mixed number</idx><idx><h>fraction</h><h>improper</h></idx>The first four jumps in <xref ref="fig-bsh-line"/> get you to 1, and then there are three more. So <m>\frac74</m> is the same number as 1 and <m>\frac34</m>, which we write as the <term>mixed number</term> <m>1\frac34</m>. (A fraction that's 1 or more is often called <term>improper</term>. There's nothing wrong with it. It's just an unlucky name.) And 8 jumps would land on 2, so <m>\frac84=2</m>. Whole numbers are fractions, too.</p>
+  </subsection>
+
+  <subsection xml:id="bsh-division">
+    <title>Why does the bar mean <q>divided by</q>?</title>
+
+    <p>On a calculator, you type <m>\frac34</m> as <m>3\div4</m>, and most of us did that for years without asking why it works. After all, the two of them tell different stories. <m>\frac34</m> says: cut <em>one</em> thing into 4 parts, and take 3 of them. <m>3\div4</m> says: share <em>three</em> things equally among 4 people. Why should those come out the same?</p>
+
+    <p>Try it. Four friends have three big sandwiches. There aren't enough to give everybody one, so cut each sandwich into 4 equal parts, and pass them out.</p>
+
+    <figure xml:id="fig-bsh-share">
+      <caption>Three sandwiches shared by friends A, B, C and D</caption>
+      <image source="img/ch05-share.svg" width="90%">
+        <shortdescription>Three strips, each cut into 4 equal parts labeled A, B, C and D. A gets one part from each strip.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Every friend gets <m>\frac14</m> of the first sandwich, <m>\frac14</m> of the second and <m>\frac14</m> of the third. That's 3 copies of <m>\frac14</m>, and that's what <m>\frac34</m> <em>means</em>. There was nothing special about 3 and 4.</p>
+
+    <theorem xml:id="thm-bsh-division">
+      <title>Fractions are quotients</title>
+      <statement><p><idx><h>fraction</h><h>as division</h></idx>If <m>a</m> and <m>b</m> are whole numbers and <m>b</m> isn't 0, then <md>a\div b=\frac ab.</md></p></statement>
+      <proof>
+        <p>Share <m>a</m> sandwiches equally among <m>b</m> people. Cut every sandwich into <m>b</m> equal parts. Each part is <m>\frac1b</m> of a sandwich.</p>
+        <p>Now each sandwich has exactly one part for each person. There are <m>a</m> sandwiches, so each person collects <m>a</m> parts. That's <m>a</m> copies of <m>\frac1b</m>, which is <m>\frac ab</m> of a sandwich.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-bsh-seven">
+      <title>Seven for four</title>
+      <statement><p>Four friends share 7 soft pretzels equally. How much does each one get? What fraction of <em>all the pretzels</em> does each one get?</p></statement>
+      <solution><p>Each friend gets <m>7\div4=\frac74</m> of a pretzel, or <m>1\frac34</m> pretzels. But each friend gets <m>\frac14</m> of all the pretzels, since there are 4 equal shares. The amount of food is the same in both answers. The whole isn't: first it was one pretzel, and then it was all seven.</p></solution>
+    </example>
+
+    <p>That example fools a lot of adults, and by now you know the question that untangles it. It's the same one that decides who gets the trophy. If the coach is asking, <q>What fraction of <em>all their shots</em> did they make?</q> then it's Nia. If the question is, <q>Who shot better each week?</q> then it's Theo. The fractions can't settle it until somebody says what the whole is.</p>
+  </subsection>
+
+  <subsection xml:id="bsh-lens">
+    <title>Teacher's Lens</title>
+    <p>Children often meet fractions as pictures to color in: count the shaded parts, count all the parts, write one over the other. That works on every worksheet where somebody else has already chosen the whole and made the cuts. Listen for what happens when nobody has.</p>
+
+    <activity xml:id="bsh-lens-act" label="bsh-lens-act">
+      <title>Whose whole?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat has been studying Nia's records. <q>So to add fractions, you add the tops and add the bottoms! <m>\frac15+\frac68=\frac7{13}</m>. It worked for Nia.</q></p></stack>
+          </sidebyside>
+          <p>Without working out <m>\frac15+\frac68</m>, show that it can't be <m>\frac7{13}</m>. Then what question <em>does</em> <m>\frac7{13}</m> answer?</p>
+        </statement>
+        <hint><p>How do <m>\frac68</m> and <m>\frac7{13}</m> compare with one half?</p></hint>
+        <solution><p><m>\frac7{13}</m> is only a little more than a half, and <m>\frac68</m> is already a lot more than a half. If you start at <m>\frac68</m> and add something, you can't end up lower. So <m>\frac7{13}</m> isn't the sum. It answers <q>What fraction of <em>all 13 shots</em> did Nia make?</q> Pat put two groups of shots together, and that's a fine thing to do with <em>records</em>. When we add <em>numbers</em>, both fractions have to be fractions of the same whole, and here one was a fraction of 5 shots and the other a fraction of 8. We'll see how to add them in <xref ref="sec-the-rope-trick" text="title"/>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa names the dot on this number line. <q>I counted the marks. There are 5, and the dot is on the fourth one, so it's <m>\frac45</m>.</q></p></stack>
+          </sidebyside>
+          <image source="img/ch05-rosa-line.svg" width="80%"><shortdescription>A line from 0 to 1 with marks at both ends and three marks between, equally spaced. A dot is on the last mark before 1.</shortdescription></image>
+          <p>What number is it? What does Rosa understand, and what would you ask her?</p>
+        </statement>
+        <solution><p>It's <m>\frac34</m>. Rosa knows that a fraction needs two counts, and she counts carefully. But she's counting <em>marks</em>, and on a number line the parts are the <em>spaces</em>. Ask her to put her finger on 0 and jump to 1. <q>How many jumps did it take? How long is each jump? Now jump from 0 to the dot.</q> A strip of paper folded into fourths and laid right on the line helps, too, because the parts of the strip are easier to see than the parts of a line.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>At lunch, Theo and Ada each say, <q>I ate half of my sandwich.</q> Then Ada adds, <q>But I ate more than you did.</q> Theo says that's impossible, because a half is a half.</p></stack>
+          </sidebyside>
+          <p>Who's right? Write down what you'd say to both of them.</p>
+        </statement>
+        <solution><p>Ada can be right. If her sandwich was bigger, then her half was bigger. Theo is right about something important, too: when two halves come from the <em>same</em> whole, they're equal, and that's why we can say that <m>\frac12</m> is one number. You might ask them to draw both sandwiches, and then ask, <q>Half of what?</q> The question to teach isn't <q>Which fraction is bigger?</q> yet. It's <q>Do these fractions have the same whole?</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="bsh-check">
+    <title>Check Yourself</title>
+
+    <exercise label="bsh-check-jumps">
+      <title>Count the jumps</title>
+      <statement><p>You're standing at 0 on a number line, and each of your jumps is <m>\frac16</m> long. How many jumps does it take to reach <m>1\frac56</m>? <fillin mode="number" answer="11" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Six jumps get you to 1, and five more finish the trip. So <m>1\frac56=\frac{11}6</m>.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That takes you to <m>\frac56</m>. How many jumps does it take to get to 1 first?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That takes you to 1. Keep going.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>It looks like you put the 1 and the 5 side by side. How many sixths are in 1?</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>Twelve jumps land on 2, which is a little too far.</p></feedback></test>
+          <feedback><p>Not yet. How many sixths does it take to make 1?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are 6 sixths in 1, and 5 more, for 11.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-check-meaning">
+      <title>Say what it means</title>
+      <statement><p>Which one tells you what <m>\frac53</m> means?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Cut a whole into 5 equal parts, and take 3 of them.</p></statement><feedback><p>That's <m>\frac35</m>. Which number tells you the size of the parts?</p></feedback></choice>
+        <choice><statement><p>Nothing, because you can't take 5 parts out of 3.</p></statement><feedback><p>You can't take them out of one whole, but you can make as many copies of <m>\frac13</m> as you like.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Put together 5 copies of <m>\frac13</m> of a whole.</p></statement><feedback><p>Yes. Three copies make 1, and there are two more, so it's <m>1\frac23</m>.</p></feedback></choice>
+        <choice><statement><p>5 wholes, with <m>\frac13</m> of another one</p></statement><feedback><p>That's <m>5\frac13</m>, which is a lot more than <m>\frac53</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bsh-check-pizza">
+      <title>True or false?</title>
+      <statement correct="no"><p>Sam ate <m>\frac12</m> of a pizza, and Lee ate <m>\frac13</m> of a pizza. So Sam must have eaten more pizza than Lee.</p></statement>
+      <feedback><p>False. We don't know that the pizzas were the same size. A third of a large pizza can easily be more than half of a small one. If the statement said <q>of the same pizza,</q> it would be true.</p></feedback>
+    </exercise>
+
+    <exercise label="bsh-check-share">
+      <title>Eight friends, five quesadillas</title>
+      <statement><p>Eight friends share 5 quesadillas equally. They cut every quesadilla into 8 equal parts. Each friend gets <fillin mode="number" answer="5" width="4"/> parts, and each part is 1 out of the <fillin mode="number" answer="8" width="4"/> equal parts of a quesadilla.</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Right: one part from each quesadilla.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>That's from the first quesadilla. What about the other four?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>There are 40 parts in all, and 8 friends.</p></feedback></test>
+          <feedback><p>Parts: each friend gets one from every quesadilla.</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Right. So <m>5\div8=\frac58</m> of a quesadilla.</p></feedback></test>
+          <test><numcmp value="40"/><feedback><p>There are 40 parts in <em>all</em> the food. How many are in one quesadilla?</p></feedback></test>
+          <feedback><p>Look for how many parts each quesadilla was cut into.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each friend gets 5 copies of <m>\frac18</m>, or <m>\frac58</m> of a quesadilla.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-check-match">
+      <title>What's the whole?</title>
+      <statement><p>Six friends split 4 bags of popcorn equally. Match each question with its answer.</p></statement>
+      <cardsort>
+        <match><premise><p>How much of a bag does each friend get?</p></premise><response order="2"><m>\frac46</m></response></match>
+        <match><premise><p>What fraction of all the popcorn does each friend get?</p></premise><response order="1"><m>\frac16</m></response></match>
+        <match><premise><p>What fraction of all the popcorn is in each bag?</p></premise><response order="4"><m>\frac14</m></response></match>
+        <match><premise><p>How many friends are there for each bag?</p></premise><response order="3"><m>\frac64</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="bsh-check-flip">
+      <title>Where does the flip come from?</title>
+      <statement><p>Quinn answered a higher fraction of questions correctly than Reese on Quiz 1, and again on Quiz 2. Which fact would <em>guarantee</em> that Quinn also got the higher fraction when the quizzes are combined?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Quinn answered more questions than Reese did.</p></statement><feedback><p>That doesn't settle it. If most of Quinn's questions came from a very hard quiz, the flip could still happen.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Both of them answered 10 questions on Quiz 1 and 20 on Quiz 2.</p></statement><feedback><p>Yes. Now the wholes match. Quinn got more right on each quiz, so Quinn got more right in all, out of the same 30.</p></feedback></choice>
+        <choice><statement><p>Both quizzes were on the same topic.</p></statement><feedback><p>The topic doesn't matter here. Think about how many questions each person answered.</p></feedback></choice>
+        <choice><statement><p>Nothing more is needed.</p></statement><feedback><p>That's what the coach thought. Look again at Nia and Theo.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="bsh-practice">
+    <title>Practice</title>
+
+    <exercise label="bsh-draw">
+      <title>Two strips</title>
+      <statement><p>Draw a strip of paper, and call it 1. Under it, draw a strip that's <m>\frac56</m> long and another that's <m>\frac76</m> long. What unit fraction did you use for both? How long is the piece you'd have to add to the first one to make the second?</p></statement>
+      <answer><p>Both use <m>\frac16</m>. The difference is 2 copies of <m>\frac16</m>, or <m>\frac26</m>.</p></answer>
+      <solution><p>Cut the whole strip into 6 equal parts. The first new strip is 5 of them, one part short of the whole. The second is 7 of them, one part longer than the whole. So the second is longer by 2 sixths.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-read-parts">
+      <title>Four pieces, but not fourths</title>
+      <statement>
+        <p>What fraction of the large rectangle is each piece? A classmate says that every piece is <m>\frac14</m>, because there are four of them. What would you say?</p>
+        <image source="img/ch05-read-parts.svg" width="62%"><shortdescription>A rectangle: A is the left half, B is the top half of the right side, and C and D split what's left evenly</shortdescription></image>
+      </statement>
+      <answer><p>A is <m>\frac12</m>, B is <m>\frac14</m>, and C and D are <m>\frac18</m> each.</p></answer>
+      <solution><p>Ask how many copies of a piece it would take to cover the whole rectangle. It takes 2 copies of A, 4 copies of B and 8 copies of C or D. The four pieces aren't equal, so <q>1 out of 4 pieces</q> isn't the same as <m>\frac14</m> of the rectangle. It's true for B, but only because B takes up the right amount of space.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-burrito">
+      <title>Five burritos</title>
+      <statement><p>Three friends share 5 burritos equally. How much of a burrito does each one get? What fraction of the food does each one get? Describe two different ways to do the cutting.</p></statement>
+      <answer><p><m>\frac53=1\frac23</m> of a burrito; <m>\frac13</m> of the food.</p></answer>
+      <solution><p>One way: cut all 5 burritos into thirds, and everybody takes one third from each, for <m>\frac53</m>. Another way: everybody takes one whole burrito, and then the last 2 burritos are cut into thirds. Each friend gets 2 of those 6 thirds, for <m>1\frac23</m>. The second way takes fewer cuts and makes a smaller mess.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-find-whole">
+      <title>From the part to the whole</title>
+      <statement><p>Twelve students have signed up for a camping trip, and that's <m>\frac34</m> of the hiking club. Draw a strip for the club, and use it to find how many students are in the club. Which number in the problem was the whole?</p></statement>
+      <answer><p>16 students</p></answer>
+      <solution><p>Draw a strip for the whole club, and cut it into 4 equal parts. The 12 students fill 3 of the parts, so each part holds 4 students. All 4 parts hold 16. The whole was the number we <em>weren't</em> given. (A common wrong answer is 9, which comes from taking <m>\frac34</m> of the 12.)</p></solution>
+    </exercise>
+
+    <exercise label="bsh-find-one">
+      <title>Where's the 1?</title>
+      <statement><p>On a number line, 0 is at the left end, and <m>\frac23</m> is 6 centimeters to the right of it. How far from 0 is 1? How far is <m>\frac53</m>?</p></statement>
+      <hint><p>How long is one jump of <m>\frac13</m>?</p></hint>
+      <answer><p>9 cm; 15 cm</p></answer>
+      <solution><p>It takes 2 jumps of <m>\frac13</m> to go 6 cm, so each jump is 3 cm. Three jumps get to 1, at 9 cm. Five jumps get to <m>\frac53</m>, at 15 cm.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-ninths">
+      <title>Explain why</title>
+      <statement><p>A child says that <m>\frac19</m> is more than <m>\frac17</m> <q>because 9 is more than 7.</q> Explain why it's the other way around, in words a third grader could use. Then finish this sentence: <q>The bigger the denominator, the ...</q></p></statement>
+      <solution><p>Imagine sharing a pan of brownies with 7 people, and then sharing the same pan with 9 people. With more people, every share has to be smaller. So <m>\frac19</m> is less than <m>\frac17</m>. <q>The bigger the denominator, the smaller each part, because the same whole is cut into more of them.</q></p></solution>
+    </exercise>
+
+    <exercise label="bsh-class-votes">
+      <title>In the classroom</title>
+      <statement><p>In Room 1, <m>\frac12</m> of the children want recess before lunch. In Room 2, it's <m>\frac45</m>. The principal wants to know what fraction of all the children in the two rooms want recess first. Room 1 has 20 children, and Room 2 has 10. What's the answer? If you didn't know how many children were in each room, what could you still say?</p></statement>
+      <answer><p><m>\frac{18}{30}</m></p></answer>
+      <solution><p>Half of 20 is 10. Four fifths of 10 is 8, since each fifth is 2 children. So it's 18 out of 30. The two fractions have different wholes, so they aren't enough to find the answer by themselves. If the rooms had 10 and 20 children instead, it would be <m>5+16=21</m> out of 30. All you could say is that the answer is somewhere between <m>\frac12</m> and <m>\frac45</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-couriers">
+      <title>Rain and shine</title>
+      <statement>
+        <p>A restaurant keeps track of whether two of its delivery drivers arrive on time. (We made up the numbers.)</p>
+        <tabular halign="center" row-headers="yes">
+          <row header="yes" bottom="medium"><cell></cell><cell>Rainy days</cell><cell>Dry days</cell></row>
+          <row><cell>Kim</cell><cell>12 of 30</cell><cell>9 of 10</cell></row>
+          <row><cell>Lou</cell><cell>3 of 10</cell><cell>24 of 30</cell></row>
+        </tabular>
+        <p>Who has the better record in the rain? On dry days? Overall? The manager wants to give a raise to the better driver. Who should get it, and why?</p>
+      </statement>
+      <hint><p>In tenths, 12 of 30 is like 4 of every 10.</p></hint>
+      <solution><p>In the rain, Kim is on time for 4 of every 10, and Lou for 3 of every 10. On dry days, Kim is at 9 of every 10, and Lou is at 8 of every 10. So Kim is better in both kinds of weather. But overall, Kim is on time for 21 of 40, and Lou for 27 of 40. Kim looks worse because Kim got most of the rainy days. Drivers don't choose the weather, so here it's fairer to compare them in the same weather, and there's a strong case for Kim. (With Nia and Theo, there was more to argue about. It depends on whether the hard week was hard for a reason.)</p></solution>
+    </exercise>
+
+    <exercise label="bsh-baseball">
+      <title><m>\star</m> This one really happened</title>
+      <statement>
+        <p>These are the hits and times at bat of two major league baseball players. You may use a calculator. Each batting average is a fraction, turned into a decimal by dividing.</p>
+        <tabular halign="center" row-headers="yes">
+          <row header="yes" bottom="medium"><cell></cell><cell>1995</cell><cell>1996</cell></row>
+          <row><cell>David Justice</cell><cell>104 of 411</cell><cell>45 of 140</cell></row>
+          <row><cell>Derek Jeter</cell><cell>12 of 48</cell><cell>183 of 582</cell></row>
+        </tabular>
+        <p>Who had the higher average in 1995? In 1996? Over the two years together? Without any more calculating, explain what the numbers of times at bat have to do with it.</p>
+      </statement>
+      <answer><p>Justice, both years. Jeter, over the two years together.</p></answer>
+      <solution><p>In 1995, Justice hit <m>104\div411\approx0.253</m> and Jeter hit <m>12\div48=0.250</m>. In 1996, Justice hit <m>45\div140\approx0.321</m> and Jeter hit <m>183\div582\approx0.314</m>. Justice was ahead both years. Together, Justice was <m>149</m> of <m>551</m>, or about 0.270, and Jeter was 195 of 630, or about 0.310. It isn't even close. Both players did better in 1996. Almost all of Jeter's times at bat came in that good year, and most of Justice's came in the other one.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="bsh-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="bsh-praxis-story">
+      <statement><p>Which situation is represented by <m>4\div7</m>, with an answer of <m>\frac47</m>?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Seven children share 4 yards of ribbon equally. How many yards does each child get?</p></statement><feedback><p>Yes. Each child gets <m>\frac17</m> of each yard, and that's 4 copies of <m>\frac17</m>.</p></feedback></choice>
+        <choice><statement><p>Four children share 7 yards of ribbon equally. How many yards does each child get?</p></statement><feedback><p>That's <m>7\div4</m>. Each child would get more than a yard.</p></feedback></choice>
+        <choice><statement><p>Seven yards of ribbon are cut into 4-yard pieces. How many pieces are there?</p></statement><feedback><p>That's <m>7\div4</m>, too. The amount being divided is 7 yards.</p></feedback></choice>
+        <choice><statement><p>Seven children each have 4 yards of ribbon. How many yards do they have in all?</p></statement><feedback><p>That's <m>7\times4</m>. Nothing is being shared here.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bsh-praxis-whole">
+      <statement><p>If 18 stickers are <m>\frac35</m> of a set, how many stickers are in the whole set? <fillin mode="number" answer="30" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Three fifths are 18, so one fifth is 6, and five fifths are 30.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's one fifth of the set. How many fifths make the whole?</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>That's <m>18\times3</m>. The 18 stickers already fill 3 of the 5 parts. How many are in each part?</p></feedback></test>
+          <test><numcmp value="90"/><feedback><p>That's <m>18\times5</m>, which would be right if 18 were just <em>one</em> fifth.</p></feedback></test>
+          <feedback><p>Not yet. Draw a strip with 5 equal parts, and spread the 18 stickers over 3 of them.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The 18 stickers fill 3 equal parts, so each part has 6. The whole set is 5 parts, or 30 stickers.</p></solution>
+    </exercise>
+
+    <exercise label="bsh-praxis-class">
+      <statement><p>A teacher draws a circle, cuts it into two halves, and then cuts one of the halves in two. A student shades one of the smallest pieces and says, <q>I shaded <m>\frac13</m>.</q> Which question would best help the student find the mistake?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>How many pieces are there altogether?</q></p></statement><feedback><p>The student would say 3, and feel even more sure about <m>\frac13</m>.</p></feedback></choice>
+        <choice><statement><p><q>Which number goes on the bottom of a fraction?</q></p></statement><feedback><p>The student has the numbers where they belong. The trouble is with the size of the pieces.</p></feedback></choice>
+        <choice><statement><p><q>Did you color inside the lines?</q></p></statement><feedback><p>Neat shading won't change the size of the piece.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>How many pieces that size would it take to cover the whole circle?</q></p></statement><feedback><p>Yes. It takes 4, so the piece is <m>\frac14</m>. The question gets at the idea of <em>equal</em> parts without giving away the answer.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bsh-praxis-between">
+      <statement><p>On a number line, the distance from 0 to 1 is cut into 5 equal parts. Where is the point for <m>\frac85</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Between 0 and 1, at the fifth mark after 0</p></statement><feedback><p>The fifth mark after 0 is <m>\frac55</m>, which is 1.</p></feedback></choice>
+        <choice><statement><p>At 8</p></statement><feedback><p>The 8 counts jumps of <m>\frac15</m>, not jumps of 1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Between 1 and 2, three fifths of the way from 1 to 2</p></statement><feedback><p>Yes. Five jumps reach 1, and three more are left.</p></feedback></choice>
+        <choice><statement><p>Between 8 and 9</p></statement><feedback><p>That would be a number like <m>8\frac15</m>. How far do eight jumps of <m>\frac15</m> go?</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold and Match</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:400px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto;touch-action:none;cursor:pointer;user-select:none}
+.row{justify-content:center;margin:.4rem 0;gap:8px}
+#tabs{gap:6px}#tabs button{min-width:44px;padding:.3rem .5rem}
+#tabs button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+#how{text-align:center;margin:.3rem 0}#msg{text-align:center;min-height:3rem;margin:.3rem 0}
+#sw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:400px;margin:.4rem auto}
+#sw button{padding:.25rem .2rem;line-height:1.15;font-size:.92rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px;border-color:#B9BDC3;color:#23262B}
+#sw button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+#sw button.free{background:#BFDDE0;border:2px dashed #1F6670;color:#23262B}
+#sw svg{width:28px;height:28px;display:block}#sw small{font-size:.8rem}
+.t:focus-visible{outline:none;stroke:#1F6670;stroke-width:4}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row" id="tabs"></div>
+  <p id="how"></p>
+  <div id="sw"></div>
+  <svg id="pic" viewBox="0 0 324 324" role="group" aria-label="A six by six grid cut into triangles that you can paint"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button class="main" id="go"></button><button id="wipe">Start over</button></div>
+</main>
+<script>
+// A 6 by 6 grid cut into 72 triangles, so that every flip and turn of the square carries triangles to triangles.
+//   (default)     finish a logo: part of it is given, along with a fold line or a center
+//   ?mode=studio  switch on flips and turns, then paint; every tap is copied        MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, U = 50, O = 12, STUDIO = new URLSearchParams(location.search).get('mode') === 'studio';
+// moves of the square, as matrices [a, b, c, d]: (x, y) -> (ax + by, cx + dy), with y pointing down
+var MOVES = { stay: [1, 0, 0, 1], up: [-1, 0, 0, 1], level: [1, 0, 0, -1], back: [0, 1, 1, 0], fwd: [0, -1, -1, 0], half: [-1, 0, 0, -1], right: [0, -1, 1, 0], left: [0, 1, -1, 0] };
+var ALL = Object.keys(MOVES);
+function times(p, q) { return [p[0] * q[0] + p[1] * q[2], p[0] * q[1] + p[1] * q[3], p[2] * q[0] + p[3] * q[2], p[2] * q[1] + p[3] * q[3]]; }   // first q, then p
+function nameOf(m) { return ALL.filter(function (k) { return MOVES[k].every(function (v, i) { return v === m[i]; }); })[0]; }
+// triangles: corners in grid units with (0, 0) at the center
+var TRI = [];
+for (var j = 0; j < 6; j++) for (var i = 0; i < 6; i++) {
+  var a = [i - 3, j - 3], b = [i - 2, j - 3], c = [i - 2, j - 2], d = [i - 3, j - 2];
+  if ((i + j) % 2 === 0) TRI.push([a, b, c], [a, c, d]); else TRI.push([a, b, d], [b, c, d]);
+}
+function mid(t) { return [t[0][0] + t[1][0] + t[2][0], t[0][1] + t[1][1] + t[2][1]]; }                 // three times the center, so it's whole
+var AT = {}; TRI.forEach(function (t, k) { AT[mid(t).join()] = k; });
+function send(k, mv) { var p = mid(TRI[k]), m = MOVES[mv]; return AT[[m[0] * p[0] + m[1] * p[1], m[2] * p[0] + m[3] * p[1]].join()]; }
+function inside(p, poly) {
+  for (var i = 0, j = poly.length - 1, r = false; i < poly.length; j = i++) { var a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) r = !r; }
+  return r;
+}
+var WING = { fill: [[0, -2], [-1, -3], [-3, -1], [-3, 1], [-2, 0], [-1, 1], [-1, 3], [0, 2]], hole: [[-2, -2], [-1, -1], [-2, -1]] };
+var LOGOS = [
+  { art: WING, side: function (p) { return p[0] < 0; }, moves: ['up'], how: 'The sign printer jammed halfway. Paint the missing half so the two halves match when you fold along the dashed line.', go: 'Fold it' },
+  { art: { fill: [[-3, -3], [-3, -1], [-2, 0], [-3, 1], [-3, 2], [-2, 2], [-1, 1], [-1, 3], [0, 2], [0, 0]], hole: [[-2, -2], [-2, -1], [-1, -1]] }, side: function (p) { return p[1] > p[0]; }, moves: ['back'], how: 'This time the fold line is slanted. Paint the missing half.', go: 'Fold it' },
+  { art: WING, side: function (p) { return p[0] < 0; }, moves: ['half'], how: 'No fold here. Paint the missing half so the whole logo looks the same after a half turn around the pin.', go: 'Turn it' },
+  { art: { fill: [[0, 0], [-1, 0], [-1, -1], [-3, -1], [-1, -3], [0, -2]] }, side: function (p) { return p[0] < 0 && p[1] < 0; }, moves: ['right', 'half', 'left'], how: 'Only a quarter was printed. Paint the rest so the logo looks the same after every quarter turn around the pin.', go: 'Turn it' }];
+LOGOS.forEach(function (g) {
+  g.given = {}; g.free = {}; g.want = {}; g.paint = {}; g.solved = false;
+  TRI.forEach(function (t, k) { var p = mid(t).map(function (v) { return v / 3; }); if (g.side(p)) { if (inside(p, g.art.fill) && !(g.art.hole && inside(p, g.art.hole))) g.given[k] = 1; } else g.free[k] = 1; });
+  Object.keys(g.given).forEach(function (k) { g.moves.forEach(function (m) { g.want[send(+k, m)] = 1; }); });
+});
+var now = 0, busy = false, checked = false, seeds = [], chosen = {}, stroke = null;                            // seeds: triangles tapped in the studio
+var svg = $('pic'), S = function (v) { return O + U * (v + 3); }, pts = function (t) { return t.map(function (p) { return S(p[0]) + ',' + S(p[1]); }).join(' '); };
+var cells = TRI.map(function (t, k) {
+  var e = Kit.svg('polygon', { points: pts(t), 'class': 't', stroke: '#C9CDD2', 'stroke-width': 1, role: 'button', tabindex: '0', 'data-k': k }, svg);
+  e.addEventListener('keydown', function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); tap(k); } });
+  return e;
+});
+var guides = Kit.svg('g', { 'pointer-events': 'none' }, svg), ghost = Kit.svg('g', { 'pointer-events': 'none' }, svg), marks = Kit.svg('g', { 'pointer-events': 'none' }, svg);
+function group() {                                                                                             // everything the chosen moves force
+  var have = { stay: 1 }, gen = Object.keys(chosen).filter(function (k) { return chosen[k]; }), grew = true;
+  while (grew) { grew = false; Object.keys(have).forEach(function (h) { gen.forEach(function (g) { var n = nameOf(times(MOVES[g], MOVES[h])); if (!have[n]) { have[n] = 1; grew = true; } }); }); }
+  return ALL.filter(function (k) { return have[k]; });
+}
+function orbit(k, g) { var o = {}; g.forEach(function (m) { o[send(k, m)] = 1; }); return o; }
+function painted() {
+  var p = {};
+  if (STUDIO) { var g = group(); seeds.forEach(function (s) { Object.keys(orbit(s, g)).forEach(function (k) { p[k] = 1; }); }); } else { Object.assign(p, LOGOS[now].given, LOGOS[now].paint); }
+  return p;
+}
+function set(k, on) {                                                                                          // paint or erase one triangle
+  if (busy) return;
+  if (STUDIO) {
+    var o = orbit(k, group()), has = painted()[k];
+    if (on && !has) seeds.push(k); else if (!on && has) seeds = seeds.filter(function (s) { return !o[s]; });
+  } else { var g = LOGOS[now]; if (!g.free[k]) return; if (on) g.paint[k] = 1; else delete g.paint[k]; checked = false; Kit.clear(marks); $('msg').textContent = ''; }
+  draw();
+}
+function tap(k) { set(k, !painted()[k]); }
+function under(ev) { var p = Kit.point(svg, ev), q = [(p[0] - O) / U - 3, (p[1] - O) / U - 3]; for (var k = 0; k < 72; k++) if (inside(q, TRI[k])) return k; return -1; }
+svg.addEventListener('pointerdown', function (ev) { var k = under(ev); if (k < 0) return; ev.preventDefault(); if (cells[k].focus) cells[k].focus({ preventScroll: true }); stroke = !painted()[k]; if (svg.setPointerCapture) try { svg.setPointerCapture(ev.pointerId); } catch (e) {} set(k, stroke); });
+svg.addEventListener('pointermove', function (ev) { if (stroke === null) return; var k = under(ev); if (k >= 0 && !!painted()[k] !== stroke) set(k, stroke); });
+['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { stroke = null; }); });
+var ENDS = { up: [0, -3.15, 0, 3.15], level: [-3.15, 0, 3.15, 0], back: [-3.15, -3.15, 3.15, 3.15], fwd: [-3.15, 3.15, 3.15, -3.15] };
+function guide(list) {
+  Kit.clear(guides);
+  list.forEach(function (m) { if (ENDS[m]) { var e = ENDS[m]; ['#fff', K.teal].forEach(function (c, i) { Kit.svg('line', { x1: S(e[0]), y1: S(e[1]), x2: S(e[2]), y2: S(e[3]), stroke: c, 'stroke-width': i ? 3 : 5, 'stroke-dasharray': i ? '9 7' : null }, guides); }); } });
+  if (list.some(function (m) { return m === 'half' || m === 'right'; })) { Kit.svg('circle', { cx: S(0), cy: S(0), r: 9, fill: '#fff', stroke: K.teal, 'stroke-width': 3 }, guides); Kit.svg('circle', { cx: S(0), cy: S(0), r: 3, fill: K.teal }, guides); }
+}
+function draw() {
+  var p = painted(), g = LOGOS[now];
+  cells.forEach(function (e, k) {
+    var given = !STUDIO && !g.free[k];
+    e.setAttribute('fill', p[k] ? (given ? K.orange : K.bright) : (given ? '#F1F1F2' : '#fff'));
+    e.setAttribute('stroke', p[k] ? (given ? K.orange : '#F9A777') : '#C9CDD2');
+    var m = mid(TRI[k]);
+    e.setAttribute('aria-label', 'Row ' + Math.floor(m[1] / 3 + 4) + ', column ' + Math.floor(m[0] / 3 + 4) + ', ' + (k % 2 ? 'lower' : 'upper') + ' triangle, ' + (p[k] ? 'painted' : 'empty') + (given ? ', printed already' : ''));
+    e.setAttribute('tabindex', given ? '-1' : '0');
+  });
+  if (STUDIO) {
+    var on = group(); guide(on);
+    SW.forEach(function (s) {
+      var b = $('sw-' + s[0]), want = !!chosen[s[0]], is = on.indexOf(s[0]) >= 0;
+      b.setAttribute('aria-pressed', want); b.className = is && !want ? 'free' : ''; b.lastChild.textContent = want ? 'on' : is ? 'on by itself' : 'off';
+      b.setAttribute('aria-label', s[1] + ': ' + b.lastChild.textContent); [].forEach.call(b.querySelectorAll('[stroke]'), function (x) { x.setAttribute('stroke', want ? '#fff' : '#23262B'); });
+    });
+    $('msg').textContent = on.length === 1 ? 'No switches are on. One tap paints one triangle.' : 'One tap now paints ' + on.length + ' triangles.';
+  }
+}
+function judge() {                                                                                             // spots that don't match
+  var g = LOGOS[now], bad = [];
+  Object.keys(g.free).forEach(function (k) { if (!!g.want[k] !== !!g.paint[k]) bad.push(+k); });
+  return bad;
+}
+function verdict() {
+  var g = LOGOS[now], bad = judge(); Kit.clear(marks); checked = true;
+  bad.forEach(function (k) { var m = mid(TRI[k]), x = S(m[0] / 3), y = S(m[1] / 3); Kit.svg('circle', { cx: x, cy: y, r: 9, fill: '#fff', stroke: K.ink, 'stroke-width': 2 }, marks); Kit.svg('path', { d: 'M' + (x - 4) + ' ' + (y - 4) + 'l8 8m0 -8l-8 8', stroke: K.ink, 'stroke-width': 2.4 }, marks); });
+  if (!bad.length) g.solved = true;
+  $('msg').textContent = bad.length ? (bad.length === 1 ? '1 triangle doesn\u2019t' : bad.length + ' triangles don\u2019t') + ' match. ' + (bad.length === 1 ? 'It\u2019s' : 'They\u2019re') + ' marked with an X. Fix and try again.' : 'It matches.' + (LOGOS.every(function (z) { return z.solved; }) ? ' That\u2019s all four.' : '');
+  tabs();
+}
+function play() {                                                                                              // carry the printed part over, then judge
+  if (busy) return; busy = true; Kit.clear(marks); Kit.clear(ghost); $('msg').textContent = '';
+  var g = LOGOS[now], t0 = null, fold = ENDS[g.moves[0]], turns = g.moves.length === 3 ? 270 : 180, T = fold ? 800 : turns * 5, c = S(0), it = now;
+  var h = Kit.svg('g', {}, ghost); Object.keys(g.given).forEach(function (k) { Kit.svg('polygon', { points: pts(TRI[k]), fill: K.mint, 'fill-opacity': .8, stroke: K.teal, 'stroke-width': 1.5 }, h); });
+  function step(t) {
+    if (t0 === null) t0 = t; var s = Math.min(1, (t - t0) / T), w = (1 - Math.cos(Math.PI * s)) / 2;
+    if (fold) { var a = Math.atan2(fold[3] - fold[1], fold[2] - fold[0]) * 180 / Math.PI; h.setAttribute('transform', 'translate(' + c + ' ' + c + ') rotate(' + a + ') scale(1 ' + (1 - 2 * w) + ') rotate(' + -a + ') translate(' + -c + ' ' + -c + ')'); }
+    else h.setAttribute('transform', 'rotate(' + turns * w + ' ' + c + ' ' + c + ')');
+    if (s < 1) return requestAnimationFrame(step);
+    setTimeout(function () { Kit.clear(ghost); busy = false; if (it === now) verdict(); }, 350);
+  }
+  requestAnimationFrame(step);
+}
+function tabs() {
+  if (STUDIO) return; var box = Kit.clear($('tabs'));
+  Kit.html('b', { 'aria-hidden': 'true' }, box, 'Logo');
+  LOGOS.forEach(function (g, i) { Kit.html('button', { 'aria-pressed': String(i === now), 'aria-label': 'Logo ' + (i + 1) + (g.solved ? ', finished' : ''), onclick: function () { if (!busy) open(i); } }, box, (i + 1) + (g.solved ? ' \u2713' : '')); });
+}
+function open(i) { now = i; checked = false; Kit.clear(marks); var g = LOGOS[i]; $('how').textContent = g.how; $('go').textContent = g.go; $('msg').textContent = ''; guide(g.moves); tabs(); draw(); if (window.fitFrame) requestAnimationFrame(fitFrame); }
+var SW = [['up', 'Upright fold'], ['level', 'Level fold'], ['half', 'Half turn'], ['back', 'Slanted fold \\'], ['fwd', 'Slanted fold /'], ['right', 'Quarter turn']];
+function flick(k) {
+  if (chosen[k]) delete chosen[k];
+  else if (group().indexOf(k) >= 0) { $('msg').textContent = 'You can\u2019t turn that one off. The switches you chose force it to be on.'; return; }
+  else chosen[k] = 1;
+  draw();
+}
+if (STUDIO) {
+  $('how').textContent = 'Turn on some switches. Then tap or drag to paint.'; $('go').style.display = 'none'; $('wipe').textContent = 'Erase'; $('msg').style.minHeight = '1.6rem'; $('tabs').style.display = 'none';
+  SW.forEach(function (s) {
+    var b = Kit.html('button', { id: 'sw-' + s[0], 'aria-pressed': 'false', onclick: function () { flick(s[0]); } }, $('sw')), v = Kit.svg('svg', { viewBox: '0 0 28 28', 'aria-hidden': 'true' }, b), e = ENDS[s[0]];
+    if (e) { Kit.svg('rect', { x: 4, y: 4, width: 20, height: 20, fill: 'none', stroke: '#23262B', 'stroke-width': 1.4 }, v); Kit.svg('line', { x1: 14 + e[0] * 4.2, y1: 14 + e[1] * 4.2, x2: 14 + e[2] * 4.2, y2: 14 + e[3] * 4.2, stroke: '#23262B', 'stroke-width': 2.4, 'stroke-dasharray': '4 3' }, v); }
+    else Kit.svg('path', { d: s[0] === 'half' ? 'M12 4A10 10 0 0 1 12 24M17 19.5L11.5 24L17 28M12 13v2' : 'M8 6A16 16 0 0 1 24 22M18.5 17.5L24 23L28 16.5M8 21v2', fill: 'none', stroke: '#23262B', 'stroke-width': 2.4 }, v);
+    Kit.html('span', {}, b, s[1]); Kit.html('small', {}, b, 'off');
+  });
+  $('wipe').onclick = function () { seeds = []; draw(); }; draw();
+} else { $('sw').style.display = 'none'; $('go').onclick = play; $('wipe').onclick = function () { if (busy) return; LOGOS[now].paint = {}; LOGOS[now].solved = false; open(now); }; open(0); }
+
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(11), i, k;
+  // each move, done with real rotation and reflection formulas on every corner
+  var ang = { up: 90, level: 0, back: 45, fwd: -45 }, rot = { stay: 0, half: 180, right: 90, left: -90 };
+  function real(m, p) { var t; if (m in ang) { t = 2 * ang[m] * Math.PI / 180; return [p[0] * Math.cos(t) + p[1] * Math.sin(t), p[0] * Math.sin(t) - p[1] * Math.cos(t)]; } t = rot[m] * Math.PI / 180; return [p[0] * Math.cos(t) - p[1] * Math.sin(t), p[0] * Math.sin(t) + p[1] * Math.cos(t)]; }
+  var key = function (q) { return q.map(function (p) { return Math.round(p[0] * 10) + 0 + ',' + (Math.round(p[1] * 10) + 0); }).sort().join('|'); };
+  ALL.forEach(function (m) { TRI.forEach(function (t, k) { var s = send(k, m); if (s === undefined || key(t.map(function (p) { return real(m, p); })) !== key(TRI[s])) bad.push(m + ' sends triangle ' + k + ' to the wrong place'); }); });
+  if (STUDIO) {
+    var boards = {}, keep = [seeds, chosen];
+    for (i = 0; i < 64; i++) {
+      seeds = []; chosen = {}; SW.forEach(function (s, n) { if (i >> n & 1) $('sw-' + s[0]).click(); });
+      for (k = 0; k < 4; k++) tap(r.int(0, 71));
+      var on = cells.map(function (e) { return e.getAttribute('fill') !== '#fff'; }), lit = SW.filter(function (s) { return $('sw-' + s[0]).className === 'free' || $('sw-' + s[0]).getAttribute('aria-pressed') === 'true'; }).map(function (s) { return s[0]; });
+      SW.forEach(function (s, n) { if (i >> n & 1 && lit.indexOf(s[0]) < 0) bad.push('a chosen switch is off'); });
+      lit.forEach(function (m) { on.forEach(function (v, k) { if (v !== on[send(k, m)]) bad.push('design breaks its promise: ' + m); }); });
+      boards[lit.slice().sort().join()] = 1;
+      var two = lit.filter(function (m) { return ENDS[m]; }).length; if (two === 3) bad.push('three folds'); if (two >= 2 && lit.indexOf('half') < 0) bad.push('two folds without a half turn');
+      if (+(/paints (\d)/.exec($('msg').textContent) || [0, 1])[1] !== { 0: 1, 1: 2, 2: 4, 4: 8 }[two] && two) bad.push('wrong count with ' + lit);
+    }
+    if (Object.keys(boards).length !== 10) bad.push('expected 10 boards, found ' + Object.keys(boards).length);
+    chosen = {}; seeds = []; tap(5); tap(5); if (Object.keys(painted()).length) bad.push('erase failed');
+    seeds = keep[0]; chosen = keep[1]; draw(); return bad;
+  }
+  LOGOS.forEach(function (g, n) {
+    open(n); g.paint = {}; var first = judge().length; if (first !== Object.keys(g.want).length || first < 10) bad.push('logo ' + (n + 1) + ' starts with ' + first);
+    Object.keys(g.want).forEach(function (k) { if (!g.free[k]) bad.push('the answer covers the printed part'); tap(+k); });
+    var p = painted(); g.moves.forEach(function (m) { for (k = 0; k < 72; k++) if (!!p[k] !== !!p[send(k, m)]) bad.push('logo ' + (n + 1) + ' is not symmetric under ' + m); });
+    verdict(); if (!g.solved || !/matches/.test($('msg').textContent)) bad.push('right answer refused');
+    for (i = 0; i < 20; i++) { var f = r.pick(Object.keys(g.free)); tap(+f); g.solved = false; verdict(); if (g.solved || marks.querySelectorAll('circle').length !== 1) bad.push('one wrong triangle not caught'); tap(+f); }
+    var gv = r.pick(Object.keys(g.given)), b4 = JSON.stringify(painted()); tap(+gv); if (JSON.stringify(painted()) !== b4) bad.push('printed part was erased');
+    g.paint = {}; g.solved = false;
+  });
+  if (JSON.stringify(Object.keys(LOGOS[0].want)) === JSON.stringify(Object.keys(LOGOS[2].want))) bad.push('logos 1 and 3 should differ');
+  open(0); return bad;
+};
+</script>
+</body>
+</html>

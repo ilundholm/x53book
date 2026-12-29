@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-will-it-close">
+  <title>Will It Close?</title>
+
+  <introduction>
+    <p>Take a paper straw, or a stick of dry spaghetti. Without thinking about it, snap it in two random places. Now you have three pieces. Can you lay them out, end to end, to make a triangle?</p>
+    <p>Your roommate wants to bet on it. Which side do you take?</p>
+  </introduction>
+
+  <subsection xml:id="will-it-close-play">
+    <title>Play</title>
+
+    <exploration xml:id="wc-play-straws" label="wc-play-straws">
+      <title>Call it before it closes</title>
+      <introduction>
+        <p>This straw is 20 centimeters long. The longest piece lies flat, and the other two swing in from its ends. Make your call first. Then watch.</p>
+        <figure xml:id="wc-fig-straws">
+          <caption>Three Pieces</caption>
+          <interactive xml:id="wc-int-straws" label="wc-int-straws" iframe="widgets/will-it-close.html" width="100%" aspect="3:4">
+            <shortdescription>A straw you cut in two places. The two shorter pieces swing in from the ends of the longest and meet, or don't.</shortdescription>
+            <static>
+              <p>Cut a straw in two random places. Lay the longest piece on the table. Put one of the other pieces at each end of it, and swing them toward each other. Do the tips meet? Do this with 10 straws (or draw the cuts on strips of paper) and keep a tally.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Snap 10 random straws and call each one. How many did you get right? How many closed?</p></statement>
+        <hint><p>Which piece should you look at first?</p></hint>
+      </task>
+      <task>
+        <statement><p>Now slide the cuts yourself. Make a straw that <em>almost</em> closes but doesn't, by the smallest amount you can. What happens if you cut it 5 cm from each end?</p></statement>
+        <answer><p>With 5, 10 and 5, the two short pieces touch only when they're lying flat on the long one. That isn't a triangle. It's one straight segment.</p></answer>
+      </task>
+      <task>
+        <statement><p>Finish this sentence in your own words: <q>The three pieces close up exactly when the longest piece <ellipsis/>.</q></p></statement>
+        <answer><p><ellipsis/>is shorter than the other two put together. For this straw, that means it's shorter than 10 cm.</p></answer>
+      </task>
+      <task>
+        <statement><p>So, about that bet. Press <q>Snap 100 more</q> several times. What percent of random straws close? And what do you see on the board?</p></statement>
+        <answer><p>Only about 25%. Bet against the triangle. On the board, the straws that close fill an upside-down triangle in the middle. (Why it's one fourth is the last Practice problem.)</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="will-it-close-why">
+    <title>What do three lengths need?</title>
+
+    <p>Fix the longest side on the table. The end of each short side can swing anywhere on a circle around its hinge. To close the triangle, both ends have to be at the same place at the same time.</p>
+
+    <figure xml:id="wc-fig-arcs">
+      <caption>Long enough to meet, and too short to meet</caption>
+      <image source="img/ch12-arcs.svg" width="85%">
+        <shortdescription>On a 10 cm base, arms of 6 and 7 cm meet above it. Arms of 3 and 4 cm lie flat and leave a gap.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="wc-thm-triangle-inequality">
+      <title>The Triangle Inequality</title>
+      <statement><p><idx>triangle inequality</idx>Three lengths can be the sides of a triangle exactly when the longest is less than the sum of the other two.</p></statement>
+      <proof>
+        <p>First, suppose you have a triangle. Stand at one end of its longest side and walk to the other end. The side itself is a straight path. The other two sides are a detour. A straight path is shorter than any detour, so the longest side is less than the other two together.</p>
+        <p>Now suppose you have three lengths that pass the test. Lay the longest one flat, with an arm at each end. Lying flat, the arms overlap, because together they're longer than the base. So the tip of the left arm is <em>inside</em> the circle that the right arm's tip can swing around. Now raise the left arm until it stands straight up. Its tip is farther from the right hinge than the whole base is long, and the right arm is no longer than the base. So it's <em>outside</em> the circle. Somewhere on the way up, it crossed the circle. That's the third corner.</p>
+      </proof>
+    </theorem>
+
+    <p>You only have to check the longest side. Each of the other sides is no longer than the longest one, so adding anything to the longest is sure to beat it.</p>
+
+    <example xml:id="wc-ex-third-side">
+      <title>The third side</title>
+      <statement><p>Two sides of a triangle are 7 cm and 4 cm. How long can the third side be?</p></statement>
+      <solution><p>If the third side is the longest, it has to be less than <m>7+4=11</m>. If 7 is the longest, then 7 has to be less than 4 plus the third side, so the third side is more than <m>7-4=3</m>. Anything between 3 cm and 11 cm works, but not 3 or 11 exactly. Picture a door hinge opening: at 3 the sides are folded shut, and at 11 they're flat open.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="will-it-close-kinds">
+    <title>What kind of triangle did you get?</title>
+
+    <p>We can sort triangles in two ways. One looks at sides. The other looks at angles.</p>
+
+    <definition xml:id="wc-def-triangle-kinds">
+      <title>Names for triangles</title>
+      <statement>
+        <p><idx>equilateral triangle</idx><idx>isosceles triangle</idx><idx>scalene triangle</idx><em>By sides:</em> an <term>equilateral</term> triangle has three equal sides, an <term>isosceles</term> triangle has <em>at least</em> two equal sides, and a <term>scalene</term> triangle has no equal sides.</p>
+        <p><idx>acute triangle</idx><idx>right triangle</idx><idx>obtuse triangle</idx><em>By angles:</em> an <term>acute</term> triangle has three acute angles, a <term>right</term> triangle has a right angle, and an <term>obtuse</term> triangle has an obtuse angle.</p>
+      </statement>
+    </definition>
+
+    <p>Notice <q>at least two.</q> By this definition, every equilateral triangle is also isosceles. (A few books say <q>exactly two.</q> Check which one yours uses.)</p>
+
+    <exploration xml:id="wc-play-both" label="wc-play-both">
+      <title>Can it be both?</title>
+      <introduction>
+        <p>Every triangle gets one name from the angle list and at least one from the side list. That makes nine possible pairs, such as <q>right and scalene.</q> But some pairs are impossible.</p>
+      </introduction>
+      <task>
+        <statement><p>Try to draw all nine. A corner of a sheet of paper makes a good right angle, and folding a strip in half gives you two equal sides. Which pairs can't be done?</p></statement>
+        <hint><p>Start with the obtuse angle, then decide how long to make the two sides next to it.</p></hint>
+        <answer><p>Seven can be done. An equilateral triangle can't be right, and it can't be obtuse.</p></answer>
+      </task>
+      <task>
+        <statement><p>Cut out an isosceles triangle and fold it so the two equal sides land on each other. What happens to the two bottom corners?</p></statement>
+        <answer><p>They land on each other, so those two angles are equal.</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="wc-fig-seven">
+      <caption>Seven kinds that exist, and two that never will. Matching marks show equal sides.</caption>
+      <image source="img/ch12-seven.svg" width="95%">
+        <shortdescription>Triangles by angle and side: all pairs exist except right with equilateral and obtuse with equilateral</shortdescription>
+      </image>
+    </figure>
+
+    <p>The fold explains why those two are impossible. In an isosceles triangle, the two angles that land on each other are equal. (It works backward, too: if two angles of a triangle are equal, so are the sides across from them.) An equilateral triangle can be folded in <em>three</em> ways, so all three of its angles match. They add up to <m>180^\circ</m>, so each one is <m>60^\circ</m>. There's no room for a right angle.</p>
+
+    <figure xml:id="wc-fig-fold">
+      <caption>Equal sides, so equal angles</caption>
+      <image source="img/ch12-fold.svg" width="65%">
+        <shortdescription>An isosceles triangle with a fold line down the middle. The two bottom angles are marked equal.</shortdescription>
+      </image>
+    </figure>
+  </subsection>
+
+  <subsection xml:id="will-it-close-rigid">
+    <title>Why are bridges full of triangles?</title>
+
+    <p>Here's something to try with your hands. Cut strips of stiff paper, punch holes in the ends, and join them with brass fasteners. Four strips make a square. Push on a corner, and it leans over. Now join three strips and push as hard as you like.</p>
+
+    <figure xml:id="wc-fig-wobble">
+      <caption>Four strips can lean. Three can't. One extra strip fixes the square.</caption>
+      <image source="img/ch12-wobble.svg" width="95%">
+        <shortdescription>A square frame leaning into two flatter shapes, a square frame with a diagonal brace, and a triangle frame</shortdescription>
+      </image>
+    </figure>
+
+    <p>You already know why. Go back to the swinging arms. The two circles cross in just one place above the base. (They cross once below it, too, but that's the same triangle flipped over.) So once you choose three lengths, there's nothing left to choose.</p>
+
+    <theorem xml:id="wc-thm-three-sides">
+      <title>Three sides decide</title>
+      <statement><p><idx>rigidity</idx>If two triangles have the same three side lengths, then they have the same size, the same shape and the same angles. One may be turned or flipped.</p></statement>
+      <proof>
+        <p>Turn both triangles so that their longest sides lie flat, one on top of the other, and flip one over if you need to so that both third corners are above the base and the matching sides start from the same end. Each third corner is a point at the right distance from both ends of the base. The two circles meet at only one point above the base, so both corners are at that point. The triangles match exactly.</p>
+      </proof>
+    </theorem>
+
+    <p>With four sides, that fails. The square and the leaning shapes in the picture all have the same four side lengths and very different angles. That's why a shelf with only four boards sways, and why someone nailed a board across the back at a slant. The slanted board turns one wobbly quadrilateral (a four-sided polygon) into two triangles. Look for the same idea in bridges, roofs, cranes and bicycle frames.</p>
+  </subsection>
+
+  <subsection xml:id="will-it-close-lens">
+    <title>Teacher's Lens</title>
+    <p>Young children often know one triangle: the one with a flat bottom and a point on top. Give them skinny ones, tilted ones and lopsided ones early, along with some shapes that <em>almost</em> qualify.</p>
+
+    <activity xml:id="wc-lens-close" label="wc-lens-close">
+      <title>What would you say next?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa is deciding whether 3, 4 and 8 can make a triangle. <q>The rule says two sides add up to more than the other. <m>3+8</m> is more than 4, so yes.</q></p></stack>
+          </sidebyside>
+          <p>What's true in what Rosa said? What would you have her do?</p>
+        </statement>
+        <solution><p>Her adding is right, and she's using a real rule. But the rule has to hold whichever two sides you add, and she checked only one pair. The pair that matters is the two <em>short</em> sides: <m>3+4=7</m>, which is less than 8. Rather than restating the rule, hand her strips of 3, 4 and 8 and let her try. Then ask, <q>Which strip caused the trouble?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo sorts triangles into six piles: equilateral, isosceles, scalene, acute, right, obtuse. He's holding one with a right angle and two equal sides. <q>This one's broken. It goes in two piles.</q></p></stack>
+          </sidebyside>
+          <p>What does Theo understand? How could you change the sorting so that nothing is broken?</p>
+        </statement>
+        <solution><p>Theo knows both definitions, and he spotted a real problem with the piles: they mix two different questions. Ask, <q>What question does each name answer?</q> Three names are about sides and three are about angles, so a triangle should get a name for each. Use a table, with sides across the top and angles down the side. Then every triangle has a place, and the empty boxes become interesting.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You're cutting straws for a fourth grade lesson. Each group gets four straws and tries every way of choosing three. Which set would lead to a better conversation?</p>
+          <p><ul>
+            <li><p>Set 1: 5, 6, 7 and 8 inches</p></li>
+            <li><p>Set 2: 2, 3, 4 and 6 inches</p></li>
+          </ul></p>
+        </statement>
+        <solution><p>Set 2. With Set 1, all four choices make a triangle, so children may decide that any three straws will do. With Set 2, there are two that work (2, 3, 4 and 3, 4, 6), one that fails (2, 3, 6), and one that lies flat (2, 4, 6). The flat one is where the argument starts, since real straws are thick and it may look as if it closes. That's a chance to ask what <em>should</em> happen if the straws had no thickness.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="will-it-close-check">
+    <title>Check Yourself</title>
+
+    <exercise label="wc-check-which">
+      <title>Will these close?</title>
+      <statement><p>Which sets of lengths can be the sides of a triangle? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>9, 5, 5</p></statement><feedback><p>It closes, just barely: <m>5+5=10</m>, and 10 is more than 9.</p></feedback></choice>
+        <choice><statement><p>4, 7, 11</p></statement><feedback><p><m>4+7</m> is exactly 11, so the two short sides lie flat on the long one.</p></feedback></choice>
+        <choice correct="yes"><statement><p>3, 8, 6</p></statement><feedback><p>It closes. The longest is 8, and <m>3+6=9</m>.</p></feedback></choice>
+        <choice><statement><p>2, 2, 5</p></statement><feedback><p>Two equal sides aren't enough. <m>2+2=4</m> can't reach across 5.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac12</m>, <m>\tfrac34</m>, 1</p></statement><feedback><p>It closes. <m>\tfrac12+\tfrac34=1\tfrac14</m>, which is more than 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wc-check-longest">
+      <title>As long as possible</title>
+      <statement><p>Two sides of a triangle are 9 inches and 5 inches, and the third side is a whole number of inches. What's the longest it could be? <fillin mode="number" answer="13" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It has to be less than 14, and 13 is the last whole number that is.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>At exactly 14, the 9 and the 5 lie flat along it. Would that be a triangle?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>The third side is allowed to be the longest one. How far can the 9 and the 5 reach together?</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That gives a triangle, but not the longest third side. Open the hinge wider.</p></feedback></test>
+          <feedback><p>Not yet. Picture the 9 and the 5 joined by a hinge, and open it slowly.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The third side is less than <m>9+5=14</m>, so the longest whole number is 13.</p></solution>
+    </exercise>
+
+    <exercise label="wc-check-equi">
+      <title>Two names at once</title>
+      <statement correct="yes"><p>True or false: with the definitions in this section, every equilateral triangle is also isosceles.</p></statement>
+      <feedback><p>It's true. Isosceles means <em>at least</em> two equal sides, and three is at least two.</p></feedback>
+    </exercise>
+
+    <exercise label="wc-check-names">
+      <title>From angles to names</title>
+      <statement><p>Match the three angles of each triangle with its best description.</p></statement>
+      <cardsort>
+        <match><premise><m>60^\circ, 60^\circ, 60^\circ</m></premise><response order="3">equilateral</response></match>
+        <match><premise><m>90^\circ, 45^\circ, 45^\circ</m></premise><response order="5">right and isosceles</response></match>
+        <match><premise><m>100^\circ, 40^\circ, 40^\circ</m></premise><response order="1">obtuse and isosceles</response></match>
+        <match><premise><m>30^\circ, 60^\circ, 90^\circ</m></premise><response order="2">right and scalene</response></match>
+        <match><premise><m>50^\circ, 60^\circ, 70^\circ</m></premise><response order="4">acute and scalene</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="wc-check-gate">
+      <title>The sagging gate</title>
+      <statement><p>A garden gate is a rectangle made of four boards, and it has started to lean. You have one more board. Where should it go?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Straight across the middle, level with the top</p></statement><feedback><p>Now there are two four-sided frames, one above the other, and both can lean.</p></feedback></choice>
+        <choice><statement><p>Doubled up along the bottom</p></statement><feedback><p>That makes the bottom stronger, but the corners can still swing.</p></feedback></choice>
+        <choice correct="yes"><statement><p>From one corner to the opposite corner</p></statement><feedback><p>Yes. It splits the gate into two triangles, and a triangle can't change its shape unless a side changes its length.</p></feedback></choice>
+        <choice><statement><p>Straight up and down in the middle</p></statement><feedback><p>That makes two tall four-sided frames side by side. They'll lean together.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wc-check-hundred">
+      <title>One wide angle</title>
+      <statement><p>An isosceles triangle has one angle of <m>104^\circ</m>. How many degrees is each of the other two? <fillin mode="number" answer="38" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The other two are equal and share <m>76^\circ</m>.</p></feedback></test>
+          <test><numcmp value="76"/><feedback><p>That's what's left for <em>both</em> angles together.</p></feedback></test>
+          <test><numcmp value="104"/><feedback><p>Two angles of <m>104^\circ</m> would already be more than <m>180^\circ</m>. Which two angles have to match?</p></feedback></test>
+          <feedback><p>Not yet. How much of the <m>180^\circ</m> is left, and how is it shared?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>180^\circ-104^\circ=76^\circ</m>, and half of that is <m>38^\circ</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="will-it-close-practice">
+    <title>Practice</title>
+
+    <exercise label="wc-decide">
+      <statement><p>Decide whether each set of lengths makes a triangle, a flat segment, or neither.</p><p><ol marker="(a)">
+        <li><p>6, 8, 13</p></li>
+        <li><p>6, 8, 14</p></li>
+        <li><p>10, 10, 1</p></li>
+        <li><p>2.5, 3.5, 7</p></li>
+      </ol></p></statement>
+      <answer><p>(a) triangle; (b) flat; (c) triangle; (d) neither</p></answer>
+      <solution><p>Compare the longest with the sum of the other two.</p>
+      <p>(a) <m>6+8=14</m> is more than 13.</p>
+      <p>(b) 14 equals 14, so it lies flat.</p>
+      <p>(c) <m>10+1=11</m> is more than 10, so it's a very skinny triangle.</p>
+      <p>(d) <m>2.5+3.5=6</m> is less than 7, so there's a gap.</p></solution>
+    </exercise>
+
+    <exercise label="wc-grid">
+      <statement>
+        <p>Give each triangle a name by its sides and a name by its angles. Explain how you can be sure without a ruler or a protractor.</p>
+        <image source="img/ch12-grid-triangles.svg" width="85%"><shortdescription>On a grid: P has base 4 and top centered 3 up; Q has level and upright sides of 3; R has base 2 and leans far right</shortdescription></image>
+      </statement>
+      <hint><p>Count squares, and compare angles with the corners of the grid.</p></hint>
+      <answer><p>P is isosceles and acute, Q is isosceles and right, and R is scalene and obtuse.</p></answer>
+      <solution><p>P: each slanted side goes 2 across and 3 up, so they're equal. That's enough to make P isosceles. The bottom angles are less than a grid corner. The top angle is, too: each half of it leans only 2 across for 3 up, which is less than half of a grid corner. Q: two sides run along grid lines and are 3 long, so the corner is right. R: the sides are 2 along the grid, a slant of 3 across and 2 up, and a slant of 5 across and 2 up, all different. At the bottom right corner, the angle opens past a grid corner, so it's obtuse.</p></solution>
+    </exercise>
+
+    <exercise label="wc-towns">
+      <statement><p>Amari lives 12 miles from campus. Their friend Bea lives 5 miles from campus. How far apart could their homes be, measured in a straight line? Give the smallest and largest possible distances, and draw a map for each. Why are the end values allowed here, when they aren't allowed for the sides of a triangle?</p></statement>
+      <answer><p>From 7 miles to 17 miles.</p></answer>
+      <solution><p>If both homes are in the same direction from campus, they're <m>12-5=7</m> miles apart. If they're in opposite directions, they're <m>12+5=17</m> miles apart. Any other arrangement makes a triangle, with a distance in between. The end values are allowed because nobody said the two homes and campus had to form a triangle. They can all be on one straight line.</p></solution>
+    </exercise>
+
+    <exercise label="wc-isosceles-side">
+      <statement><p>An isosceles triangle has sides of 4 cm and 9 cm. A student says the third side could be 4 cm or 9 cm, <q>so there are two answers.</q> What would you ask the student to check? What is the third side?</p></statement>
+      <answer><p>9 cm</p></answer>
+      <solution><p>The student is using the definition well: the third side has to match one of the others. Ask them to build both. With 4, 4 and 9, the short sides reach only 8, so it never closes. With 4, 9 and 9, it does. The third side is 9 cm.</p></solution>
+    </exercise>
+
+    <exercise label="wc-forty">
+      <statement><p>One angle of an isosceles triangle is <m>40^\circ</m>. What could the other two angles be? Find every possibility, and name each triangle by its angles.</p></statement>
+      <hint><p>The <m>40^\circ</m> angle might be one of the matching pair, or it might not.</p></hint>
+      <answer><p><m>70^\circ</m> and <m>70^\circ</m> (acute), or <m>40^\circ</m> and <m>100^\circ</m> (obtuse)</p></answer>
+      <solution><p>If the <m>40^\circ</m> angle is the odd one out, the other two share <m>140^\circ</m> equally: <m>70^\circ</m> each. If it's one of the pair, then the other one is <m>40^\circ</m> and the third is <m>180^\circ-80^\circ=100^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wc-toothpicks">
+      <statement><p>You have 12 toothpicks of the same length. Using all of them, laid end to end, how many different triangles can you make? What if you have only 4 toothpicks?</p></statement>
+      <hint><p>How long can the longest side be?</p></hint>
+      <answer><p>Three triangles with 12, and none with 4.</p></answer>
+      <solution><p>The longest side has to be less than half of 12, so at most 5. It also has to be at least 4, because three sides that are all 3 or less can't use up 12. With longest side 5, the others add up to 7 and neither is more than 5: 5 and 2, or 4 and 3. With longest side 4, they're all 4. So there are three: 2, 5, 5 and 3, 4, 5 and 4, 4, 4. With 4 toothpicks, the longest side would have to be less than 2, so all the sides would be 1, and that uses only 3 toothpicks.</p></solution>
+    </exercise>
+
+    <exercise label="wc-upside-down">
+      <statement><p>A kindergartner sorts shapes into <q>triangles</q> and <q>not triangles.</q> A triangle standing on its point goes into the second pile. <q>It's upside down, so it's not one.</q> A shape with three sides, one of them curved, goes into the first pile. What is this child paying attention to? Describe four shapes you'd put on cards for tomorrow, and say what each one is for.</p></statement>
+      <solution><p>The child is matching each shape to a picture in their head: flat bottom, point on top, roughly the right outline. That's a normal place to begin. The next step is to talk about parts: three straight sides that close up. Useful cards: a triangle on its point (turning a shape doesn't change it), a long skinny triangle (the proportions don't matter), a three-sided shape with a curved side (the sides have to be straight), and three segments with a gap at one corner (it has to be closed). Let the child turn the first card around with their own hands and say when it stops being a triangle.</p></solution>
+    </exercise>
+
+    <exercise label="wc-braces">
+      <statement><p>A frame made of five strips joined at the corners is wobbly. How many extra strips, each going from corner to corner, do you need to make it rigid? What about a frame with six strips? Make a prediction for a frame with <m>n</m> strips, and explain it.</p></statement>
+      <hint><p>Go back to <xref ref="ta-fig-fan"/>.</p></hint>
+      <answer><p>2 for five strips, 3 for six strips, and <m>n-3</m> for <m>n</m> strips.</p></answer>
+      <solution><p>Cut the shape into triangles from one corner. Each triangle is rigid, and each one shares a whole side with the next, so the frame can't flex. A shape with <m>n</m> sides makes <m>n-2</m> triangles, and it takes one fewer cut than that to separate them: <m>n-3</m>. With fewer braces, some piece of the frame would still have four or more sides, and it could lean.</p></solution>
+    </exercise>
+
+    <exercise label="wc-quarter">
+      <title><m>\star</m> Why one fourth?</title>
+      <statement><p>In the long run, about one random straw in four closes. Use the board from the interactive to explain why. (Assume that random straws spread evenly over the board, so equal areas get about equal numbers of marks.) Where on the board are the straws whose piece A is too long?</p></statement>
+      <hint><p>A mark's height above the bottom side shows how long piece A is. At the top corner, piece A is the whole straw. How high up is a mark when piece A is exactly half?</p></hint>
+      <solution>
+        <p>A straw fails exactly when one piece is half the straw or more. (The other two pieces then make at most the other half.) The marks where piece A is at least half are in the top half of the board, above a line that joins the middles of two sides. That's a small triangle at corner A. The same thing happens at corners B and C.</p>
+        <image source="img/ch12-board.svg" width="65%"><shortdescription>A triangle cut into four matching triangles. The three at the corners are marked too long, and the middle one closes.</shortdescription></image>
+        <p>The three lines cut the board into four equilateral triangles of the same size. Three of them are failures, and only the middle one is made of straws that close. So about one fourth of random straws close. (No straw can fail in two corners at once, except when two pieces are exactly half.)</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="will-it-close-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="wc-praxis-cannot">
+      <statement><p>Which of the following could <em>not</em> be the side lengths of a triangle?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>5 cm, 5 cm, 5 cm</p></statement><feedback><p>This is an equilateral triangle.</p></feedback></choice>
+        <choice><statement><p>8 cm, 3 cm, 9 cm</p></statement><feedback><p>The two shorter sides add up to 11, which is more than 9.</p></feedback></choice>
+        <choice><statement><p>12 cm, 1 cm, 12 cm</p></statement><feedback><p>It's skinny, but <m>12+1=13</m> is more than 12.</p></feedback></choice>
+        <choice correct="yes"><statement><p>6 cm, 15 cm, 8 cm</p></statement><feedback><p>Right. <m>6+8=14</m>, which is less than 15.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wc-praxis-describe">
+      <statement><p>Two angles of a triangle measure <m>25^\circ</m> and <m>65^\circ</m>. Which description fits the triangle?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Acute and scalene</p></statement><feedback><p>The two given angles are acute, but find the third one before you decide.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Right and scalene</p></statement><feedback><p>Yes. The third angle is <m>90^\circ</m>. All three angles are different, so no two sides are equal.</p></feedback></choice>
+        <choice><statement><p>Right and isosceles</p></statement><feedback><p>The third angle is <m>90^\circ</m>, but an isosceles triangle needs two equal angles.</p></feedback></choice>
+        <choice><statement><p>Obtuse and scalene</p></statement><feedback><p>Add the two angles and see how much of the <m>180^\circ</m> is left.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wc-praxis-claims">
+      <statement><p>Four students are talking about triangles. Whose statement is true?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Dana: <q>A right triangle can be isosceles.</q></p></statement><feedback><p>Yes. Cut a square from corner to corner and you get two of them.</p></feedback></choice>
+        <choice><statement><p>Eli: <q>An obtuse triangle can have a right angle, too.</q></p></statement><feedback><p>An obtuse angle and a right angle already add up to more than <m>180^\circ</m>.</p></feedback></choice>
+        <choice><statement><p>Farah: <q>An isosceles triangle always has three acute angles.</q></p></statement><feedback><p>Often, but <m>100^\circ</m>, <m>40^\circ</m>, <m>40^\circ</m> is isosceles, too.</p></feedback></choice>
+        <choice><statement><p>Gabe: <q>A triangle with one acute angle is an acute triangle.</q></p></statement><feedback><p>Every triangle has at least two acute angles. An acute triangle needs all three.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wc-praxis-shortest">
+      <statement><p>Two sides of a triangle are 7 inches and 10 inches. The third side is a whole number of inches. What is the least it could be? <fillin mode="number" answer="4" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It has to be more than 3, and 4 is the first whole number that is.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p><m>7+3</m> is exactly 10, so the triangle would be flat.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>With sides 7 and 1, could you reach across 10?</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>That's the greatest it could be. How far can the hinge close?</p></feedback></test>
+          <feedback><p>Not yet. The third side and the 7 together have to be longer than 10.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The third side plus 7 has to be more than 10, so it's more than 3. The least whole number is 4.</p></solution>
+    </exercise>
+  </exercises>
+</section>

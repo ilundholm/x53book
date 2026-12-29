@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chips Below Zero</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600}
+#goal{font-weight:600;min-height:4.4em;margin:.3rem 0}
+#pic{width:100%;max-width:470px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:470px;margin:.4rem auto}#btns button{padding:.2rem .2rem;font-size:.95rem;line-height:1.2}
+#eq{font-size:1.25rem;font-weight:700;color:#8F3A09;min-height:1.5em;margin:.3rem 0}
+#msg{min-height:3em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="lev">Puzzle</label><select id="lev"></select><button id="again">Reset</button></div>
+  <p id="goal"></p>
+  <svg id="pic" role="img" viewBox="0 0 330 158"></svg>
+  <div id="btns"></div>
+  <div id="eq" aria-live="polite"></div>
+  <p id="msg" class="dim" aria-live="polite"></p>
+  <button id="next" class="main">Next puzzle</button>
+</main>
+<script>
+// Integer chips: yellow is worth 1, red is worth -1, and one of each makes 0. Puzzles limit which moves you may use. MIT License.
+var $ = function (i) { return document.getElementById(i); }, MINUS = '\u2212', CAP = 12;
+var MOVES = { ap: ['Add +1', 1, 0], an: ['Add ' + MINUS + '1', 0, 1], tp: ['Take away +1', -1, 0], tn: ['Take away ' + MINUS + '1', 0, -1], pair: ['Add a zero pair', 1, 1], un: ['Remove a zero pair', -1, -1] };
+var ONLY = ' You can\u2019t add single chips this time.';
+var LEV = [                                                      // yellow, red, goal, moves allowed, words
+  [0, 5, 3, 'ap un', 'Your account is at ' + MINUS + '5 dollars, and a refund is coming in. Make the board worth 3.'],
+  [3, 0, -2, 'an un', 'You have 3 dollars, and some charges come in. Make the board worth ' + MINUS + '2.'],
+  [0, 6, -2, 'tp tn', 'You\u2019re at ' + MINUS + '6. Make the board worth ' + MINUS + '2, only by taking chips away.'],
+  [3, 0, 7, 'tp tn pair un', 'You have 3. Make the board worth 7.' + ONLY],
+  [0, 2, -6, 'tp tn pair un', 'You\u2019re at ' + MINUS + '2. Make the board worth ' + MINUS + '6.' + ONLY],
+  [0, 0, 5, 'tp tn pair un', 'The board is empty. Make it worth 5.' + ONLY],
+  [0, 0, null, 'ap an tp tn pair un', 'Free play. Every move is allowed, up to 12 chips of each color.']];
+var L = 0, pos, neg, use, order;
+function num(v) { return v < 0 ? MINUS + -v : String(v); }
+function worth() { return pos - neg; }
+function solved() { return LEV[L][2] !== null && worth() === LEV[L][2]; }
+function reset() { pos = LEV[L][0]; neg = LEV[L][1]; use = { ap: 0, an: 0, tp: 0, tn: 0, pair: 0, un: 0 }; order = []; draw(); }
+function can(m) { var d = MOVES[m], a = pos + d[1], b = neg + d[2]; return LEV[L][3].split(' ').indexOf(m) >= 0 && a >= 0 && b >= 0 && a <= CAP && b <= CAP && (!solved() || m === 'un'); }
+function move(m) { if (!can(m)) return; pos += MOVES[m][1]; neg += MOVES[m][2]; use[m]++; if (order.indexOf(m) < 0) order.push(m); draw(); }
+function equation() {
+  var t = { ap: ' + ', an: ' + (' + MINUS, tp: ' ' + MINUS + ' ', tn: ' ' + MINUS + ' (' + MINUS }, s = num(LEV[L][0] - LEV[L][1]), any = false;
+  order.forEach(function (m) { if (t[m]) { any = true; s += t[m] + use[m] + (m === 'an' || m === 'tn' ? ')' : ''); } });
+  return any ? s + ' = ' + num(worth()) : '';
+}
+function chip(s, x, y, plus) {
+  Kit.svg('circle', { cx: x, cy: y, r: 11.5, fill: plus ? '#E0A526' : '#B34A0E', stroke: '#23262B', 'stroke-width': 1.4, 'class': plus ? 'plus' : 'minus' }, s);
+  Kit.svg('path', { d: 'M' + (x - 5.5) + ' ' + y + 'h11' + (plus ? 'M' + x + ' ' + (y - 5.5) + 'v11' : ''), stroke: plus ? '#23262B' : '#fff', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, s);
+}
+function draw() {
+  var s = Kit.clear($('pic')), pairs = Math.min(pos, neg), i, X = function (v) { return 165 + v * 12; }, y = 112, a = LEV[L][0] - LEV[L][1], w = worth();
+  for (i = 0; i < pairs; i++) Kit.svg('rect', { x: 9.5 + 26 * i, y: 8, width: 25, height: 55, rx: 12, fill: '#D9DBDE', stroke: '#5B5F66', 'stroke-width': 1 }, s);
+  for (i = 0; i < pos; i++) chip(s, 22 + 26 * i, 22, true);
+  for (i = 0; i < neg; i++) chip(s, 22 + 26 * i, 49, false);
+  if (!pos && !neg) Kit.svg('text', { x: 165, y: 40, 'text-anchor': 'middle', 'font-size': 15, fill: '#5B5F66' }, s, 'nothing on the board');
+  Kit.svg('path', { d: 'M8 ' + y + 'H322m-6 -4l6 4l-6 4M14 ' + (y - 4) + 'l-6 4l6 4', fill: 'none', stroke: '#23262B', 'stroke-width': 1.6 }, s);
+  for (i = -12; i <= 12; i++) Kit.svg('line', { x1: X(i), x2: X(i), y1: y - (i % 5 ? 4 : 7), y2: y + (i % 5 ? 4 : 7), stroke: '#23262B', 'stroke-width': i ? 1.2 : 2.4 }, s);
+  [-10, -5, 0, 5, 10].forEach(function (v) { Kit.svg('text', { x: X(v) - (v < 0 ? 4 : 0), y: y + 23, 'text-anchor': 'middle', 'font-size': 15, fill: '#23262B' }, s, num(v)); });
+  if (w !== a) { var d = w > a ? 1 : -1; Kit.svg('path', { d: 'M' + X(a) + ' ' + (y - 14) + 'H' + X(w) + 'm' + -6 * d + ' -4.5l' + 6 * d + ' 4.5l' + -6 * d + ' 4.5', fill: 'none', stroke: '#1F6670', 'stroke-width': 2.6 }, s); }
+  Kit.svg('circle', { cx: X(w), cy: y, r: 6.5, fill: '#1F6670', stroke: '#fff', 'stroke-width': 1.5 }, s);
+  s.setAttribute('aria-label', pos + ' yellow plus chips and ' + neg + ' red minus chips, worth ' + num(w));
+  Kit.svg('text', { x: 322, y: 152, 'text-anchor': 'end', 'font-size': 16, 'font-weight': 700, fill: '#1F6670' }, s, 'Worth ' + num(w));
+  $('goal').textContent = LEV[L][4]; $('lev').value = L;
+  [].forEach.call($('btns').children, function (b) { b.disabled = !can(b.dataset.m); });
+  $('eq').textContent = equation(); $('next').hidden = !solved();
+  var net = use.pair - use.un;
+  $('msg').textContent = solved() ? 'Done. ' + (use.pair ? 'You used ' + use.pair + ' zero pair' + (use.pair > 1 ? 's' : '') + '. What were they for?' : 'Read your equation out loud. Does it match what you did?')
+    : (use.pair || use.un) && !equation() ? 'You ' + (net > 0 ? 'added ' + net : net < 0 ? 'removed ' + -net : 'added and removed the same number of') + ' zero pair' + (Math.abs(net) === 1 ? '' : 's') + '. The board is still worth ' + num(w) + '.'
+    : LEV[L][3].indexOf('tn pair') > 0 && LEV[L][2] !== null && !order.length ? 'A zero pair is one yellow and one red.' : '';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+LEV.forEach(function (l, i) { Kit.html('option', { value: i }, $('lev'), l[2] === null ? 'Free play' : i + 1 + ' of ' + (LEV.length - 1)); });
+['ap', 'an', 'tp', 'tn', 'pair', 'un'].forEach(function (m) { Kit.html('button', { 'data-m': m, onclick: function () { move(m); } }, $('btns'), MOVES[m][0]); });
+$('lev').onchange = function () { L = +this.value; reset(); };
+$('again').onclick = reset; $('next').onclick = function () { L++; reset(); };
+reset();
+window.selfTest = function () {
+  var bad = [], save = L, r = Kit.rng(7), keys = Object.keys(MOVES);
+  function check() {                                                  // read the equation back as arithmetic, and count the chips
+    var t = $('eq').textContent.replace(/\u2212/g, '-'), P = document.querySelectorAll('.plus').length, N = document.querySelectorAll('.minus').length;
+    if (P !== pos || N !== neg) bad.push('drew ' + P + ' and ' + N);
+    if (t) { var e = t.split(' = '), v = 0, m, re = /(^|[+-] )\(?(-?\d+)\)?/g; while ((m = re.exec(e[0]))) v += (m[1][0] === '-' ? -1 : 1) * +m[2]; if (v !== P - N || +e[1] !== P - N) bad.push('equation ' + t + ' but the board is worth ' + (P - N)); }
+    else if (P - N !== LEV[L][0] - LEV[L][1]) bad.push('no equation, but the value changed');
+  }
+  LEV.forEach(function (l, i) {                                       // every puzzle can be solved with its own moves, by the shortest path
+    L = i; reset(); if (l[2] === null) return;
+    var q = [[pos, neg, []]], seen = {}, path = null;
+    while (q.length && !path) { var c = q.shift(), k = c[0] + ',' + c[1]; if (seen[k]) continue; seen[k] = 1; if (c[0] - c[1] === l[2]) { path = c[2]; break; }
+      l[3].split(' ').forEach(function (m) { var a = c[0] + MOVES[m][1], b = c[1] + MOVES[m][2]; if (a >= 0 && b >= 0 && a <= CAP && b <= CAP) q.push([a, b, c[2].concat(m)]); }); }
+    if (!path) { bad.push('puzzle ' + (i + 1) + ' has no solution'); return; }
+    path.forEach(function (m) { document.querySelector('[data-m=' + m + ']').click(); check(); });
+    if (!solved() || $('next').hidden) bad.push('puzzle ' + (i + 1) + ' did not finish');
+  });
+  for (var i = 0; i < 400; i++) { if (i % 40 === 0) { L = i % 80 ? 6 : r.int(0, 5); reset(); } document.querySelector('[data-m=' + r.pick(keys) + ']').click(); check(); }
+  L = save; reset();
+  return bad;
+};
+</script>
+</body>
+</html>

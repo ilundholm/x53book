@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn to Count Again</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#list{list-style:none;margin:.5rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:5px 14px;max-width:380px}
+#list li{background:#fff;border:1px solid #E8C9B2;border-radius:8px;padding:.15rem .7rem;font-weight:700;font-size:1.15rem}
+#list li i{display:inline-block;width:1.1em;font-style:normal;color:#B34A0E;letter-spacing:1px}
+#pic{display:block;width:100%;max-width:400px;height:auto;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.5rem 0}
+#ask{font-size:1.15rem;font-weight:600;min-height:1.6em}#ask b{color:#B34A0E}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:.5rem 0}#opts button{font-size:1.1rem}
+#opts button.no{text-decoration:line-through;opacity:.45}
+#msg{min-height:1.5em}#bars{display:block;width:100%;max-width:440px;height:auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <h2 id="head" tabindex="-1"></h2>
+  <p id="lead"></p>
+  <ol id="list" aria-label="The new counting words, in order"></ol>
+  <div id="quiz">
+    <p id="ask" aria-live="polite"></p>
+    <svg id="pic" role="img"></svg>
+    <div id="opts"></div>
+    <p id="msg" class="dim" aria-live="polite"></p>
+  </div>
+  <svg id="bars" role="img"></svg>
+  <p id="sum"></p>
+  <div class="row"><button class="main" id="go"></button><button id="peek">Peek at the words</button></div>
+</main>
+<script>
+// Learn ten made-up counting words, answer five questions with them, then answer the same kinds of questions in English. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color;
+var NEW = ['wib', 'fol', 'nusk', 'plim', 'gar', 'tov', 'jesh', 'dorp', 'sarn', 'kal'];
+var OLD = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+var KINDS = ['many', 'after', 'before', 'more', 'plus'], LABEL = { many: 'How many dots?', after: 'What comes after?', before: 'What comes before?', more: 'Which is more?', plus: 'One more in the bag' };
+var clock = function () { return performance.now(); }, r = Kit.rng();
+var stage, round, at, deck, q, t0, log, peeks;          // stage: list, quiz, between, end
+function words() { return round ? OLD : NEW; }
+function w(k) { return words()[k - 1]; }
+function make(kind, ban) {                                // one question; ban: numbers this kind used last time
+  var k, o = { kind: kind };
+  do k = kind === 'many' ? r.int(5, 8) : kind === 'after' ? r.int(4, 8) : kind === 'before' ? r.int(5, 9) : kind === 'plus' ? r.int(4, 8) : r.int(4, 9); while (k === ban);
+  o.k = k;
+  if (kind === 'more') { do o.j = r.int(4, 9); while (Math.abs(o.j - k) < 2); o.ans = Math.max(k, o.j); o.opts = [k, o.j]; }
+  else {
+    o.ans = kind === 'many' ? k : kind === 'before' ? k - 1 : k + 1;
+    var near = [];
+    for (var i = 1; i <= 10; i++) if (i !== o.ans && i !== (kind === 'many' ? 0 : k) && Math.abs(i - o.ans) <= 3) near.push(i);
+    o.opts = r.shuffle(near).slice(0, 3).concat(o.ans);
+  }
+  if (kind === 'many') o.dots = scatter(k);
+  return o;
+}
+function scatter(k) {
+  for (;;) {
+    var p = [];
+    for (var t = 0; t < 400 && p.length < k; t++) {
+      var x = r.int(24, 276), y = r.int(24, 116);
+      if (p.every(function (a) { return Math.hypot(a[0] - x, a[1] - y) > 42; })) p.push([x, y]);
+    }
+    if (p.length === k) return p;
+  }
+}
+function dot(svg, x, y, tap) {
+  var g = Kit.svg('g', {}, svg);
+  Kit.svg('circle', { cx: x, cy: y, r: 13, fill: c.peach, stroke: c.orange, 'stroke-width': 2 }, g);
+  if (tap) { Kit.svg('circle', { cx: x, cy: y, r: 20, fill: 'transparent' }, g); g.style.cursor = 'pointer';
+    g.onclick = function () { var m = g.querySelector('.tick'); if (m) m.remove(); else Kit.svg('path', { class: 'tick', d: 'M' + (x - 6) + ' ' + y + 'l4 5l8-10', fill: 'none', stroke: c.ink, 'stroke-width': 3, 'stroke-linecap': 'round' }, g); }; }
+}
+function show(id, on) { $(id).toggleAttribute('hidden', !on); }
+function screen() {
+  show('list', stage === 'list'); show('quiz', stage === 'quiz'); show('bars', stage === 'end'); show('sum', stage === 'end');
+  show('go', stage !== 'quiz'); show('peek', stage === 'quiz' && !round); show('lead', stage !== 'quiz');
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function list() {
+  stage = 'list'; $('head').textContent = 'Ten new words'; $('lead').textContent = 'Read the list out loud three times, in order. Then hide it.';
+  $('go').textContent = 'Hide the words and start'; screen();
+}
+function begin(k) {
+  round = k; at = -1; deck = KINDS.map(function (kind, i) { return make(kind, k ? log[0][i].k : 0); });
+  if (!k) { log = [[], []]; peeks = 0; }
+  stage = 'quiz'; next();
+}
+function next() {
+  if (++at === deck.length) { if (round) return end(); stage = 'between'; $('head').textContent = 'One more round'; $('lead').textContent = 'Five questions of the same kinds, but this time with words you know.'; $('go').textContent = 'Start'; screen(); $('go').focus({ preventScroll: true }); return; }
+  q = deck[at]; q.wrong = 0;
+  $('head').textContent = (round ? 'In English: ' : 'In the new words: ') + 'question ' + (at + 1) + ' of ' + deck.length;
+  var b = function (k) { return '<b>' + w(k) + '</b>'; }, svg = Kit.clear($('pic'));
+  $('ask').innerHTML = { many: 'How many dots?', after: 'What comes right after ' + b(q.k) + '?', before: 'What comes right before ' + b(q.k) + '?',
+    more: q.j ? 'Which is more, ' + b(q.k) + ' or ' + b(q.j) + '?' : '', plus: 'There are ' + b(q.k) + ' dots in the bag. One more goes in. How many now?' }[q.kind];
+  $('msg').textContent = q.kind === 'many' ? 'Tap a dot to check it off, if that helps.' : '';
+  show('pic', q.kind === 'many' || q.kind === 'plus');
+  if (q.kind === 'many') { svg.setAttribute('viewBox', '0 0 300 140'); svg.setAttribute('aria-label', q.k + ' scattered dots'); q.dots.forEach(function (p) { dot(svg, p[0], p[1], true); }); }
+  if (q.kind === 'plus') {
+    svg.setAttribute('viewBox', '0 0 300 120'); svg.setAttribute('aria-label', 'A closed bag labeled ' + w(q.k) + ', and one dot beside it');
+    Kit.svg('path', { d: 'M60 32 Q95 44 130 32 L122 22 L68 22 Z M62 34 Q30 104 58 110 L132 110 Q160 104 128 34 Q95 46 62 34 Z', fill: c.mint, stroke: c.teal, 'stroke-width': 2 }, svg);
+    Kit.svg('text', { x: 95, y: 85, 'font-size': 23, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, svg, w(q.k));
+    dot(svg, 230, 68); Kit.svg('path', { d: 'M208 68 L172 68 M181 61 L172 68 L181 75', fill: 'none', stroke: c.ink, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
+  }
+  var box = Kit.clear($('opts'));
+  q.opts.slice().sort(function (a, b) { return w(a) < w(b) ? -1 : 1; }).forEach(function (k) {
+    Kit.html('button', { onclick: function () { pick(k, this); }, 'data-k': k }, box, w(k));
+  });
+  $('peek').textContent = 'Peek at the words'; screen(); t0 = clock();
+}
+function pick(k, btn) {
+  if (k !== q.ans) { if (!btn.classList.contains('no')) { q.wrong++; btn.classList.add('no'); } $('msg').textContent = 'Not ' + w(k) + '. Try another.'; return; }
+  log[round].push({ kind: q.kind, k: q.k, s: (clock() - t0) / 1000, wrong: q.wrong }); next();
+}
+function total(k) { return log[k].reduce(function (a, x) { return a + x.s; }, 0); }
+function end() {
+  stage = 'end'; $('head').textContent = 'Your times, in seconds'; $('lead').textContent = 'The striped bars are the new words. The solid bars are English.';
+  var svg = Kit.clear($('bars')), top = Math.max.apply(null, log[0].concat(log[1]).map(function (x) { return x.s; }).concat(1));
+  svg.setAttribute('viewBox', '0 0 300 ' + (52 * KINDS.length + 4));
+  var d = Kit.svg('defs', {}, svg), p = Kit.svg('pattern', { id: 'st', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d);
+  Kit.svg('rect', { width: 7, height: 7, fill: c.peach }, p); Kit.svg('rect', { width: 3, height: 7, fill: c.orange }, p);
+  KINDS.forEach(function (kind, i) {
+    var y = 52 * i;
+    Kit.svg('text', { x: 2, y: y + 14, 'font-size': 13.5, fill: c.ink }, svg, LABEL[kind]);
+    [0, 1].forEach(function (k) {
+      var x = log[k][i], len = Math.max(2, 205 * x.s / top);
+      Kit.svg('rect', { x: 2, y: y + 19 + 14 * k, width: len, height: 12, fill: k ? c.teal : 'url(#st)', stroke: k ? c.teal : c.orange, 'stroke-width': 1, class: 'bar' }, svg);
+      Kit.svg('text', { x: len + 7, y: y + 29.5 + 14 * k, 'font-size': 12, fill: c.ink }, svg, x.s.toFixed(1) + (x.wrong ? ' (' + x.wrong + ' wrong)' : ''));
+    });
+  });
+  var a = total(0), b = total(1);
+  svg.setAttribute('aria-label', KINDS.map(function (kind, i) { return LABEL[kind] + ' ' + log[0][i].s.toFixed(1) + ' seconds in the new words, ' + log[1][i].s.toFixed(1) + ' in English'; }).join('. '));
+  $('sum').innerHTML = 'New words: <strong>' + a.toFixed(1) + '</strong> seconds' + (peeks ? ', with ' + peeks + (peeks === 1 ? ' peek' : ' peeks') : '') + '. English: <strong>' + b.toFixed(1) + '</strong> seconds.';
+  $('go').textContent = 'Practice the words and try again'; screen();
+}
+NEW.forEach(function (t, i) { var li = Kit.html('li', {}, $('list')); Kit.html('i', { 'aria-hidden': 'true' }, li, i + 1 < 10 ? i + 1 : ''); li.firstChild.textContent = i === 0 ? '\u2193' : ''; li.appendChild(document.createTextNode(t)); });
+$('go').onclick = function () { if (stage === 'list') begin(0); else if (stage === 'between') begin(1); else list(); };
+$('peek').onclick = function () {
+  var open = !$('list').hidden; if (!open) peeks++;
+  show('list', !open); this.textContent = open ? 'Peek at the words' : 'Hide the words'; if (window.fitFrame) requestAnimationFrame(fitFrame);
+};
+round = 0; list();
+window.selfTest = function () {
+  var bad = [], real = clock, now = 0; clock = function () { return now; }; r = Kit.rng(11);
+  function answer(words) {                                   // work the answer out from the words on the screen
+    var t = $('ask').textContent, b = [].map.call(document.querySelectorAll('#ask b'), function (x) { return words.indexOf(x.textContent) + 1; });
+    if (/How many dots/.test(t)) return document.querySelectorAll('#pic g').length;
+    if (/after/.test(t)) return b[0] + 1; if (/before/.test(t)) return b[0] - 1; if (/more,/.test(t)) return Math.max(b[0], b[1]); return b[0] + 1;
+  }
+  for (var g = 0; g < 60; g++) {
+    if ($('list').hidden) bad.push('the list should be showing'); $('go').click();
+    for (var k = 0; k < 2; k++) {
+      var W = k ? OLD : NEW, sum = 0;
+      for (var i = 0; i < 5; i++) {
+        if (!$('list').hidden) bad.push('the list is showing during a question');
+        if (!k && i === 2) { $('peek').click(); if ($('list').hidden) bad.push('peek failed'); $('peek').click(); }
+        var a = answer(W), bs = [].slice.call(document.querySelectorAll('#opts button')), good = bs.filter(function (x) { return x.textContent === W[a - 1]; });
+        if (good.length !== 1 || new Set(bs.map(function (x) { return x.textContent; })).size !== bs.length || bs.length !== (KINDS[i] === 'more' ? 2 : 4)) { bad.push('choices wrong: ' + $('ask').textContent); return bad; }
+        var no = bs.filter(function (x) { return x !== good[0]; })[0]; no.click(); no.click();
+        now += 1000 * (i + 1); sum += i + 1; good[0].click();
+        if (log[k].length !== i + 1 || log[k][i].wrong !== 1) bad.push('did not log ' + KINDS[i]);
+      }
+      if (Math.abs(total(k) - sum) > 1e-9) bad.push('total ' + total(k));
+      if (!k) { if (stage !== 'between') bad.push('no break'); $('go').click(); }
+    }
+    if (stage !== 'end' || document.querySelectorAll('.bar').length !== 10 || !/15\.0/.test($('sum').textContent)) bad.push('end screen wrong');
+    $('go').click();
+  }
+  clock = real; r = Kit.rng(); list(); return bad;
+};
+</script>
+</body>
+</html>

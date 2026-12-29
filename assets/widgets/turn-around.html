@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn Around</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+svg.pic{width:100%;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.5rem auto}
+#road{max-width:460px}#yard{max-width:400px}#dial{max-width:210px}
+.row{justify-content:center;gap:8px;margin:.4rem 0}
+.line{border-bottom:1px dashed #E8C9B2;padding-bottom:4px}
+.line .ang{flex:1 1 190px;display:flex;gap:6px;align-items:center}.line .ang input{flex:1 1 60px;min-width:60px;width:60px}.line .ang button{padding:.3rem .7rem}
+.deg{font-weight:800;color:#B34A0E;font-size:1.25rem;display:inline-block;min-width:3.1rem;text-align:right}
+#read,#sum{text-align:center;margin:.3rem 0;min-height:1.5rem}
+#read b,#sum b{color:#B34A0E;font-size:1.2rem}
+table{margin:.2rem auto}th,td{padding:.12rem .55rem;font-size:.95rem}
+#turns{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:.3rem 0;min-height:32px}
+#turns span{border:1.5px solid #1F6670;border-radius:8px;padding:1px 8px;background:#fff;font-size:.95rem}#turns span.right{border:1.5px dashed #B34A0E}
+#two{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:center;align-items:center}#two svg{flex:1 1 210px}
+#yard g.corner:focus{outline:none}#yard g.corner:focus-visible circle.dot{stroke:#1F6670;stroke-width:4}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="drive" hidden>
+    <div id="program"></div>
+    <div class="row"><button id="go" class="main">Drive</button><button id="step">One step</button><button id="second">Add a line</button></div>
+    <svg id="road" class="pic" viewBox="0 0 320 240" role="img"></svg>
+    <p id="read" aria-live="polite"></p>
+    <table id="log"><thead><tr><th>Program</th><th>Moves</th><th>Turned</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div id="walk" hidden>
+    <div class="row"><button id="fewer" aria-label="One corner fewer">&minus;1</button><span><strong id="size"></strong> corners</span><button id="more" aria-label="One corner more">+1</button><button id="stroll" class="main">Walk around it</button></div>
+    <div id="two"><svg id="yard" class="pic" viewBox="0 0 320 250" role="group" aria-label="A shape with corners you can drag"></svg>
+    <svg id="dial" class="pic" viewBox="0 0 200 200" role="img"></svg></div>
+    <div id="turns"></div>
+    <p id="sum" aria-live="polite"></p>
+  </div>
+</main>
+<script>
+// Two views. Default: a driver that repeats "go, turn left" until it's home. ?show=walk: walk around any shape and collect the turns on a dial. MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), WALK = q.get('show') === 'walk', D = Math.PI / 180, K = Kit.color, instant = false;
+var fit = function () { if (window.fitFrame) requestAnimationFrame(fitFrame); };
+$(WALK ? 'walk' : 'drive').hidden = false;
+function arcPath(cx, cy, r, h0, turn) {                    // from heading h0 through a signed turn, in degrees, counterclockwise, y up
+  var parts = Math.max(1, Math.ceil(Math.abs(turn) / 90)), d = '';
+  for (var i = 0; i <= parts; i++) {
+    var a = (h0 + turn * i / parts) * D, x = (cx + r * Math.cos(a)).toFixed(2), y = (cy - r * Math.sin(a)).toFixed(2);
+    d += i ? 'A' + r + ' ' + r + ' 0 0 ' + (turn > 0 ? 0 : 1) + ' ' + x + ' ' + y : 'M' + x + ' ' + y;
+  }
+  return d;
+}
+function car(svg, x, y, h) {                               // the driver, pointing along heading h
+  var g = Kit.svg('g', { 'class': 'car', transform: 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (-h) + ')' }, svg);
+  Kit.svg('path', { d: 'M15 0L-9 -9L-5 0L-9 9Z', fill: K.orange, stroke: K.ink, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, g);
+}
+
+/* ---------- the driver ---------- */
+var prog = [{ go: 5, turn: 90 }], path = null, shown = 0, timer = 0, log = [];
+function plan(p) {                                         // every move until the driver is home and facing the way it started
+  var x = 0, y = 0, h = 0, pts = [[0, 0]], heads = [0], pass = 0, home = false, T = p.reduce(function (s, l) { return s + l.turn; }, 0);
+  while (!home && pass < (T % 360 ? 360 : 1)) {
+    p.forEach(function (l) { x += l.go * Math.cos(h * D); y += l.go * Math.sin(h * D); h += l.turn; pts.push([x, y]); heads.push(h); });
+    pass++; home = h % 360 === 0 && Math.hypot(x, y) < 1e-6;
+  }
+  if (!home) while (pass < 6) { p.forEach(function (l) { x += l.go * Math.cos(h * D); y += l.go * Math.sin(h * D); h += l.turn; pts.push([x, y]); heads.push(h); }); pass++; }
+  return { pts: pts, heads: heads, home: home, moves: pts.length - 1 };
+}
+function lines() {
+  Kit.clear($('program'));
+  prog.forEach(function (l, i) {
+    var row = Kit.html('div', { 'class': 'row line' }, $('program'));
+    var lab = Kit.html('label', {}, row, i ? 'then go ' : 'Go '), sel = Kit.html('select', { 'aria-label': 'How far to go, line ' + (i + 1) }, lab);
+    for (var k = 1; k <= 9; k++) Kit.html('option', { value: k }, sel, k);
+    sel.value = l.go; sel.onchange = function () { l.go = +sel.value; reset(); };
+    var t = Kit.html('span', {}, row, 'turn left '), deg = Kit.html('span', { 'class': 'deg' }, t);
+    var box = Kit.html('div', { 'class': 'ang' }, row);
+    var set = function (v) { l.turn = Math.max(1, Math.min(180, v)); r.value = l.turn; deg.textContent = l.turn + '\u00b0'; reset(); };
+    var a = Kit.html('button', { 'aria-label': 'Turn one degree less' }, box, '\u2212');
+    var r = Kit.html('input', { type: 'range', min: 1, max: 180, step: 1, 'aria-label': 'Degrees to turn left, line ' + (i + 1) }, box);
+    var b = Kit.html('button', { 'aria-label': 'Turn one degree more' }, box, '+');
+    r.value = l.turn; deg.textContent = l.turn + '\u00b0';
+    r.oninput = function () { set(+r.value); }; a.onclick = function () { set(l.turn - 1); }; b.onclick = function () { set(l.turn + 1); };
+  });
+  $('second').textContent = prog.length > 1 ? 'Remove line 2' : 'Add a line';
+}
+function reset() { cancelAnimationFrame(timer); path = plan(prog); shown = 0; road(); }
+function road() {                                          // shown: how many moves have been made (a fraction while driving)
+  var svg = Kit.clear($('road')), P = path.pts, X = P.map(function (p) { return p[0]; }), Y = P.map(function (p) { return p[1]; });
+  var x0 = Math.min.apply(0, X), x1 = Math.max.apply(0, X), y0 = Math.min.apply(0, Y), y1 = Math.max.apply(0, Y);
+  var s = Math.min(26, 256 / Math.max(x1 - x0, .01), 176 / Math.max(y1 - y0, .01));
+  var fx = function (x) { return 160 + s * (x - (x0 + x1) / 2); }, fy = function (y) { return 120 - s * (y - (y0 + y1) / 2); };
+  var k = Math.floor(shown + 1e-9), part = shown - k, pts = P.slice(0, k + 1), end = P[k], h = path.heads[k];
+  if (part > 1e-9) { var go = Math.min(1, part / .75), n = P[k + 1]; end = [end[0] + go * (n[0] - end[0]), end[1] + go * (n[1] - end[1])]; pts = pts.concat([end]); if (part > .75) h += (path.heads[k + 1] - h) * (part - .75) * 4; }
+  Kit.svg('circle', { cx: fx(0), cy: fy(0), r: 7, fill: '#fff', stroke: K.ink, 'stroke-width': 2 }, svg);
+  Kit.svg('polyline', { id: 'trail', points: pts.map(function (p) { return fx(p[0]).toFixed(3) + ',' + fy(p[1]).toFixed(3); }).join(' '), fill: 'none', stroke: K.teal, 'stroke-width': path.moves > 40 ? 1.3 : 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+  if (k && part < 1e-9 && k < path.moves) {                // show the turn that was just made
+    var ex = fx(end[0]), ey = fy(end[1]), old = path.heads[k - 1], t = h - old, m = (old + t / 2) * D;
+    Kit.svg('line', { x1: ex, y1: ey, x2: ex + 52 * Math.cos(old * D), y2: ey - 52 * Math.sin(old * D), stroke: K.gray, 'stroke-width': 2, 'stroke-dasharray': '4 4' }, svg);
+    Kit.svg('path', { d: arcPath(ex, ey, 26, old, t), fill: 'none', stroke: K.orange, 'stroke-width': 3 }, svg);
+    var lx = Math.max(24, Math.min(296, ex + 44 * Math.cos(m))), ly = Math.max(16, Math.min(232, ey - 44 * Math.sin(m) + 5));
+    Kit.svg('text', { x: lx, y: ly, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: K.orange, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, svg, t + '\u00b0');
+  }
+  car(svg, fx(end[0]), fy(end[1]), h);
+  var done = k >= path.moves, turned = path.heads[k];
+  $('read').innerHTML = !shown ? 'The driver repeats your program until it\u2019s home.' : 'Moves: <b>' + k + '</b> &nbsp; Turned so far: <b>' + turned + '\u00b0</b>' + (done ? (path.home ? '<br>Home, and facing the way it started.' : '<br>It\u2019s getting farther away. This one never comes home.') : '');
+  svg.setAttribute('aria-label', 'The driver\u2019s path after ' + k + ' moves');
+  $('step').disabled = done; fit();
+}
+function record() {
+  var name = prog.map(function (l) { return 'go ' + l.go + ', turn ' + l.turn + '\u00b0'; }).join('; ');
+  log = log.filter(function (e) { return e[0] !== name; });
+  log.unshift([name, path.home ? path.moves : 'no end', path.home ? path.heads[path.moves] + '\u00b0' : '\u2013']); log = log.slice(0, 4);
+  var b = Kit.clear($('log').tBodies[0]);
+  log.forEach(function (e) { var tr = Kit.html('tr', {}, b); e.forEach(function (c) { Kit.html('td', {}, tr, c); }); });
+}
+function drive() {
+  cancelAnimationFrame(timer);
+  if (shown >= path.moves) shown = 0;
+  var from = shown, left = path.moves - from, ms = Math.min(4500, left * 420), t0 = null;
+  var finish = function () { shown = path.moves; record(); road(); };
+  if (instant) return finish();
+  timer = requestAnimationFrame(function tick(t) {
+    if (t0 === null) t0 = t;
+    var u = (t - t0) / ms; if (u >= 1) return finish();
+    shown = from + left * u; road(); timer = requestAnimationFrame(tick);
+  });
+}
+$('go').onclick = drive;
+$('step').onclick = function () { cancelAnimationFrame(timer); shown = Math.min(path.moves, Math.floor(shown + 1e-9) + 1); if (shown === path.moves) record(); road(); };
+$('second').onclick = function () { if (prog.length > 1) prog.pop(); else prog.push({ go: 2, turn: 90 }); lines(); reset(); };
+
+/* ---------- the walk ---------- */
+var START = { 3: [[60, 200], [270, 180], [150, 50]], 4: [[50, 190], [260, 210], [270, 80], [110, 40]], 5: [[60, 180], [170, 220], [280, 160], [220, 50], [90, 60]], 6: [[50, 160], [130, 220], [240, 210], [290, 110], [200, 40], [80, 60]], 7: [[40, 150], [100, 220], [200, 220], [280, 170], [270, 80], [180, 30], [80, 60]] };
+var C = START[5].map(function (p) { return p.slice(); }), walked = 0;       // walked: how much of the trip is done, in corners
+function turnsOf(c) {                                      // signed turn at each corner, starting from corner B, ending back at A
+  var n = c.length, out = [];
+  for (var i = 1; i <= n; i++) {
+    var a = c[i - 1], b = c[i % n], d = c[(i + 1) % n], ux = b[0] - a[0], uy = a[1] - b[1], vx = d[0] - b[0], vy = b[1] - d[1];
+    out.push(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) / D);
+  }
+  return out;
+}
+function whole(t) {                                        // whole degrees that still have the exact total
+  var f = t.map(Math.floor), need = Math.round(t.reduce(function (s, v) { return s + v; }, 0)) - f.reduce(function (s, v) { return s + v; }, 0);
+  t.map(function (v, i) { return [v - f[i], i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, need).forEach(function (p) { f[p[1]]++; });
+  return f;
+}
+function ok(c) {
+  for (var i = 0; i < c.length; i++) for (var j = 0; j < i; j++) if (Math.hypot(c[i][0] - c[j][0], c[i][1] - c[j][1]) < 26) return false;
+  return turnsOf(c).every(function (t) { return Math.abs(t) < 176; });
+}
+var NAMES = 'ABCDEFG';
+function yard(focus) {
+  var svg = Kit.clear($('yard')), n = C.length, t = turnsOf(C), w = whole(t), k = Math.floor(walked + 1e-9), part = walked - k;
+  var h0 = Math.atan2(C[0][1] - C[1][1], C[1][0] - C[0][0]) / D, heads = [h0]; t.forEach(function (v) { heads.push(heads[heads.length - 1] + v); });
+  Kit.svg('polygon', { points: C.map(function (p) { return p.join(','); }).join(' '), fill: K.paper, 'fill-rule': 'evenodd', stroke: K.ink, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
+  for (var i = 1; i <= n; i++) if (i <= k) {               // where you would have gone, and the turn
+    var p = C[i % n], h = heads[i - 1], v = t[i - 1];
+    Kit.svg('line', { x1: p[0], y1: p[1], x2: p[0] + 44 * Math.cos(h * D), y2: p[1] - 44 * Math.sin(h * D), stroke: K.gray, 'stroke-width': 1.8, 'stroke-dasharray': '4 4' }, svg);
+    Kit.svg('path', { d: arcPath(p[0], p[1], 30, h, v), fill: 'none', stroke: v < 0 ? K.orange : K.teal, 'stroke-width': 4, 'stroke-dasharray': v < 0 ? '3 3' : null }, svg);
+  }
+  C.forEach(function (p, i) {
+    var g = Kit.svg('g', { 'class': 'corner', role: 'button', 'aria-label': 'Corner ' + NAMES[i] + '. Use the arrow keys to move it.' }, svg);
+    Kit.svg('circle', { cx: p[0], cy: p[1], r: 27, fill: '#fff', 'fill-opacity': .01 }, g);
+    Kit.svg('circle', { 'class': 'dot', cx: p[0], cy: p[1], r: 13, fill: K.mint, stroke: K.ink, 'stroke-width': 1.6 }, g);
+    Kit.svg('text', { x: p[0], y: p[1] + 5.5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: K.ink }, g, NAMES[i]);
+  });
+  if (part > 1e-9 || (k && k < n)) {
+    var a = C[k % n], b = C[(k + 1) % n], go = Math.min(1, part / .7);
+    car(svg, a[0] + go * (b[0] - a[0]), a[1] + go * (b[1] - a[1]), heads[k] + (part > .7 ? t[k] * (part - .7) / .3 : 0));
+  }
+  var d = Kit.clear($('dial'));
+  Kit.svg('circle', { cx: 100, cy: 100, r: 92, fill: K.paper, stroke: K.light, 'stroke-width': 1.5 }, d);
+  Kit.svg('line', { x1: 100, y1: 100, x2: 100 + 92 * Math.cos(h0 * D), y2: 100 - 92 * Math.sin(h0 * D), stroke: K.gray, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, d);
+  var now = h0, step = 62 / Math.max(5, n);
+  for (i = 0; i < n; i++) {
+    var f = i < k ? 1 : i === k ? Math.max(0, (part - .7) / .3) : 0;
+    if (f <= 0) break;
+    var r = +(32 + step * i).toFixed(2), left = t[i] >= 0, mid = (heads[i] + t[i] * f / 2) * D;
+    Kit.svg('path', { 'class': 'turn', d: arcPath(100, 100, r, heads[i], t[i] * f), fill: 'none', stroke: left ? K.teal : K.orange, 'stroke-width': step - 1.5, 'stroke-dasharray': left ? null : '5 2' }, d);
+    now = heads[i] + t[i] * f;
+    if (f === 1 && Math.abs(t[i]) > 14) Kit.svg('text', { x: 100 + r * Math.cos(mid), y: 105 - r * Math.sin(mid), 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: K.ink, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, d, NAMES[(i + 1) % n]);
+  }
+  car(d, 100, 100, now);
+  var sum = w.slice(0, k).reduce(function (s, v) { return s + v; }, 0);
+  d.setAttribute('aria-label', 'A dial that collects the turns. Turned so far: ' + sum + ' degrees');
+  Kit.clear($('turns'));
+  for (i = 0; i < k; i++) Kit.html('span', { 'class': w[i] < 0 ? 'right' : 'left' }, $('turns'), NAMES[(i + 1) % n] + ' ' + (w[i] < 0 ? 'right ' : 'left ') + Math.abs(w[i]) + '\u00b0');
+  $('sum').innerHTML = k < n ? (walked ? 'Collecting the turns\u2026' : 'Drag the corners to make any shape. Then walk around it.') : 'Left turns minus right turns: <b>' + sum + '\u00b0</b>';
+  $('size').textContent = n; $('fewer').disabled = n <= 3; $('more').disabled = n >= 7;
+  if (focus !== undefined) $('yard').querySelectorAll('g.corner')[focus].focus({ preventScroll: true });
+  fit();
+}
+function moveTo(i, x, y) {
+  var c = C.map(function (p) { return p.slice(); });
+  c[i] = [Math.max(16, Math.min(304, Math.round(x / 5) * 5)), Math.max(16, Math.min(234, Math.round(y / 5) * 5))];
+  if (!ok(c)) return false;
+  cancelAnimationFrame(timer); if (walked < c.length) walked = 0;
+  C = c; return true;
+}
+var held = -1;
+function press(e) {                                        // the picture is redrawn as you drag, so the picture itself does the listening
+  var p = Kit.point($('yard'), e), best = 32; held = -1;
+  C.forEach(function (c, i) { var d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < best) { best = d; held = i; } });
+  if (held >= 0) { e.preventDefault(); $('yard').setPointerCapture(e.pointerId); yard(held); }
+}
+if (WALK) {
+  $('yard').addEventListener('pointerdown', press);
+  $('yard').addEventListener('pointermove', function (e) { if (held < 0) return; var p = Kit.point($('yard'), e); if (moveTo(held, p[0], p[1])) yard(held); });
+  ['pointerup', 'pointercancel'].forEach(function (k) { $('yard').addEventListener(k, function () { held = -1; }); });
+  $('yard').addEventListener('touchstart', function (e) { var t = e.touches[0], p = Kit.point($('yard'), t); if (C.some(function (c) { return Math.hypot(c[0] - p[0], c[1] - p[1]) < 32; })) e.preventDefault(); }, { passive: false });
+  $('yard').addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], i = [].indexOf.call($('yard').querySelectorAll('g.corner'), document.activeElement);
+    if (!d || i < 0) return; e.preventDefault(); if (moveTo(i, C[i][0] + 10 * d[0], C[i][1] + 10 * d[1])) yard(i);
+  });
+}
+function corners(n) { cancelAnimationFrame(timer); C = START[n].map(function (p) { return p.slice(); }); walked = 0; yard(); }
+$('fewer').onclick = function () { corners(C.length - 1); }; $('more').onclick = function () { corners(C.length + 1); };
+$('stroll').onclick = function () {
+  cancelAnimationFrame(timer); walked = 0; var n = C.length, t0 = null, ms = 850 * n;
+  if (instant) { walked = n; return yard(); }
+  timer = requestAnimationFrame(function tick(t) {
+    if (t0 === null) t0 = t;
+    walked = Math.min(n, n * (t - t0) / ms); yard(); if (walked < n) timer = requestAnimationFrame(tick);
+  });
+};
+if (WALK) { var css = document.createElement('style'); css.textContent = '#yard g.corner{cursor:grab}'; document.head.appendChild(css); }
+var draw0 = yard; yard = function (f) { draw0(f); $('yard').querySelectorAll('g.corner').forEach(function (g) { g.setAttribute('tabindex', 0); }); if (f !== undefined) $('yard').querySelectorAll('g.corner')[f].focus({ preventScroll: true }); };
+if (WALK) yard(); else { lines(); reset(); }
+
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(12); instant = true;
+  if (!WALK) {
+    var type = function (row, turn) { var i = document.querySelectorAll('#program input')[row]; i.value = turn; i.dispatchEvent(new Event('input')); };
+    var pick = function (row, go) { var s = document.querySelectorAll('#program select')[row]; s.value = go; s.dispatchEvent(new Event('change')); };
+    var cells = function () { return [].map.call($('log').tBodies[0].rows[0].cells, function (c) { return c.textContent; }); };
+    var trail = function () { return $('trail').getAttribute('points').split(' ').map(function (p) { return p.split(',').map(Number); }); };
+    if (prog.length > 1) $('second').click();
+    for (var T = 1; T <= 180; T++) {                       // one line: 360 / gcd moves, and a trail that closes
+      type(0, T); $('go').click();
+      var c = cells(), m = 360 / Kit.gcd(T, 360), p = trail();
+      if (+c[1] !== m || c[2] !== m * T + '\u00b0' || p.length !== m + 1) bad.push('turn ' + T + ': ' + c.join(' | '));
+      if (Math.hypot(p[0][0] - p[m][0], p[0][1] - p[m][1]) > .05) bad.push('turn ' + T + ' does not close');
+      if (p.some(function (z) { return !(z[0] > 10 && z[0] < 310 && z[1] > 10 && z[1] < 230); })) bad.push('turn ' + T + ' leaves the picture');
+    }
+    $('second').click();
+    for (var t = 0; t < 150; t++) {                        // two lines, checked by adding up the moves with whole turns removed
+      var a = r.int(1, 9), b = r.int(1, 9), u = t % 5 ? 5 * r.int(1, 36) : 180, v = t % 5 ? 5 * r.int(1, 36) : 180;
+      pick(0, a); pick(1, b); type(0, u); type(1, v); $('go').click();
+      var S = (u + v) % 360, home = S !== 0 || (u === 180 && v === 180 && a === b), want = S ? 2 * 360 / Kit.gcd(u + v, 360) : 2;
+      c = cells();
+      if (home ? +c[1] !== want || c[2] !== want / 2 * (u + v) + '\u00b0' || (want / 2 * (u + v)) % 360 : c[1] !== 'no end') bad.push([a, u, b, v].join(',') + ' gave ' + c.join(' | '));
+    }
+    $('second').click(); pick(0, 5); type(0, 90);
+    $('step').click(); if (!/Moves: 1/.test($('read').textContent)) bad.push('one step did not make one move');
+    log = []; Kit.clear($('log').tBodies[0]); reset();
+  } else {
+    for (var n = 3; n <= 7; n++) {
+      corners(n); $('stroll').click();
+      for (t = 0; t < 80; t++) {
+        moveTo(r.int(0, n - 1), r.int(16, 304), r.int(16, 234)); yard();
+        var got = [].map.call(document.querySelectorAll('#turns span'), function (s) { var z = s.textContent.match(/(left|right) (\d+)/); return (z[1] === 'left' ? 1 : -1) * z[2]; });
+        var sum = got.reduce(function (s, x) { return s + x; }, 0), H = [];
+        if (sum % 360 || $('sum').textContent.indexOf(sum + '\u00b0') < 0 || got.length !== n) bad.push(n + ' corners: total ' + sum);
+        for (var i = 0; i < n; i++) { var e = C[i], f = C[(i + 1) % n]; H.push(Math.atan2(e[1] - f[1], f[0] - e[0]) / D); }
+        for (i = 0; i < n; i++) { var x = H[(i + 1) % n] - H[i]; x = x - 360 * Math.round(x / 360); if (Math.abs(x - got[i]) > 1.001) bad.push('turn ' + i + ' is ' + x + ', shown ' + got[i]); }
+        var X = 0; for (i = 0; i < n; i++) for (var j = i + 2; j < n; j++) if ((j + 1) % n !== i && cross(C[i], C[(i + 1) % n], C[j], C[(j + 1) % n])) X++;
+        if (!X && Math.abs(sum) !== 360) bad.push('no crossing but the total is ' + sum);
+      }
+    }
+    corners(5);
+  }
+  instant = false; return bad;
+};
+function cross(a, b, c, d) {
+  var s = function (p, q, r) { return Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); };
+  return s(a, b, c) * s(a, b, d) <= 0 && s(c, d, a) * s(c, d, b) <= 0;
+}
+</script>
+</body>
+</html>

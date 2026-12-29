@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-break-it-to-make-it">
+  <title>Break It to Make It</title>
+
+  <introduction>
+    <p>You have a train of 10 blocks. Break it into pieces any way you like. Your score is what you get when you <em>multiply</em> the lengths of all the pieces.</p>
+    <p>Pundit Pat broke the train exactly in half, scored 25, and is already giving interviews. Can you beat Pat?</p>
+  </introduction>
+
+  <subsection xml:id="bitm-play">
+    <title>Play</title>
+
+    <exploration xml:id="bitm-play-train" label="bitm-play-train">
+      <title>The biggest product in the room</title>
+      <introduction>
+        <p>Tap a joint to break the train there. Tap it again to put it back. You don't have to break anything, but then your score is just the length of the train. The tiles show how big your score is.</p>
+        <figure xml:id="bitm-fig-train">
+          <caption>Break It to Make It</caption>
+          <interactive xml:id="bitm-int-train" label="bitm-int-train" iframe="widgets/break-it-to-make-it.html" width="100%" aspect="1:1">
+            <shortdescription>A train of 2 to 13 blocks you can break at any joint, with the product of the pieces and a scoreboard against Pat</shortdescription>
+            <static>
+              <p>Snap 10 blocks into a train, or draw 10 squares in a row on paper. Break it into pieces and multiply the lengths. Pieces of 5, 4 and 1 would score <m>5\times 4\times 1=20</m>. Write down every score you find. Then try trains of 2 to 13 blocks. Pat always breaks a train into two pieces that are as equal as possible.</p>
+              <image source="img/ch03-train.svg" width="80%"><shortdescription>A train of 10 blocks broken into pieces of 5, 4 and 1</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play with the train of 10 until you can't improve your score. What's your best? If you're with other people, compare how you got it.</p></statement>
+        <hint><p>More than two pieces.</p></hint>
+        <answer><p>36 is the best possible. You can get it with pieces of 3, 3 and 4, or with 3, 3, 2 and 2, in any order.</p></answer>
+      </task>
+      <task>
+        <statement><p>Pat always breaks a train into two pieces, as equal as possible. For which trains, from 2 blocks to 13, can you beat Pat? For which can you only tie?</p></statement>
+        <answer><p>You can beat Pat with 2 or 3 blocks (by not breaking anything!) and with 8 or more. With 4, 5, 6 or 7 the best you can do is tie.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look at your winning pieces for the longer trains. What lengths do you see over and over? What lengths never help?</p></statement>
+        <answer><p>Mostly 3s, with a 2 or two, or a 4. A 1 never helps, and neither does anything longer than 4.</p></answer>
+      </task>
+      <task>
+        <statement><p>Suppose the train had 100 blocks. Before you read on, guess how many <em>digits</em> the best score has. Write down your guess.</p></statement>
+        <hint><p>Pat would break it into 50 and 50, and score 2500. That's four digits.</p></hint>
+      </task>
+    </exploration>
+
+    <p>The best pieces seem to follow a rule. But a pattern in a dozen trains isn't a reason. Let's rule out the bad pieces, one at a time.</p>
+  </subsection>
+
+  <subsection xml:id="bitm-pieces">
+    <title>Which pieces are a waste?</title>
+
+    <p>Start with the worst one. A piece of length 1 does nothing at all: <m>5\times 4\times 1</m> is the same as <m>5\times 4</m>. One group of 20 is just 20. That block could be helping. Snap it onto the 4, and you have <m>5\times 5=25</m>. Snapping a lonely 1 onto <em>any</em> other piece makes that factor bigger, so the score goes up.</p>
+
+    <p>What about long pieces? Pat, who likes things big, is proud of a piece of 7. Break off 2 blocks. Now you have a 2 and a 5, and <m>2\times 5=10</m> beats 7. Why did that work?</p>
+
+    <figure xml:id="bitm-fig-seven">
+      <caption>Trading one row of 7 for two rows of 5</caption>
+      <image source="img/ch03-seven.svg" width="90%">
+        <shortdescription>A row of 7 blocks. Below it, a row that has lost 2 blocks, and a second row of 5 that has been gained.</shortdescription>
+      </image>
+    </figure>
+
+    <p>When you break off a 2, the row gets shorter by 2. But you gain a whole second row. That's a good trade as long as the new row has <em>more than 2</em> blocks in it. So breaking off a 2 helps every piece of length 5 or more. For a piece of 4 it's a tie, because <m>2\times 2=4</m>.</p>
+
+    <p>So far, a best break never uses a 1, or anything longer than 4. And we may as well replace each 4 by two 2s, since the score doesn't change. That leaves only 2s and 3s. How do they compare? Try 6 blocks:
+      <md>
+        <mrow>2\times 2\times 2 \amp = 8</mrow>
+        <mrow>3\times 3 \amp = 9.</mrow>
+      </md>
+      If you ever have three 2s, trade them for two 3s.</p>
+
+    <theorem xml:id="bitm-thm-threes">
+      <title>The Rule of Threes</title>
+      <statement><p>To get the biggest product from a train of 2 or more blocks, use as many 3s as you can without leaving a single block over. If one block would be left over, use one fewer 3 and keep a 4.</p></statement>
+      <proof>
+        <p>There are only so many ways to break a train, so some way is the best. In a best way, we've seen that there's no 1 and nothing longer than 4. Replace every 4 by two 2s. The score stays the same, so this is still a best way, and it has only 2s and 3s in it.</p>
+        <p>It can't have three 2s, or trading them for two 3s would beat it. So it has no 2s, one 2, or two 2s, and all the rest are 3s. Take the 3s away from the train, and there are 0, 2 or 4 blocks left.</p>
+        <p><ul>
+          <li><p>If you can break the whole train into 3s, use all 3s.</p></li>
+          <li><p>If you'd have 2 blocks left over, keep them as a 2.</p></li>
+          <li><p>If you'd have 1 block left over, put it with a 3 to make 4 blocks. Keep them as a 4, or as two 2s.</p></li>
+        </ul></p>
+        <p>Each train fits just one of these cases, so there's no other choice to make.</p>
+      </proof>
+    </theorem>
+
+    <p>Notice how the proof works. We never listed all the ways to break up a train of 100. We showed that anything <em>not</em> following the rule could be improved. That's a detective's proof: rule out the suspects until only one is left.</p>
+  </subsection>
+
+  <subsection xml:id="bitm-properties">
+    <title>If you got 3, 3, 4 and I got 4, 3, 3, who won?</title>
+
+    <p>Nobody would say those are different scores. But look at what we're taking for granted. With three factors, you have to multiply two of them first. Does it matter which two? Build the product as a box of blocks, 3 wide, 3 deep and 4 tall.</p>
+
+    <figure xml:id="bitm-fig-box">
+      <caption>The same 36 blocks, pulled apart in two ways: <m>(3\times 3)\times 4</m> and <m>3\times(3\times 4)</m></caption>
+      <image source="img/ch03-box.svg" width="95%">
+        <shortdescription>Left: 9 separate towers, 4 blocks tall. Right: 3 separate walls, each with 3 towers that are 4 blocks tall.</shortdescription>
+      </image>
+    </figure>
+
+    <p>On the left, there are <m>3\times 3</m> towers, with 4 blocks in each. On the right, there are 3 walls, and each wall has <m>3\times 4</m> blocks. We pulled the same box apart in different places. No block was added or lost, so
+      <md>(3\times 3)\times 4 = 3\times(3\times 4).</md>
+      The same picture works for a box of any size.</p>
+
+    <definition xml:id="bitm-def-properties">
+      <title>Properties of multiplication</title>
+      <statement>
+        <p><idx><h>associative property</h><h>of multiplication</h></idx><idx><h>identity property</h><h>of multiplication</h></idx><idx><h>zero property</h></idx>For any numbers <m>a</m>, <m>b</m> and <m>c</m>:</p>
+        <p><ul>
+          <li><p><term>Commutative property</term>: you may switch the order. <m>\;a\times b=b\times a</m></p></li>
+          <li><p><term>Associative property</term>: you may choose which pair to multiply first. <m>\;(a\times b)\times c=a\times (b\times c)</m></p></li>
+          <li><p><term>Identity property</term>: multiplying by 1 changes nothing. <m>\;1\times a=a</m></p></li>
+          <li><p><term>Zero property</term>: multiplying by 0 gives 0. <m>\;0\times a=0</m></p></li>
+        </ul></p>
+      </statement>
+    </definition>
+
+    <p>The identity property is why a 1 is wasted. The zero property would be a disaster in this game. If the rules let you have a piece with no blocks in it, your whole score would vanish: zero groups of anything is nothing.</p>
+
+    <p>Together, the first two properties say something handy. When you're <em>only</em> multiplying, you can put the factors in any order and pair them up however you like. That's not a rule to recite. It's permission to be lazy in a smart way.</p>
+
+    <example xml:id="bitm-ex-lazy">
+      <title>Friends first</title>
+      <statement><p>Work out <m>4\times 17\times 25</m> in your head.</p></statement>
+      <solution><p>Going from left to right, you'd face <m>68\times 25</m>. But 4 and 25 are friends: they make 100. Switch the order of 17 and 25, and multiply the friends first:
+        <md>
+          <mrow>4\times 17\times 25 \amp = (4\times 25)\times 17</mrow>
+          <mrow>\amp = 100\times 17 = 1700.</mrow>
+        </md></p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="bitm-hundred">
+    <title>How big is the best score for 100 blocks?</title>
+
+    <p>Thirty-three 3s use up 99 blocks and leave a single block over. So the rule says to use thirty-two 3s and one 4. Writing out thirty-two 3s would be silly, and there's a shorter way.</p>
+
+    <definition xml:id="bitm-def-exponent">
+      <title>Exponents</title>
+      <statement>
+        <p><idx>exponent</idx><idx><h>base</h><h>of a power</h></idx>If <m>n</m> is a counting number, then <m>a^n</m> means the product of <m>n</m> factors that are all equal to <m>a</m>. The number <m>a</m> is the <term>base</term> and <m>n</m> is the <term>exponent</term>. For example, <m>3^4=3\times 3\times 3\times 3=81</m>.</p>
+      </statement>
+    </definition>
+
+    <p>So the best score for 100 blocks is <m>3^{32}\times 4</m>. A computer says that's
+      <md>7{,}412{,}080{,}755{,}407{,}364.</md>
+      It has 16 digits. If you set down one tile every second, you'd need more than 200 million years to show your score. Pat has 2500.</p>
+
+    <p>An exponent counts <em>factors</em>. It isn't a factor itself. In the game, <m>2^5</m> is five pieces of length 2, which score 32. But <m>5^2</m> is two pieces of length 5, which score 25. And <m>5\times 2</m> is only 10. All of them use the same 10 blocks.</p>
+  </subsection>
+
+  <subsection xml:id="bitm-lens">
+    <title>Teacher's Lens</title>
+    <p>Children use these properties long before they can name them. Your job is to notice when they do, and to check that they know where the permission ends.</p>
+
+    <activity xml:id="bitm-lens-claims" label="bitm-lens-claims">
+      <title>Who has permission?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo announces, <q>Multiplying always makes a bigger number than adding.</q></p></stack>
+          </sidebyside>
+          <p>For which pairs of whole numbers is Milo wrong? When is it a tie? How would you respond to a claim like this?</p>
+        </statement>
+        <solution><p>He's wrong when one of the numbers is 0 or 1. For example, <m>1\times 5=5</m>, but <m>1+5=6</m>. It's a tie for <m>2\times 2=2+2</m> and for <m>0\times 0=0+0</m>. For all other pairs he's right. That's a real discovery with a few exceptions, so treat it like one. Ask the class to hunt for pairs that break it. Milo can then fix his own sentence: <q>when both numbers are at least 2, multiplying gives at least as much.</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo does <m>2\times 9\times 5</m> as <m>10\times 9</m>. Then he does <m>20-8-2</m> as <m>20-6</m>. He says, <q>You can do whichever part you want first.</q></p></stack>
+          </sidebyside>
+          <p>Which one is right? What does Theo understand, and what does he need to find out?</p>
+        </statement>
+        <solution><p>The first is right, and it's clever: <m>10\times 9=90</m>. The second isn't. From left to right, <m>20-8-2=10</m>, but Theo got 14. He understands that you can regroup when you're only multiplying, and he has stretched the permission to subtraction, where it fails. Give him a story: <q>You have 20 dollars. You spend 8, and then you spend 2.</q> He did <m>8-2</m> first, as if the 2 dollars came back. Ask him to test his rule on multiplying, adding, subtracting and dividing, and keep a list of where it works.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A student asks a chatbot why <m>5\times 0</m> is 0. It answers, very politely: <q>Great question! Actually, <m>5\times 0=5</m>. You start with 5 and multiply by nothing, so the 5 is left unchanged.</q></p>
+          <p>What two ideas did the chatbot mix together? Write a better answer for a third grader.</p>
+        </statement>
+        <solution><p>It mixed up <em>doing nothing</em> with <em>multiplying by 0</em>. Adding 0 leaves 5 alone, and so does multiplying by 1, but multiplying by 0 doesn't. A better answer: <q><m>5\times 0</m> means 5 groups with 0 in each. Picture 5 empty lunch boxes. How many sandwiches do you have?</q> Or follow a pattern: <m>5\times 3=15</m>, <m>5\times 2=10</m>, <m>5\times 1=5</m>. Each step loses 5, so the next answer is 0. Being polite and sounding sure are not the same as being right.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="bitm-check">
+    <title>Check Yourself</title>
+
+    <exercise label="bitm-check-improve">
+      <title>Make it better</title>
+      <statement><p>A friend broke 11 blocks into 6, 4 and 1, and scored 24. Which <em>single</em> change improves the score the most?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Snap the 1 onto the 6.</p></statement><feedback><p>That gives <m>7\times 4=28</m>. It's better, but one of the others beats it.</p></feedback></choice>
+        <choice><statement><p>Break the 4 into 2 and 2.</p></statement><feedback><p>That's a tie, because <m>2\times 2=4</m>. The score stays at 24.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Break the 6 into 3 and 3.</p></statement><feedback><p>Yes. <m>3\times 3\times 4\times 1=36</m>. Next, you'd want to do something about that 1.</p></feedback></choice>
+        <choice><statement><p>Snap the 1 onto the 4.</p></statement><feedback><p>That gives <m>6\times 5=30</m>. It's better, but one of the others beats it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bitm-check-eleven">
+      <title>As good as it gets</title>
+      <statement><p>What's the best score for 11 blocks? <fillin mode="number" answer="54" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Three 3s and a 2.</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>That's Pat's score, with 5 and 6. Can you break those pieces further?</p></feedback></test>
+          <test><numcmp value="48"/><feedback><p>That's 4, 4 and 3, or something just as good. Think of each 4 as two 2s. How many 2s do you have now?</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>That's the best for 10 blocks. You can do more with one more block.</p></feedback></test>
+          <test><numcmp value="27"/><feedback><p>That's three 3s, which use only 9 blocks. What about the other 2?</p></feedback></test>
+          <feedback><p>Not yet. How many 3s can you use, and what's left over?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>3+3+3+2=11</m>, and <m>3\times 3\times 3\times 2=54</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-check-match">
+      <title>Name that property</title>
+      <statement><p>Match each equation with the property that it shows.</p></statement>
+      <cardsort>
+        <match><premise><m>6\times 9=9\times 6</m></premise><response order="3">commutative</response></match>
+        <match><premise><m>(7\times 5)\times 2=7\times (5\times 2)</m></premise><response order="1">associative</response></match>
+        <match><premise><m>1\times 38=38</m></premise><response order="4">identity</response></match>
+        <match><premise><m>0\times 38=0</m></premise><response order="2">zero</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="bitm-check-power">
+      <title>Counting factors</title>
+      <statement><p>What is <m>2^6</m>? <fillin mode="number" answer="64" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Six factors of 2: 2, 4, 8, 16, 32, 64.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>That's <m>2\times 6</m>. The 6 tells how many 2s to multiply together.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>That's <m>6^2</m>, two factors of 6. Here you want six factors of 2.</p></feedback></test>
+          <test><numcmp value="32"/><feedback><p>That's five factors of 2. You need one more.</p></feedback></test>
+          <test><numcmp value="128"/><feedback><p>That's seven factors of 2, one too many.</p></feedback></test>
+          <feedback><p>Not yet. Write down six 2s with <m>\times</m> between them.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>2\times 2\times 2\times 2\times 2\times 2=64</m></p></solution>
+    </exercise>
+
+    <exercise label="bitm-check-same">
+      <title>Same thing, rearranged</title>
+      <statement><p>Which of these are equal to <m>5\times 14\times 20</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>14\times 100</m></p></statement><feedback><p>Yes: multiply 5 and 20 first.</p></feedback></choice>
+        <choice><statement><p><m>70\times 100</m></p></statement><feedback><p>This one uses the 5 twice, once with the 14 and once with the 20.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>5\times 280</m></p></statement><feedback><p>Yes: multiply 14 and 20 first.</p></feedback></choice>
+        <choice><statement><p><m>19\times 20</m></p></statement><feedback><p>Here 5 and 14 were added. They should be multiplied.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>70\times 20</m></p></statement><feedback><p>Yes: multiply 5 and 14 first.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bitm-check-proof">
+      <title>The case against long pieces</title>
+      <statement><p>These steps show that a best break never has a piece longer than 4. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="2"><p>Suppose somebody's break has a row of more than 4 blocks.</p></block>
+        <block order="4"><p>Break 2 blocks off that row. What remains of it has more than 2 blocks.</p></block>
+        <block order="1"><p>Now you have two rows of that remaining length. So 2 blocks were lost, and more than 2 were gained.</p></block>
+        <block order="3"><p>The score went up, so the break we started with wasn't the best.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="bitm-practice">
+    <title>Practice</title>
+
+    <exercise label="bitm-fourteen">
+      <statement><p>Find the best way to break trains of 14, 15 and 16 blocks. Give the pieces and the score, and write each score with an exponent.</p></statement>
+      <answer><p>14: <m>3^4\times 2=162</m>. 15: <m>3^5=243</m>. 16: <m>3^4\times 4=324</m>.</p></answer>
+      <solution><p>14 is four 3s with 2 left over. 15 is five 3s. For 16, five 3s would leave a single block, so use four 3s and a 4.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-friends">
+      <statement><p>Do each of these in your head by pairing up friendly factors. Write down what you did, so that somebody else could follow it.</p><p><ol marker="(a)">
+        <li><p><m>5\times 37\times 2</m></p></li>
+        <li><p><m>25\times 9\times 4</m></p></li>
+        <li><p><m>2\times 7\times 3\times 5\times 10</m></p></li>
+        <li><p><m>8\times 0\times 639\times 12</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) 370; (b) 900; (c) 2100; (d) 0</p></answer>
+      <solution><p>(a) <m>(5\times 2)\times 37=10\times 37</m>.</p>
+      <p>(b) <m>(25\times 4)\times 9=100\times 9</m>.</p>
+      <p>(c) <m>(2\times 5)\times 10\times (7\times 3)=100\times 21</m>.</p>
+      <p>(d) Look before you leap: there's a 0, so the product is 0.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-crate">
+      <statement>
+        <p>These crates are stacked in a solid block. Write the number of crates as a product of three numbers. Then describe three different ways to pull the stack apart into equal groups, and write a product with parentheses for each one.</p>
+        <image source="img/ch03-crate.svg" width="78%"><shortdescription>A solid block of crates, 5 long, 2 deep and 3 high</shortdescription></image>
+      </statement>
+      <solution><p>There are <m>5\times 2\times 3=30</m> crates. Some ways: 3 layers of <m>5\times 2</m>, written <m>3\times (5\times 2)</m>; 2 walls of <m>5\times 3</m>, written <m>2\times(5\times 3)</m>; 5 slices of <m>2\times 3</m>, written <m>5\times (2\times 3)</m>; or 10 towers of 3, written <m>(5\times 2)\times 3</m>. All of them equal 30, because of the commutative and associative properties.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-one-zero">
+      <statement><p>Use groups to explain why <m>1\times n=n</m>, why <m>n\times 1=n</m>, and why <m>0\times n=0</m>. (The first two need different pictures.)</p></statement>
+      <solution><p><m>1\times n</m> is 1 group with <m>n</m> things in it, so there are <m>n</m> things. <m>n\times 1</m> is <m>n</m> groups with 1 thing in each, like <m>n</m> people who each hold one ticket, so there are <m>n</m> things again. <m>0\times n</m> is no groups of <m>n</m>, so there's nothing.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-swap-power">
+      <statement><p>Is <m>a^b</m> always the same as <m>b^a</m>? Test 3 and 4, and then 2 and 4. What do you conclude? Is there a commutative property for exponents?</p></statement>
+      <answer><p>No. <m>3^4=81</m> but <m>4^3=64</m>. (The match <m>2^4=4^2=16</m> is a coincidence.)</p></answer>
+      <solution><p><m>3^4=81</m> and <m>4^3=64</m>, so switching can change the answer, and there's no commutative property for exponents. The pair 2 and 4 does match: <m>2^4=16=4^2</m>. If you'd tested only that pair, you might have been fooled. One example that works doesn't prove a rule, but one that fails does break it.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-double-halve">
+      <statement><p>To find <m>16\times 35</m>, a student cuts the 16 in half and doubles the 35, and gets <m>8\times 70=560</m>. Is that allowed? Explain it with the associative property. Then use the idea to find <m>14\times 45</m> in your head.</p></statement>
+      <hint><p><m>16=8\times 2</m></p></hint>
+      <solution><p>It's allowed: <m>(8\times 2)\times 35=8\times (2\times 35)=8\times 70=560</m>. The factor of 2 moves from one number to the other. In the same way, <m>14\times 45=7\times (2\times 45)=7\times 90=630</m>.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-string">
+      <statement><p>You want fourth graders to discover that they can choose which pair to multiply first. Which set of problems would you put on the board, and why?</p><p><ol marker="(A)">
+        <li><p><m>7\times 4\times 3</m>, then <m>6\times 8\times 7</m>, then <m>9\times 3\times 6</m></p></li>
+        <li><p><m>7\times 5\times 2</m>, then <m>13\times 5\times 2</m>, then <m>2\times 48\times 5</m></p></li>
+      </ol></p><p>Add a fourth problem to your set that stretches the idea.</p></statement>
+      <solution><p>Set B. In each problem, 5 and 2 make 10, so choosing the pair pays off, and the reward grows: <m>2\times 48\times 5</m> is hard from left to right and quick the other way. Its order also makes students move a factor. In Set A it doesn't matter much where you start, so nobody has a reason to look for a better way. A good fourth problem might be <m>4\times 36\times 25</m>, where the friends make 100, or <m>5\times 18</m>, where students have to find the 2 hiding inside the 18.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-two-pieces">
+      <statement><p>Suppose the rules allow <em>only two</em> pieces. Then Pat's plan for 10 blocks, 5 and 5, really is the best. Compare it with 6 and 4, and with 7 and 3. Use tiles or a drawing to explain why making the pieces less equal lowers the score.</p></statement>
+      <hint><p>Draw 5 rows of 5. How could you move tiles to make 4 rows of 6?</p></hint>
+      <solution><p><m>5\times 5=25</m>, <m>4\times 6=24</m> and <m>3\times 7=21</m>. Start with 5 rows of 5. Take off the bottom row, which leaves 4 rows. Put one of its tiles on the end of each row to make 4 rows of 6. You had 5 tiles to hand out but only 4 rows to put them on, so one tile doesn't fit. Going from there to 3 rows of 7, you have 6 tiles and only 3 rows, so you lose 3 more.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-switches">
+      <statement><p>An app has 6 settings, and each one is either on or off. How many different ways can the settings be arranged? Write your answer with an exponent. What happens to the number when the next update adds one more setting? Explain why.</p></statement>
+      <solution><p>The first setting can go 2 ways. Each of those splits into 2 for the second setting, and so on, for <m>2^6=64</m> ways. One more setting doubles that to <m>2^7=128</m>, because every old arrangement now comes in two versions, one with the new setting on and one with it off.</p></solution>
+    </exercise>
+
+    <exercise label="bitm-saw">
+      <title><m>\star</m> Bring a saw</title>
+      <statement><p>Suppose you may saw blocks into parts, so that a piece can have a length such as 2.5. The lengths still have to add up to 10. Use a calculator to find a way to beat 36. Try different numbers of equal pieces, and see how high you can go. How does your winner connect with the Rule of Threes?</p></statement>
+      <hint><p>If there are 4 equal pieces, how long is each one?</p></hint>
+      <solution><p>Four pieces of length 2.5 give <m>2.5^4=39.0625</m>. That's the best you can do. Five pieces of length 2 give 32, and three pieces of length about 3.33 give about 37.04. The best length is somewhere between 2 and 3. For whole blocks you have to settle for a neighbor of that ideal length, and the comparison of <m>3\times 3</m> with <m>2\times 2\times 2</m> shows that 3 is the better neighbor. (If you've had calculus, you may be able to show that the ideal length is the number <m>e</m>, about 2.718.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="bitm-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="bitm-praxis-assoc">
+      <statement><p>Which equation shows the associative property of multiplication?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>4\times (25\times 13)=4\times (13\times 25)</m></p></statement><feedback><p>Only the order of 25 and 13 changed. That's the commutative property.</p></feedback></choice>
+        <choice><statement><p><m>(4\times 25)\times 1=4\times 25</m></p></statement><feedback><p>Multiplying by 1 changed nothing. That's the identity property.</p></feedback></choice>
+        <choice><statement><p><m>(4\times 25)\times 13=13\times (4\times 25)</m></p></statement><feedback><p>Look closely: 4 and 25 are still the pair. The pair and the 13 switched places, which is the commutative property.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(4\times 25)\times 13=4\times (25\times 13)</m></p></statement><feedback><p>Yes. The order is the same, and only the choice of which pair to multiply first has changed.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bitm-praxis-student">
+      <statement><p>To find <m>5\times 14</m>, a student thinks, <q>14 is 2 times 7. 5 times 2 is 10, and 10 times 7 is 70.</q> Which property lets the student multiply the 5 and the 2 first?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>the associative property of multiplication</p></statement><feedback><p>Yes: <m>5\times (2\times 7)=(5\times 2)\times 7</m>.</p></feedback></choice>
+        <choice><statement><p>the commutative property of multiplication</p></statement><feedback><p>The numbers stayed in the order 5, 2, 7 the whole time.</p></feedback></choice>
+        <choice><statement><p>the identity property of multiplication</p></statement><feedback><p>That property is about multiplying by 1.</p></feedback></choice>
+        <choice><statement><p>the associative property of addition</p></statement><feedback><p>Nothing was added here. The student broke 14 into <em>factors</em>, <m>2\times 7</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bitm-praxis-power">
+      <statement><p>Which expression has the greatest value?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>8^2</m></p></statement><feedback><p>This is <m>8\times 8=64</m>.</p></feedback></choice>
+        <choice><statement><p><m>10\times 7</m></p></statement><feedback><p>This is 70. Don't let the 10 fool you.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>3^4</m></p></statement><feedback><p>Yes. This is <m>3\times 3\times 3\times 3=81</m>.</p></feedback></choice>
+        <choice><statement><p><m>2^5</m></p></statement><feedback><p>This is <m>2\times 2\times 2\times 2\times 2=32</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="bitm-praxis-missing">
+      <statement><p>What number makes this equation true? <m>\;25\times 36=100\times\;</m><fillin mode="number" answer="9" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>25\times (4\times 9)=(25\times 4)\times 9</m>.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>If 25 became 100, it got 4 times as big. The other factor can't stay the same.</p></feedback></test>
+          <test><numcmp value="144"/><feedback><p>You multiplied 36 by 4. The 4 that turned 25 into 100 had to come <em>out</em> of the 36.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>4 is what you multiply 25 by to make 100. What's left of 36 when you take out that factor of 4?</p></feedback></test>
+          <test><numcmp value="900"/><feedback><p>That's the product of 25 and 36. What times 100 gives 900?</p></feedback></test>
+          <feedback><p>Not yet. Write 36 as 4 times something.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>25\times 36=25\times 4\times 9=100\times 9</m></p></solution>
+    </exercise>
+  </exercises>
+</section>

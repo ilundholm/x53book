@@ -1,0 +1,6 @@
+# The scripts and sources use Unix line endings, whatever this computer prefers.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.mp3 binary

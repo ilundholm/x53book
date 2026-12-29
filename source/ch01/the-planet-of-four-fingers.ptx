@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-planet-of-four-fingers">
+  <title>The Planet of Four Fingers</title>
+
+  <introduction>
+    <p>Your friend's band has finally booked a big show. It's on another planet, and you're running the merch table. Everybody there has four fingers, so they do everything by fours, including money. A hoodie costs 213. How many coins do you ask for?</p>
+  </introduction>
+
+  <subsection xml:id="planet-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-planet" label="play-planet">
+      <title>The merch table</title>
+      <introduction>
+        <p>The coins on this planet are worth 1, 4, 16 and 64. (Those are our numbers. The price tags use theirs.)</p>
+        <figure xml:id="fig-planet-table">
+          <caption>The merch table</caption>
+          <interactive xml:id="int-planet" label="int-planet" iframe="widgets/the-planet-of-four-fingers.html" width="100%" aspect="4:5">
+            <shortdescription>Pay base-four prices with coins worth 64, 16, 4 and 1, combine two prices by trading, and break coins to make change</shortdescription>
+            <static>
+              <p>Cut out paper coins worth 1, 4, 16 and 64, six or more of each. A tag that says 213 means 2 sixteens, 1 four and 3 ones. Pay for these: 32, 120, 1003. Then put the coins for 23 and 12 together, trade until you have as few coins as you can, and write one tag for the total. Last, a fan pays for a 23 poster with a single 16 coin. Break it and find the change.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p><em>Exact price.</em> Fill three orders. How do you turn a price tag into coins?</p></statement>
+        <hint><p>Pay any way you can at first. Then try to use fewer coins, and compare your piles with the tag.</p></hint>
+        <answer><p>Read it off. The digits tell you how many of each coin to use: 213 is two 16s, one 4 and three 1s.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look at ten or so price tags. Which digits do you never see? Why not?</p></statement>
+        <answer><p>There's never a 4 or anything larger. If you had four of the same coin, you'd trade them for one bigger coin.</p></answer>
+      </task>
+      <task>
+        <statement><p><em>Two things.</em> Fill three orders. After you've traded, how do your piles compare with the tag for the total?</p></statement>
+        <answer><p>They match. When no pile has four or more, the piles <em>are</em> the digits.</p></answer>
+      </task>
+      <task>
+        <statement><p><em>Make change.</em> Fill two orders. Then try this one without the page: a sticker costs 1, and the fan pays with a single 64 coin. What change do you give? What would its price tag say?</p></statement>
+        <hint><p>Break the 64 into four 16s. Then break one of those.</p></hint>
+        <answer><p>Three 16s, three 4s and three 1s. The tag would say 333.</p></answer>
+      </task>
+    </exploration>
+
+    <p>That hoodie costs <m>2\times16+1\times4+3=39</m> in our numbers. But notice that you never needed to know that. You could run this table all night without doing any arithmetic in base ten.</p>
+  </subsection>
+
+  <subsection xml:id="planet-ten">
+    <title>What does 10 mean?</title>
+
+    <p>On the four-finger planet, the tag for a 4 coin says 10. One four, and no ones. The tag for a 16 coin says 100, and the tag for a 64 coin says 1000. To the people who live there, those are the round numbers.</p>
+
+    <p>So 10 doesn't have to mean ten. It means <em>one bundle and nothing left over</em>. How big is the bundle? That's up to the planet.</p>
+
+    <definition xml:id="def-planet-base">
+      <title>Bases</title>
+      <statement><p><idx>base</idx>To write a number in <term>base <m>b</m></term>, make bundles of <m>b</m>, bundles of <m>b</m> bundles, and so on. Each place is worth <m>b</m> times as much as the place to its right. The digits go from 0 to <m>b-1</m>. When the base isn't ten, we write it as a small word: <m>213\four=39</m>.</p></statement>
+    </definition>
+
+    <p>Here's one price tag on three planets.</p>
+
+    <table xml:id="table-planet-tags">
+      <title>What the same tag is worth, in our numbers</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Tag</cell><cell>10</cell><cell>34</cell><cell>100</cell><cell>123</cell></row>
+        <row><cell>Base four</cell><cell>4</cell><cell>never!</cell><cell>16</cell><cell>27</cell></row>
+        <row><cell>Base five</cell><cell>5</cell><cell>19</cell><cell>25</cell><cell>38</cell></row>
+        <row><cell>Base ten</cell><cell>10</cell><cell>34</cell><cell>100</cell><cell>123</cell></row>
+      </tabular>
+    </table>
+
+    <p>Why does the tag always match the smallest pile of coins? Trade until no pile has four, and there's only one way it can end. So each number has just one name. (Read <m>b</m> below as four.)</p>
+
+    <figure xml:id="fig-planet-short">
+      <caption>If no pile has four, the small coins can't make up for a missing 16</caption>
+      <image source="img/ch01-one-short.svg" width="92%">
+        <shortdescription>A bar of 16 above a bar of three 4s and three 1s, which is 1 short</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-planet-fewest">
+      <title>The Fewest Coins Theorem</title>
+      <statement><p>If the smallest coin is worth 1, and each of the others is worth <m>b</m> of the next smaller coin, then every whole amount has exactly one way to be paid with fewer than <m>b</m> coins in every pile. That way uses the fewest coins, and it's the amount written in base <m>b</m>.</p></statement>
+      <proof>
+        <p>We'll say it for fours, with as many sizes of coin as we need. The same words work for any base.</p>
+        <p><em>There is a way.</em> Start with any pile of coins that makes the amount. Whenever there are four of the same coin, trade them for one bigger coin. Each trade leaves you with three fewer coins, so the trading has to stop, and when it does, no pile has four. Trading also shows that a pile with four of the same coin is never the fewest.</p>
+        <p><em>There's only one.</em> Suppose two such ways were different. Look at the biggest coin where they disagree, say the 16s. One person has at least one more 16 than the other. Can the other person make that up with small coins? Three 4s and three 1s are only 15, as in <xref ref="fig-planet-short"/>. That's always the trouble: the smaller coins fall short by 1. So the two amounts weren't equal after all. That leaves just one way with no pile of four, and it has to be the one with the fewest coins.</p>
+      </proof>
+    </theorem>
+
+    <p>Now read that proof again and think about dollar bills, dimes and pennies. With those three, the smallest pile that makes $3.47 is 3 dollars, 4 dimes and 7 pennies. You've been using a base-ten merch table all your life.</p>
+  </subsection>
+
+  <subsection xml:id="planet-regroup">
+    <title>Why do we carry and borrow?</title>
+
+    <p>A fan buys a hat for 23 and a patch for 12. (Base four, of course.) Put their coins together and trade.</p>
+
+    <table xml:id="table-planet-add">
+      <title>Adding <m>23\four</m> and <m>12\four</m></title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell></cell><cell>16s</cell><cell>4s</cell><cell>1s</cell></row>
+        <row><cell>Hat</cell><cell></cell><cell>2</cell><cell>3</cell></row>
+        <row bottom="minor"><cell>Patch</cell><cell></cell><cell>1</cell><cell>2</cell></row>
+        <row><cell>Together</cell><cell></cell><cell>3</cell><cell>5</cell></row>
+        <row><cell>Trade four 1s</cell><cell></cell><cell>4</cell><cell>1</cell></row>
+        <row><cell>Trade four 4s</cell><cell>1</cell><cell>0</cell><cell>1</cell></row>
+      </tabular>
+    </table>
+
+    <p>The total is <m>101\four</m>. In our numbers, that's <m>11+6=17</m>. Both trades are what a second grader calls <q>carrying.</q> And when you broke a coin to make change, you were doing what the second grader calls <q>borrowing.</q> Nothing is really carried or borrowed. The amount never changes. Only the bundles do.</p>
+
+    <definition xml:id="def-planet-regroup">
+      <title>Regrouping</title>
+      <statement><p><idx>composing</idx><idx>decomposing</idx><idx>regrouping</idx>To <term>compose</term> is to put smaller units together into a larger one, such as 10 ones into 1 ten. To <term>decompose</term> is to break a larger unit into smaller ones. Either way, it's <term>regrouping</term>: the same amount, bundled differently.</p></statement>
+    </definition>
+
+    <p>Here it is in base ten, with blocks. The big square is a hundred, a long strip is a ten, and a small square is a one.</p>
+
+    <figure xml:id="fig-planet-regroup">
+      <caption>Three ways to build 134</caption>
+      <image source="img/ch01-regroup.svg" width="92%">
+        <shortdescription>134 as 1 hundred 3 tens 4 ones, as 13 tens 4 ones, and as 1 hundred 2 tens 14 ones</shortdescription>
+      </image>
+    </figure>
+
+    <p>The first way is the one we write down, since it uses the fewest blocks. But the others aren't mistakes. Sometimes they're exactly what you need.</p>
+
+    <example xml:id="ex-planet-302">
+      <title>Getting ready to subtract</title>
+      <statement><p>You want to take 45 away from 302, but there are only 2 ones and no tens. How should you regroup 302 first?</p></statement>
+      <solution><p>There's no ten to break, so break a hundred: 3 hundreds become 2 hundreds and 10 tens. Now break one of the tens: 2 hundreds, 9 tens and 12 ones. It's still 302, because <m>200+90+12=302</m>. Now you can take away 4 tens and 5 ones, and 257 is left.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="planet-two">
+    <title>What if you had only two fingers?</title>
+
+    <exploration xml:id="play-planet-two" label="play-planet-two">
+      <title>Five light switches</title>
+      <introduction><p>You have five switches in a row. From left to right, they're worth 16, 8, 4, 2 and 1. To show a number, turn on the switches that add up to it. On is 1, and off is 0. You can use five coins (heads for on), or five sticky notes.</p></introduction>
+      <task>
+        <statement><p>Show 5, then 12, then 21. Can any of them be done in two different ways?</p></statement>
+        <answer><p>00101, 01100 and 10101. Each can be done in only one way.</p></answer>
+      </task>
+      <task>
+        <statement><p>What's the largest number you can show? Which numbers from 0 up to that one are impossible?</p></statement>
+        <answer><p>31, with every switch on. None of them are impossible.</p></answer>
+        <solution><p><m>16+8+4+2+1=31</m>. Every whole number up to 31 works. This is the Fewest Coins Theorem again, with <m>b=2</m>: each coin is worth two of the next one, and you never need two of the same coin.</p></solution>
+      </task>
+      <task>
+        <statement><p>Start at 0 and count up to 16, one at a time. Watch the switch on the right. Then watch the others. What's the pattern?</p></statement>
+        <answer><p>The switch worth 1 flips every time. The switch worth 2 flips every 2 numbers, the next flips every 4, and so on. Going from 15 to 16, all five flip at once.</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>base two</idx><idx>binary</idx>That's <term>base two</term>, also called <term>binary</term>. The only digits are 0 and 1. It makes for long numbers, so why would anybody use it? Because a machine can tell <em>on</em> from <em>off</em> far more reliably than it can tell ten different levels apart. Your phone stores everything as long strings of 0s and 1s: every photo, every song, and every message.</p>
+
+    <figure xml:id="fig-planet-a">
+      <caption>Eight switches storing a capital letter A. In the code that phones and computers use, A is number 65.</caption>
+      <image source="img/ch01-letter-a.svg" width="92%">
+        <shortdescription>Eight boxes holding 0, 1, 0, 0, 0, 0, 0, 1. Below them are the values 128, 64, 32, 16, 8, 4, 2, 1.</shortdescription>
+      </image>
+    </figure>
+
+    <p>So what's special about ten? Nothing at all, except that you grew up with it, and so did your fingers. All the <em>ideas</em> work in every base: bundles, places, zeros and trading. That's good news for a teacher. When a child in your class struggles with trading ten for one, you'll remember what it was like to trade four for one.</p>
+  </subsection>
+
+  <subsection xml:id="planet-lens">
+    <title>Teacher's Lens</title>
+    <p>Regrouping is where a lot of children stop making sense of numbers and start following steps. Blocks and coins can bring the sense back.</p>
+
+    <activity xml:id="lens-planet" label="lens-planet">
+      <title>Same amount, different bundles</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo has 3 tens and 22 ones on his desk. He writes <c>322</c>.</p></stack>
+          </sidebyside>
+          <p>What is Milo doing right? What would you ask him to do with the blocks?</p>
+        </statement>
+        <solution><p>He counted each kind of block correctly and wrote the counts in the right order. But a place has room for only one digit, and 22 ones won't fit. Don't start with the paper. Ask, <q>Do you have enough ones to make a ten?</q> He'll find that he can do it twice, for 5 tens and 2 ones. Then ask him which is more, his pile or 322, and have him show you.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa builds 45 with 4 tens and 5 ones. When you trade one of her tens for 10 ones, she says, <q>Now I have more. Look how many there are!</q></p></stack>
+          </sidebyside>
+          <p>What does Rosa mean by <q>more</q>? What could she do to test it?</p>
+        </statement>
+        <solution><p>She means more <em>pieces</em>, and she's right: 9 blocks turned into 18. The number of pieces changed, and the amount didn't. Let her test it. She can line up the 10 loose ones along a ten, or count the whole collection before and after a trade. A dollar and ten dimes make a good second example. Would she rather have the dimes because there are more of them?</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You have three things you could use for a first lesson on trading ones for a ten: craft sticks with rubber bands, plastic base-ten blocks, or pennies and dimes. Put them in the order you'd use them with first graders, and defend your order.</p>
+        </statement>
+        <solution><p>One strong order is sticks, then blocks, then coins. With sticks, children make the ten themselves, and they can open it up and see ten sticks inside. With blocks, the ten comes already made, so you have to trade for it, but you can still see ten ones along its side. A dime is the hardest: nothing about it looks like ten pennies, and it's even smaller than one. You just have to know. That doesn't make coins bad. It makes them better <em>after</em> the idea is solid.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>Ten is the perfect base,</q> says Pat. <q>To multiply by ten, you just put a zero on the end. No other number does that!</q></p></stack>
+          </sidebyside>
+          <p>What would somebody from the four-finger planet say to Pat?</p>
+        </statement>
+        <solution><p>They'd say, <q>Of course ten does that. So does ours.</q> In base four, multiplying by four turns every coin into the next bigger coin, so <m>23\four</m> becomes <m>230\four</m>. (In our numbers, <m>11\times4=44</m>.) In every base, multiplying a whole number by the base puts a 0 on the end. Pat has discovered a fact about bundles and mistaken it for a fact about ten.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="planet-check">
+    <title>Check Yourself</title>
+
+    <exercise label="planet-check-poster">
+      <title>A poster for 231</title>
+      <statement><p>A poster costs <m>231\four</m>. What is that in our numbers? <fillin mode="number" answer="45" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: two 16s, three 4s and a 1.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's how many coins it takes. What are those coins worth?</p></feedback></test>
+          <test><numcmp value="231"/><feedback><p>That's what the tag says, but on this planet the places aren't worth 100, 10 and 1.</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>It looks as if the places were worth 4, 4 and 1. How many ones are in a bundle of four 4s?</p></feedback></test>
+          <feedback><p>Not yet. From the right, the places are worth 1, 4 and 16.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Which coins would you use to pay for it?</p></hint>
+      <solution><p><m>2\times16+3\times4+1=32+12+1=45</m>.</p></solution>
+    </exercise>
+
+    <exercise label="planet-check-fake">
+      <title>Spot the fake</title>
+      <statement><p>One of these price tags was printed on Earth and slipped onto the table. Which one can't be a base-four price?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1000</p></statement><feedback><p>This is one 64 coin. No problem.</p></feedback></choice>
+        <choice><statement><p>303</p></statement><feedback><p>This is three 16s and three 1s. Every digit is 3 or less.</p></feedback></choice>
+        <choice correct="yes"><statement><p>241</p></statement><feedback><p>Right. Four 4s would have been traded for a 16, so the digit 4 never shows up. That amount would be written 301.</p></feedback></choice>
+        <choice><statement><p>12</p></statement><feedback><p>This is one 4 and two 1s, for a total of 6.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="planet-check-next">
+      <title>One more</title>
+      <statement><p>What comes right after <m>133\four</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>134\four</m></p></statement><feedback><p>That's what comes next in base ten. Here, a fourth 1 means it's time to trade.</p></feedback></choice>
+        <choice><statement><p><m>140\four</m></p></statement><feedback><p>You traded the 1s. But now there are four 4s, so keep going.</p></feedback></choice>
+        <choice><statement><p><m>1000\four</m></p></statement><feedback><p>That's what comes after 333. Here there's only one 16 to start with.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>200\four</m></p></statement><feedback><p>Yes. Adding 1 sets off two trades in a row, just as 199 turns into 200 in base ten.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="planet-check-regroup">
+      <title>Make it balance</title>
+      <statement><p>528 is 5 hundreds, 2 tens and 8 ones. It's also 4 hundreds, 11 tens and how many ones? <fillin mode="number" answer="18" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The hundred became 10 tens, for 12 in all. Then one of those became 10 ones.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>Add it up: <m>400+110+8=518</m>. Ten is missing. Where did it go?</p></feedback></test>
+          <test><numcmp value="28"/><feedback><p>That makes 538. How many tens would there be if you broke only the hundred?</p></feedback></test>
+          <feedback><p>Not yet. Whatever you do, the total has to stay 528.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Break one hundred first. How many tens are there now?</p></hint>
+      <solution><p><m>400+110=510</m>, so there have to be 18 ones to make 528.</p></solution>
+    </exercise>
+
+    <exercise label="planet-check-match">
+      <title>Four planets, one tag</title>
+      <statement><p>The tag <q>22</q> shows up in four different places. Match each one with its value in our numbers.</p></statement>
+      <cardsort>
+        <match><premise>Base four</premise><response order="3">10</response></match>
+        <match><premise>Base five</premise><response order="4">12</response></match>
+        <match><premise>Base eight</premise><response order="2">18</response></match>
+        <match><premise>Base ten</premise><response order="1">22</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="planet-check-bigger">
+      <title>Bigger base, bigger number?</title>
+      <statement correct="no"><p>The tag 30 is worth more in base four than it is in base five.</p></statement>
+      <feedback><p>This one is false. It means 3 bundles either way. Three bundles of four are 12, and three bundles of five are 15. The same digits are worth more when the bundles are bigger.</p></feedback>
+    </exercise>
+
+    <exercise label="planet-check-break">
+      <title>Breaking a 64</title>
+      <statement><p>A fan pays for a 1 sticker with a single 64 coin. Put the steps for making change in order.</p></statement>
+      <blocks>
+        <block order="4"><p>Break the 64 into four 16s.</p></block>
+        <block order="2"><p>Break one of the 16s into four 4s.</p></block>
+        <block order="1"><p>Break one of the 4s into four 1s.</p></block>
+        <block order="3"><p>Keep one 1. Hand back three 16s, three 4s and three 1s.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="planet-practice">
+    <title>Practice</title>
+
+    <exercise label="planet-pr-tags">
+      <statement><p>Print base-four price tags for amounts worth 14, 39, 80 and 200 in our numbers. Which one needs the fewest coins?</p></statement>
+      <answer><p>32, 213, 1100 and 3020. The 80 needs only 2 coins.</p></answer>
+      <solution><p>Use as many of the biggest coin as you can, and then move down.</p><p><ul>
+        <li><p><m>14=3\times4+2</m>, so 32, with 5 coins.</p></li>
+        <li><p><m>39=2\times16+1\times4+3</m>, so 213, with 6 coins.</p></li>
+        <li><p><m>80=64+16</m>, so 1100, with 2 coins.</p></li>
+        <li><p><m>200=3\times64+2\times4</m>, so 3020, with 5 coins.</p></li>
+      </ul></p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-total">
+      <statement><p>A fan buys a tote bag for <m>132\four</m> and a keychain for <m>33\four</m>, and pays with one 64 coin. Without changing anything to base ten, find the total and the change. Then check yourself in base ten.</p></statement>
+      <answer><p>The total is <m>231\four</m>, and the change is <m>103\four</m>.</p></answer>
+      <solution><p>Together there are one 16, six 4s and five 1s. Trade four of the 1s for a 4, which makes seven 4s and one 1. Trade four of the 4s for a 16. That's two 16s, three 4s and one 1, or <m>231\four</m>. Now count up from 231 to 1000. Three more 1s and no more 4s take you to 300, and one more 16 takes you to 1000. That's <m>103\four</m>. In base ten, <m>30+15=45</m>, and <m>64-45=19=16+3</m>.</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-fiftytwo">
+      <statement><p>Find every way to show 52 with base-ten blocks, using only tens and ones. Which way would you want on your desk if you were about to take away 17? Draw it, cross out 17, and see what's left.</p></statement>
+      <hint><p>Start with as many tens as you can, and break them one at a time.</p></hint>
+      <solution><p>There are six ways: 5 tens and 2 ones, 4 and 12, 3 and 22, 2 and 32, 1 and 42, and 0 tens and 52 ones. For taking away 17, 4 tens and 12 ones works well. Cross out 1 ten and 7 ones, and 3 tens and 5 ones are left, which is 35. The others with at least 1 ten and 7 ones work, too, but they mean more counting.</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-switches">
+      <statement>
+        <p>What number does each panel show? If you add them, will five switches be enough for the answer?</p>
+        <image source="img/ch01-switches.svg" width="85%"><shortdescription>Two panels of switches worth 16, 8, 4, 2, 1. Panel A shows 1, 0, 1, 1, 0. Panel B shows 0, 1, 1, 0, 1.</shortdescription></image>
+      </statement>
+      <answer><p>22 and 13. The sum is 35, so no.</p></answer>
+      <solution><p>Panel A is <m>16+4+2=22</m>, and Panel B is <m>8+4+1=13</m>. The sum is 35, and five switches stop at 31. A sixth switch, worth 32, would do it: <m>35=32+2+1</m>, so 100011.</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-no-four">
+      <statement><p>A classmate says, <q>Base four must have a 4 in it somewhere. How else would you write four?</q> Explain why there's no digit 4. Then ask your classmate to find the single digit for <em>ten</em> in base ten.</p></statement>
+      <solution><p>In base four, as soon as you have four of anything, you trade it for one of the next size. So four is written 10: one bundle of four, and no ones. The same thing happens in base ten. There's no single digit for ten. We write 10, for one bundle and no ones. Every base <m>b</m> uses <m>b</m> digits, and the largest one is <m>b-1</m>.</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-ten-hundreds">
+      <title>In the classroom</title>
+      <statement><p>A teacher asks for 1,024 in base-ten blocks. One group uses 10 hundreds, 2 tens and 4 ones. Another uses 1 thousand and 24 ones. An answer key says <q>1 thousand, 2 tens, 4 ones.</q> Which groups are right? What question could you ask the whole class that would get the most out of both answers?</p></statement>
+      <solution><p>Both are right: <m>10\times100+20+4</m> and <m>1000+24</m> are both 1,024. The answer key only shows the way with the fewest blocks. You could ask, <q>How can both groups be right when their blocks look so different?</q> or <q>What trade would turn this pile into that one?</q> The second question gets children to say the word <em>ten</em> twice.</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-mystery">
+      <statement><p>On a mystery planet, an item worth 27 in our numbers has a tag that says 102. How many fingers do they have? On another planet, the tag for 27 ends in 0. How many fingers could <em>they</em> have?</p></statement>
+      <hint><p>What are the three places in 102 worth if there are <m>b</m> fingers?</p></hint>
+      <answer><p>5 fingers; 3, 9 or 27 fingers.</p></answer>
+      <solution><p>The tag 102 means one bundle of bundles, and 2 ones. So the bundle of bundles is worth 25, and the base is five. If the tag ends in 0, then 27 is made of whole bundles with nothing left over. Bundles of 3, 9 or 27 do that, and the tags would say 1000, 30 and 10. (Someone with 1 finger would have no digits to use except 0.)</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-times-four">
+      <statement><p>In base four, what happens to the digits of <m>31\four</m> when you multiply it by four? By sixteen? Explain with coins. Then say what the same thing looks like in base ten.</p></statement>
+      <solution><p>Multiplying by four turns each coin into the next bigger one: the three 4s become three 16s, and the 1 becomes a 4. So <m>31\four</m> becomes <m>310\four</m>, and multiplying by sixteen gives <m>3100\four</m>. Every digit moves one place to the left each time you multiply by four. In base ten, the same thing happens when you multiply by ten.</p></solution>
+    </exercise>
+
+    <exercise label="planet-pr-envelopes">
+      <title><m>\star</m> Five envelopes</title>
+      <statement><p>You have 31 tickets to give away, and five envelopes. Before the doors open, you have to seal all of the tickets into the envelopes. Then people will ask for tickets, and whatever number the first person asks for, from 1 to 31, you must hand over sealed envelopes with exactly that many. How many tickets go into each envelope? Could you do it with 32 tickets?</p></statement>
+      <hint><p>One envelope has to have 1 ticket. What's the next one you need?</p></hint>
+      <answer><p>1, 2, 4, 8 and 16. It can't be done with 32.</p></answer>
+      <solution><p>Think of each envelope as a switch: you either hand it over, or you don't. With 1, 2, 4, 8 and 16 tickets, every number up to 31 can be made, and its base-two digits tell you which envelopes to use. With 32 tickets, you'd need 32 different handfuls of envelopes, one for each number from 1 to 32. But five envelopes, each in or out, give only <m>2\times2\times2\times2\times2=32</m> choices, and one of those is handing over nothing. That leaves 31.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="planet-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="planet-praxis-blocks">
+      <statement><p>A student models a number with 2 hundreds blocks, 14 tens blocks and 6 ones blocks. What number is it? <fillin mode="number" answer="346" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Ten of the tens make a third hundred: <m>200+140+6</m>.</p></feedback></test>
+          <test><numcmp value="2146"/><feedback><p>That writes the counts side by side. What are 14 tens worth?</p></feedback></test>
+          <test><numcmp value="246"/><feedback><p>That leaves out ten of the tens. They're still on the desk.</p></feedback></test>
+          <test><numcmp value="22"/><feedback><p>That's the number of blocks, not what they're worth.</p></feedback></test>
+          <feedback><p>Not yet. Find the value of each kind of block, and add.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>200+140+6=346</m>.</p></solution>
+    </exercise>
+
+    <exercise label="planet-praxis-equal">
+      <statement><p>Which of these is equal to 4,300?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>43 tens</p></statement><feedback><p>That's 430. You'd need ten times as many.</p></feedback></choice>
+        <choice correct="yes"><statement><p>3 thousands and 13 hundreds</p></statement><feedback><p>Yes: <m>3000+1300=4300</m>. One of the thousands was decomposed into 10 hundreds.</p></feedback></choice>
+        <choice><statement><p>4 thousands and 30 hundreds</p></statement><feedback><p>That's <m>4000+3000=7000</m>.</p></feedback></choice>
+        <choice><statement><p>42 hundreds and 1 ten</p></statement><feedback><p>That's 4,210. The missing hundred would be 10 tens, not 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="planet-praxis-500">
+      <statement><p>To find <m>500-7</m>, a second-grade student wants to regroup 500 so that there are enough ones. Which of these shows a correct way to do it?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>4 hundreds, 10 tens and 10 ones</p></statement><feedback><p>That's <m>400+100+10=510</m>. When a ten was broken into ones, one fewer ten should be left.</p></feedback></choice>
+        <choice><statement><p>5 hundreds and 10 ones</p></statement><feedback><p>That's 510. The 10 ones have to come from somewhere.</p></feedback></choice>
+        <choice correct="yes"><statement><p>4 hundreds, 9 tens and 10 ones</p></statement><feedback><p>Yes: <m>400+90+10=500</m>.</p></feedback></choice>
+        <choice><statement><p>4 hundreds, 9 tens and 9 ones</p></statement><feedback><p>That's 499. One got lost along the way.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="planet-praxis-bundle">
+      <statement><p>A first-grade teacher wants students to see that a ten is made of ten ones and can be taken apart again. Which activity fits that goal best?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Saying the numbers from 1 to 100 together every morning</p></statement><feedback><p>That helps with the number words. It doesn't show what a ten is made of.</p></feedback></choice>
+        <choice><statement><p>Circling the digit in the tens place on a worksheet</p></statement><feedback><p>A student can find the tens place without knowing that it counts groups of ten.</p></feedback></choice>
+        <choice><statement><p>Trading pennies for dimes</p></statement><feedback><p>It's a useful trade, but you can't take a dime apart, or see ten of anything in it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Wrapping rubber bands around groups of ten straws, and unwrapping one when more loose straws are needed</p></statement><feedback><p>Yes. Students make the ten, and the ten ones are still visible inside it.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

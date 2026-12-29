@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-dividing-by-nothing">
+  <title>Dividing by Nothing</title>
+
+  <introduction>
+    <p>Take out your phone, open the calculator, and ask it for <m>12\div 0</m>. This is a device that can find your car from another state. It will take one look at your question and refuse.</p>
+    <p>Older machines weren't that smart. When offices ran on mechanical calculators, full of gears, many of those machines divided by <em>subtracting</em> the same number over and over and counting the turns. Ask one of those to divide by zero, and it could rattle away until somebody made it stop. Some had a special lever just for stopping a division. Here's a machine you can try without waking the neighbors.</p>
+  </introduction>
+
+  <subsection xml:id="dbn-play">
+    <title>Play</title>
+
+    <exploration xml:id="dbn-play-machine" label="dbn-play-machine">
+      <title>The machine that can't say no</title>
+      <introduction>
+        <p>To find <m>12\div 3</m>, the machine subtracts 3 from 12 until nothing is left, and it counts how many times that took. Each answer turns into a dot on the graph.</p>
+        <figure xml:id="dbn-fig-machine">
+          <caption>The Subtracting Machine</caption>
+          <interactive xml:id="dbn-int-machine" label="dbn-int-machine" iframe="widgets/dividing-by-nothing.html" width="100%" aspect="4:5">
+            <shortdescription>Divides by repeated subtraction, counting each step, and plots the count for each number you divide by</shortdescription>
+            <static>
+              <p>Be the machine. Write 12 on paper, subtract 3 again and again, and make a tally mark each time, until you reach 0. Do it with 4, 2, 1 and 0.5. Plot the number you divided by across, and the number of tally marks up. Then try subtracting 0. When do you get to stop?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Divide 12 by 6, 4, 3, 2 and 1, in that order. What is happening to the dots? Predict the counts for 0.5 and 0.25 before you press the buttons.</p></statement>
+        <answer><p>The dots climb as they move left. The counts are 24 and 48.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now try 0.1 and 0.01. What happened to all of the dots that used to look high? If the machine had a button for 0.001, what would the count be?</p></statement>
+        <hint><p>Each time the number you subtract gets ten times smaller, what happens to the count?</p></hint>
+        <answer><p>The graph has to shrink to fit the new dot, so the old ones are squashed to the bottom. For 0.001 the count would be 12,000.</p></answer>
+      </task>
+      <task>
+        <statement><p>Press <m>\div 0</m> and wait as long as you can stand it. When you pull the plug, how much closer is the machine to being finished than when it started?</p></statement>
+        <answer><p>No closer at all. There's still 12 left, exactly as much as at the beginning.</p></answer>
+      </task>
+      <task>
+        <statement><p>Start with 0 and press <m>\div 3</m>. Then start with 0 and press <m>\div 0</m>. Those are two very different kinds of trouble, or maybe only one of them is trouble. What do you think?</p></statement>
+        <answer><p><m>0\div 3=0</m> is no trouble. Nothing had to be subtracted. For <m>0\div 0</m>, the machine is finished at 0, and at 1, and at 2. It's happy with every answer, which means that it can't tell you <em>the</em> answer.</p></answer>
+      </task>
+    </exploration>
+
+    <p>So zero does three different things, depending on where you put it. People mix them up all their lives, because someone once told them <q>you can't do that</q> without saying which <em>that</em>, or why.</p>
+  </subsection>
+
+  <subsection xml:id="dbn-three">
+    <title>Which one is it that you can't do?</title>
+
+    <p>Turn each question back into multiplication. You know from <xref ref="sec-sharing-or-measuring" text="title"/> that <m>12\div 3</m> asks for the number that fills the hole in <m>\underline{\;?\;}\times 3=12</m>.</p>
+
+    <table xml:id="dbn-table-three">
+      <title>Three questions with a zero in them</title>
+      <tabular halign="center">
+        <row header="yes" bottom="medium"><cell>Question</cell><cell>Fill the hole</cell><cell>What works?</cell></row>
+        <row bottom="minor"><cell><m>0\div 5</m></cell><cell><m>\underline{\;?\;}\times 5=0</m></cell><cell>only 0</cell></row>
+        <row bottom="minor"><cell><m>5\div 0</m></cell><cell><m>\underline{\;?\;}\times 0=5</m></cell><cell>nothing</cell></row>
+        <row><cell><m>0\div 0</m></cell><cell><m>\underline{\;?\;}\times 0=0</m></cell><cell>everything</cell></row>
+      </tabular>
+    </table>
+
+    <p>A division problem is supposed to have exactly one answer. The first row does. The second row has none, and the third has too many. So we don't give either of those a value.</p>
+
+    <theorem xml:id="dbn-thm-zero">
+      <title>Zero and Division</title>
+      <statement>
+        <p><idx><h>zero</h><h>dividing by</h></idx><idx>undefined</idx>If <m>a</m> is any number except 0, then <m>0\div a=0</m>. But dividing by 0 is <term>undefined</term>: no number can be the answer to <m>a\div 0</m>, and no <em>single</em> number can be the answer to <m>0\div 0</m>.</p>
+      </statement>
+      <proof>
+        <p>For <m>0\div a</m>, we need a number that makes 0 when we multiply it by <m>a</m>. Zero does. Nothing else does, because if neither number is 0, then their product isn't 0 either.</p>
+        <p>For <m>a\div 0</m>, we'd need a number that makes <m>a</m> when we multiply it by 0. But any number times 0 is 0, and <m>a</m> isn't 0. So there's no such number.</p>
+        <p>For <m>0\div 0</m>, we'd need a number that makes 0 when we multiply it by 0. Every number does that. There's no reason to choose one over another.</p>
+      </proof>
+    </theorem>
+
+    <p>That's a proof you could give a sixth grader. For a younger child, tell it as a story. Both meanings of division work.</p>
+    <p><ul>
+      <li><p><em>No cookies, 5 friends.</em> How many does each friend get? Zero. It's a sad party, but the question makes sense.</p></li>
+      <li><p><em>5 cookies, no friends.</em> How many does each friend get? Each <em>who?</em> There's nobody to answer the question about.</p></li>
+      <li><p><em>5 cookies, 0 in each bag.</em> How many bags until the cookies are gone? You could fill a warehouse with empty bags. The cookies will still be there.</p></li>
+    </ul></p>
+  </subsection>
+
+  <subsection xml:id="dbn-infinity">
+    <title>Isn't the answer just infinity?</title>
+
+    <p>It's a good thought, and your graph is why people think it. As the number you divide by gets closer to 0, the count grows past anything you can name. Want it over a million? Divide 12 by 0.00001, and you get 1,200,000.</p>
+
+    <p>But look at what the graph is telling you. The dots get higher and higher <em>next to</em> 0. No dot ever lands <em>at</em> 0. Whatever number you suggest for <m>12\div 0</m>, one of those nearby dots has already gone past it.</p>
+
+    <p>And <q>infinity</q> isn't a number that you can put in the hole. If it were the answer to <m>12\div 0</m>, it should also be the answer to <m>24\div 0</m>, since that machine runs forever too. Then <q>infinity times 0</q> would have to be 12 and 24 at the same time. A word that gives two answers to one multiplication isn't doing the job of a number. So mathematicians say <em>undefined</em>, and your phone says something less polite.</p>
+  </subsection>
+
+  <subsection xml:id="dbn-sense">
+    <title>Does the answer fit the question?</title>
+
+    <p>The machine had no way to notice that its work was pointless. You do. That's most of what separates doing math from pressing buttons, and it matters in problems with no zeros at all.</p>
+
+    <exploration xml:id="dbn-play-fix" label="dbn-play-fix">
+      <title>Solve it or send it back</title>
+      <introduction><p>Some of these can be solved. Some should be sent back to whoever wrote them. Decide which is which. If you solve it, say what your answer is a number <em>of</em>. If you send it back, say what's wrong.</p></introduction>
+      <task>
+        <statement><p>A concert hall has 24 rows of seats. Tickets cost 18 dollars. How much money did the concert make?</p></statement>
+        <answer><p>Send it back. You'd need to know how many seats are in a row, and how many tickets were sold.</p></answer>
+      </task>
+      <task>
+        <statement><p>Priya takes a 40-minute bus to work. This week she worked 3 shifts of 5 hours each, and she earns 14 dollars an hour. How much did she earn?</p></statement>
+        <answer><p>210 dollars. The bus doesn't matter.</p></answer>
+        <solution><p><m>3\times 5=15</m> hours, and <m>15\times 14=210</m> dollars. The 40 is true, but it isn't needed. Real life hands you extra numbers all the time.</p></solution>
+      </task>
+      <task>
+        <statement><p>Five friends rent a van for 3 days at 84 dollars per day, and spend 45 dollars on gas. They split everything equally. How much does each friend pay?</p></statement>
+        <hint><p>Before you can split it, what do you have to know?</p></hint>
+        <answer><p>59.40 dollars</p></answer>
+        <solution><p>The rental is <m>3\times 84=252</m> dollars. With gas, it's <m>252+45=297</m> dollars. Split five ways, that's <m>297\div 5=59.4</m>, or 59.40 dollars each. Check: 5 friends at about 60 dollars is about 300 dollars.</p></solution>
+      </task>
+      <task>
+        <statement><p>A teacher has 6 rolls of 40 stickers for a class of 30. A chatbot says, <q>Multiply the three numbers. Each student gets 7,200 stickers!</q> How could you tell that it's wrong without doing any arithmetic? How many does each student get?</p></statement>
+        <answer><p>There aren't that many stickers in the whole room. Each student gets 8.</p></answer>
+        <solution><p>Nobody can get more stickers than there are. The total is <m>6\times 40=240</m>, and 30 students share them: <m>240\div 30=8</m>.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Notice that you had to choose an operation, sometimes more than one, and no key word told you which. Three questions will catch most mistakes. They take about ten seconds.</p>
+    <p><ol>
+      <li><p><em>What is my answer a number of?</em> If you wanted dollars and got people, something is upside down.</p></li>
+      <li><p><em>About how big should it be?</em> Nobody's share can be more than the total.</p></li>
+      <li><p><em>Did I have what I needed?</em> A problem can have too little information or too much, and a number in the problem isn't an order to use it.</p></li>
+    </ol></p>
+  </subsection>
+
+  <subsection xml:id="dbn-lens">
+    <title>Teacher's Lens</title>
+    <p>Children ask about dividing by zero because it's interesting. <q>You just can't</q> ends the conversation right when it's getting good.</p>
+
+    <activity xml:id="dbn-lens-zero" label="dbn-lens-zero">
+      <title>Nothing doing</title>
+      <task>
+        <statement>
+          <p>Your class is arguing about <m>5\div 0</m>.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa: <q>It's 0. Anything with a zero in it is zero.</q></p></stack>
+          </sidebyside>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo: <q>No, it's 5! You divided it by nothing, so nothing happened.</q></p></stack>
+          </sidebyside>
+          <p>Where does each idea come from? What one question could you ask that would let them test <em>both</em> answers?</p>
+        </statement>
+        <solution><p>Rosa is thinking of multiplication, where a zero really does take over: <m>5\times 0=0</m>. Theo is thinking of adding or subtracting zero, where nothing does happen: <m>5-0=5</m>. Both ideas are true somewhere else. Ask, <q>How do we check a division?</q> By multiplying. Rosa's 0 should satisfy <m>0\times 0=5</m>, and Theo's 5 should satisfy <m>5\times 0=5</m>. Neither works. Then let them hunt for a number that does. When they can't find one, ask whether they'd <em>ever</em> find one. Now they've got the reason, and they found it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada: <q>But any number divided by itself is 1. <m>7\div 7</m> is 1 and <m>3\div 3</m> is 1. So <m>0\div 0</m> has to be 1.</q></p></stack>
+          </sidebyside>
+          <p>Ada has a pattern on her side. Find another pattern, just as good, that gives <m>0\div 0</m> a different value. What would you say to her?</p>
+        </statement>
+        <hint><p>What is <m>0\div 7</m>? <m>0\div 3</m>?</p></hint>
+        <solution><p>Zero divided by any other number is 0: <m>0\div 7=0</m>, <m>0\div 3=0</m>, <m>0\div 1=0</m>. That pattern says that <m>0\div 0</m> ought to be 0. Two good patterns point to two different answers, and that's exactly what the machine found: <m>0\div 0</m> gets along with everyone. Tell Ada that she's right to follow a pattern, and that this is a famous spot where patterns collide. Then ask her to check 1 by multiplying, <m>1\times 0=0</m>. It works! So does 0. So does 58. That's the trouble.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>As an experiment, you give your class this problem: <q>A train has 8 cars and 56 passengers get off at the first stop. How many windows does it have?</q></p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo: <q>7! I tried adding and taking away, but dividing came out even.</q></p></stack>
+          </sidebyside>
+          <p>Milo is cooperative and good at arithmetic. What has school taught him by accident? What could you change in the problems you give, starting this week?</p>
+        </statement>
+        <solution><p>He has learned that every school problem can be solved, that all of its numbers get used, and that a tidy answer is a sign of the right operation. Usually that works, so it was reasonable to conclude. Tell him you're glad he explained how he decided, and ask, <q>7 what? What does the story say about windows?</q> Then change the mix. Now and then, give a problem with a missing number, or with an extra one, and make <q>We can't tell, because ___</q> a respected answer. You could also leave out the question, and ask the class what questions the story <em>could</em> answer.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="dbn-check">
+    <title>Check Yourself</title>
+
+    <exercise label="dbn-check-match">
+      <title>Four little divisions</title>
+      <statement><p>Match each one with what's true about it.</p></statement>
+      <cardsort>
+        <match><premise><m>0\div 7</m></premise><response order="4">It's 0.</response></match>
+        <match><premise><m>7\div 7</m></premise><response order="1">It's 1.</response></match>
+        <match><premise><m>7\div 0</m></premise><response order="2">No number works.</response></match>
+        <match><premise><m>0\div 0</m></premise><response order="3">Every number works, so it's undefined.</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="dbn-check-quarter">
+      <title>Smaller pieces</title>
+      <statement><p>The machine starts with 5 and subtracts 0.25 again and again. What is the count when nothing is left? <fillin mode="number" answer="20" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each 1 takes four subtractions, and there are 5 of them.</p></feedback></test>
+          <test><numcmp value="1.25"/><feedback><p>That's <m>5\times 0.25</m>. How many quarters does it take to use up just 1?</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's how many it takes to use up 1. You have 5 to get rid of.</p></feedback></test>
+          <test><numcmp value="4.75"/><feedback><p>That's how much is left after <em>one</em> subtraction.</p></feedback></test>
+          <feedback><p>Not yet. Think of 5 dollars and a pile of quarters.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Four subtractions of 0.25 use up 1, so it takes <m>5\times 4=20</m> to use up 5.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-check-tf">
+      <title>True or false?</title>
+      <statement correct="no"><p>True or false: <m>0\div 9</m> is undefined, because you can't divide with zero.</p></statement>
+      <feedback><p>It's false. Nothing shared by 9 people is 0 each: <m>0\div 9=0</m>. The trouble comes only when you divide <em>by</em> zero.</p></feedback>
+    </exercise>
+
+    <exercise label="dbn-check-proof">
+      <title>Why 8 divided by 0 has no answer</title>
+      <statement><p>Drag these into an order that makes a convincing argument.</p></statement>
+      <blocks>
+        <block order="4"><p>Suppose that <m>8\div 0</m> did have an answer.</p></block>
+        <block order="2"><p>Then that number times 0 would have to be 8.</p></block>
+        <block order="1"><p>But every number times 0 is 0, and 0 isn't 8.</p></block>
+        <block order="3"><p>So no number could have been the answer.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="dbn-check-steps">
+      <title>Pizza math</title>
+      <statement><p>A club orders 4 pizzas at 13 dollars each, plus an 8-dollar delivery fee. Six people split the cost equally. How much does each one pay, in dollars? <fillin mode="number" answer="10" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The total is <m>52+8=60</m> dollars, and <m>60\div 6=10</m>.</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>That's the whole bill. Now split it.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That's <m>4\times(13+8)</m>, split 6 ways. Do they pay the delivery fee for every pizza?</p></feedback></test>
+          <test><numcmp value="3.5"/><feedback><p>It looks as if you counted only one pizza. How many did they order?</p></feedback></test>
+          <feedback><p>Not yet. Find the cost of the pizzas, add the delivery fee, and then split it.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Pizzas: <m>4\times 13=52</m> dollars. With delivery: 60 dollars. Each of the 6 people pays <m>60\div 6=10</m> dollars.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-check-need">
+      <title>What's missing?</title>
+      <statement><p>You want to know how many trips it takes to move a stack of boxes with a cart. You know that there are 90 boxes. Which one fact would let you figure it out?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Each box weighs 12 pounds.</p></statement><feedback><p>That could help, but only if you also knew how much weight the cart can take.</p></feedback></choice>
+        <choice><statement><p>Each trip takes 4 minutes.</p></statement><feedback><p>That would tell you the total time once you know the number of trips.</p></feedback></choice>
+        <choice><statement><p>Two people are helping.</p></statement><feedback><p>That doesn't say how many boxes move in a trip.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The cart holds 8 boxes.</p></statement><feedback><p>Yes. Then it's <m>90\div 8=11\text{ R }2</m>, which takes 12 trips.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="dbn-practice">
+    <title>Practice</title>
+
+    <exercise label="dbn-prac-routine">
+      <statement><p>Give the value, or write <q>undefined.</q> For each one, write the multiplication equation that settles it.</p><p><ol marker="(a)">
+        <li><p><m>0\div 11</m></p></li>
+        <li><p><m>11\div 0</m></p></li>
+        <li><p><m>11\div 1</m></p></li>
+        <li><p><m>(4-4)\div 2</m></p></li>
+        <li><p><m>2\div(4-4)</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) 0, since <m>0\times 11=0</m>.</p>
+      <p>(b) Undefined, since no number times 0 is 11.</p>
+      <p>(c) 11, since <m>11\times 1=11</m>.</p>
+      <p>(d) 0, since <m>0\times 2=0</m>.</p>
+      <p>(e) Undefined, since it's <m>2\div 0</m>, and no number times 0 is 2.</p></answer>
+    </exercise>
+
+    <exercise label="dbn-prac-stories">
+      <statement><p>Write a sharing story and a measuring story for <m>0\div 6</m>. Then try to write each kind for <m>6\div 0</m>, and explain what goes wrong in each.</p></statement>
+      <solution><p>For <m>0\div 6</m>: 6 people split the 0 slices that are left, and each gets 0. Or: 0 slices are packed 6 to a box, and that fills 0 boxes. For <m>6\div 0</m>, sharing asks how many each person gets when 6 slices are split among 0 people, but there's no person to talk about. Measuring asks how many boxes it takes to pack 6 slices with 0 in each box, but no number of empty boxes ever packs a slice.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-prac-graph">
+      <statement>
+        <p>A 24-foot roll of paper is cut into equal pieces. The graph shows how many pieces you get for pieces of different lengths. How many pieces would you get if each one were 0.5 feet long? Would that dot fit on this graph? What does the graph say about pieces that are 0 feet long?</p>
+        <image source="img/ch04-zero-graph.svg" width="90%"><shortdescription>Dots at 1 foot, 24 pieces; 2, 12; 3, 8; 4, 6; 6, 4; and 8 feet, 3 pieces</shortdescription></image>
+      </statement>
+      <answer><p>48 pieces; no; nothing at all</p></answer>
+      <solution><p>Each foot makes 2 pieces, so there are <m>24\times 2=48</m>. That's twice as high as the highest dot, so it's off the top. The dots climb faster and faster as the pieces get shorter, but none of them is above 0 on the bottom scale. You can't cut a roll into pieces with no length, and the graph doesn't pretend that you can.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-prac-average">
+      <title>Explain why</title>
+      <statement><p>A sports app shows each player's points per game, which is total points divided by games played. Kai has played 5 games and scored 0 points. Lou just joined the team and hasn't played yet. The app shows 0.0 for one of them and a dash for the other. Which is which, and why shouldn't they both say 0?</p></statement>
+      <solution><p>Kai's is <m>0\div 5=0</m>, so Kai gets 0.0. Lou's would be <m>0\div 0</m>, which is undefined, so Lou gets the dash. A 0 would claim that Lou has been playing and not scoring. We don't know anything about Lou yet, and the dash is the honest way to say so.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-prac-times">
+      <title>Explain why</title>
+      <statement><p>Multiplying by 0 is allowed, so <m>12\times 0=0</m>. Dividing undoes multiplying. Use those two facts to explain why dividing by 0 would be like trying to unscramble an egg.</p></statement>
+      <solution><p>Multiplying by 5 can be undone. If I tell you that my number times 5 is 60, you know it was 12, because dividing by 5 gets it back. But 12, 7 and 3 million all turn into 0 when you multiply them by 0. If I tell you that my number times 0 is 0, you've learned nothing about it. The information is gone, so no operation could bring it back.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-prac-multi">
+      <statement><p>A school buys 8 boxes of markers with 24 markers in each. It keeps 12 markers in the office and shares the rest equally among 9 classrooms. How many markers does each classroom get? Write what each step of your work is a number <em>of</em>.</p></statement>
+      <answer><p>20 markers</p></answer>
+      <solution><p><m>8\times 24=192</m> markers in all. <m>192-12=180</m> markers for the classrooms. <m>180\div 9=20</m> markers for each classroom.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-prac-too-much">
+      <statement><p>Decide whether each problem has too much information, too little, or just enough. Solve the ones you can. For the others, say what's missing.</p><p><ol marker="(a)">
+        <li><p>A 300-page book costs 16 dollars. You read 25 pages a day. How long will it take to finish?</p></li>
+        <li><p>A pack of 12 rolls costs 9 dollars. How much would you save by buying the large pack?</p></li>
+        <li><p>Three vans each hold 11 people. If 40 people are going, how many still need a ride?</p></li>
+      </ol></p></statement>
+      <answer><p>(a) Too much; 12 days.</p>
+      <p>(b) Too little; you'd need the price and the size of the large pack.</p>
+      <p>(c) Just enough; 7 people.</p></answer>
+    </exercise>
+
+    <exercise label="dbn-prac-class">
+      <title>In a fifth-grade classroom</title>
+      <statement><p>A student asks why you can't divide by zero. The next activity starts in two minutes. Write what you'd say, in four sentences or fewer. Then write a question you could put on the board for anyone who wants to keep thinking about it.</p></statement>
+      <solution><p>One answer: <q>Let's check it the way we check any division, by multiplying. If 6 divided by 0 were some number, then that number times 0 would have to be 6. Can you think of any number that does that? Neither can anyone else, and that's why.</q> For the board: <q>What about 0 divided by 0? How many numbers pass the test?</q> It's better to give one good reason than three quick ones, and much better than <q>because it's a rule.</q></p></solution>
+    </exercise>
+
+    <exercise label="dbn-prac-star">
+      <title><m>\star</m> Name a number, any number</title>
+      <statement><p><ol marker="(a)">
+        <li><p>A friend claims, <q>Fine, then <m>12\div 0</m> is just some really big number. I'll say it's ten billion.</q> Find a number that isn't 0, such that 12 divided by it is even <em>more</em> than ten billion.</p></li>
+        <li><p>Your friend picks a bigger number. Describe a recipe that beats whatever they pick.</p></li>
+        <li><p>Here's a <q>proof</q> that 3 equals 5. We know <m>3\times 0=5\times 0</m>, since both are 0. Now divide both sides by 0, and the zeros cancel. So <m>3=5</m>. Which step is wrong, and why?</p></li>
+      </ol></p></statement>
+      <hint><p>For (a), start with <m>12\div 0.1=120</m> and <m>12\div 0.01=1{,}200</m>.</p></hint>
+      <solution><p>(a) One answer is 0.0000000001, which has nine zeros after the point and then a 1. (It's <m>10^{-10}</m>.) Dividing by it gives <m>12\times 10^{10}</m>, or 120 billion.</p>
+      <p>(b) Count the digits in your friend's number. Divide by the decimal with a 1 in that many places after the point. Your count is 12 followed by that many zeros, and that's more than any number with that many digits. So no number is big enough to be <m>12\div 0</m>.</p>
+      <p>(c) The first equation is true. The trouble is <q>divide both sides by 0.</q> Dividing both sides by the same number is fine when the division has an answer, and here it doesn't. Multiplying by 0 erased the difference between 3 and 5, and nothing can bring it back. If you ever prove something impossible, look for a hidden division by 0.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="dbn-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="dbn-praxis-undefined">
+      <statement><p>Which expression is undefined?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>0\div(6-2)</m></p></statement><feedback><p>This is <m>0\div 4=0</m>.</p></feedback></choice>
+        <choice><statement><p><m>(6-6)\div 6</m></p></statement><feedback><p>This is <m>0\div 6=0</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>6\div(6-6)</m></p></statement><feedback><p>Yes. This is <m>6\div 0</m>, and no number times 0 is 6.</p></feedback></choice>
+        <choice><statement><p><m>6\times(6-6)</m></p></statement><feedback><p>This is <m>6\times 0=0</m>. Multiplying by 0 is fine.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="dbn-praxis-multi">
+      <statement><p>A camp has 135 campers and 15 counselors. Everyone will ride in buses that hold 48 people. What is the least number of buses needed? <fillin mode="number" answer="4" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. There are 150 people, and 3 buses hold only 144.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>Three buses hold 144 people. How many people are there with the counselors?</p></feedback></test>
+          <test><numcmp value="150"/><feedback><p>That's the number of people. How many buses do they need?</p></feedback></test>
+          <feedback><p>Not yet. Find how many people there are in all, and then make groups of 48.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>135+15=150</m> people, and <m>150=3\times 48+6</m>. Three buses are full and 6 people are left, so 4 buses are needed.</p></solution>
+    </exercise>
+
+    <exercise label="dbn-praxis-explain">
+      <statement><p>A student says that <m>9\div 0=0</m>. Which question would best help the student see why this isn't correct?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><q>If the answer were 0, what would <m>0\times 0</m> have to equal?</q></p></statement><feedback><p>Yes. It would have to be 9, and it isn't. The student can use the same check on any other guess.</p></feedback></choice>
+        <choice><statement><p><q>What is <m>0\div 9</m>?</q></p></statement><feedback><p>That does equal 0, so it might make the student more sure of the mistake.</p></feedback></choice>
+        <choice><statement><p><q>Do you remember the rule about dividing by zero?</q></p></statement><feedback><p>This asks for a memory, not a reason. The student may be remembering it wrong.</p></feedback></choice>
+        <choice><statement><p><q>What does your calculator say?</q></p></statement><feedback><p>It will say that there's an error, but it won't say why.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="dbn-praxis-extra">
+      <statement><p>A runner completed 4 laps in 10 minutes. Each lap is 400 meters. Which piece of information is <em>not</em> needed to find the total distance the runner covered?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The number of laps</p></statement><feedback><p>The distance is 4 groups of 400 meters, so you need the 4.</p></feedback></choice>
+        <choice><statement><p>The length of a lap</p></statement><feedback><p>Without the 400, you'd only know that it's 4 laps.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The time</p></statement><feedback><p>Yes. The total is <m>4\times 400=1600</m> meters no matter how long it took.</p></feedback></choice>
+        <choice><statement><p>All of the information is needed.</p></statement><feedback><p>Try writing the calculation. Do all three numbers appear?</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lay Down the Clips</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;flex:1 1 0;min-width:0;max-width:13rem}
+#pic{width:100%;max-width:480px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#goal{font-weight:600;min-height:3em}
+#ans{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:480px;margin:.3rem auto}
+#ans button{min-height:56px;padding:.1rem;font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:.2rem}#ans button[aria-pressed=true]{background:#F6DFA6;box-shadow:inset 0 0 0 2px #8F3A09}
+.f{display:inline-flex;flex-direction:column;align-items:center;font-size:.82em;line-height:1.15;vertical-align:middle}.f span:first-child{border-bottom:1.6px solid currentColor;padding:0 .12rem}
+#btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:.3rem 0}#btns button{padding:.35rem .75rem}
+#msg{min-height:5.6em;margin:.3rem 0}#msg p{margin:.2rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="lev">Video</label><select id="lev"></select></div>
+  <p id="goal"></p>
+  <svg id="pic" role="img" viewBox="0 0 320 196"></svg>
+  <div id="btns"><button id="add" class="main">Lay a clip</button><button id="del">Take one back</button></div>
+  <label class="chk"><input type="checkbox" id="bits"> Cut into equal bits</label>
+  <div class="dim" id="ask">How many clips is the whole video? Try an answer.</div>
+  <div id="ans"></div>
+  <div id="msg" class="dim" aria-live="polite"></div>
+</main>
+<script>
+// How many clips of one length fit in a video? Any answer can be laid along the video to see whether it's right. MIT License.
+var $ = function (i) { return document.getElementById(i); };
+var LEV = [[[6, 1], [3, 4]], [[3, 1], [2, 3]], [[5, 4], [1, 2]], [[2, 1], [3, 5]], [[1, 2], [3, 4]], null], lev = 0, V, C, laid, pick, opts;
+function F(a, b) { return Kit.frac(a, b); }
+function mul(p, q) { return F(p[0] * q[0], p[1] * q[1]); }
+function div(p, q) { return F(p[0] * q[1], p[1] * q[0]); }
+function sub(p, q) { return F(p[0] * q[1] - q[0] * p[1], p[1] * q[1]); }
+function plus(p, q) { return sub(p, [-q[0], q[1]]); }
+function val(p) { return p[0] / p[1]; }
+function lcm(a, b) { return a * b / Kit.gcd(a, b); }
+function parts(p) { var w = Math.floor(p[0] / p[1]), r = p[0] - w * p[1]; return [w, r, p[1]]; }
+function txt(p) { var m = parts(p); return m[1] ? (m[0] ? m[0] + ' and ' : '') + m[1] + '/' + m[2] : String(m[0]); }
+function show(p, into) {                                              // a mixed number with a stacked fraction
+  var m = parts(p); if (m[0] || !m[1]) into.appendChild(document.createTextNode(m[0]));
+  if (m[1]) { var f = Kit.html('span', { 'class': 'f' }, into); Kit.html('span', {}, f, m[1]); Kit.html('span', {}, f, m[2]); }
+}
+function say(into, bits) {                                           // words and numbers mixed: strings stay, pairs become fractions
+  var p = Kit.html('p', {}, into); bits.forEach(function (b) { if (typeof b === 'string') p.appendChild(document.createTextNode(b)); else show(b, p); }); return p;
+}
+function minutes(p) { return val(p) > 1 ? ' minutes' : val(p) === 1 ? ' minute' : ' of a minute'; }
+function fits() { return Math.floor(val(div(V, C)) + 1e-9); }
+function choices() {
+  var q = div(V, C), w = fits(), left = sub(V, mul([w, 1], C)), list = [q];
+  [plus([w, 1], left), [w, 1], mul(V, C), [w + 1, 1], div(C, V), [Math.max(1, w - 1), 1], [w + 2, 1]].forEach(function (p) {
+    if (list.length < 4 && p[0] > 0 && p[1] < 100 && val(p) * val(C) < 2.2 * Math.max(1, val(V)) && !list.some(function (o) { return o[0] === p[0] && o[1] === p[1]; })) list.push(p); });
+  return list.sort(function (a, b) { return val(a) - val(b); });
+}
+function start() {
+  var l = LEV[lev], r;
+  if (!l) { r = Kit.rng(); do { V = F(r.int(2, 14), r.pick([1, 2, 3, 4])); C = r.pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [5, 6], [3, 8]]); } while (val(V) > 5 || val(V) < .4 || val(div(V, C)) > 10 || lcm(V[1], C[1]) > 24 || V[1] === 1 && V[0] === 1 || choices().length < 4); } else { V = l[0]; C = l[1]; }
+  laid = 0; pick = null; opts = choices(); $('bits').checked = false; draw();
+}
+function draw() {
+  var s = Kit.clear($('pic')), q = div(V, C), top = Math.max(1, val(V), Math.ceil(val(q) - 1e-9) * val(C)), i, x0 = 12, W = 296;
+  opts.forEach(function (o) { top = Math.max(top, val(o) * val(C)); });
+  var X = function (t) { return x0 + W * t / top; }, D = lcm(V[1], C[1]), bits = $('bits').checked;
+  function t(x, y, w, a) { return Kit.svg('text', Object.assign({ x: x, y: y, 'font-size': 15, fill: '#23262B' }, a || {}), s, w); }
+  t(12, 17, 'video', { fill: '#5B5F66' });
+  Kit.svg('rect', { id: 'video', x: X(0), y: 23, width: X(val(V)) - X(0), height: 28, fill: '#F8C9A8', stroke: '#23262B', 'stroke-width': 1.5 }, s);
+  t(12, 68, 'clips', { fill: '#5B5F66' });
+  if (!laid) Kit.svg('rect', { x: X(0), y: 74, width: W, height: 28, fill: 'none', stroke: '#D9DBDE', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }, s);
+  for (i = 0; i < laid; i++) {
+    var a = X(i * val(C)), b = X((i + 1) * val(C)), over = (i + 1) * val(C) > val(V) + 1e-9;
+    Kit.svg('rect', { 'class': 'clip', x: a, y: 74, width: b - a, height: 28, fill: over ? '#fff' : '#BFDDE0', stroke: '#1F6670', 'stroke-width': 1.7, 'stroke-dasharray': over ? '5 4' : null }, s);
+    if (over) Kit.svg('rect', { x: a, y: 74, width: X(val(V)) - a, height: 28, fill: '#BFDDE0', stroke: 'none', opacity: .75 }, s);
+    if (b - a > 13) t(over && X(val(V)) - a > 12 ? (a + X(val(V))) / 2 : (a + b) / 2, 93, i + 1, { 'text-anchor': 'middle', 'font-weight': 700, fill: '#1F6670' });
+  }
+  if (pick) {
+    var end = val(pick) * val(C); t(12, 119, 'your answer', { fill: '#5B5F66' });
+    Kit.svg('rect', { id: 'yours', x: X(0), y: 125, width: X(end) - X(0), height: 24, fill: '#F6DFA6', stroke: '#8F3A09', 'stroke-width': 1.7 }, s);
+    for (i = 1; i * val(C) < end - 1e-9; i++) Kit.svg('line', { x1: X(i * val(C)), x2: X(i * val(C)), y1: 125, y2: 149, stroke: '#8F3A09', 'stroke-width': 1.3 }, s);
+  } else t(12, 141, '', {});
+  if (bits) { for (i = 1; i < val(V) * D - 1e-9; i++) Kit.svg('line', { 'class': 'bit', x1: X(i / D), x2: X(i / D), y1: 24, y2: 50, stroke: '#8F3A09', 'stroke-width': 1.1 }, s);
+    for (i = 1; i < laid * val(C) * D - 1e-9; i++) if (i % Math.round(val(C) * D)) Kit.svg('line', { x1: X(i / D), x2: X(i / D), y1: 75, y2: i % 1 ? 80 : 81, stroke: '#1F6670', 'stroke-width': 1.1 }, s), Kit.svg('line', { x1: X(i / D), x2: X(i / D), y1: 95, y2: 101, stroke: '#1F6670', 'stroke-width': 1.1 }, s); }
+  Kit.svg('line', { x1: X(val(V)), x2: X(val(V)), y1: 18, y2: 160, stroke: '#23262B', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }, s);
+  Kit.svg('line', { x1: X(0), x2: X(top), y1: 164, y2: 164, stroke: '#23262B', 'stroke-width': 1.6 }, s);
+  for (i = 0; i <= top + 1e-9; i++) { Kit.svg('line', { x1: X(i), x2: X(i), y1: 159, y2: 169, stroke: '#23262B', 'stroke-width': 1.6 }, s); t(i + .3 > top ? X(i) + 6 : X(i), 185, i + (i === 1 ? ' min' : ''), { 'text-anchor': i + .3 > top && i === 1 ? 'end' : 'middle' }); }
+  s.setAttribute('aria-label', 'A video of ' + txt(V) + ' minutes with ' + laid + ' clips of ' + txt(C) + ' minute laid along it');
+  var g = Kit.clear($('goal')); say(g, ['The video runs ', V, minutes(V) + '. Each clip holds ', C, ' of a minute.']);
+  var a0 = Kit.clear($('ans')); opts.forEach(function (o) { show(o, Kit.html('button', { 'aria-pressed': pick === o, 'aria-label': txt(o) + ' clips', onclick: function () { pick = pick === o ? null : o; draw(); } }, a0)); });
+  var w = fits(), used = mul([laid, 1], C), left = sub(V, used), m = Kit.clear($('msg'));
+  $('add').disabled = laid > w || left[0] === 0; $('del').disabled = !laid;
+  if (left[0] === 0) say(m, [laid + (laid === 1 ? ' clip fits' : ' clips fit') + ' exactly.']);
+  else if (left[0] < 0) say(m, ['The last clip sticks out past the end. Only part of it gets used.']);
+  else if (laid === w) say(m, laid ? ['There\u2019s ', left, ' of a minute left. What part of a clip would fill it?'] : ['A whole clip won\u2019t fit. What part of a clip would you use?']);
+  else if (laid) say(m, [laid + (laid === 1 ? ' clip' : ' clips') + ' so far. ', left, minutes(left) + ' to go.']);
+  if (bits) say(m, ['Each bit is ', [1, D], ' of a minute. The video is ' + Math.round(val(V) * D) + (val(V) * D > 1.5 ? ' bits' : ' bit') + ', and a clip is ' + Math.round(val(C) * D) + (val(C) * D > 1.5 ? ' bits.' : ' bit.')]);
+  if (pick) { var run = mul(pick, C), gap = sub(run, V); say(m, [pick, (val(pick) > 1 ? ' clips run ' : ' clip runs '), run, minutes(run) + ', so ' + (gap[0] === 0 ? 'you land right on the end.' : gap[0] < 0 ? 'you stop short.' : 'you go past the end.')]); }
+  $('lev').value = lev;
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+LEV.forEach(function (l, i) { Kit.html('option', { value: i }, $('lev'), l ? i + 1 + ' of ' + (LEV.length - 1) : 'Surprise me'); });
+$('lev').onchange = function () { lev = +this.value; start(); };
+$('add').onclick = function () { if (!this.disabled) { laid++; draw(); } }; $('del').onclick = function () { if (laid) { laid--; draw(); } };
+$('bits').onchange = draw;
+start();
+window.selfTest = function () {
+  var bad = [], keep = lev, near = function (a, b) { return Math.abs(a - b) < 1e-6; };
+  for (var i = 0; i < 90; i++) {
+    lev = i < 5 ? i : 5; $('lev').value = lev; $('lev').onchange.call($('lev'));
+    var tag = txt(V) + ' by ' + txt(C) + ': ', good = 0, video = +document.getElementById('video').getAttribute('width');
+    if (opts.length !== 4) bad.push(tag + opts.length + ' answers');
+    var n = 0; while (!$('add').disabled && n < 40) { $('add').click(); n++; }
+    var c = document.querySelectorAll('.clip'), last = c[c.length - 1], end = +last.getAttribute('x') + +last.getAttribute('width') - 12, one = +last.getAttribute('width');
+    if (end < video - 1e-6 || end - one > video - 1e-6) bad.push(tag + 'laid ' + n + ' clips');
+    if (end > 296.001) bad.push(tag + 'runs off the picture');
+    for (var j = 0; j < 4; j++) {                                      // exactly one answer reaches the end, and it's the quotient of the lengths on screen
+      $('ans').children[j].click(); var w = +document.getElementById('yours').getAttribute('width'), hit = near(w, video);
+      if (hit) { good++; if (!near(val(opts[j]), video / one)) bad.push(tag + 'answer ' + txt(opts[j])); }
+      if (/right on the end/.test($('msg').textContent) !== hit) bad.push(tag + 'the words do not match the picture');
+      if (w > 296.001) bad.push(tag + 'an answer runs off the picture');
+    }
+    if (good !== 1) bad.push(tag + good + ' answers reach the end');
+    $('bits').checked = true; draw(); var bits = document.querySelectorAll('.bit').length + 1, m = /video is (\d+) bits?, and a clip is (\d+) bit/.exec($('msg').textContent);
+    if (!m || +m[1] !== bits || !near(m[1] / m[2], video / one)) bad.push(tag + 'bits ' + bits + ' ' + $('msg').textContent);
+  }
+  lev = keep; start();
+  return bad;
+};
+</script>
+</body>
+</html>

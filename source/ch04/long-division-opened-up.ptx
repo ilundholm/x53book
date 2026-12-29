@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-long-division-opened-up">
+  <title>Long Division, Opened Up</title>
+
+  <introduction>
+    <p>Four roommates just sold everything they could carry out of the apartment. They have 652 dollars in cash: six hundreds, five tens and two ones. It's 11 p.m., the bank is closed, and everybody wants an equal share.</p>
+    <p>Good news. If they just hand out the money fairly, the math will do itself.</p>
+  </introduction>
+
+  <subsection xml:id="ldo-play">
+    <title>Play</title>
+
+    <exploration xml:id="ldo-play-cash" label="ldo-play-cash">
+      <title>Split the cash</title>
+      <introduction>
+        <p>Every handout has to be fair: one bill to each person. If you get stuck, the coffee stand on the corner will <em>break</em> a bill into ten smaller ones. Watch what gets written underneath while you work.</p>
+        <figure xml:id="ldo-fig-cash">
+          <caption>Split the Cash</caption>
+          <interactive xml:id="ldo-int-cash" label="ldo-int-cash" iframe="widgets/long-division-opened-up.html" width="100%" aspect="4:5">
+            <shortdescription>Hand out hundreds, tens and ones equally, breaking bills when needed, while a division record is written</shortdescription>
+            <static>
+              <p>Use play money or slips of paper: six hundreds, five tens and two ones, with extra tens and ones for making change. Share the money among 4 people, one bill to each person at a time. Each time you finish handing out one kind of bill, write down how much each person got and how much is still on the table.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Split 652 dollars among 4 people. How much does each one get? At what moments were you <em>forced</em> to break a bill?</p></statement>
+        <answer><p>163 dollars each. You're stuck when 2 hundreds are left for 4 people, and again when 1 ten is left.</p></answer>
+      </task>
+      <task>
+        <statement><p>Start over and be difficult. Hand out tens before hundreds, or break a bill you didn't need to break. Do you still get 163? What happens to the record?</p></statement>
+        <answer><p>You always end with 163 each. The record can get longer, but every line in it is still true.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now find the way with the shortest record. When you're done, check the box that fades what the shortcut leaves out. Have you seen that before?</p></statement>
+        <hint><p>Which kind of bill should go first? How many of them should you hand out before you move on?</p></hint>
+        <answer><p>Go from the biggest bills to the smallest, and hand out as many of each kind as you can before you break one. The digits that stay dark are long division, exactly the way it's taught in school.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try 618 dollars for 3 people, and then 500 dollars for 3 people. What happens in each one that didn't happen with 652?</p></statement>
+        <answer><p>With 618, nobody gets a ten, so there's a 0 in the middle of 206. With 500, you have to go into coins, and 2 pennies are left that can't be shared.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Long division isn't a spell. It's the notes from a meeting where people split a pile of money.</p>
+  </subsection>
+
+  <subsection xml:id="ldo-steps">
+    <title>What is each step really doing?</title>
+
+    <p>Here are the two records of the 652 dollars, side by side.</p>
+
+    <figure xml:id="ldo-fig-two">
+      <caption>Two ways to write down the same handouts</caption>
+      <image source="img/ch04-two-records.svg" width="100%">
+        <shortdescription>652 divided by 4. Left: subtract 400, 240 and 12. Right: the usual long division, with 4, 24 and 12.</shortdescription>
+      </image>
+    </figure>
+
+    <p>The one on the left is called a <em>scaffold</em>. It writes the whole amount every time. The <idx>partial quotients</idx><idx>scaffold method</idx><term>partial quotients</term> are the amounts on the side: 100, 60 and 3 for each person. They add up to the quotient. The one on the right is the usual <idx>long division</idx><term>long division algorithm</term>. It's the same work, but it leaves out any zeros and digits that aren't needed yet.</p>
+
+    <p>Now read the shortcut's strange little sentences as sentences about money.</p>
+    <p><ul>
+      <li><p><q>4 goes into 6 once.</q> There are 6 <em>hundreds</em>, and each person gets 1 of them. That hands out 4 hundreds and leaves 2.</p></li>
+      <li><p><q>Bring down the 5.</q> Break the 2 hundreds into 20 tens, and put them with the 5 tens that were already there. Now there are 25 tens.</p></li>
+      <li><p><q>4 goes into 25 six times.</q> Each person gets 6 tens. That hands out 24 tens and leaves 1.</p></li>
+      <li><p><q>Bring down the 2.</q> Break the ten, and you have 12 ones. Each person gets 3, and the table is empty.</p></li>
+    </ul></p>
+
+    <p>So <q>bring down</q> is the shortest way anybody has found to say <q>trade what's left for ten times as many of the next smaller unit, and put them with whatever you already had of that size.</q> It's the same trading you did when you subtracted in <xref ref="sec-why-the-algorithms-work" text="title"/>.</p>
+
+    <p>But why does it <em>work</em>? You might worry that some money slips away while all this is going on.</p>
+
+    <theorem xml:id="ldo-thm-nothing-lost">
+      <title>Nothing Gets Lost</title>
+      <statement><p>Suppose you divide by handing out equal shares, a piece at a time, trading whenever you like. Then at every moment,
+        <md>
+          <mrow>\text{total} = \text{people}\amp\times\text{each share so far}</mrow>
+          <mrow>\amp + \text{what's on the table}.</mrow>
+        </md>
+        So when nothing is left on the table, each share is the quotient.</p></statement>
+      <proof>
+        <p>At the start it's true, because nobody has anything and the whole total is on the table.</p>
+        <p>Only two things can happen after that. If you <em>break</em> a bill, the amount on the table doesn't change, so it's still true. If you <em>hand out</em> an equal amount to every person, that amount leaves the table and shows up in the shares. Nothing was added or lost, so it's still true.</p>
+        <p>When you finish with an empty table, the total is the number of people times each share. That's what the quotient means.</p>
+      </proof>
+    </theorem>
+
+    <p>Notice what the proof never mentions: the order. You can hand out the money any way you want. Going from biggest to smallest just means you never have to visit the same kind of bill twice.</p>
+  </subsection>
+
+  <subsection xml:id="ldo-zero">
+    <title>Where did the 0 come from?</title>
+
+    <p>Try 618 dollars for 3 people. Each person gets 2 hundreds, and the hundreds are gone. Next come the tens. There's only 1 ten, and 3 people. Nobody gets a ten. So you break it, and share 18 ones, 6 to each person.</p>
+
+    <p>Each person has 2 hundreds, <em>no tens</em>, and 6 ones: 206. In the shortcut, <q>3 goes into 1 zero times</q> feels like nothing happened, so it's tempting to skip it and write 26. But 26 is 2 <em>tens</em> and 6 ones. The 0 holds the tens place open so that the 2 can still mean hundreds.</p>
+
+    <p>The best protection is to ask <q>About how much?</q> before you begin. If 3 people split 600 dollars, each gets 200. If your answer is 26, somebody has walked off with a lot of money.</p>
+  </subsection>
+
+  <subsection xml:id="ldo-big">
+    <title>What if you're dividing by 29?</title>
+
+    <p>Nobody knows the 29s by heart. This is the spot where long division makes people sweat, because the shortcut wants the <em>exact</em> digit right away. Try 7? Too big. Erase. Try 6?</p>
+
+    <p>A scaffold doesn't mind if you guess low. Suppose 1,972 programs have to be packed in bundles of 29 for a graduation. How many bundles is that? This is measuring: how many 29s are in 1,972? Take out big, friendly chunks of 29 until there's nothing left.</p>
+
+    <figure xml:id="ldo-fig-scaffold">
+      <caption>1,972 in groups of 29, using only friendly numbers of groups</caption>
+      <image source="img/ch04-scaffold.svg" width="85%">
+        <shortdescription>1972 divided by 29. Subtract 1450 for 50 groups, 290 for 10 groups and 232 for 8 groups. The quotient is 68.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Fifty groups of 29 is half of 2900. Ten groups is 290. Eight groups is 240 take away 8. In all, that's <m>50+10+8=68</m> bundles. Someone else might take out 60 groups at once, or 20, 20, 20 and 8. All of them get 68, by the theorem.</p>
+
+    <p>An estimate tells you where to begin. Since 29 is close to 30, think about 30s: 60 of them make 1,800, and 70 of them make 2,100. The number 1,972 is in between, so the quotient should be somewhere in the 60s. That's true no matter which method you use. A good first question for any division is <em>How big will this be?</em> and not <em>What's the first digit?</em></p>
+  </subsection>
+
+  <subsection xml:id="ldo-decimal">
+    <title>What if it doesn't come out even?</title>
+
+    <p>Sometimes you stop and report a remainder. But if the thing being shared can be broken up, you don't have to stop at ones.</p>
+
+    <example xml:id="ldo-ex-decimal">
+      <title>Splitting 634 dollars four ways</title>
+      <statement><p>Four people split 634 dollars. After sharing hundreds, tens and ones, each person has 158 dollars, and there are 2 dollars left. Now what?</p></statement>
+      <solution>
+        <p>Do the same thing you've done all along. Two ones can't go around, so break each one into ten dimes. That's 20 dimes, and each person gets 5:
+          <md>634\div 4=158.5.</md>
+          Each share is 158 dollars and 5 dimes. In long division, you'd write a decimal point after the 8, a 0 after the 634, and <q>bring down the 0.</q> The point marks the moment when you switched from ones to tenths. Nothing else about the method changed.</p>
+        <p>Halves are a good check. Two dollars for 4 people is half a dollar each, or 0.5.</p>
+      </solution>
+    </example>
+
+    <p>With 500 dollars for 3 people, the leftovers never go away. You break a dollar and have some left, break a dime and have some left, and finally there are 2 pennies that nobody can break. A calculator would keep going past the pennies: 166.666666... What's going on there is a story for another chapter, <xref ref="sec-numbers-that-are-not-fractions" text="title"/>. For now, the roommates should put the 2 pennies in a jar.</p>
+  </subsection>
+
+  <subsection xml:id="ldo-lens">
+    <title>Teacher's Lens</title>
+    <p>A child can get long division right for years without knowing what any digit means. Another child can understand it completely and get it wrong. You'll need to be able to tell which one you're looking at.</p>
+
+    <activity xml:id="ldo-lens-work" label="ldo-lens-work">
+      <title>Three ways to divide</title>
+      <task>
+        <statement>
+          <p>The problem is <m>824\div 8</m>.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo: <q>8 goes into 8 once. 8 doesn't go into 2, so skip it. 8 goes into 24 three times. It's 13!</q></p></stack>
+          </sidebyside>
+          <p>What does Theo understand? Find a question that would let him discover the trouble by himself.</p>
+        </statement>
+        <solution><p>His facts are right, and so is his plan. He even combined the 2 tens and 4 ones into 24 ones correctly. What he skipped was <em>recording</em> that nobody got a ten. Try an estimate: <q>If 8 people split about 800 dollars, about how much does each one get? How does that fit with 13?</q> Or have him say each digit with its unit: <q>one <em>hundred</em>, <em>no tens</em>, three ones.</q> Either way he'll see that the 1 has to be a hundred, and that the 0 is what keeps it there: 103.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa finds <m>735\div 5=147</m> with perfect long division. You point to the 23 in the middle of her work and ask, <q>Twenty-three what?</q> She says, <q>You just bring down the 3.</q></p></stack>
+          </sidebyside>
+          <p>What is the 23 counting? What could you do so that Rosa's work means something to her?</p>
+        </statement>
+        <solution><p>It's 23 <em>tens</em>: 20 tens from the 2 hundreds that couldn't be shared, and the 3 tens that were already there. Rosa has a reliable method, and that's worth keeping. Give her 7 hundreds, 3 tens and 5 ones in play money, and ask her to do each written step with the bills <em>as she writes it</em>. When she says <q>bring down the 3,</q> her hands will be trading 2 hundreds for 20 tens. Then ask about the 23 again. A right answer isn't always proof that a child understands, and it's a kindness to check.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>Back to 652 dollars and 4 roommates.</p>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada: <q>I didn't do any of that. Half of 652 is 326. Half of 326 is 163. Done.</q></p></stack>
+          </sidebyside>
+          <p>Why does it work? For which numbers of roommates could Ada use this trick? Could she do something like it for 6?</p>
+        </statement>
+        <solution><p>Splitting into 2 equal parts, and then splitting each of those in 2, makes 4 equal parts. So halving twice divides by 4. Halving three times divides by 8, and so on for 16. For 6, she could cut in half and then divide by 3, since 2 groups of 3 roommates is 6 roommates: <m>652\div 2=326</m>, and then <m>326\div 3</m>. (It leaves some crumbs, but the plan is sound.) Ada saw a structure in the 4 that the algorithm doesn't use. A classroom needs room for both. If every problem has to be done the same way, children stop looking.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="ldo-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ldo-check-mean">
+      <title>Say it with money</title>
+      <statement><p>Someone is finding <m>852\div 3</m> with long division. Match each thing they say with what's really happening.</p></statement>
+      <cardsort>
+        <match><premise><q>3 goes into 8 twice.</q></premise><response order="4">Each person gets 2 hundreds.</response></match>
+        <match><premise><q>Bring down the 5.</q></premise><response order="3">Trade 2 hundreds for 20 tens, and put them with 5 tens.</response></match>
+        <match><premise><q>3 goes into 25 eight times.</q></premise><response order="2">Each person gets 8 tens.</response></match>
+        <match><premise><q>Bring down the 2.</q></premise><response order="1">Trade 1 ten for 10 ones, and put them with 2 ones.</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="ldo-check-zero">
+      <title>Mind the gap</title>
+      <statement><p>What is <m>525\div 5</m>? <fillin mode="number" answer="105" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. One hundred each, no tens, and 5 ones.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>If 5 people split 500 dollars, each gets 100. What happened in the tens place?</p></feedback></test>
+          <test><numcmp value="150"/><feedback><p>That would use 750. The 2 tens aren't enough to go around, so which place gets the 5?</p></feedback></test>
+          <feedback><p>Not yet. Share the 5 hundreds first. Then see whether 2 tens can go around.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each person gets 1 hundred. The 2 tens can't go around, so nobody gets a ten. Trade them for 20 ones, which makes 25 ones, and each person gets 5: 105.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-check-of-what">
+      <title>Thirty-one what?</title>
+      <statement><p>Partway through finding <m>8{,}712\div 4</m>, a student has written 2 and 1 in the quotient, brought down a 1, and is looking at 31. What is the 31 counting?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>31 ones</p></statement><feedback><p>If only 31 ones were left, then almost everything would be handed out already. Which place did the 1 come from?</p></feedback></choice>
+        <choice correct="yes"><statement><p>31 tens</p></statement><feedback><p>Yes. Each group got 1 of the 7 hundreds, and 3 hundreds were left. They became 30 tens and joined the 1 ten in 8,712.</p></feedback></choice>
+        <choice><statement><p>31 hundreds</p></statement><feedback><p>That's 3,100. By then, the hundreds have been shared, and the ones that couldn't go around have been traded.</p></feedback></choice>
+        <choice><statement><p>It depends on the divisor.</p></statement><feedback><p>The divisor changes how <em>many</em> are left. But look at which column the 1 was brought down from.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ldo-check-order">
+      <title>435 dollars, 3 people</title>
+      <statement><p>Put these in the order of the usual long division for <m>435\div 3</m>.</p></statement>
+      <blocks>
+        <block order="3"><p>Give each person 1 hundred. One hundred is left.</p></block>
+        <block order="5"><p>Trade it for 10 tens, which makes 13 tens.</p></block>
+        <block order="1"><p>Give each person 4 tens. One ten is left.</p></block>
+        <block order="4"><p>Trade it for 10 ones, which makes 15 ones.</p></block>
+        <block order="2"><p>Give each person 5 ones. Nothing is left.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="ldo-check-low">
+      <title>A low guess</title>
+      <statement correct="no"><p>True or false: in a scaffold for <m>1{,}000\div 24</m>, if you take out 30 groups of 24 and then see that you could have taken 40, you have to erase and start over.</p></statement>
+      <feedback><p>It's false. You've taken out 720, and 280 is left. Just take out 10 more groups, and keep going. Equal handouts can come in any size, and they add up at the end.</p></feedback>
+    </exercise>
+
+    <exercise label="ldo-check-size">
+      <title>How big, about?</title>
+      <statement><p>Without dividing exactly, which is closest to <m>2{,}346\div 38</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>6</p></statement><feedback><p>6 groups of 38 is only a little over 200.</p></feedback></choice>
+        <choice><statement><p>40</p></statement><feedback><p>40 groups of 40 is 1,600. You'd have a lot left on the table.</p></feedback></choice>
+        <choice correct="yes"><statement><p>60</p></statement><feedback><p>Yes. 38 is close to 40, and <m>2{,}400\div 40=60</m>.</p></feedback></choice>
+        <choice><statement><p>600</p></statement><feedback><p>600 groups of 40 is 24,000. That's about ten times too much.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ldo-check-dec">
+      <title>Down to the coins</title>
+      <statement><p>Four friends split a 27-dollar parking bill equally. How much does each one pay, in dollars? <fillin mode="number" answer="6.75" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Six dollars each, and then 3 dollars split four ways is 75 cents each.</p></feedback></test>
+          <test><numcmp value="6.3"/><feedback><p>There are 3 dollars left after everyone pays 6, but the 3 isn't tenths. What is 3 dollars split four ways?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>If each one pays 6 dollars, that's only 24.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That would come to 28 dollars. They want to split it equally and exactly.</p></feedback></test>
+          <feedback><p>Not yet. After everyone pays 6 dollars, how much is still owed? Trade it for dimes.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each pays 6 dollars, and 3 dollars are left. That's 30 dimes: 7 each, with 2 left. That's 20 pennies: 5 each. So it's 6.75.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="ldo-practice">
+    <title>Practice</title>
+
+    <exercise label="ldo-prac-routine">
+      <statement><p>Estimate first. Then divide, and compare with your estimate.</p><p><ol marker="(a)">
+        <li><p><m>936\div 4</m></p></li>
+        <li><p><m>812\div 7</m></p></li>
+        <li><p><m>5418\div 6</m></p></li>
+        <li><p><m>22\div 8</m>, as a decimal</p></li>
+      </ol></p></statement>
+      <answer><p>(a) 234; (b) 116; (c) 903; (d) 2.75</p></answer>
+    </exercise>
+
+    <exercise label="ldo-prac-scaffold">
+      <statement><p>Find <m>864\div 24</m> with a scaffold. Then do it again with <em>different</em> partial quotients. Which of your two records would you rather explain to somebody?</p></statement>
+      <answer><p>36</p></answer>
+      <solution><p>One way: 30 groups is 720, which leaves 144. Then 6 groups is 144. In all, 36. Another way: 10 groups is 240, three times, which leaves 144, then 5 groups is 120, which leaves 24, and that's 1 more group: <m>10+10+10+5+1=36</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-spill">
+      <statement>
+        <p>Somebody set a wet cup down on this long division. Which digits are missing? Use the ones that survived, and say how you found each one.</p>
+        <image source="img/ch04-spill.svg" width="55%"><shortdescription>A long division by 6 with 5 digits covered. The dividend shows a 7 in the tens place. The quotient ends in 5.</shortdescription></image>
+      </statement>
+      <hint><p>Six hundreds were handed out, and 2 hundreds were left. How many were there?</p></hint>
+      <answer><p><m>870\div 6=145</m>, and the covered digit near the bottom is 0.</p></answer>
+      <solution><p>The first subtraction takes away 6 hundreds and leaves 2 (the 2 in 27), so the dividend starts with 8, and each share got 1 hundred. The 24 tens are 6 shares of 4 tens, so the next digit of the quotient is 4. After 24 from 27, there are 3 tens left. The last line takes away 30 and leaves 0, so the covered digit is 0, and it came down from the ones place of the dividend. That gives 870.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-biggest">
+      <title>Explain why</title>
+      <statement><p>When you add, subtract or multiply on paper, you usually start with the ones. Why does long division start with the <em>biggest</em> place? Try sharing 74 dollars (7 tens and 4 ones) among 2 people, starting with the ones, and see what goes wrong, or at least what gets annoying.</p></statement>
+      <solution><p>Starting with the ones, each person gets 2 ones. Then each gets 3 tens, and 1 ten is left. Break it, and now there are 10 <em>more</em> ones to share, 5 each. The answer, 37, is still right, but you had to come back to the ones and fix the 2. In division, whatever can't be shared turns into <em>smaller</em> units. If you start with the biggest, the leftovers always move into a place you haven't done yet.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-digits">
+      <statement><p>How many digits will the quotient of <m>7{,}938\div 42</m> have? Decide without dividing, and explain how you know. Then find it.</p></statement>
+      <hint><p>Compare 7,938 with 10 groups, 100 groups and 1,000 groups of 42.</p></hint>
+      <answer><p>Three digits; the quotient is 189.</p></answer>
+      <solution><p>100 groups of 42 is 4,200, and there's more than that. 1,000 groups is 42,000, and there's less than that. So the quotient is between 100 and 1,000, and it has three digits. A scaffold might take out 100 groups (4,200), leaving 3,738, then 80 groups (3,360), leaving 378, and then 9 groups (378).</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-pat">
+      <title>Explain why</title>
+      <statement>
+        <p>Pundit Pat says, <q>Divide, multiply, subtract, bring down. That's all a kid needs to know. If you explain it, you'll only confuse them.</q></p>
+        <p>Use <m>618\div 3</m> to give one good reason to teach what the steps mean. Then say something fair about Pat's point of view.</p>
+      </statement>
+      <solution><p>A child who knows only the four words has no way to notice that 26 is a silly answer for <m>618\div 3</m>. A child who's thinking about hundreds, tens and ones knows that everybody should get at least 200, and knows what the 0 is for. Meaning is what lets you catch your own mistakes, and rebuild the steps if you forget one. In fairness to Pat, explanations that are too long or come too late <em>can</em> confuse people, and children do need practice until the steps feel smooth. The sharing should come first, with hands on the money. The words can come after, as names for what the hands already did.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-class">
+      <title>In a fourth-grade classroom</title>
+      <statement><p>Two students find <m>184\div 8</m> with scaffolds. Lena takes out 10 groups, 10 groups, 1, 1 and 1. Omar takes out 5, 5, 5, 5, 2 and 1. Both get 23. What does each student know? What would you ask each of them next, to help their methods get shorter without taking them over?</p></statement>
+      <solution><p>Both know that partial quotients add up, and both keep track of what's left. Lena leans on tens, the most useful friendly number there is. Omar leans on fives. Ask Lena, <q>You took out 10 groups twice. Could you have done it in one step? How did you decide on 1, 1 and 1?</q> She may see 20 and then 3. Ask Omar, <q>How much did your first two fives take out together?</q> and let him find the 10. Then put the two records side by side and ask what's the same. Don't hand them the shortest version. Let them compress their own.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-buses">
+      <statement><p>A stadium sells 1,150 parking passes, and each lot holds 48 cars. Use any method to find how many lots are needed, and how many empty spaces will be in the last one. Explain what you did with the remainder.</p></statement>
+      <answer><p>24 lots, with 2 empty spaces</p></answer>
+      <solution><p>20 lots hold 960 cars, which leaves 190. Three more lots hold 144, which leaves 46. So <m>1150=23\times 48+46</m>. The 46 cars need a lot too, so round up to 24. That last lot has room for 48, so 2 spaces are empty.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-prac-star">
+      <title><m>\star</m> The empty middle</title>
+      <statement><p>Four people split a whole number of dollars, from 100 to 999. They use only hundreds, tens and ones, and any ones that can't be shared stay on the table. For how many amounts does each person get at least one hundred, but <em>no tens</em>? Describe all of the amounts without listing them.</p></statement>
+      <hint><p>Each person's share looks like 100-something with a 0 in the middle. What are the smallest and largest shares like that? How much money is on the table for each?</p></hint>
+      <answer><p>80 amounts: 400 to 439, and 800 to 839</p></answer>
+      <solution><p>Each share has to be 100 to 109 or 200 to 209. (With 300 each, they'd need at least 1,200 dollars.) A share of 100 comes from 400, 401, 402 or 403 dollars, because 1, 2 or 3 ones can stay on the table. A share of 109 comes from 436 to 439. So the first group is 400 to 439. In the same way, shares of 200 to 209 come from 800 to 839. That's <m>40+40=80</m> amounts. In terms of bills, the hundreds have to go around exactly, and there have to be fewer than 4 tens.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="ldo-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ldo-praxis-error">
+      <statement><p>A student finds that <m>3{,}024\div 6=54</m>. Which statement best describes the student's error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student used an incorrect multiplication fact for 6.</p></statement><feedback><p>The digits 5 and 4 are both correct: <m>5\times 6=30</m> and <m>4\times 6=24</m>. Look at where they are.</p></feedback></choice>
+        <choice><statement><p>The student subtracted incorrectly after the first step.</p></statement><feedback><p>30 hundreds take away 30 hundreds leaves 0, and nothing went wrong there.</p></feedback></choice>
+        <choice><statement><p>The student divided 6 by 3,024.</p></statement><feedback><p>That would give a number much smaller than 1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student did not write a 0 when 2 tens could not be divided into 6 groups.</p></statement><feedback><p>Yes. The quotient is 504. An estimate, <m>3{,}000\div 6=500</m>, would have caught it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ldo-praxis-partial">
+      <statement><p>To find <m>756\div 12</m>, a student subtracts 600, then 120, then 36 from 756, reaching 0. Which expression gives the quotient the way the student found it?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>600+120+36</m></p></statement><feedback><p>That adds up the parts of the 756. How many 12s are in each part?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>50+10+3</m></p></statement><feedback><p>Yes. There are 50 twelves in 600, 10 in 120, and 3 in 36, for 63 in all.</p></feedback></choice>
+        <choice><statement><p><m>50\times 10\times 3</m></p></statement><feedback><p>Those are the right partial quotients, but the groups get added together.</p></feedback></choice>
+        <choice><statement><p><m>60+12+3</m></p></statement><feedback><p>How many groups of 12 are in 600? In 120?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ldo-praxis-zero">
+      <statement><p>What is <m>4{,}235\div 7</m>? <fillin mode="number" answer="605" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 6 hundreds, 0 tens and 5 ones.</p></feedback></test>
+          <test><numcmp value="65"/><feedback><p>Check the size: 7 groups of 65 is only 455. What happens with the 3 tens?</p></feedback></test>
+          <test><numcmp value="650"/><feedback><p>The digits are right, but 7 groups of 650 is 4,550. Which place has no groups?</p></feedback></test>
+          <feedback><p>Not yet. Start with 42 hundreds shared by 7. Then look at 3 tens.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>42 hundreds shared by 7 is 6 hundreds. The 3 tens can't be shared as tens, so write 0. Then 35 ones shared by 7 is 5: 605.</p></solution>
+    </exercise>
+
+    <exercise label="ldo-praxis-model">
+      <statement><p>A teacher uses base-ten blocks to model <m>52\div 4</m>. After putting 1 ten in each of 4 groups, what should the teacher do next?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Put the 1 ten that is left in one of the groups</p></statement><feedback><p>Then the groups wouldn't be equal.</p></feedback></choice>
+        <choice><statement><p>Set the 1 ten that is left aside as the remainder</p></statement><feedback><p>That ten can still be shared, if it's traded first.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Trade the 1 ten that is left for 10 ones, making 12 ones</p></statement><feedback><p>Yes. Then each group gets 3 ones. In the written algorithm, this is the <q>bring down</q> step.</p></feedback></choice>
+        <choice><statement><p>Trade each group's ten for 10 ones</p></statement><feedback><p>Those tens are already shared equally. It's the leftover ten that needs trading.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

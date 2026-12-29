@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Trophy</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#board{display:block;width:100%;max-width:440px;height:auto;background:#fff;border:1px solid #E8C9B2;border-radius:12px;margin:.4rem 0}
+.rowbtn{cursor:pointer}.rowbtn:focus-visible{outline:none}.rowbtn:focus-visible .hit{stroke:#1F6670;stroke-width:3}
+.ctl{display:grid;grid-template-columns:repeat(2,auto);gap:6px 18px;justify-content:start}
+.ctl span{display:flex;align-items:center;gap:6px}.ctl button{width:46px;padding:0;font-size:1.25rem}.ctl i{font-style:normal;min-width:3.4em}
+#msg{min-height:3em;font-weight:600}
+@media (max-width:420px){.ctl{grid-template-columns:auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg id="board" role="group" aria-label="Free throws, one box for each shot. A filled box went in."></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row" id="vote"><button class="main" data-v="0">Nia gets it</button><button class="main" data-v="1">Theo gets it</button></div>
+  <div id="lab">
+    <label class="chk"><input type="checkbox" id="stretch"> Stretch every record to the same length</label>
+    <p><strong id="who"></strong> <span class="dim">(tap a row to change it)</span></p>
+    <div class="ctl">
+      <span><i>Made</i><button id="m-" aria-label="One fewer made">&minus;</button><button id="m+" aria-label="One more made">+</button></span>
+      <span><i>Missed</i><button id="x-" aria-label="One fewer missed">&minus;</button><button id="x+" aria-label="One more missed">+</button></span>
+    </div>
+    <p id="best" class="dim"></p>
+    <div class="row"><button id="reset">Back to the first records</button><button id="ones">Start small</button></div>
+  </div>
+</main>
+<script>
+// Two players, two weeks of free throws. Can one be ahead both weeks and behind overall? MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, NAME = ['Nia', 'Theo'], MAX = 10;
+var made, miss, sel, open, best;                       // made[week][player], miss[week][player]
+function start() { made = [[1, 2], [6, 4]]; miss = [[4, 6], [2, 1]]; }
+function rec(w, p) { return w < 2 ? [made[w][p], made[w][p] + miss[w][p]] : [made[0][p] + made[1][p], made[0][p] + made[1][p] + miss[0][p] + miss[1][p]]; }
+function ahead(w) { var a = rec(w, 0), b = rec(w, 1), d = a[0] * b[1] - b[0] * a[1]; return d > 0 ? 0 : d < 0 ? 1 : -1; }   // -1 means tied
+function total() { return rec(2, 0)[1] + rec(2, 1)[1]; }
+function flipped() { var a = ahead(0); return a >= 0 && a === ahead(1) && ahead(2) === 1 - a; }
+function draw() {
+  var svg = Kit.clear($('board')), X = 62, W = 188, y = 4, w, p, i;
+  for (w = 0; w < (open ? 3 : 2); w++) {
+    Kit.svg('text', { x: 8, y: y + 16, 'font-size': 14.5, 'font-weight': 700, fill: c.gray }, svg, w < 2 ? 'Week ' + (w + 1) : 'Both weeks');
+    y += 23;
+    for (p = 0; p < 2; p++) {
+      var r = rec(w, p), win = ahead(w) === p, u = $('stretch').checked && open ? W / r[1] : W / (open ? 20 : 10), pick = open && w < 2;
+      var g = Kit.svg('g', { class: 'rec' + (pick ? ' rowbtn' : ''), 'data-made': r[0], 'data-all': r[1] }, svg);
+      Kit.svg('rect', { class: 'hit', x: 3, y: y, width: 294, height: 33, rx: 7, fill: pick && sel[0] === w && sel[1] === p ? c.paper : c.white, stroke: pick && sel[0] === w && sel[1] === p ? c.orange : 'none', 'stroke-width': 1.8 }, g);
+      Kit.svg('text', { x: 9, y: y + 22, 'font-size': 15.5, 'font-weight': win && open ? 700 : 400, fill: c.ink }, g, NAME[p]);
+      if (win && open) Kit.svg('text', { class: 'star', x: 45, y: y + 22, 'font-size': 15, fill: c.orange }, g, '\u2605');
+      for (i = 0; i < r[1]; i++) Kit.svg('rect', { x: X + i * u, y: y + 6, width: u, height: 21, fill: i < r[0] ? (p ? c.mint : c.bright) : c.white, stroke: c.ink, 'stroke-width': 1 }, g);
+      Kit.svg('text', { x: 276, y: y + 13.5, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, g, r[0]);
+      Kit.svg('line', { x1: 265, x2: 287, y1: y + 17, y2: y + 17, stroke: c.ink, 'stroke-width': 1.3 }, g);
+      Kit.svg('text', { x: 276, y: y + 31, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, g, r[1]);
+      if (pick) (function (w, p, g) {
+        g.setAttribute('role', 'button'); g.setAttribute('tabindex', 0); g.setAttribute('aria-pressed', String(sel[0] === w && sel[1] === p));
+        g.setAttribute('aria-label', 'Change ' + NAME[p] + ', week ' + (w + 1) + ': made ' + rec(w, p)[0] + ' of ' + rec(w, p)[1]);
+        g.onclick = function () { sel = [w, p]; draw(); };
+        g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = [w, p]; draw(); document.querySelectorAll('.rowbtn')[2 * w + p].focus(); } };
+      })(w, p, g);
+      y += 36;
+    }
+    y += 5;
+  }
+  svg.setAttribute('viewBox', '0 0 300 ' + (y + 2));
+  $('vote').hidden = open; $('lab').hidden = !open;
+  if (open) {
+    var s = sel, m = made[s[0]][s[1]], x = miss[s[0]][s[1]];
+    $('who').textContent = NAME[s[1]] + ', Week ' + (s[0] + 1);
+    $('m-').disabled = !m || m + x < 2; $('x-').disabled = !x || m + x < 2; $('m+').disabled = $('x+').disabled = m + x >= MAX;
+    $('best').textContent = best ? 'Fewest shots that did it: ' + best + '.' : '';
+  }
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function tell() {
+  var a = [ahead(0), ahead(1), ahead(2)], say = function (k) { return k < 0 ? 'tied' : NAME[k]; };
+  if (flipped()) {
+    best = Math.min(best, total());
+    $('msg').textContent = NAME[a[0]] + ' is ahead both weeks. ' + NAME[a[2]] + ' is ahead overall. It took ' + total() + ' shots.';
+  } else $('msg').textContent = 'Ahead in Week 1: ' + say(a[0]) + '. Week 2: ' + say(a[1]) + '. Overall: ' + say(a[2]) + '. (' + total() + ' shots)';
+}
+function step(which, d) { var t = which === 'm' ? made : miss, s = sel; t[s[0]][s[1]] += d; tell(); draw(); }
+[['m-', 'm', -1], ['m+', 'm', 1], ['x-', 'x', -1], ['x+', 'x', 1]].forEach(function (b) { $(b[0]).onclick = function () { step(b[1], b[2]); }; });
+document.querySelectorAll('#vote button').forEach(function (b) {
+  b.onclick = function () {
+    open = true; best = 99; var v = +b.dataset.v; tell();
+    $('msg').textContent = 'You picked ' + NAME[v] + '. Now look at all 13 shots each of them took. ' + (v ? 'Still happy?' : 'Did you see that coming, or was it a hunch?');
+    best = total(); draw();
+  };
+});
+$('stretch').onchange = draw;
+$('reset').onclick = function () { start(); tell(); draw(); };
+$('ones').onclick = function () { made = [[1, 1], [1, 1]]; miss = [[1, 1], [1, 1]]; tell(); draw(); };
+function init() { start(); sel = [0, 0]; open = false; best = 0; $('stretch').checked = false; $('msg').textContent = 'A filled box is a shot that went in. Coach has one trophy for the better shooter. Who gets it?'; draw(); }
+init();
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(5), t, low = 99;
+  document.querySelectorAll('#vote button')[1].click();
+  function set(w, p, m, x) {                            // reach a record by pressing the real buttons
+    document.querySelectorAll('.rowbtn')[2 * w + p].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    var n = 0; while ((made[w][p] !== m || miss[w][p] !== x) && n++ < 60) {
+      if (made[w][p] < m && !$('m+').disabled) $('m+').click(); else if (miss[w][p] < x && !$('x+').disabled) $('x+').click();
+      else if (made[w][p] > m && !$('m-').disabled) $('m-').click(); else if (miss[w][p] > x && !$('x-').disabled) $('x-').click(); }
+  }
+  for (t = 0; t < 250 && bad.length < 5; t++) {
+    var v = []; for (var k = 0; k < 4; k++) { var n = r.int(1, t % 2 ? 4 : 10), m = r.int(0, n); v.push([m, n - m]); }
+    if (t === 0) v = [[0, 1], [1, 2], [3, 1], [1, 0]];
+    v.forEach(function (q, k) { set(k >> 1, k % 2, q[0], q[1]); });
+    var f = v.map(function (q) { return q[0] / (q[0] + q[1]); }), A = (v[0][0] + v[2][0]) / (v[0][0] + v[0][1] + v[2][0] + v[2][1]), B = (v[1][0] + v[3][0]) / (v[1][0] + v[1][1] + v[3][0] + v[3][1]);
+    var e = 1e-9, want = (f[0] > f[1] + e && f[2] > f[3] + e && B > A + e) || (f[1] > f[0] + e && f[3] > f[2] + e && A > B + e);
+    var sum = v.reduce(function (z, q) { return z + q[0] + q[1]; }, 0); if (want) low = Math.min(low, sum);
+    if (/It took/.test($('msg').textContent) !== want) bad.push(JSON.stringify(v) + ' ' + $('msg').textContent);
+    var g = document.querySelectorAll('.rec'); if (g.length !== 6 || +g[4].dataset.made !== v[0][0] + v[2][0] || +g[4].dataset.all !== v[0][0] + v[0][1] + v[2][0] + v[2][1]) bad.push('wrong total row');
+    if (g[5].querySelectorAll('rect').length - 1 !== +g[5].dataset.all) bad.push('wrong number of boxes');
+  }
+  if (low < 9) bad.push('found a flip with fewer than 9 shots: ' + low);
+  if (!/shots that did it: 9\./.test($('best').textContent)) bad.push('best is ' + $('best').textContent);
+  init(); return bad;
+};
+</script>
+</body>
+</html>

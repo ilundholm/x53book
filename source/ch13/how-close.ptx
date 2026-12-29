@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-how-close">
+  <title>How Close?</title>
+
+  <introduction>
+    <p>Ten people measured the same table with the same tape. Here's what they wrote down, in centimeters. (We made these up, but try it with ten friends and see what happens.)</p>
+    <figure xml:id="hc-fig-ten">
+      <caption>One table, ten people</caption>
+      <image source="img/ch13-ten-people.svg" width="92%"><shortdescription>A dot plot of ten measurements from 151.7 to 152.6 centimeters, piled up near 152.1</shortdescription></image>
+    </figure>
+    <p>Who got it wrong? Maybe nobody. A measurement isn't a fact about a table. It's a promise about how close you are, and this section is about reading the promise.</p>
+  </introduction>
+
+  <subsection xml:id="hc-play">
+    <title>Play</title>
+
+    <exploration xml:id="hc-play-lineup" label="hc-play-lineup">
+      <title>Are these sticks the same?</title>
+      <introduction>
+        <p>Three sticks, and four rulers that get finer and finer. The close-up shows the end of the stick. Choose the closest mark. Your readings go in the table.</p>
+        <figure xml:id="hc-fig-lineup">
+          <caption>The Lineup</caption>
+          <interactive xml:id="hc-int-lineup" label="hc-int-lineup" iframe="widgets/how-close.html" width="100%" aspect="4:5">
+            <shortdescription>Read three sticks to the nearest mark with rulers marked in ones, halves, tenths and hundredths, and compare the readings</shortdescription>
+            <static>
+              <p>Find three pencils or straws that look about the same length. Measure each one to the nearest inch, then to the nearest half inch, and then as closely as your ruler allows. With which ruler can you first tell them apart?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Read all three sticks with the first ruler, and then with the second. If these were the only rulers in the world, what would you say about the sticks?</p></statement>
+        <answer><p>You'd say that they're all the same length. Every reading matches.</p></answer>
+      </task>
+      <task>
+        <statement><p>Go on to tenths. What happens? Two of the sticks still match. Are <em>they</em> the same?</p></statement>
+        <answer><p>One stick breaks away at tenths, and the other two split at hundredths. None of the three were the same.</p></answer>
+      </task>
+      <task>
+        <statement><p>Press <q>New sticks.</q> Read one of them with only the first ruler. Before you switch, list every reading that the 0.1 ruler could possibly give. Explain your list to somebody.</p></statement>
+        <hint><p>Look at the shaded part of the close-up.</p></hint>
+        <solution><p>If the first ruler says 7, for example, then the end is somewhere from 6.5 to 7.5, or the closest mark would have been a different one. So the next ruler could say 6.5, 6.6, 6.7, and so on up to 7.5. That's 11 possible readings hiding inside of one 7.</p></solution>
+      </task>
+      <task>
+        <statement><p>Suppose two sticks match with <em>every</em> ruler you own. Have you proved that they're equal?</p></statement>
+        <answer><p>No. A finer ruler might still tell them apart. What you know is that they're <em>very close</em>.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="hc-promise">
+    <title>What does a measurement promise?</title>
+
+    <p>When you measure, you choose the closest mark. So the real length can be off from what you wrote by as much as half of the space between marks, in either direction.</p>
+
+    <principle xml:id="hc-pri-half">
+      <title>The half-unit promise</title>
+      <statement><p><idx>rounding interval</idx><idx>precision</idx>A measurement made to the nearest unit promises that the true amount is within <em>half of that unit</em>. If the marks are <m>u</m> apart and you read <m>m</m>, the true amount is between <m>m-\tfrac12u</m> and <m>m+\tfrac12u</m>. That half unit is sometimes called the <idx>greatest possible error</idx><term>greatest possible error</term>.</p></statement>
+    </principle>
+
+    <p>The smaller the unit, the stronger the promise. That's what <term>precision</term> means. Even a zero can make a promise.</p>
+
+    <figure xml:id="hc-fig-promise">
+      <caption>As numbers, 7 and 7.0 are equal. As measurements, they make different promises.</caption>
+      <image source="img/ch13-promise.svg" width="92%"><shortdescription>On one number line, 7 is a wide band from 6.5 to 7.5. On the other, 7.0 is a narrow band from 6.95 to 7.05.</shortdescription></image>
+    </figure>
+
+    <p>The 7 says, <q>I checked to the nearest whole unit.</q> The 7.0 says, <q>I checked to the nearest tenth, and there were none left over.</q> The zero isn't decoration. It tells you which ruler was used.</p>
+
+    <example xml:id="hc-ex-quarter">
+      <title>Will it fit?</title>
+      <statement><p>A desk is listed as 48 inches wide, measured to the nearest quarter of an inch. The space in your dorm room is exactly 48 inches. Are you sure that the desk will fit?</p></statement>
+      <solution><p>No. Half of <m>\tfrac14</m> inch is <m>\tfrac18</m> inch, so the desk could be anywhere from <m>47\tfrac78</m> to <m>48\tfrac18</m> inches wide. If it's at the wide end, you'll own a very nice desk for the hallway.</p></solution>
+    </example>
+
+    <p>One caution. A precise measurement can still be wrong. If your tape measure has a stretched-out end, you could read 152.43 centimeters with great care and miss by a whole centimeter. Fine marks can't vouch for the tape.</p>
+  </subsection>
+
+  <subsection xml:id="hc-multiply">
+    <title>What happens to small errors when you calculate?</title>
+
+    <exploration xml:id="hc-play-rug" label="hc-play-rug">
+      <title>How big is a 7 by 4 rug?</title>
+      <introduction><p>A rug is 7 feet by 4 feet, each measured to the nearest foot. A <m>7\times 4</m> rectangle is 7 rows of 4 square feet, so you'd say that it covers 28 square feet.</p></introduction>
+      <task>
+        <statement><p>What are the smallest and largest areas that the rug could really have? Guess first.</p></statement>
+        <hint><p>What are the smallest and largest numbers that round to 7? To 4?</p></hint>
+        <solution>
+          <p>The smallest is <m>6.5\times 3.5=22.75</m> square feet, and the largest is just under <m>7.5\times 4.5=33.75</m>.</p>
+          <image source="img/ch13-rectangle-range.svg" width="90%"><shortdescription>A 6.5 by 3.5 rectangle inside a dashed 7 by 4 rectangle, inside a 7.5 by 4.5 rectangle</shortdescription></image>
+        </solution>
+      </task>
+      <task>
+        <statement><p>Each side was off by at most half a foot. Why is the area off by so much more than half a square foot?</p></statement>
+        <answer><p>An extra strip that's half a foot wide runs all the way along a 7-foot side, and another one runs along the 4-foot side. A strip is long, so it holds a lot of area even when it's thin.</p></answer>
+      </task>
+    </exploration>
+
+    <p>So <q>28 square feet</q> really means <q>somewhere from about 23 to about 34.</q> Errors grow when you multiply.</p>
+
+    <p>But there's a lovely flip side. What multiplying does, <em>dividing</em> undoes. Can you measure the thickness of one sheet of paper with an ordinary ruler?</p>
+
+    <example xml:id="hc-ex-paper">
+      <title>The stack trick</title>
+      <statement><p>A stack of 500 sheets of paper is 52 millimeters tall, to the nearest millimeter. How thick is one sheet, and how close is your answer?</p></statement>
+      <solution><p>One sheet is <m>52\div 500=0.104</m> millimeters. The stack is really between 51.5 and 52.5 millimeters, so a sheet is between <m>51.5\div 500=0.103</m> and <m>52.5\div 500=0.105</m>. You've measured to within a thousandth of a millimeter, using a ruler from a drugstore. The error was shared among 500 sheets, and each one got hardly any of it.</p></solution>
+    </example>
+
+    <p>Remember the stack trick: 500 sheets measured once beats one sheet measured 500 times. You'll need it in the Boss Level.</p>
+  </subsection>
+
+  <subsection xml:id="hc-digits">
+    <title>How many digits should you believe?</title>
+
+    <p>Ask a chatbot to change <q>about 5 miles</q> to kilometers, and it may tell you 8.04672 kilometers. The arithmetic is perfect. But those last digits are talking about <em>centimeters</em>, and <q>about 5 miles</q> could be off by half a mile. A good answer is <q>about 8 kilometers.</q></p>
+
+    <p>Here's a test for any answer. <em>Nudge the measurement a little, and see which digits survive.</em> If the walk were 5.1 miles instead of 5, it would be 8.207… kilometers. Everything after the 8 changed, so none of those digits meant anything.</p>
+
+    <exploration xml:id="hc-play-believe" label="hc-play-believe">
+      <title>Believe it or not?</title>
+      <introduction><p>The arithmetic is right every time. Which digits do you believe? Make your call, and then nudge.</p></introduction>
+      <task>
+        <statement><p><q>I drove 212 miles on 7.3 gallons of gas. That's 29.0411 miles per gallon.</q></p></statement>
+        <answer><p>Believe the 29. With 7.35 gallons it's 28.8…, and with 7.25 it's 29.2…, so everything after the 29 is noise.</p></answer>
+      </task>
+      <task>
+        <statement><p><q>A stack of 100 pennies is 152 millimeters tall. So a penny is 1.52 millimeters thick.</q></p></statement>
+        <answer><p>Believe all of it. Nudge the stack by half a millimeter, and a penny changes by only 0.005. It's the stack trick again.</p></answer>
+      </task>
+      <task>
+        <statement><p><q>About 3 million people visit the park each year. That's 8,219 people a day!</q></p></statement>
+        <answer><p>Believe <q>about 8,000,</q> and don't lean on the 8. If the 3 million was rounded to the nearest million, it could be anywhere from about 6,800 to 9,600 a day.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Your calculator can't make these calls. You can.</p>
+
+    <p><idx>benchmark</idx><idx>estimation</idx>The best protection against a silly answer is a rough one. A <term>benchmark</term> is something familiar whose size you know, so that you can estimate by comparing. A door is about 2 meters tall, a paper clip weighs about 1 gram, and a full 1-liter water bottle weighs about 1 kilogram. Your own hands are even better, because you can't leave them at home.</p>
+
+    <exploration xml:id="hc-play-body" label="hc-play-body">
+      <title>A ruler you can't lose</title>
+      <task>
+        <statement><p>Measure these on yourself, in centimeters: the width of a fingernail, the widest stretch from your thumb to your little finger, and one ordinary walking step.</p></statement>
+        <answer><p>Everybody's are different. For many adults, a fingernail is around 1 centimeter wide, a hand span is around 20, and a step is around 70.</p></answer>
+      </task>
+      <task>
+        <statement><p>Use them to estimate a phone, a table and a hallway. Then measure. Which estimate was the closest, compared with the size of the thing?</p></statement>
+        <answer><p>Most people do best when only a few copies of the benchmark are needed. In a hallway, a small error in your step gets multiplied.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="hc-lens">
+    <title>Teacher's Lens</title>
+    <p>Children often think that measuring has one right answer and that a different one is a mistake. That makes a class set of measurements an excellent thing to argue about.</p>
+
+    <activity xml:id="hc-lens-close" label="hc-lens-close">
+      <title>Is it exact?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa measures a ribbon as 9.0 centimeters and writes 9. <q>My teacher said that zeros at the end of a decimal don't matter,</q> she explains.</p></stack>
+          </sidebyside>
+          <p>When is Rosa's rule right? What gets lost here? How could you show her?</p>
+        </statement>
+        <solution><p>As numbers, 9 and 9.0 name the same point, and that's a true and useful fact. What gets lost is how carefully she measured. Give the class a note that says <q>9 cm</q> and another that says <q>9.0 cm,</q> and have each group cut a paper ribbon that would honestly fit each note. The first pile will have some that are 8.6 and some that are 9.4. The second pile will nearly match. The zero did that.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat reads on a sign that a trail is 3 miles long. <q>So when you've gone 15,840 feet, you'll be standing exactly at the end!</q></p></stack>
+          </sidebyside>
+          <p>The conversion is right. What's wrong with <q>exactly</q>? If the sign was rounded to the nearest mile, how far off could Pat be?</p>
+        </statement>
+        <solution><p>Changing units doesn't add any precision. A sign rounded to the nearest mile promises a trail between <m>2\tfrac12</m> and <m>3\tfrac12</m> miles, which is anywhere from <m>13{,}200</m> to <m>18{,}480</m> feet. Pat could be half a mile, 2,640 feet, from the end. The number 15,840 looks more careful than the 3 it came from, and it isn't.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>If you can never measure exactly, is there any number that <em>is</em> exact?</q></p></stack>
+          </sidebyside>
+          <p>What would you tell Ada?</p>
+        </statement>
+        <solution><p>Yes, and it's a good way to sort numbers. <em>Counting</em> gives exact answers: there are 24 children here, not about 24. <em>Definitions</em> are exact, too. There are 12 inches in a foot because we agreed on it. Measuring is different, because lengths and weights don't come in chunks. Ask the class to sort some numbers into <q>counted,</q> <q>agreed on</q> and <q>measured</q>: 7 days in a week, 31 desks, a 12-pound pumpkin. (Counting can have mistakes, of course, but it doesn't have in-betweens.)</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="hc-check">
+    <title>Check Yourself</title>
+
+    <exercise label="hc-check-melon">
+      <title>Weigh the watermelon</title>
+      <statement><p>A watermelon weighs 12 kilograms, to the nearest kilogram. As decimals, it weighs at least <fillin mode="number" answer="11.5" width="6"/> kilograms and no more than <fillin mode="number" answer="12.5" width="6"/> kilograms.</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The first one is right.</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>A melon that weighs 11.2 kilograms would round to 11, not 12. How low can it go and still round to 12?</p></feedback></test>
+          <test><numcmp value="11.95"/><feedback><p>That would be for a scale that reads tenths. This one reads whole kilograms.</p></feedback></test>
+          <feedback><p>Smallest: what's halfway between 11 and 12?</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The second one is right.</p></feedback></test>
+          <test><numcmp value="13"/><feedback><p>A melon that weighs 12.8 would round to 13. Where's the turning point?</p></feedback></test>
+          <test><numcmp value="12.4"/><feedback><p>What about a melon that weighs 12.47? It rounds to 12, too.</p></feedback></test>
+          <feedback><p>Largest: what's halfway between 12 and 13?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Half of a kilogram either way: from 11.5 to 12.5 kilograms.</p></solution>
+    </exercise>
+
+    <exercise label="hc-check-order">
+      <title>Turn up the focus</title>
+      <statement><p>These are all reports about the same rope. Put them in order, from the least precise to the most precise.</p></statement>
+      <blocks>
+        <block order="2"><p>2 meters</p></block>
+        <block order="4"><p>2.1 meters</p></block>
+        <block order="1"><p>2.13 meters</p></block>
+        <block order="3"><p>2.134 meters</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="hc-check-equal">
+      <title>Twins?</title>
+      <statement correct="no"><p>True or false: if two pencils both measure 14.6 centimeters, to the nearest tenth, then they have exactly the same length.</p></statement>
+      <feedback><p>It's false. One could be 14.57 and the other 14.63. They're within a tenth of a centimeter of each other, and that's all you know.</p></feedback>
+    </exercise>
+
+    <exercise label="hc-check-match">
+      <title>Read the promise</title>
+      <statement><p>Match each measurement with the interval (the stretch of numbers) it promises.</p></statement>
+      <cardsort>
+        <match><premise>5, to the nearest whole</premise><response order="3">4.5 to 5.5</response></match>
+        <match><premise>5, to the nearest half</premise><response order="1">4.75 to 5.25</response></match>
+        <match><premise>5.0, to the nearest tenth</premise><response order="4">4.95 to 5.05</response></match>
+        <match><premise>5.00, to the nearest hundredth</premise><response order="2">4.995 to 5.005</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="hc-check-square">
+      <title>A square patch</title>
+      <statement><p>A square patch is 3 inches on each side, to the nearest inch. What's the smallest area it could have?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>9 square inches</p></statement><feedback><p>That's the area if each side is exactly 3. Could a side be shorter, and still round to 3?</p></feedback></choice>
+        <choice><statement><p>8.5 square inches</p></statement><feedback><p>You took half off of the area. Take it off of each <em>side</em>, and then multiply.</p></feedback></choice>
+        <choice correct="yes"><statement><p>6.25 square inches</p></statement><feedback><p>Yes: <m>2.5\times 2.5</m>. That's a lot less than 9.</p></feedback></choice>
+        <choice><statement><p>4 square inches</p></statement><feedback><p>That's a patch with 2-inch sides, and those would be reported as 2.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hc-check-digits">
+      <title>Which digits mean something?</title>
+      <statement><p>A garden bed is 10 feet long, to the nearest foot. You're splitting it into 7 equal sections, and a calculator says that each one is 1.4285714 feet. Which is the most sensible thing to write?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1.4285714 feet, since you shouldn't round too early</p></statement><feedback><p>Those last digits are smaller than a grain of sand. Nobody measured the bed anything like that closely.</p></feedback></choice>
+        <choice correct="yes"><statement><p>About 1.4 feet</p></statement><feedback><p>Yes. The bed is between 9.5 and 10.5 feet, so a section is between about 1.36 and 1.5 feet. Even the first decimal place is a little shaky, and the rest mean nothing.</p></feedback></choice>
+        <choice><statement><p>1.42857 feet, because five decimal places is standard</p></statement><feedback><p>There's no standard number of places. It depends on how the measuring was done.</p></feedback></choice>
+        <choice><statement><p>About 1 foot</p></statement><feedback><p>That throws away something you do know. The sections are nearly a foot and a half long.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="hc-practice">
+    <title>Practice</title>
+
+    <exercise label="hc-intervals">
+      <statement><p>Between what two numbers does each true amount lie?</p>
+      <p>(a) 23 mm, to the nearest millimeter.</p>
+      <p>(b) 6.4 kg, to the nearest tenth.</p>
+      <p>(c) <m>3\tfrac14</m> inches, to the nearest quarter inch.</p>
+      <p>(d) A crowd of 1,200, rounded to the nearest hundred.</p></statement>
+      <answer><p>(a) 22.5 and 23.5 mm; (b) 6.35 and 6.45 kg; (c) <m>3\tfrac18</m> and <m>3\tfrac38</m> inches; (d) 1,150 and 1,250 people</p></answer>
+    </exercise>
+
+    <exercise label="hc-two-rulers">
+      <statement>
+        <p>The same strip is shown with two rulers. What does each ruler say, to its nearest mark? What interval does each reading promise? Does the second interval fit inside the first one?</p>
+        <image source="img/ch13-two-rulers.svg" width="90%"><shortdescription>A strip that ends between 4 and 5, over a ruler marked in inches and over a ruler marked in quarters of an inch</shortdescription></image>
+      </statement>
+      <answer><p>5 inches, from <m>4\tfrac12</m> to <m>5\tfrac12</m>; and <m>4\tfrac34</m> inches, from <m>4\tfrac58</m> to <m>4\tfrac78</m>. Yes, it does.</p></answer>
+      <solution><p>The first reading is 5, with half an inch on either side. The second is <m>4\tfrac34</m>, with half of a quarter, or <m>\tfrac18</m> inch, on either side. The interval from <m>4\tfrac58</m> to <m>4\tfrac78</m> is inside the first one, and it's a quarter as wide. The finer ruler didn't contradict the first. It narrowed it down.</p></solution>
+    </exercise>
+
+    <exercise label="hc-fence">
+      <statement><p>A fence is made of 8 panels. Each panel is 2.4 meters long, to the nearest tenth of a meter. How long is the fence? What are the shortest and longest it could be?</p></statement>
+      <answer><p>19.2 meters, but anywhere from 18.8 to 19.6</p></answer>
+      <solution><p>The plain answer is <m>8\times 2.4=19.2</m> meters. Each panel could be off by 0.05 meter. If all 8 are off in the same direction, that's <m>8\times 0.05=0.4</m> meter. So the fence is between 18.8 and 19.6 meters. (If some panels are a little long and others a little short, the errors partly cancel. This is the worst case.)</p></solution>
+    </exercise>
+
+    <exercise label="hc-washers">
+      <statement><p>A stack of 25 identical metal washers is 40 millimeters tall, to the nearest millimeter. How thick is one washer, and between what two numbers must it be? If you measured a single washer with the same ruler, what would you write?</p></statement>
+      <answer><p>1.6 mm, between 1.58 and 1.62; you'd write 2 mm.</p></answer>
+      <solution><p>One washer is <m>40\div 25=1.6</m> millimeters. The stack is between 39.5 and 40.5, so a washer is between <m>39.5\div 25=1.58</m> and <m>40.5\div 25=1.62</m>. Alone, it would round to 2 millimeters, which promises only that it's between 1.5 and 2.5. The stack does 25 times as well.</p></solution>
+    </exercise>
+
+    <exercise label="hc-spans">
+      <statement><p>Dana's hand span is 19 centimeters, to the nearest centimeter. A table is just about 8 spans long. Estimate its length. How far off could the estimate be, if the only trouble is the rounding of the hand span? What else could go wrong?</p></statement>
+      <answer><p>About 152 cm, give or take 4 cm</p></answer>
+      <solution><p><m>8\times 19=152</m>. The span is between 18.5 and 19.5 centimeters, so the table is between <m>8\times 18.5=148</m> and <m>8\times 19.5=156</m>. That's 8 times the half centimeter. Also, Dana's hand might not stretch the same way each time, and there could be gaps or overlaps between spans.</p></solution>
+    </exercise>
+
+    <exercise label="hc-perimeter">
+      <statement><p>A rectangle is 7 feet by 4 feet, each to the nearest foot. If you walk all the way around it, how far do you go? What are the shortest and longest that walk could be? Explain why the two feet of possible error makes sense, without multiplying anything by 7 or 4.</p></statement>
+      <answer><p>22 feet, but anywhere from 20 to 24</p></answer>
+      <solution><p>You add four sides: <m>7+4+7+4=22</m>. The shortest is <m>6.5+3.5+6.5+3.5=20</m>, and the longest is <m>7.5+4.5+7.5+4.5=24</m>. Each of the four sides can be off by half a foot, and four halves make 2. When you <em>add</em>, the errors add. They don't get stretched by the size of the rectangle, as they do for area.</p></solution>
+    </exercise>
+
+    <exercise label="hc-class">
+      <statement><p>Five pairs of third graders measure the same desk and get 60, 61, 61, 62 and 75 centimeters. One child wants to vote on the right answer. Another wants to throw out all of them and let you measure it. What would you say to the class? Which result would you ask about, and how?</p></statement>
+      <solution><p>Four of the answers are within a centimeter of 61, and that's about as well as children with meter sticks can do. A good summary is <q>about 61 centimeters,</q> and nobody has to vote. The 75 is different. It's too far away to be ordinary wobble, so something happened. Ask that pair to show the class how they measured, in a curious voice. They may have measured a different side, or started at the wrong end of the stick, or left a gap when they moved it. Finding out is more useful than throwing it out.</p></solution>
+    </exercise>
+
+    <exercise label="hc-five-miles">
+      <statement><p>A chatbot says, <q>You told me your walk is about 2 miles, so it's 3.218688 kilometers, or 3,218,688 millimeters.</q> Explain what's silly about this to someone who says, <q>But more digits is more accurate!</q></p></statement>
+      <solution><p>The <q>about 2 miles</q> could easily be off by a tenth of a mile or more, and that's over 160 meters. The answer claims to know the walk to the nearest <em>millimeter</em>, which is less than the thickness of a dime. Extra digits from a calculator describe the arithmetic, not the walk. A good answer is <q>about 3 kilometers.</q> More digits are more accurate only if somebody measured them.</p></solution>
+    </exercise>
+
+    <exercise label="hc-notebook">
+      <title><m>\star</m> The notebook that weighed nothing</title>
+      <statement><p>You want to know the weight of a notebook, but your scale is too rough for small things. So you weigh your backpack with the notebook, 5.2 kilograms, and without it, 5.1 kilograms, each to the nearest tenth. You conclude that the notebook weighs 0.1 kilogram. What are the smallest and largest weights that fit your readings? What does this tell you about subtracting two measurements that are nearly equal? Use an idea from this section to do better with the same scale.</p></statement>
+      <hint><p>The smallest difference happens when the first weight is as low as it can be, and the second is as high as it can be.</p></hint>
+      <solution><p>The first weight is between 5.15 and 5.25, and the second is between 5.05 and 5.15. So the difference could be nearly as small as <m>5.15-5.15=0</m>, and nearly as large as <m>5.25-5.05=0.2</m>. The notebook weighs something from 0 to 0.2 kilogram, which you could have guessed. When you subtract, the errors still add up, and if the difference is small, they can swallow it. To do better, use the stack trick: weigh 20 notebooks of the same kind at once, and divide by 20. Now the 0.05 is shared among 20 notebooks, for an error of only 0.0025 kilogram each.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="hc-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="hc-praxis-could">
+      <statement><p>The length of a board is 4.8 meters, to the nearest tenth of a meter. Which could be the actual length of the board?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>4.73 meters</p></statement><feedback><p>This rounds to 4.7.</p></feedback></choice>
+        <choice correct="yes"><statement><p>4.77 meters</p></statement><feedback><p>Yes. It's between 4.75 and 4.85, so the nearest tenth is 4.8.</p></feedback></choice>
+        <choice><statement><p>4.86 meters</p></statement><feedback><p>This rounds to 4.9.</p></feedback></choice>
+        <choice><statement><p>4.08 meters</p></statement><feedback><p>This is close to 4 meters. The 8 is in the hundredths place.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hc-praxis-estimate">
+      <statement><p>Which is the best estimate of the height of a kitchen counter?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>9 centimeters</p></statement><feedback><p>That's about the width of a hand.</p></feedback></choice>
+        <choice><statement><p>9 meters</p></statement><feedback><p>That's as tall as a three-story building.</p></feedback></choice>
+        <choice><statement><p>900 centimeters</p></statement><feedback><p>That's 9 meters. Compare with a door, which is about 2 meters tall.</p></feedback></choice>
+        <choice correct="yes"><statement><p>90 centimeters</p></statement><feedback><p>Yes. It's a little less than a meter, or nearly half the height of a door.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hc-praxis-student">
+      <statement><p>A student measures a book with a ruler marked in centimeters and says that the book is 24.317 centimeters long. Which response best addresses the problem with this measurement?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><q>What marks are on your ruler? Which digits did you see, and which did you guess?</q></p></statement><feedback><p>Yes. It leads the student to see that this ruler can't support that many digits.</p></feedback></choice>
+        <choice><statement><p><q>You should have used inches, because books are measured in inches.</q></p></statement><feedback><p>Centimeters are a fine unit for a book. The trouble is with the digits.</p></feedback></choice>
+        <choice><statement><p><q>Great! The more decimal places, the better the measurement.</q></p></statement><feedback><p>Digits that nobody measured don't make a measurement better.</p></feedback></choice>
+        <choice><statement><p><q>Measure it again and see if you get the same number.</q></p></statement><feedback><p>Measuring twice is a good habit, but it doesn't address how many digits the ruler can show.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hc-praxis-tiles">
+      <statement><p>A tile is 6 inches wide, to the nearest half inch. If 12 of these tiles are placed side by side, what's the greatest total width possible, in inches? <fillin mode="number" answer="75" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each tile could be as wide as 6.25 inches, and <m>12\times 6.25=75</m>.</p></feedback></test>
+          <test><numcmp value="72"/><feedback><p>That's if each tile is exactly 6 inches. How much wider could each one be?</p></feedback></test>
+          <test><numcmp value="78"/><feedback><p>You added a half inch to each tile. To the nearest half inch means within <em>half</em> of a half inch.</p></feedback></test>
+          <test><numcmp value="72.25"/><feedback><p>You added the extra once. Every one of the 12 tiles could be too wide.</p></feedback></test>
+          <feedback><p>Not yet. What's the widest that one tile could be and still round to 6?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Half of a half inch is 0.25 inch, so a tile is at most 6.25 inches wide. Twelve of them are at most <m>12\times 6.25=75</m> inches.</p></solution>
+    </exercise>
+  </exercises>
+</section>

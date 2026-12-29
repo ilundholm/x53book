@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-tear-it-up">
+  <title>Tear It Up</title>
+
+  <introduction>
+    <p>Three friends want to share one sheet of paper fairly. The catch is that they only know how to tear things into <em>four</em> equal pieces. So they tear the sheet in four and take one piece each. Then they tear the leftover piece in four, and take one each. Then they do it again. And again. How much paper does each of them end up with?</p>
+  </introduction>
+
+  <subsection xml:id="tear-play">
+    <title>Play</title>
+
+    <exploration xml:id="tear-play-share" label="tear-play-share">
+      <title>Sharing forever</title>
+      <introduction>
+        <p>You're A. It's a good idea to do this with a real sheet of paper, too, for as long as your fingers can stand it.</p>
+        <figure xml:id="fig-tear-share">
+          <caption>Tear It Up. The strip at the bottom is as long as one whole sheet.</caption>
+          <interactive xml:id="int-tear" label="int-tear" iframe="widgets/tear-it-up.html" width="100%" aspect="3:4">
+            <shortdescription>A sheet torn into equal pieces again and again, with a strip showing how one friend's pile grows</shortdescription>
+            <static>
+              <p>Get in a group of three with one sheet of paper. Tear it into four equal pieces, take one each, and tear the leftover into four. Keep going. After each round, line up your own pieces and write down how much of the <em>original</em> sheet you have.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you tear anything, drag the flag to your guess for A's final pile. Then do four rounds. Write down the size of each piece you take, and the size of your pile so far, as fractions of the original sheet.</p></statement>
+        <answer><p>The pieces are <m>\frac14,\ \frac1{16},\ \frac1{64},\ \frac1{256}</m>. The pile goes <m>\frac14,\ \frac5{16},\ \frac{21}{64},\ \frac{85}{256}</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>In Round 2, you took <m>\frac14</m> of a piece that was already <m>\frac14</m> of the sheet. Explain why your new piece is <m>\frac1{16}</m> of the sheet. What does each 4 in <m>4\times4</m> count?</p></statement>
+        <hint><p>What if <em>everybody</em> had torn their fourth into four, and not only the leftover?</p></hint>
+        <answer><p>Then the sheet would be 4 groups of 4 small pieces, or 16 in all. One 4 counts the big pieces in the sheet, and the other counts the small pieces in each big one.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do a few more rounds, and press <q>Look closer.</q> Then press it again. What's strange about what you see?</p></statement>
+        <answer><p>The picture doesn't seem to change. The leftover is torn just the way the whole sheet was, so a close-up of the corner looks like the whole thing.</p></answer>
+      </task>
+      <task>
+        <statement><p>Suppose that you never stopped. What fraction of the sheet would end up in your pile? Convince a skeptic, and don't use a formula.</p></statement>
+        <hint><p>Compare the three piles after every round. What's happening to the leftover?</p></hint>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="tear-of">
+    <title>What's a fourth of a fourth?</title>
+
+    <p><m>3\times5</m> means 3 groups of 5, and there's no reason to change that for fractions. If a group is 5 cookies, then <m>\frac12\times5</m> is half <em>of</em> a group of 5. And <m>\frac14\times\frac14</m> is one fourth <em>of</em> one fourth, which is just what you did in Round 2.</p>
+
+    <figure xml:id="fig-tear-sixteen">
+      <caption><m>\frac14\times\frac14=\frac1{16}</m>. The dashed lines show what would happen if every fourth got torn.</caption>
+      <image source="img/ch06-sixteenth.svg" width="58%">
+        <shortdescription>A square torn in four, with dashed lines cutting each fourth into four. One of the 16 small squares is shaded.</shortdescription>
+      </image>
+    </figure>
+
+    <p>The shaded piece is <m>\frac14</m> if the whole is the leftover, and it's <m>\frac1{16}</m> if the whole is the sheet. That's the question from <xref ref="sec-the-better-shooter" text="title"/> again: a fraction of <em>what</em>? Multiplying changes the whole back to the one you started with.</p>
+
+    <p>Here's one that isn't so tidy. You have <m>\frac45</m> of a pan of brownies, and you give your roommate <m>\frac23</m> of what you have. How much of a full pan is that?</p>
+
+    <figure xml:id="fig-tear-brownies">
+      <caption><m>\frac23</m> of <m>\frac45</m> of a pan</caption>
+      <image source="img/ch06-of-area.svg" width="82%">
+        <shortdescription>A rectangle with 5 columns and 3 rows. Four columns are shaded, and two rows of those four are striped, making 8 of 15 cells.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Cut the pan down into 5 columns, and shade the 4 that you have. To take <m>\frac23</m> of that, cut across into 3 rows and take 2 of them. The cuts go all the way across the pan, so the <em>whole pan</em> is now 3 rows of 5, or 15 equal pieces. Your roommate gets 2 rows of 4, or 8 of them. That's <m>\frac8{15}</m> of a pan.</p>
+
+    <theorem xml:id="thm-tear-multiply">
+      <title>Multiplying fractions</title>
+      <statement><p><idx><h>fraction</h><h>multiplying</h></idx>To multiply two fractions, multiply the numerators and multiply the denominators:
+        <md>\frac ab\times\frac cd=\frac{a\times c}{b\times d}.</md></p></statement>
+      <proof>
+        <p>Suppose first that neither fraction is more than 1. Draw a rectangle for the whole. Cut it into <m>d</m> equal columns and shade <m>c</m> of them. That's <m>\frac cd</m>. Now cut the rectangle into <m>b</m> equal rows. To get <m>\frac ab</m> of the shaded part, take <m>a</m> of the rows.</p>
+        <p>The whole has <m>b</m> rows of <m>d</m> pieces, all the same size, so each piece is <m>\frac1{b\times d}</m>. You took <m>a</m> rows of <m>c</m> pieces. That's <m>a\times c</m> copies of <m>\frac1{b\times d}</m>.</p>
+        <p>If one of the fractions is more than 1, draw more than one whole, side by side or stacked up. The cuts make the same size pieces in every whole, and the count is still <m>a</m> rows of <m>c</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>So the bottoms tell you how many pieces are in the whole, and the tops tell you how many you took. Notice that you never needed a common denominator. Adding combines pieces, so they have to match. Multiplying <em>cuts</em> pieces, and you can cut a piece of any size.</p>
+
+    <example xml:id="ex-tear-notice">
+      <title>Look before you multiply</title>
+      <statement><p>Your phone was <m>\frac23</m> charged this morning, and it has used <m>\frac34</m> of that. What fraction of a full charge has it used?</p></statement>
+      <solution>
+        <p>The rule gives <m>\frac34\times\frac23=\frac{6}{12}=\frac12</m>.</p>
+        <p>You can also see it without the rule. Cut each of the 2 thirds in half. Now the charge is 4 equal pieces, and each one is <m>\frac16</m> of a full battery. The phone used 3 of the 4, and <m>\frac36</m> is <m>\frac12</m>.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="tear-smaller">
+    <title>Doesn't multiplying make things bigger?</title>
+
+    <p>It used to. For years, a child multiplies and the answer is almost always bigger. Then one day <m>\frac14\times\frac14</m> is <m>\frac1{16}</m>, and it feels like a betrayal.</p>
+
+    <p>Think about groups. If you take 3 groups of 8, you have more than 8. If you take <m>1\frac14</m> groups of 8, you still have more than 8. One group is exactly 8. And if you take only <m>\frac34</m> of a group, you have less than a group. So multiplying by a number greater than 1 makes a positive amount bigger, multiplying by 1 leaves it alone, and multiplying by a positive number less than 1 makes it smaller. We'd just never tried anything but whole numbers.</p>
+
+    <p>That gives you a way to check mixed numbers, too. A poster is <m>2\frac12</m> feet wide and <m>1\frac13</m> feet tall. Its area should be more than <m>2\frac12</m> square feet, since that's how much a poster 1 foot tall would have.</p>
+
+    <figure xml:id="fig-tear-poster">
+      <caption>A poster that's <m>1\frac13</m> feet by <m>2\frac12</m> feet, in square feet</caption>
+      <image source="img/ch06-mixed-area.svg" width="88%">
+        <shortdescription>A rectangle in four parts with areas 2, one half, two thirds and one sixth, and sides marked 2, one half, 1 and one third</shortdescription>
+      </image>
+    </figure>
+
+    <p>It has four pieces, just as in <xref ref="sec-cut-the-rectangle" text="title"/>. They add up to
+      <md>2+\tfrac12+\tfrac23+\tfrac16=3\tfrac13.</md>
+      If you multiply only the wholes and only the fractions, you get <m>2\frac16</m>. That's smaller than <m>2\frac12</m>, so you'd know that something's missing. (It's the two long pieces.) A quicker way is to write both numbers as fractions, <m>\frac43\times\frac52=\frac{20}6=3\frac13</m>. That's the same rectangle, counted in little pieces that are each <m>\frac16</m> of a square foot.</p>
+  </subsection>
+
+  <subsection xml:id="tear-forever">
+    <title>So who gets how much?</title>
+
+    <p>Back to the three friends. Here's the argument for the skeptic. After every round, the three piles match, because everybody has taken the same pieces. The leftover gets four times smaller each round. If you wait long enough, it's smaller than a grain of sand, and then smaller than any size you name. So if this really went on forever, there'd be three matching piles and nothing left over. Everybody gets a third of the sheet:
+      <md>\frac14+\frac1{16}+\frac1{64}+\cdots=\frac13.</md></p>
+
+    <p>Look again at the picture in the interactive. In every L-shaped layer, exactly one of the three squares is yours. The layers fill the sheet, so a third of the sheet is yours. No formula needed.</p>
+
+    <p>That argument doesn't care about the number 4. Let's use it for something bold.</p>
+
+    <exploration xml:id="tear-play-nine" label="tear-play-nine">
+      <title>Nine friends</title>
+      <introduction>
+        <p>Nine friends share a sheet of paper, and they only know how to tear things into <em>ten</em> equal pieces. In the interactive, choose <q>9 friends, tear in 10.</q></p>
+      </introduction>
+      <task>
+        <statement><p>What will be in A's pile if they go on forever? Write it as a decimal. Then use the argument above to write it as a fraction.</p></statement>
+        <answer><p>As a decimal, it's <m>0.1+0.01+0.001+\cdots=0.111\ldots</m> There are nine equal piles and nothing left over, so it's also <m>\frac19</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Put two piles together. What decimal is that? What fraction? Now do it with three piles.</p></statement>
+        <answer><p>Two piles are <m>0.222\ldots=\frac29</m>. Three piles are <m>0.333\ldots=\frac39=\frac13</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now put all nine piles back together. What decimal do you get? How much paper is that? Decide how you feel about it before you read on.</p></statement>
+        <hint><p>Nine piles, each with <m>0.111\ldots</m> of a sheet. Nothing was thrown away.</p></hint>
+      </task>
+    </exploration>
+
+    <p>Nine piles of <m>0.111\ldots</m> make <m>0.999\ldots</m>, with 9s that never stop. And nine piles of <m>\frac19</m> make the whole sheet. They're the same nine piles.</p>
+
+    <theorem xml:id="thm-tear-nines">
+      <title>Point nine repeating</title>
+      <statement><p><idx><m>0.999\ldots</m></idx><md>0.999\ldots=1</md></p></statement>
+      <proof>
+        <p>It can't be more than 1, because the nine friends had only one sheet. Suppose that it were less than 1. Then there would be a gap between them. Think of the gap as a scrap of paper that never gets handed out, no matter how long the friends keep going.</p>
+        <p>But after 1 round, the leftover is only <m>\frac1{10}</m> of the sheet. After 2 rounds it's <m>\frac1{100}</m>, and after 3 it's <m>\frac1{1000}</m>. Whatever size scrap you have in mind, sooner or later the entire leftover is smaller than it. So there's no such scrap. There's no gap, and two numbers with no gap between them are the same number.</p>
+      </proof>
+    </theorem>
+
+    <p>It isn't <q>almost 1</q> or <q>1 if you round.</q> It's another way to write 1, in the same way that <m>\frac22</m> is. It bothers most people at first. Try asking a friend: <q>You agree that <m>\frac13</m> is <m>0.333\ldots</m>? Then what's three times that?</q> We'll come back to decimals that repeat in <xref ref="sec-numbers-that-are-not-fractions" text="title"/>.</p>
+  </subsection>
+
+  <subsection xml:id="tear-lens">
+    <title>Teacher's Lens</title>
+    <p>The rule is so short that a child can get every answer right without having any idea what's going on.</p>
+
+    <activity xml:id="tear-lens-act" label="tear-lens-act">
+      <title>Right rule, wrong story</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo works out <m>\frac14\times\frac14=\frac1{16}</m> and frowns. <q>That can't be right. Sixteenths are tiny, and multiplying makes things bigger.</q></p></stack>
+          </sidebyside>
+          <p>What does Milo understand that many children don't? What would you have him do?</p>
+        </statement>
+        <solution><p>Milo knows that <m>\frac1{16}</m> is less than <m>\frac14</m>, even though 16 is more than 4, and he checks whether an answer makes sense. Don't talk him out of that habit. Have him tear off a fourth of a sheet of paper, and then a fourth <em>of</em> that. He'll be holding the answer. Then ask, <q>When does multiplying make things bigger? When doesn't it?</q> and let him try 2 groups of 8, 1 group of 8, and half a group of 8.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa writes <m>3\frac12\times2\frac12=6\frac14</m>. <q>3 times 2 is 6, and a half times a half is a fourth.</q></p></stack>
+          </sidebyside>
+          <p>Show that her answer is too small without finding the right one. Then draw the picture that would let her find what's missing.</p>
+        </statement>
+        <solution><p><m>3\frac12\times2</m> is already 7, and she's supposed to have even more than that. In a rectangle that's <m>3\frac12</m> by <m>2\frac12</m>, she has counted the big corner and the tiny corner. The two strips are missing: 3 by <m>\frac12</m> is <m>1\frac12</m>, and <m>\frac12</m> by 2 is 1. The product is <m>6+1\frac12+1+\frac14=8\frac34</m>. Rosa's rule <em>does</em> work for adding: <m>3\frac12+2\frac12</m> is <m>5+1</m>. That's probably where it came from.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat weighs in. <q>Of course <m>0.999\ldots</m> is less than 1. It's just <em>below</em> it! No matter how many 9s you write, you never get there.</q></p></stack>
+          </sidebyside>
+          <p>What part of that is true? Where does it go wrong?</p>
+        </statement>
+        <solution><p>It's true that no matter how many 9s you <em>write</em>, you're short of 1. Eight 9s leave a gap of <m>0.00000001</m>. But <m>0.999\ldots</m> isn't any of those numbers. It's what you have when the 9s don't stop, so there isn't a last 9 with a gap after it. You might ask Pat: <q>If they're different numbers, then there should be another number between them. What is it?</q> (See <xref ref="sec-always-one-between" text="title"/>.) There isn't one. Name any gap you like, and enough 9s will get closer to 1 than that.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You want a story problem for <m>\frac12\times\frac34</m>. Which of these works? Which operation does the other one need?</p>
+          <p>(1) There's <m>\frac34</m> of a pizza in the fridge. Ada eats <m>\frac12</m> of it.</p>
+          <p>(2) There's <m>\frac34</m> of a pizza in the fridge. Ada eats <m>\frac12</m> of a pizza.</p>
+          <p>How would you help children notice the difference?</p>
+        </statement>
+        <solution><p>Story 1 works. The <m>\frac12</m> is a fraction <em>of what's there</em>, so Ada eats <m>\frac12\times\frac34=\frac38</m> of a pizza. In Story 2, both fractions are fractions of a whole pizza, so you'd subtract to find what's left: <m>\frac34-\frac12=\frac14</m>. The numbers and nearly all the words are the same. Have children draw both, and ask one question about each <m>\frac12</m>: <q>half of what?</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="tear-check">
+    <title>Check Yourself</title>
+
+    <exercise label="tear-check-of">
+      <title>A fraction of a fraction</title>
+      <statement><p>What fraction is <m>\frac23</m> of <m>\frac57</m>? <fillin mode="number" answer="10" width="4"/> over <fillin mode="number" answer="21" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes, 2 rows of 5.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's <m>2+5</m>. Picture 2 rows with 5 pieces in each one.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That would be the numerator if you rewrote <m>\frac23</m> with a denominator of 21. For multiplying, you don't need to do that.</p></feedback></test>
+          <feedback><p>Not yet. Shade 5 of 7 columns, and take 2 of 3 rows. How many pieces did you take?</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes, 3 rows of 7 in the whole.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's <m>3+7</m>. If the whole has 7 columns and 3 rows, how many pieces is that?</p></feedback></test>
+          <feedback><p>Not yet. How many pieces are in the <em>whole</em>, once it has 7 columns and 3 rows?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Draw a rectangle with 7 columns and 3 rows.</p></hint>
+      <solution><p><m>\frac23\times\frac57=\frac{10}{21}</m></p></solution>
+    </exercise>
+
+    <exercise label="tear-check-picture">
+      <title>Read the rectangle</title>
+      <statement>
+        <p>The striped part shows a fraction of a fraction. Which product is it?</p>
+        <image source="img/ch06-read-area.svg" width="62%"><shortdescription>A rectangle with 4 columns and 5 rows. Three columns are shaded, and in those columns the top 2 rows are striped.</shortdescription></image>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac23\times\frac34</m></p></statement><feedback><p>The <m>\frac34</m> is there. Now count the rows. Two rows out of how many?</p></feedback></choice>
+        <choice><statement><p><m>\frac25\times\frac14</m></p></statement><feedback><p>How many columns are shaded? The <m>\frac14</m> is the part that isn't.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac25\times\frac34</m></p></statement><feedback><p>Yes: <m>\frac25</m> of <m>\frac34</m>. It's 6 pieces out of 20.</p></feedback></choice>
+        <choice><statement><p><m>\frac35\times\frac34</m></p></statement><feedback><p>That's the part of the shaded columns that <em>isn't</em> striped.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tear-check-size">
+      <title>Bigger or smaller?</title>
+      <statement><p>Without multiplying, decide which products are greater than <m>\frac78</m>. Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>\frac65\times\frac78</m></p></statement><feedback><p>Yes. That's more than one whole group of <m>\frac78</m>.</p></feedback></choice>
+        <choice><statement><p><m>\frac{99}{100}\times\frac78</m></p></statement><feedback><p>That's a little less than one group of <m>\frac78</m>.</p></feedback></choice>
+        <choice><statement><p><m>\frac78\times\frac78</m></p></statement><feedback><p>That's only part of a group of <m>\frac78</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac78\times1\frac12</m></p></statement><feedback><p>Yes. Switch the order: <m>1\frac12</m> groups of <m>\frac78</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tear-check-mixed">
+      <title>All four pieces</title>
+      <statement><p>Find <m>3\frac12\times2\frac13</m>. The answer is 8 and one more fraction. If that fraction is in sixths, what's its numerator? <fillin mode="number" answer="1" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes, <m>8\frac16</m>. The four pieces are 6, 1, 1 and <m>\frac16</m>.</p></feedback></test>
+          <test><numcmp value="49"/><feedback><p>There are 49 sixths in all. How many are left after you take out 8 wholes?</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p><m>\frac12+\frac13=\frac56</m>, but the fractions need to be multiplied. Draw the rectangle.</p></feedback></test>
+          <feedback><p>Not yet. The rectangle has four pieces: <m>3\times2</m>, <m>3\times\frac13</m>, <m>\frac12\times2</m>, and one more.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Try <m>\frac72\times\frac73</m>, or draw the four pieces.</p></hint>
+      <solution><p><m>\frac72\times\frac73=\frac{49}6=8\frac16</m></p></solution>
+    </exercise>
+
+    <exercise label="tear-check-seven">
+      <title>Seven of the nine piles</title>
+      <statement correct="yes"><p>True or false? <m>0.777\ldots</m> is exactly equal to <m>\frac79</m>.</p></statement>
+      <feedback><p>It's true. Each of the nine friends has <m>0.111\ldots=\frac19</m> of the sheet, and seven of their piles make <m>0.777\ldots</m></p></feedback>
+    </exercise>
+
+    <exercise label="tear-check-match">
+      <title>Half of what?</title>
+      <statement><p>There's <m>\frac45</m> of a tank of gas in the car. Match each story with the expression for how much gas gets <em>used</em> or is <em>left</em>.</p></statement>
+      <cardsort>
+        <match><premise><p>Half of the gas in the car gets used. How much is used?</p></premise><response order="2"><m>\frac12\times\frac45</m></response></match>
+        <match><premise><p>Half a tank gets used. How much is left?</p></premise><response order="3"><m>\frac45-\frac12</m></response></match>
+        <match><premise><p>A fifth of the gas in the car gets used. How much is left?</p></premise><response order="1"><m>\frac45\times\frac45</m></response></match>
+      </cardsort>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="tear-practice">
+    <title>Practice</title>
+
+    <exercise label="tear-pr-compute">
+      <title>More or less?</title>
+      <statement><p>Find each product. For each one, say first whether it will be more or less than the second number.</p>
+        <p>(a) <m>\frac35\times\frac27</m></p>
+        <p>(b) <m>\frac89\times\frac34</m></p>
+        <p>(c) <m>6\times\frac5{12}</m></p>
+        <p>(d) <m>1\frac34\times2\frac25</m></p></statement>
+      <answer><p>(a) less, <m>\frac6{35}</m>; (b) less, <m>\frac23</m>; (c) more, <m>2\frac12</m>; (d) more, <m>4\frac15</m></p></answer>
+    </exercise>
+
+    <exercise label="tear-pr-draw">
+      <title>Draw it</title>
+      <statement><p>Draw a rectangle that shows <m>\frac34\times\frac25</m>. Label it so that a friend could point to the <m>\frac25</m>, to the <m>\frac34</m> of it, and to the reason the denominator is 20. Then simplify the answer, and say what the simpler answer means in your picture.</p></statement>
+      <solution><p>Make 5 columns and shade 2. Make 4 rows and stripe 3 of them inside the shaded columns. The whole has <m>4\times5=20</m> pieces, and <m>3\times2=6</m> are striped. <m>\frac6{20}=\frac3{10}</m>. In the picture, pair up the pieces, two by two, side by side. The striped part has 3 pairs. If the whole rectangle could be paired up that way, there'd be 10 pairs. (With 5 columns, one column is left alone, but its 4 pieces make 2 pairs going up and down.)</p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-game">
+      <title>Battery check</title>
+      <statement><p>Your laptop is <m>\frac23</m> charged when class starts. During class, it uses <m>\frac25</m> of the charge it has. What fraction of a full charge is left at the end of class? Find it in two different ways.</p></statement>
+      <hint><p>You could find what's used and subtract. Or you could ask what fraction of the starting charge is <em>not</em> used.</p></hint>
+      <solution><p>One way: it uses <m>\frac25\times\frac23=\frac4{15}</m>, and <m>\frac23-\frac4{15}=\frac{10}{15}-\frac4{15}=\frac6{15}=\frac25</m>. Another way: <m>\frac35</m> of the charge is left, and <m>\frac35\times\frac23=\frac6{15}=\frac25</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-roommate">
+      <title>The polite roommate</title>
+      <statement><p>There's a big cookie on the counter. Every day, your roommate politely eats half of what's there. (<q>I didn't finish it!</q>) What fraction of the cookie is left after 5 days? How much has been eaten? If this went on forever, how much would be eaten in all? Write the last answer as an addition problem.</p></statement>
+      <solution><p>After 5 days, <m>\frac12\times\frac12\times\frac12\times\frac12\times\frac12=\frac1{32}</m> is left, and <m>\frac{31}{32}</m> has been eaten. Forever, the leftover shrinks to nothing, so the whole cookie gets eaten: <m>\frac12+\frac14+\frac18+\frac1{16}+\cdots=1</m>. (In the interactive, it's <q>Just you, tear in 2.</q>)</p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-two">
+      <title>Two friends, three pieces</title>
+      <statement><p>Two friends tear a sheet into <em>three</em> equal pieces, take one each, and tear the leftover into three, forever. What addition problem do they make, and what's the total? Now make up the version that adds up to <m>\frac15</m>.</p></statement>
+      <solution><p><m>\frac13+\frac19+\frac1{27}+\frac1{81}+\cdots=\frac12</m>, since there are two matching piles and nothing left. For <m>\frac15</m>, you need five matching piles and one leftover piece each time, so five friends tear into six: <m>\frac16+\frac1{36}+\frac1{216}+\cdots=\frac15</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-gap">
+      <title>How close to a third?</title>
+      <statement><p>After Round 4 with three friends, your pile is <m>\frac{85}{256}</m> of the sheet. How far is that from <m>\frac13</m>? Do it by subtracting. Then find a way to do it by thinking about the leftover.</p></statement>
+      <solution><p>By subtracting, <m>\frac13-\frac{85}{256}=\frac{256}{768}-\frac{255}{768}=\frac1{768}</m>. By thinking, the leftover is <m>\frac1{256}</m>, and your fair share of the leftover is a third of it: <m>\frac13\times\frac1{256}=\frac1{768}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-why">
+      <title>Explain why</title>
+      <statement><p>A friend asks, <q>When you add fractions, you need a common denominator. When you multiply them, you don't. Why? Is that just how it is?</q> Write a reply that would fit in a text message or two.</p></statement>
+      <solution><p>One possible reply: <q>When you add, you're counting pieces together, so they have to be the same size, or the count doesn't mean anything. When you multiply, you're taking a part of a part. You just cut the pieces you have into smaller ones, and any piece can be cut.</q></p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-class">
+      <title>In the classroom</title>
+      <statement><p>To show <m>\frac12\times\frac13</m>, a fifth grader folds a strip of paper into thirds, shades one third, and then folds only that third in half. The child says, <q>I have 4 pieces now, and one of them is my answer, so it's <m>\frac14</m>.</q> What did the child do well? What question would help?</p></statement>
+      <solution><p>The child understood that <m>\frac12\times\frac13</m> is half of a third, and is pointing to exactly the right piece of paper. The trouble is with its name. The four pieces aren't the same size, so one of them isn't <m>\frac14</m>. Try asking, <q>How many pieces like this one would it take to make the whole strip?</q> The child can check by folding the other thirds in half, too. There will be 6 equal pieces, so it's <m>\frac16</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tear-pr-both">
+      <title><m>\star</m> Two leftovers</title>
+      <statement><p>Three friends again. This time they tear the sheet into <em>five</em> equal pieces, take one each, and then tear <em>both</em> leftover pieces into five. In the second round there are 10 small pieces, so each friend can take 2, and that leaves 4 to tear up in the third round.</p>
+        <p>How much does each friend take in Rounds 1, 2 and 3? If it goes on forever, does everybody still get a third? Then figure out why it works for any number of pieces, as long as it's more than 3.</p></statement>
+      <hint><p>After each round, what fraction of the last leftover is left over now?</p></hint>
+      <solution>
+        <p>They take <m>\frac15</m>, then <m>2\times\frac1{25}=\frac2{25}</m>, and then <m>4\times\frac1{125}=\frac4{125}</m>. (There are 4 leftover pieces, torn into 20, so each friend can take 4 and leave 8. That's 12 taken out of 20.) After each round, <m>\frac25</m> of the last leftover is left: <m>\frac25,\ \frac4{25},\ \frac8{125}</m>, and so on. It shrinks toward nothing, and the piles always match, so everybody gets a third:
+          <md>\frac15+\frac2{25}+\frac4{125}+\cdots=\frac13.</md></p>
+        <p>With <m>n</m> pieces, everyone takes one of each <m>n</m>, and <m>n-3</m> of each <m>n</m> are left. The leftover is multiplied by <m>\frac{n-3}n</m> every time. That's less than 1, so the leftover shrinks toward nothing. (When <m>n</m> is large, it takes a while.) The piles match all along, so in the end each one is a third. With exactly 3 pieces, they'd be done after one round.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="tear-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="tear-px-garden">
+      <statement><p>Vegetables are planted in <m>\frac56</m> of a school garden, and <m>\frac25</m> of the vegetable part is planted with beans. What fraction of the whole garden is planted with beans?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>\frac13</m></p></statement><feedback><p>Yes: <m>\frac25\times\frac56=\frac{10}{30}=\frac13</m>. You can also see 2 of the 5 planted sixths, or <m>\frac26</m>.</p></feedback></choice>
+        <choice><statement><p><m>\frac25</m></p></statement><feedback><p>That's the fraction of the <em>vegetable part</em>. The question asks about the whole garden.</p></feedback></choice>
+        <choice><statement><p><m>\frac{13}{30}</m></p></statement><feedback><p>That's <m>\frac56-\frac25</m>. Both fractions would have to be fractions of the whole garden for that to mean anything.</p></feedback></choice>
+        <choice><statement><p><m>\frac7{11}</m></p></statement><feedback><p>That adds the tops and the bottoms. What does <q><m>\frac25</m> of the vegetable part</q> tell you to do?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tear-px-story">
+      <statement><p>A teacher asks students to write a word problem that can be solved by finding <m>\frac34\times\frac12</m>. Which student's problem is correct?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>I had <m>\frac34</m> of a yard of string and used <m>\frac12</m> yard. How much is left?</p></statement><feedback><p>Both fractions are fractions of a yard here, so this one is <m>\frac34-\frac12</m>.</p></feedback></choice>
+        <choice><statement><p>I walked <m>\frac34</m> mile and then <m>\frac12</m> mile. How far did I walk?</p></statement><feedback><p>This one puts two distances together, so it's <m>\frac34+\frac12</m>.</p></feedback></choice>
+        <choice><statement><p>I have <m>\frac34</m> of a pound of clay. How many <m>\frac12</m>-pound balls can I make?</p></statement><feedback><p>This one asks how many halves fit in <m>\frac34</m>, so it's division.</p></feedback></choice>
+        <choice correct="yes"><statement><p>I had <m>\frac12</m> of a pie and ate <m>\frac34</m> of what I had. How much of a pie did I eat?</p></statement><feedback><p>Yes. The <m>\frac34</m> is a fraction of the <m>\frac12</m> pie.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tear-px-size">
+      <statement><p>If <m>n</m> is a positive number, which expression is always less than <m>n</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>n\times\frac{9}{8}</m></p></statement><feedback><p><m>\frac98</m> is greater than 1, so this is more than one group of <m>n</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>n\times\frac{8}{9}</m></p></statement><feedback><p>Yes. It's only <m>\frac89</m> of <m>n</m>, whatever <m>n</m> is.</p></feedback></choice>
+        <choice><statement><p><m>n\times n</m></p></statement><feedback><p>Sometimes it's less, as when <m>n</m> is <m>\frac12</m>. Try <m>n=3</m>, though.</p></feedback></choice>
+        <choice><statement><p><m>n\times1\frac1{100}</m></p></statement><feedback><p>That's one group of <m>n</m>, and a little more.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tear-px-banner">
+      <statement><p>A rectangular banner is <m>4\frac12</m> feet long and <m>1\frac13</m> feet wide. What is its area, in square feet? <fillin mode="number" answer="6" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>\frac92\times\frac43=\frac{36}6=6</m>.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's the area of the 4-by-1 part only. What about the rest of the banner?</p></feedback></test>
+          <test><numcmp min="4.1" max="4.2"/><feedback><p>That's <m>4\times1</m> and <m>\frac12\times\frac13</m>. Two long pieces of the banner are missing.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>That's the number of small pieces. How many of them are in one square foot?</p></feedback></test>
+          <feedback><p>Not yet. Write both lengths as fractions, or draw the rectangle and find four pieces.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p><m>4\frac12=\frac92</m> and <m>1\frac13=\frac43</m></p></hint>
+      <solution><p>6 square feet. The four pieces are 4, <m>\frac43</m>, <m>\frac12</m> and <m>\frac16</m>.</p></solution>
+    </exercise>
+  </exercises>
+</section>

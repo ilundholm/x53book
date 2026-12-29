@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Merch Table</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.tabs{gap:6px;margin:0 0 .5rem}.tabs button{padding:.3rem .6rem;font-size:.95rem}.tabs button[aria-pressed=true]{background:#B34A0E;color:#fff}
+#order{min-height:3em;margin:.3rem 0}
+.tags{display:flex;gap:12px;flex-wrap:wrap;margin:.3rem 0 .5rem}
+.tag{background:#fff;border:2px solid #23262B;border-radius:6px 16px 16px 6px;padding:.1rem 1.1rem .2rem .8rem;font-size:.85rem;color:#5B5F66;min-width:96px}
+.tag b{display:block;font-size:1.7rem;line-height:1.15;color:#B34A0E;letter-spacing:.06em}
+#tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid #E8C9B2;border-radius:12px;padding:8px 6px;max-width:440px}
+#tray>div{text-align:center;min-width:0}
+#tray svg{display:block;width:100%;height:auto}
+#tray .n{font-weight:800;font-size:1.15rem;margin:2px 0 4px}
+#tray button{width:100%;padding:.2rem .1rem;font-size:.86rem;margin-top:5px;line-height:1.15}#tray button.pm{font-size:1.25rem}
+#msg{min-height:4.3em;font-weight:600;margin:.5rem 0 .2rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row tabs" role="group" aria-label="Kind of order"><button id="m-pay">Exact price</button><button id="m-two">Two things</button><button id="m-change">Make change</button></div>
+  <p id="order"></p>
+  <div class="tags" id="tags"></div>
+  <div id="tray"></div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button class="main" id="ok"></button><button id="next">New order</button></div>
+</main>
+<script>
+// A merch table on a planet that counts in base four. Coins are worth 64, 16, 4 and 1. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, V = [64, 16, 4, 1], r = Kit.rng();
+var THINGS = ['Hoodie', 'Poster', 'Hat', 'Tour shirt', 'Patch', 'Tote bag', 'Socks', 'Keychain'];
+var mode = 'pay', price, second, names, pay, coins, done, taken, filled = 0;
+function digits(n) { return V.map(function (v, i) { return Math.floor(n / v) % 4; }); }
+function tag(n) { var s = digits(n).join('').replace(/^0+/, ''); return s || '0'; }
+function worth(a) { return a.reduce(function (s, k, i) { return s + k * V[i]; }, 0); }
+function count(a) { return a.reduce(function (s, k) { return s + k; }, 0); }
+function plural(k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); }
+function order() {
+  done = taken = false; names = r.shuffle(THINGS); second = 0; pay = null;
+  if (mode === 'pay') { do price = r.int(6, filled ? 255 : 63); while (digits(price).filter(Boolean).length < 2); coins = [0, 0, 0, 0]; }
+  if (mode === 'two') {
+    do { price = r.int(5, 120); second = r.int(5, 120); } while (price + second > 255 || !digits(price).some(function (d, i) { return d + digits(second)[i] > 3; }));
+    coins = digits(price).map(function (d, i) { return d + digits(second)[i]; });
+  }
+  if (mode === 'change') {
+    var big = r.int(0, 1); price = big ? r.int(18, 62) : r.int(3, 14); if (price % 4 === 0) price++;
+    pay = big ? 64 : 16; coins = big ? [1, 0, 0, 0] : [0, 1, 0, 0];
+  }
+  $('order').textContent = { pay: 'A fan wants this. Which coins should they hand you?', two: 'A fan buys two things and pays for each one separately. All of their coins are in the tray. Trade until there are as few coins as possible.',
+    change: 'The fan pays with one ' + pay + ' coin. Break it into smaller coins until you can take out the exact price. What\u2019s left is their change.' }[mode];
+  $('msg').textContent = ''; draw();
+}
+function say(t) { $('msg').textContent = t; }
+function move(i, kind) {
+  if (done) return;
+  if (kind === 'add' && coins[i] < 9) coins[i]++;
+  if (kind === 'sub' && coins[i] > 0) coins[i]--;
+  if (kind === 'up' && i > 0 && coins[i] >= 4) { coins[i] -= 4; coins[i - 1]++; }
+  if (kind === 'down' && i < 3 && coins[i] > 0 && coins[i + 1] < 9) { coins[i]--; coins[i + 1] += 4; }
+  say(''); draw(i, kind);
+}
+function pile(i) {
+  var w = [54, 44, 35, 27][i], svg = Kit.svg('svg', { viewBox: '0 0 70 178', role: 'img', 'aria-label': plural(coins[i], 'coin') + ' worth ' + V[i] });
+  Kit.svg('circle', { cx: 35, cy: 23, r: 21, fill: [c.gold, c.peach, c.mint, c.light][i], stroke: c.ink, 'stroke-width': 1.6 }, svg);
+  Kit.svg('text', { x: 35, y: 30, 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink }, svg, V[i]);
+  Kit.svg('line', { x1: 4, y1: 175, x2: 66, y2: 175, stroke: c.gray, 'stroke-width': 1.5 }, svg);
+  for (var k = 0; k < coins[i]; k++) Kit.svg('rect', { class: 'coin', x: 35 - w / 2, y: 163 - 9.4 * k, width: w, height: 9.4, rx: 3, fill: [c.gold, c.peach, c.mint, c.light][i], stroke: c.ink, 'stroke-width': 1.3 }, svg);
+  return svg;
+}
+function draw(fi, fk) {
+  ['pay', 'two', 'change'].forEach(function (m) { $('m-' + m).setAttribute('aria-pressed', m === mode); });
+  var t = Kit.clear($('tags'));
+  [price].concat(second ? [second] : []).forEach(function (p, i) { var e = Kit.html('div', { class: 'tag' }, t, names[i]); Kit.html('b', {}, e, tag(p)); });
+  var box = Kit.clear($('tray'));
+  V.forEach(function (v, i) {
+    var d = Kit.html('div', {}, box); d.appendChild(pile(i)); Kit.html('div', { class: 'n' }, d, coins[i]);
+    var b = function (kind, text, name, off, cls) { var e = Kit.html('button', { 'aria-label': name, class: cls || '', onclick: function () { move(i, kind); } }, d, text); e.id = kind + v; e.disabled = done || off; };
+    if (mode === 'pay') { b('add', '+', 'Add a coin worth ' + v, coins[i] >= 9, 'pm'); b('sub', '\u2212', 'Take away a coin worth ' + v, !coins[i], 'pm'); }
+    else {
+      if (i < 3) b('down', 'Break 1', 'Break one ' + v + ' coin into four coins worth ' + V[i + 1], !coins[i] || coins[i + 1] > 9); 
+      if (i > 0) b('up', 'Trade 4', 'Trade four coins worth ' + v + ' for one worth ' + V[i - 1], coins[i] < 4);
+    }
+  });
+  if (fk) { var f = $(fk + V[fi]); if (f && !f.disabled) f.focus({ preventScroll: true }); }
+  $('ok').textContent = { pay: 'Pay', two: 'Done trading', change: taken ? 'Done trading' : 'Take out the price' }[mode];
+  $('ok').disabled = done; $('next').className = done ? 'main' : '';
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function finish(t) { done = true; filled++; say(t + ' Orders filled: ' + filled + '.'); draw(); }
+function check() {
+  if (done) return;
+  var d = digits(price), k = count(coins), few = coins.every(function (x) { return x < 4; });
+  if (mode === 'pay') {
+    var off = worth(coins) - price;
+    if (off) return say(k ? 'Not the right amount. That\u2019s ' + Math.abs(off) + (off > 0 ? ' too much.' : ' too little.') + ' (We\u2019re counting in base ten here.)' : 'The tray is empty.');
+    return few ? finish('Exact price, with ' + plural(k, 'coin') + '. Nobody could pay it with fewer.') : say('That\u2019s the right amount, but you used ' + k + ' coins. Can you pay it with fewer?');
+  }
+  if (mode === 'two') return few ? finish('That\u2019s ' + plural(k, 'coin') + ', the fewest possible. One price tag for both things would say ' + tag(price + second) + '.') : say('Not yet. ' + k + ' coins is more than you need. Which pile can you trade?');
+  if (!taken) {
+    var i = [0, 1, 2, 3].filter(function (j) { return coins[j] < d[j]; }).pop();
+    if (i !== undefined) return say('The price needs ' + (d[i] === 1 ? 'one ' : ['', '', 'two ', 'three '][d[i]]) + V[i] + (d[i] === 1 ? ' coin' : ' coins') + ', and the tray has ' + (coins[i] || 'none') + '. What could you break?');
+    coins = coins.map(function (x, j) { return x - d[j]; }); taken = true; few = coins.every(function (x) { return x < 4; });
+  }
+  if (few) finish('The change is ' + plural(count(coins), 'coin') + ', the fewest possible. As a price tag, that\u2019s ' + tag(pay - price) + '.');
+  else { say('That\u2019s the right change, but it\u2019s a lot of coins. Trade some.'); draw(); }
+}
+['pay', 'two', 'change'].forEach(function (m) { $('m-' + m).onclick = function () { mode = m; order(); }; });
+$('ok').onclick = check; $('next').onclick = order;
+order();
+window.selfTest = function () {
+  var bad = [], keep = filled; r = Kit.rng(4);
+  function press(id) { var b = $(id); if (!b || b.disabled) { bad.push('cannot press ' + id); return false; } b.click(); return true; }
+  function tags() { return [].map.call(document.querySelectorAll('.tag b'), function (b) { return parseInt(b.textContent, 4); }); }
+  function shown() { return [].map.call(document.querySelectorAll('#tray svg'), function (s) { return s.querySelectorAll('.coin').length; }); }
+  function val(a) { return a[0] * 64 + a[1] * 16 + a[2] * 4 + a[3]; }
+  function fewest(n) { return (n - n % 64) / 64 + (n % 64 - n % 16) / 16 + (n % 16 - n % 4) / 4 + n % 4; }
+  for (var g = 0; g < 250 && bad.length < 5; g++) ['pay', 'two', 'change'].forEach(function (m) {
+    $('m-' + m).click(); var p = tags(), i, k, want, before;
+    if (m === 'pay') {
+      want = p[0]; press('add1'); if (want !== 1) { $('ok').click(); if (done) bad.push('accepted 1 for ' + want); } press('sub1');
+      var n = want; [64, 16, 4, 1].forEach(function (v) { while (n >= v) { press('add' + v); n -= v; } });
+      if (g % 2 && coins[2] > 0 && coins[3] < 4) { press('sub4'); for (k = 0; k < 4; k++) press('add1'); $('ok').click(); if (done) bad.push('accepted extra coins'); press('add4'); for (k = 0; k < 4; k++) press('sub1'); }
+    } else if (m === 'two') {
+      want = p[0] + p[1]; if (val(shown()) !== want || p.length !== 2) bad.push('tray does not match the tags'); $('ok').click(); if (done) bad.push('accepted untraded coins');
+      for (i = 3; i > 0; i--) while (coins[i] >= 4) press('up' + V[i]);
+    } else {
+      before = val(shown()); want = before - p[0]; $('ok').click(); if (taken) bad.push('took the price too soon');
+      if (coins[0]) press('down64'); press('down16'); press('down4'); $('ok').click(); if (!taken) bad.push('could not take the price ' + p[0]);
+      for (i = 3; i > 0; i--) while (!done && coins[i] >= 4) press('up' + V[i]);
+    }
+    if (val(shown()) !== want) bad.push(m + ' ends with ' + val(shown()) + ', not ' + want);
+    if (!done) $('ok').click();
+    if (!done) bad.push(m + ' did not finish'); if (count(shown()) !== fewest(want)) bad.push(m + ' not fewest');
+    if (m !== 'pay' && $('msg').textContent.indexOf(' ' + want.toString(4) + '.') < 0) bad.push('tag not named: ' + $('msg').textContent);
+  });
+  filled = keep; r = Kit.rng(); mode = 'pay'; order(); return bad;
+};
+</script>
+</body>
+</html>

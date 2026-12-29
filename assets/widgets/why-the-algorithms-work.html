@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trading Board</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.row{margin:.35rem 0;gap:8px}select{font-weight:600;max-width:100%}
+#pic{width:100%;max-width:470px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+#trades,#takes{display:grid;gap:7px;margin:.4rem auto;max-width:470px}#trades{grid-template-columns:1fr 1fr}#takes{grid-template-columns:repeat(3,1fr)}
+#trades button,#takes button{padding:.25rem .2rem;font-size:.95rem;line-height:1.2}
+#bet span{flex:1 0 100%;font-weight:600}#bet button{min-width:64px}
+#stat{display:flex;flex-wrap:wrap;gap:0 20px;font-weight:600;font-size:.97rem}
+#msg{min-height:4.2em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><select id="prob" aria-label="Problem"></select><select id="unit" aria-label="What the blocks are worth"><option value="b">Blocks</option><option value="m">Money</option></select><button id="again">Reset</button></div>
+  <svg id="pic" role="img" viewBox="0 0 340 330"></svg>
+  <div class="row" id="bet"><span>Predict: how many trades?</span><button>0</button><button>1</button><button>2</button></div>
+  <div id="trades"><button data-t="0"></button><button data-t="1"></button></div>
+  <div id="takes"><button data-c="0"></button><button data-c="1"></button><button data-c="2"></button></div>
+  <div id="stat"><span id="pieces"></span><span id="done"></span></div>
+  <p id="msg" class="dim" aria-live="polite"></p>
+</main>
+<script>
+// Base-ten blocks above, the written algorithm below. Trade and take away in any order. MIT License.
+var $ = function (i) { return document.getElementById(i); }, MINUS = '\u2212', ARROW = ' \u2192 ';
+var PROBS = [['-', 352, 138], ['-', 403, 167], ['-', 721, 456], ['-', 500, 243], ['+', 264, 119], ['+', 186, 247], ['+', 495, 308]];
+var NAMES = { b: [['hundred', 'hundreds'], ['ten', 'tens'], ['one', 'ones']], m: [['dollar', 'dollars'], ['dime', 'dimes'], ['penny', 'pennies']] };
+var rnd = Kit.rng(), p = 1, q, cnt, taken, hist, res, carry, trades, guess = null, fresh, unit = 'b', note;
+function dig(n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
+function sub() { return q[0] === '-'; }
+function nm(c, k) { return NAMES[unit][c][k === 1 ? 0 : 1]; }
+function show(n) { return unit === 'm' ? '$' + (n / 100).toFixed(2) : String(n); }
+function name(r) { return show(r[1]) + (r[0] === '-' ? ' ' + MINUS + ' ' : ' + ') + show(r[2]); }
+function reset() {
+  var a = dig(q[1]), b = dig(q[2]);
+  cnt = sub() ? a.slice() : a.map(function (v, i) { return v + b[i]; });
+  taken = [false, false, false]; hist = a.map(function (v) { return [v]; }); res = [[], [], []]; carry = [0, 0, 0]; trades = 0; guess = null; fresh = null; note = '';
+}
+function finished() { return sub() ? taken.every(Boolean) : cnt.every(function (v) { return v < 10; }); }
+function record(c) { (taken[c] ? res : hist)[c].push(cnt[c]); }
+function trade(t) {                                              // t = 0: hundreds and tens; t = 1: tens and ones
+  var b = dig(q[2]), g = t, r = t + 1;
+  if (!sub()) {
+    if (cnt[r] < 10) { note = 'You have only ' + cnt[r] + ' ' + nm(r, cnt[r]) + '. It takes 10 to trade up.'; return; }
+    cnt[r] -= 10; cnt[g]++; carry[g]++; trades++; fresh = [g, 1];
+    note = 'Traded 10 ' + nm(r, 10) + ' for 1 ' + nm(g, 1) + '.' + (finished() ? '' : ' Is anything else too full?'); return;
+  }
+  var short = !taken[r] && cnt[r] < b[r], pass = r === 1 && cnt[1] === 0 && !taken[2] && cnt[2] < b[2];
+  if (!short && !pass) { note = taken[r] ? 'You\u2019re already finished with the ' + nm(r, 2) + '.' : 'You already have enough ' + nm(r, 2) + ': you need ' + b[r] + ' and have ' + cnt[r] + '.'; return; }
+  if (!cnt[g]) { note = 'There are no ' + nm(g, 2) + ' to trade. What else could you break open first?'; return; }
+  cnt[g]--; record(g); cnt[r] += 10; record(r); trades++; fresh = [r, 10];
+  note = 'Traded 1 ' + nm(g, 1) + ' for 10 ' + nm(r, 10) + '. Is it still ' + show(q[1]) + (taken.some(Boolean) ? ' with some taken away?' : '?');
+}
+function take(c) {
+  var b = dig(q[2])[c];
+  if (cnt[c] < b) { note = 'You need to take ' + b + ' ' + nm(c, b) + ', and there ' + (cnt[c] === 1 ? 'is' : 'are') + ' only ' + cnt[c] + '.'; return; }
+  cnt[c] -= b; taken[c] = true; res[c] = [cnt[c]]; fresh = null; note = 'Took away ' + b + ' ' + nm(c, b) + '. That leaves ' + cnt[c] + '.';
+}
+function draw() {
+  var s = Kit.clear($('pic')), X = [4, 173, 266], Wd = [156, 82, 66], a = dig(q[1]), b = dig(q[2]), two = !sub() && !trades;
+  function text(x, y, t, size, bold, col, anchor) { return Kit.svg('text', { x: x, y: y, 'font-size': size, 'font-weight': bold ? 700 : 400, fill: col || '#23262B', 'text-anchor': anchor || 'middle' }, s, t); }
+  function cross(x, y, w) { Kit.svg('line', { x1: x - w, y1: y, x2: x + w, y2: y - 11, stroke: '#B34A0E', 'stroke-width': 2 }, s); }
+  function block(x, y, cols, rows, fill) {
+    var d = 'M' + x + ' ' + y + 'h' + cols * 5 + 'v' + rows * 5 + 'h' + -cols * 5 + 'z', i;
+    Kit.svg('path', { d: d, fill: fill, stroke: '#23262B', 'stroke-width': 1 }, s);
+    for (i = 1, d = ''; i < cols; i++) d += 'M' + (x + 5 * i) + ' ' + y + 'v' + rows * 5;
+    for (i = 1; i < rows; i++) d += 'M' + x + ' ' + (y + 5 * i) + 'h' + cols * 5;
+    if (d) Kit.svg('path', { d: d, stroke: '#C96A34', 'stroke-width': .5, fill: 'none' }, s);
+  }
+  for (var c = 0; c < 3; c++) {
+    var cx = X[c] + Wd[c] / 2;
+    text(cx, 15, cnt[c] + ' ' + nm(c, cnt[c]), 15, true);
+    if (c) Kit.svg('line', { x1: X[c] - 6, x2: X[c] - 6, y1: 4, y2: 186, stroke: '#D9DBDE', 'stroke-width': 1.5 }, s);
+    for (var i = 0; i < cnt[c]; i++) {
+      var f = two ? i >= a[c] : fresh && fresh[0] === c && i >= cnt[c] - fresh[1], fill = f ? '#BFDDE0' : '#F8C9A8';
+      if (c === 0) block(X[0] + 53 * (i % 3), 24 + 54 * Math.floor(i / 3), 10, 10, fill);
+      if (c === 1) block(X[1] + 8 * (i % 10), 24 + 55 * Math.floor(i / 10), 1, 10, fill);
+      if (c === 2) block(X[2] + 14 * (i % 5), 24 + 14 * Math.floor(i / 5), 1, 1, fill);
+    }
+    var h = hist[c];                                             // the written work, right under its blocks
+    if (sub()) h.forEach(function (v, k) { var y = k ? 238 - 18 * k : 243, sz = k ? 17 : 23, last = k === h.length - 1; text(cx, y, v, sz, true, k ? '#B34A0E' : null); if (!last) cross(cx, y, v > 9 ? 12 : 8); });
+    else { text(cx, 243, a[c], 23, true); if (carry[c]) text(cx, 220, 1, 17, true, '#B34A0E'); }
+    text(cx, 271, b[c], 23, true);
+    if (sub()) { var r = res[c]; r.forEach(function (v, k) { var back = r.length - 1 - k, x = cx - 24 * back; text(x, 306, v, back ? 16 : 25, true, back ? '#5B5F66' : '#1F6670'); if (back) cross(x, 306, v > 9 ? 11 : 7); }); }
+    else text(cx, 306, cnt[c], 25, true, cnt[c] > 9 ? '#5B5F66' : '#1F6670');
+  }
+  text(14, 271, sub() ? MINUS : '+', 23, true); Kit.svg('line', { x1: 8, x2: 332, y1: 279, y2: 279, stroke: '#23262B', 'stroke-width': 2 }, s);
+  if (unit === 'm') [243, 271, 306].forEach(function (y) { Kit.svg('circle', { cx: 158, cy: y - 2, r: 3, fill: '#23262B' }, s); });
+  if (unit === 'm') { text(44, 243, '$', 20); }
+  var fin = finished(), go = guess !== null, ans = sub() ? q[1] - q[2] : q[1] + q[2];
+  s.setAttribute('aria-label', 'On the board: ' + cnt.map(function (v, c) { return v + ' ' + nm(c, v); }).join(', ') + '. Problem: ' + name(q));
+  $('bet').hidden = go; $('trades').hidden = !go; $('takes').hidden = !go || !sub();
+  [].forEach.call(document.querySelectorAll('#trades button'), function (e, t) { e.textContent = sub() ? '1 ' + nm(t, 1) + ARROW + '10 ' + nm(t + 1, 10) : '10 ' + nm(t + 1, 10) + ARROW + '1 ' + nm(t, 1); e.disabled = fin; });
+  [].forEach.call(document.querySelectorAll('#takes button'), function (e, c) { e.textContent = 'Take ' + b[c] + ' ' + nm(c, b[c]); e.disabled = taken[c]; });
+  $('pieces').textContent = 'Pieces on the board: ' + cnt.reduce(function (u, v) { return u + v; }, 0); $('done').textContent = go ? 'Trades: ' + trades : '';
+  $('msg').textContent = fin && go ? (note ? note + ' ' : '') + name(q) + ' = ' + show(ans) + '. You predicted ' + guess + ' trade' + (guess === 1 ? '' : 's') + ', and it took ' + trades + '.'
+    : !go ? (sub() ? 'The board shows ' + show(q[1]) + '. You\u2019ll take away ' + show(q[2]) + '.' : 'Both numbers are on the board, pushed together. Each place has room for only one digit.')
+    : note || (sub() ? 'Trade and take away in any order you like. Start wherever you want.' : 'That\u2019s a true answer already, but we don\u2019t write numbers that way. Trade until every place has fewer than 10.');
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function list() { var s = Kit.clear($('prob')); PROBS.forEach(function (r, i) { Kit.html('option', { value: i }, s, name(r)); }); Kit.html('option', { value: 'r' }, s, 'Surprise me'); s.value = p; }
+function surprise() { var a = rnd.int(201, 899), b = rnd.int(101, a - 60); return rnd() < .6 ? ['-', a, b] : ['+', b, rnd.int(101, 999 - b)]; }
+$('prob').onchange = function () { if (this.value === 'r') { var r = surprise(); if (PROBS.length < 8) PROBS.push(r); else PROBS[7] = r; p = 7; } else p = +this.value; q = PROBS[p]; reset(); list(); draw(); };
+$('unit').onchange = function () { unit = this.value; note = ''; list(); draw(); };
+$('again').onclick = function () { reset(); draw(); };
+[].forEach.call(document.querySelectorAll('#bet button'), function (e, i) { e.onclick = function () { guess = i; draw(); }; });
+[].forEach.call(document.querySelectorAll('#trades button'), function (e, t) { e.onclick = function () { trade(t); draw(); }; });
+[].forEach.call(document.querySelectorAll('#takes button'), function (e, c) { e.onclick = function () { take(c); draw(); }; });
+q = PROBS[p]; reset(); list(); draw();
+window.selfTest = function () {
+  var bad = [], save = [q, unit], B = document.querySelectorAll('#trades button'), K = document.querySelectorAll('#takes button'), ds = function (n) { return String(n).split('').reduce(function (u, v) { return u + +v; }, 0); };
+  for (var i = 0; i < 260; i++) {
+    q = i < 7 ? PROBS[i] : surprise(); unit = i % 5 ? 'b' : 'm'; reset(); draw(); document.querySelectorAll('#bet button')[i % 3].click();
+    var left = q[1], c = 0, val = function () { return cnt[0] * 100 + cnt[1] * 10 + cnt[2]; };
+    while (!finished() && c++ < 400) {
+      var was = val(), n0 = cnt[0] + cnt[1] + cnt[2], t0 = trades;
+      if (sub() && rnd() < .5) { var k = rnd.int(0, 2), before = taken[k]; K[k].click(); if (!before && taken[k]) was -= dig(q[2])[k] * [100, 10, 1][k]; } else B[rnd.int(0, 1)].click();
+      if (val() !== was) bad.push('the value changed on ' + name(q));
+      if (trades > t0 && Math.abs(cnt[0] + cnt[1] + cnt[2] - n0) !== 9) bad.push('a trade did not change the pieces by 9');
+      if (Math.max.apply(0, cnt) > 19) bad.push('more than 19 of something on ' + name(q));
+    }
+    var ans = sub() ? q[1] - q[2] : q[1] + q[2], need = sub() ? (ds(ans) + ds(q[2]) - ds(q[1])) / 9 : (ds(q[1]) + ds(q[2]) - ds(ans)) / 9;
+    if (!finished()) bad.push('never finished ' + name(q)); else if (cnt.join('') !== ('00' + ans).slice(-3)) bad.push(name(q) + ' gave ' + cnt);
+    if (trades !== need) bad.push(name(q) + ' took ' + trades + ' trades, not ' + need);
+    if ($('pic').querySelectorAll('path[fill="#F8C9A8"], path[fill="#BFDDE0"]').length !== cnt[0] + cnt[1] + cnt[2]) bad.push('drew the wrong number of pieces');
+    if (i < 7 && need > 2) bad.push('more than 2 trades');
+  }
+  q = save[0]; unit = save[1]; reset(); draw();
+  return bad;
+};
+</script>
+</body>
+</html>

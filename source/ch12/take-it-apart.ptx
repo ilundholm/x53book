@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-take-it-apart">
+  <title>Take It Apart</title>
+
+  <introduction>
+    <p>Cut a square into seven pieces in just the right way, and it comes back as a cat. Slide the same pieces around, and it's a boat. Then a rabbit.</p>
+    <p><idx>tangram</idx>This puzzle is called a tangram. It comes from China, and it's been stealing people's evenings for more than 200 years. The rules fit in one line: use all seven pieces, and don't overlap them.</p>
+  </introduction>
+
+  <subsection xml:id="take-it-apart-play">
+    <title>Play</title>
+
+    <exploration xml:id="ti-play-tangram" label="ti-play-tangram">
+      <title>One square, one cat, one boat, one rabbit</title>
+      <introduction>
+        <p>Drag a piece to move it. Tap it, and then use the buttons to turn it or flip it over. Fair warning: the square looks like the easy one.</p>
+        <figure xml:id="ti-fig-tangram">
+          <caption>Seven Pieces</caption>
+          <interactive xml:id="ti-int-tangram" label="ti-int-tangram" iframe="widgets/take-it-apart.html" width="100%" aspect="3:4">
+            <shortdescription>Seven tangram pieces to drag, turn and flip until they fill the shape of a square, a cat, a boat or a rabbit</shortdescription>
+            <static>
+              <p>Copy this square onto heavy paper and cut along the lines. Color the fronts, so you can tell when a piece has been flipped over. Mix up the pieces, and use all seven to make a cat, a boat and a rabbit of your own. Then try to put the square back together without looking.</p>
+              <image source="img/ch12b-tangram.svg" width="60%"><shortdescription>A square cut into two large triangles, a medium triangle, two small triangles, a square and a parallelogram</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Make the cat and the boat. Use the hints if you're stuck. Did any piece have to be flipped over? Which one?</p></statement>
+        <answer><p>The parallelogram has to be flipped to fit the boat. None of the other pieces ever needs it.</p></answer>
+      </task>
+      <task>
+        <statement><p>On the open table, choose the medium triangle and press Flip. Now get it back to the way it looked before, using <em>only</em> Turn. Try the same thing with each kind of piece. Which one refuses?</p></statement>
+        <answer><p>The parallelogram. For every other piece, some turn undoes the flip.</p></answer>
+      </task>
+      <task>
+        <statement><p>Which covers more of the table, the cat or the rabbit? Which one covers more than the square?</p></statement>
+        <solution><p>They all cover exactly the same amount. Each one is the same seven pieces with no overlaps, so each has the same area. The cat looks bigger to many people because it's stretched out.</p></solution>
+      </task>
+      <task>
+        <statement><p>Now make the square. When you have it, look for a straight line that goes all the way across. What's on each side of it?</p></statement>
+        <hint><p>The two large triangles go next to each other.</p></hint>
+        <answer><p>The two large triangles make exactly half of the square. The other five pieces make the other half.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="take-worth">
+    <title>How much of the square is each piece?</title>
+
+    <p><idx>composing shapes</idx><idx>decomposing shapes</idx>Putting shapes together to make a bigger one is called <term>composing</term>. Taking a shape apart into smaller ones is <term>decomposing</term>. Children do both with blocks, long before anyone names it.</p>
+
+    <figure xml:id="ti-fig-lettered">
+      <caption>The tangram square, taken apart</caption>
+      <image source="img/ch12b-tangram.svg" width="72%">
+        <shortdescription>A square cut into large triangles A and B, medium triangle C, small triangles D and F, square E and parallelogram G</shortdescription>
+      </image>
+    </figure>
+
+    <p>There are seven pieces, but they aren't sevenths, because they aren't equal. To compare them, pick one piece as a measuring unit. The small triangle works nicely.</p>
+
+    <exploration xml:id="ti-play-fractions" label="ti-play-fractions">
+      <title>Measure with the small triangle</title>
+      <introduction><p>Use paper pieces or the open table. Two small triangles are all you have, so you may need to imagine more.</p></introduction>
+      <task>
+        <statement><p>Cover the square piece (E) with small triangles. Then the parallelogram (G), and then the medium triangle (C). How many does each one take?</p></statement>
+        <answer><p>Two each.</p></answer>
+      </task>
+      <task>
+        <statement><p>How many small triangles would cover a large triangle? How many would cover the whole tangram?</p></statement>
+        <answer><p>4 for a large triangle, and 16 for the whole tangram.</p></answer>
+        <solution><p>A large triangle splits into two triangles the size of C, and each of those is two small ones. In all, <m>4+4+2+1+2+1+2=16</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>What fraction of the whole tangram is each piece?</p></statement>
+        <answer><p>A and B are <m>\tfrac14</m> each. C, E and G are <m>\tfrac18</m> each. D and F are <m>\tfrac1{16}</m> each.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Look at C, E and G. A triangle, a square and a parallelogram, with nothing in common to the eye. But each one is two small triangles stuck together, so each is exactly <m>\tfrac18</m> of the whole.</p>
+
+    <principle xml:id="ti-prin-same-pieces">
+      <title>Same pieces, same area</title>
+      <statement><p>Moving, turning or flipping a shape doesn't change its area. If two shapes can be built from the same pieces with no gaps and no overlaps, then they have the same area.</p></statement>
+    </principle>
+
+    <p>In the next two chapters, nearly every area formula you've ever been told will turn out to be this principle in disguise.</p>
+  </subsection>
+
+  <subsection xml:id="take-flip">
+    <title>Why does only one piece need the Flip button?</title>
+
+    <p>You could throw away the Flip button for six of the seven pieces and never miss it.</p>
+
+    <theorem xml:id="ti-thm-flip">
+      <title>When you never need to flip</title>
+      <statement><p>If a shape has a line of symmetry, then anything you can do with it by sliding, turning and flipping, you can do by sliding and turning alone.</p></statement>
+      <proof>
+        <p>Cut the shape out of paper that's white on one side and colored on the other. Leave it on the table, colored side up. Flip it over across its own line of symmetry. The white side is up now, but the shape lands exactly on its own outline. That's what a line of symmetry means.</p>
+        <p>So the flipped shape and the unflipped one can sit in exactly the same outline. Now slide and turn the white one to wherever you wanted it. The colored one could have made the same trip and filled the same space.</p>
+      </proof>
+    </theorem>
+
+    <figure xml:id="ti-fig-sides">
+      <caption>The parallelogram has no fold line, so its back is a different shape to work with.</caption>
+      <image source="img/ch12b-sides.svg" width="88%">
+        <shortdescription>A triangle with one fold line, a square with four, and a parallelogram whose front leans right and whose back leans left</shortdescription>
+      </image>
+    </figure>
+
+    <p>Every triangle in the set is isosceles, so each one has a fold line. The square has four. And in <xref ref="sec-fold-and-match" text="title"/>, you saw that a leaning parallelogram has none. So it comes in two versions, one that leans left and one that leans right, and no amount of turning will change one into the other. That's also why a left glove is no help when you've lost the right one.</p>
+  </subsection>
+
+  <subsection xml:id="take-chunk">
+    <title>How much can you change with one move?</title>
+
+    <p>Here's a trick for looking clever at a party with very specific guests. Build the tangram square. Now move <em>one</em> chunk, all in one piece, and make a big triangle.</p>
+
+    <exploration xml:id="ti-play-chunk" label="ti-play-chunk">
+      <title>One chunk at a time</title>
+      <introduction><p>Draw a square and cut it from corner to corner. Each half stands for a chunk: the two large triangles are one half, and the other five pieces are the other.</p></introduction>
+      <task>
+        <statement><p>Move one half (you may slide, turn or flip it) so that the two halves make a large triangle. Then make a parallelogram that isn't a rectangle.</p></statement>
+        <hint><p>Put two sides of the same length together.</p></hint>
+      </task>
+      <task>
+        <statement><p>In the triangle, what are the three angles? How do you know, without measuring?</p></statement>
+        <solution><p>Each half is a right triangle with two equal sides, so its other angles share <m>90^\circ</m> equally: <m>45^\circ</m> each. In the big triangle, two of the <m>45^\circ</m> angles meet at the top and make <m>90^\circ</m>. The bottom corners are <m>45^\circ</m>. The two right angles sit side by side along the bottom and make a straight angle, which is why the bottom edge is straight.</p></solution>
+      </task>
+      <task>
+        <statement><p>Do the square, the triangle and the parallelogram have the same area? Do they have the same perimeter (the distance around)?</p></statement>
+        <solution><p>The same area, since they're made of the same two halves, but not the same perimeter. The square hides the two long sides on the inside. The other two shapes hide two short sides instead, so the long ones are on the outside, and their perimeters are longer.</p></solution>
+      </task>
+    </exploration>
+
+    <figure xml:id="ti-fig-chunks">
+      <caption>One cut, one move, three shapes</caption>
+      <image source="img/ch12b-chunks.svg" width="92%">
+        <shortdescription>A square, a triangle and a parallelogram, each made of the same two right triangles</shortdescription>
+      </image>
+    </figure>
+
+    <p>With all seven pieces, you can make thousands of silhouettes. But if you insist on a polygon with no dents, the list is short. In 1942, the mathematicians Fu Traing Wang and Chuan-Chih Hsiung proved that there are exactly 13. You've just seen three of them.</p>
+  </subsection>
+
+  <subsection xml:id="take-solids">
+    <title>What if the square were a block of cheese?</title>
+
+    <p>Solids go together and come apart, too. Stack 8 small cubes, and you've composed a bigger one. To take one apart, shape a cube from clay or cheese, and get a knife.</p>
+
+    <exploration xml:id="ti-play-slices" label="ti-play-slices">
+      <title>Call it before you cut</title>
+      <introduction><p>Before each cut, draw the shape you expect on the fresh face. Then cut and look.</p></introduction>
+      <task>
+        <statement><p>Make the cut you made in the square: straight down, corner to corner. What shape is the fresh face? What are the halves like?</p></statement>
+        <answer><p>The face is a rectangle, but not a square, because the diagonal is longer than a side. Each half is a wedge, with half of the square on top and bottom.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now you choose the cut. How can you get a square? A triangle?</p></statement>
+        <answer><p>Cut level with the top for a square. Snip off a corner for a triangle.</p></answer>
+      </task>
+      <task>
+        <statement><p>Place your bet: what's the greatest number of sides that one flat cut can have? Try to beat 4.</p></statement>
+        <hint><p>Tilt the knife. What does it leave on each face it passes through?</p></hint>
+      </task>
+      <task>
+        <statement><p>Picture a can of soup (a cylinder). What does a cut straight across show? Straight down through the middle?</p></statement>
+        <answer><p>Straight across gives a circle. Straight down gives a rectangle, as tall as the can and as wide as the lid. (Tilt the knife a little, and the circle stretches into an ellipse.)</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="ti-fig-slices">
+      <caption>Four flat cuts through a cube, and the shape on each fresh face</caption>
+      <image source="img/ch12b-slices.svg" width="92%">
+        <shortdescription>Four cubes, each with a flat cut shaded: a level square, a rectangle through two edges, a corner triangle, and a hexagon</shortdescription>
+      </image>
+    </figure>
+
+    <p>The rectangle cut leaves two wedges, called triangular prisms. But nobody expects the hexagon. It goes through the middles of six edges, and it's a <em>regular</em> hexagon, inside a thing made only of squares. And 6 is the most. The knife leaves at most one straight line on each face of the cube, and a cube has only 6 faces.</p>
+  </subsection>
+
+  <subsection xml:id="take-lens">
+    <title>Teacher's Lens</title>
+    <p>Puzzles and blocks aren't a break from mathematics. When a four-year-old turns a piece in the air before putting it down, they're picturing a motion that hasn't happened yet. That kind of thinking grows with practice, and it helps to talk about it: <q>What do you think will happen if you turn it?</q></p>
+
+    <activity xml:id="ti-lens-pieces" label="ti-lens-pieces">
+      <title>What are they seeing?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q>There are seven pieces, so each piece is one seventh of the square.</q></p></stack>
+          </sidebyside>
+          <p>What does Rosa know about fractions? What would you have her do with the pieces?</p>
+        </statement>
+        <solution><p>She knows that you count the parts to name a fraction. She's forgotten, or was never told, that the parts have to be <em>equal</em>. Ask her to lay a small triangle on top of a large one: <q>Are these the same share of the square?</q> Then ask how many of the small one it would take to cover everything. Now she's counting equal parts, and her way of naming fractions works again: 1 out of 16.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo has six pieces of the boat in place. The parallelogram won't go in. <q>I turned it all the way around. This puzzle is broken.</q></p></stack>
+          </sidebyside>
+          <p>What has Theo done well? What could you say that helps without solving it for him?</p>
+        </statement>
+        <solution><p>He was thorough. He tried every turn, and he's right that no turn works. That's a real discovery. Say so: <q>You've proved that turning isn't enough. What else can you do to a piece of paper besides slide it and turn it?</q> If he needs more, have him trace the hole, trace the piece, and compare which way each one leans.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You're choosing tangram cards for kindergartners who've never seen one. Which would you hand out first, and what would you change over the next few weeks?</p>
+          <p><ul>
+            <li><p>Card 1 shows a solid gray cat, much smaller than the real pieces.</p></li>
+            <li><p>Card 2 shows a life-size cat with the outline of every piece drawn in.</p></li>
+          </ul></p>
+        </statement>
+        <solution><p>Start with Card 2. Children can match pieces to outlines by laying them right on the card, and even that takes turning and comparing. Over time, take away support a little at a time: remove some of the inside lines, then all of them, and then use a small picture that they have to copy beside it. With each step, more of the work moves from the paper into the child's head. Card 1 is a fine place to end up.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="take-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ti-check-fraction">
+      <title>Two pieces together</title>
+      <statement><p>What fraction of the tangram square is one large triangle and one medium triangle together? Write it in lowest terms. <fillin mode="number" answer="3" width="4"/> / <fillin mode="number" answer="8" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The top number is right: 2 eighths and 1 more eighth.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>You have two pieces, but they aren't the same size. How many medium triangles cover a large one?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>You may be counting sixteenths, which is fine. Now put your fraction in lowest terms.</p></feedback></test>
+          <feedback><p>Top number: measure both pieces with the same unit, such as the medium triangle.</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The bottom number is right: 8 medium triangles would cover the whole square.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>There are 7 pieces, but they aren't equal parts.</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>Sixteenths work, but there's a simpler name for this fraction.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>When you add <m>\tfrac14</m> and <m>\tfrac18</m>, don't add the bottoms. Rename <m>\tfrac14</m> as eighths.</p></feedback></test>
+          <feedback><p>Bottom number: how many of your unit would cover the whole square?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\tfrac14+\tfrac18=\tfrac28+\tfrac18=\tfrac38</m></p></solution>
+    </exercise>
+
+    <exercise label="ti-check-flip">
+      <title>Bring back the button</title>
+      <statement><p>You're designing a puzzle with one of these pieces. For which one would a player need a Flip button?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A 2 by 5 rectangle</p></statement><feedback><p>It has fold lines, so its front and back have the same outline.</p></feedback></choice>
+        <choice><statement><p>A kite</p></statement><feedback><p>Every kite folds along one of its diagonals, so flipping gains nothing.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A triangle with sides 3, 5 and 7</p></statement><feedback><p>Yes. No two sides are equal, so there's no fold line. It comes in a left version and a right version.</p></feedback></choice>
+        <choice><statement><p>A regular hexagon</p></statement><feedback><p>It has 6 fold lines. You'd never miss the button.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ti-check-slices">
+      <title>What will the knife show?</title>
+      <statement><p>Match each flat cut with the shape of the fresh face.</p></statement>
+      <cardsort>
+        <match><premise>a cylinder, cut level with its base</premise><response order="2">circle</response></match>
+        <match><premise>a cube, cut level with its base</premise><response order="4">square</response></match>
+        <match><premise>a cube, with one corner snipped off</premise><response order="5">triangle</response></match>
+        <match><premise>a cube, cut through the middles of six edges</premise><response order="1">hexagon</response></match>
+        <match><premise>a cylinder twice as tall as it is wide, cut straight down the middle</premise><response order="3">rectangle, not a square</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="ti-check-perimeter">
+      <title>Same pieces, same everything?</title>
+      <statement correct="no"><p>True or false: two shapes made from the same pieces, with no gaps or overlaps, always have the same perimeter.</p></statement>
+      <feedback><p>It's false. They have the same <em>area</em>. The perimeter depends on which sides are hidden on the inside. Two square tiles always touch along a side, but four square tiles in a row have a longer perimeter than four in a block.</p></feedback>
+    </exercise>
+
+    <exercise label="ti-check-two">
+      <title>Two of a kind</title>
+      <statement><p>You have two congruent right triangles, each with short sides of 3 and 4. Which shapes can you make by putting them together along a whole side? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>A rectangle</p></statement><feedback><p>Yes. Put the long sides together and give one triangle a half turn.</p></feedback></choice>
+        <choice><statement><p>A square</p></statement><feedback><p>You'd need two equal short sides. Here you get a 3 by 4 rectangle at best.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A kite that isn't a square</p></statement><feedback><p>Yes. Put the long sides together and flip one triangle, so that equal sides are neighbors.</p></feedback></choice>
+        <choice correct="yes"><statement><p>An isosceles triangle</p></statement><feedback><p>Yes, and in two ways. Put matching short sides back to back.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A parallelogram with no right angles</p></statement><feedback><p>Yes. Put matching short sides together and give one triangle a half turn.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ti-check-cubes">
+      <title>Cubes made of cubes</title>
+      <statement><p>How many small cubes do you need to build a cube that's 3 small cubes wide? <fillin mode="number" answer="27" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 3 layers with 9 in each.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's one layer. How many layers does it take to be as tall as it is wide?</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>That's how many small squares you can see on the outside, all 6 faces. Count the cubes, layer by layer.</p></feedback></test>
+          <test><numcmp value="26"/><feedback><p>Those are the cubes you can see from the outside. Is there anything in the middle?</p></feedback></test>
+          <feedback><p>Not yet. How many cubes are in the bottom layer?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each layer has <m>3\times 3=9</m> cubes, and there are 3 layers: 27.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="take-practice">
+    <title>Practice</title>
+
+    <exercise label="ti-hexagon">
+      <statement>
+        <p>Here's one regular hexagon, cut up in three ways.</p>
+        <p>(a) What fraction of the hexagon is one triangle? One trapezoid? One rhombus?</p>
+        <p>(b) Fill a hexagon with one of each, a triangle, a rhombus and a trapezoid, and write the addition fact it shows.</p>
+        <image source="img/ch12b-hexagons.svg" width="95%"><shortdescription>A hexagon cut into 6 equilateral triangles, another into 2 trapezoids, and another into 3 rhombuses</shortdescription></image>
+      </statement>
+      <answer><p>(a) <m>\tfrac16</m>, <m>\tfrac12</m>, <m>\tfrac13</m>.</p>
+      <p>(b) <m>\tfrac16+\tfrac13+\tfrac12=1</m></p></answer>
+      <solution><p>Lay the pieces over the triangles. A rhombus covers 2 triangles and a trapezoid covers 3. With one trapezoid in place, 3 triangles of space are left. A rhombus takes 2 of them, and the triangle takes the last one. In sixths, that's <m>\tfrac16+\tfrac26+\tfrac36=\tfrac66</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ti-perimeters">
+      <statement><p>The medium triangle, the square and the parallelogram are each made of two small triangles. Without using any numbers, decide which of the three has the shortest perimeter. Explain how you know, and tell what's true about the other two.</p></statement>
+      <hint><p>Each small triangle has two short sides and one long side. For each shape, which sides are hidden on the inside?</p></hint>
+      <solution><p>The square has the shortest. Two small triangles have four short sides and two long sides between them. The square glues the long sides together, so four short sides are left on the outside. The medium triangle and the parallelogram each glue two <em>short</em> sides together, which leaves two short sides and two long ones. So those two have equal perimeters, and both are longer than the square's.</p></solution>
+    </exercise>
+
+    <exercise label="ti-three-pieces">
+      <statement><p>Take only the medium triangle and the two small ones. Using all three, make (a) a triangle, (b) a square, (c) a rectangle that isn't a square, (d) a parallelogram that isn't a rectangle, and (e) a trapezoid with exactly one pair of parallel sides. Sketch each one. What do all five shapes have in common?</p></statement>
+      <hint><p>For (c), lay the medium triangle down with its longest side on the bottom.</p></hint>
+      <solution><p>Put the small triangles together to make a copy of the medium one. Then you have two matching triangles, and you can make (a), (b) and (d) just like the chunks in this section. For (c), rest the medium triangle on its longest side and fit a small one into the space on each side of its tip. For (e), start with (c), and move one of the small triangles: give it a half turn and stand it up against the other end of the rectangle. (Other answers are possible.) All five have the same area, <m>\tfrac14</m> of the whole tangram, the same as one large triangle.</p></solution>
+    </exercise>
+
+    <exercise label="ti-stack">
+      <statement>
+        <p>This stack is made of equal cubes. Every cube rests on the floor or on another cube, and there are no surprises hiding behind.</p>
+        <p>(a) How many cubes are there? Which one can't you see at all?</p>
+        <p>(b) Draw what you'd see looking straight down from above, and write the height of each column in its square.</p>
+        <p>(c) How many more cubes would fill in the stack to make a solid box 3 long, 2 deep and 3 high?</p>
+        <image source="img/ch12b-stack.svg" width="72%"><shortdescription>A back row of cube columns 3, 2 and 1 high from left to right, with two single cubes in front of the left two columns</shortdescription></image>
+      </statement>
+      <answer><p>(a) 8 cubes; (c) 10 more</p></answer>
+      <solution><p>(a) The back row has columns of 3, 2 and 1, and the front row has two single cubes: <m>3+2+1+1+1=8</m>. The hidden one is the bottom cube in the middle of the back row. It has a cube on top, one in front and one on each side.</p>
+      <p>(b) From above, you'd see a 3 by 2 rectangle of squares with the front right one missing. The heights are 3, 2, 1 in back and 1, 1 in front.</p>
+      <p>(c) The box holds <m>3\times 2\times 3=18</m> cubes, so 10 more.</p></solution>
+    </exercise>
+
+    <exercise label="ti-snip">
+      <statement><p>Start with a cube of clay and snip a small piece off each of its corners, all the same way, so that the cuts don't touch each other. How many faces does the new solid have? What shapes are they? How many corners does it have?</p></statement>
+      <hint><p>What does each cut add? What does it do to the square faces next to it?</p></hint>
+      <answer><p>14 faces: 8 triangles and 6 octagons. It has 24 corners.</p></answer>
+      <solution><p>Each of the 8 cuts leaves a new triangle. Each of the 6 square faces loses its 4 corners, and each lost corner is replaced by a new short side, so it has <m>4+4=8</m> sides: an octagon. That's <m>8+6=14</m> faces. Every old corner is replaced by 3 new ones, the corners of its triangle, for <m>8\times 3=24</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ti-block-corner">
+      <statement><p>In the block corner, Imara is building a tower and says, <q>We're out of squares!</q> Then they push two triangle blocks together and keep going. Another child says, <q>That's cheating.</q> What does Imara understand? What might you say to both children, and what would you ask them to try next?</p></statement>
+      <solution><p>Imara knows that a square can be composed from two triangles, and used it to solve a real problem. You might say, <q>Imara found another way to make a square. How could we check that it's the same size?</q> and have the children lay the pair on a square block. Then ask, <q>What other blocks could you make out of smaller ones?</q> (Two squares can stand in for a rectangle.) Putting <q>is the same as</q> into words is the point. It's the beginning of equal areas and equivalent fractions.</p></solution>
+    </exercise>
+
+    <exercise label="ti-chatbot">
+      <statement><p>A chatbot says, <q>The cat and the square are made of the same seven tangram pieces, so they have the same area and the same perimeter.</q> Which part is right? Explain why the cat's perimeter has to be longer than the square's, by thinking about which sides are hidden.</p></statement>
+      <solution><p>The area part is right: same pieces, same area. For the perimeter, start with the outsides of all seven pieces added together. Every time two pieces touch along a stretch of edge, that stretch disappears from the outline twice, once for each piece. The more the pieces touch, the shorter the outline. In the square, they're packed so tightly that every inside edge touches another. In the cat, the head touches the body only along a short stretch, the ears stick up, and the tail is attached by one side. So much more edge is left on the outside.</p></solution>
+    </exercise>
+
+    <exercise label="ti-slices-why">
+      <statement><p>(a) Explain why no flat cut through a cube can make an octagon.</p>
+      <p>(b) A pyramid with a square base has 5 faces. What's the greatest number of sides a flat cut through it could have?</p>
+      <p>(c) What can you say about a flat cut through a ball?</p></statement>
+      <solution><p>(a) The cut gets at most one side from each face, and a cube has only 6 faces, so it can't have 8 sides.</p>
+      <p>(b) At most 5, one for each face. (It can be done: tilt the knife so that it crosses all four slanted faces and the base.)</p>
+      <p>(c) It's always a circle, whatever way you cut. The biggest ones go through the center.</p></solution>
+    </exercise>
+
+    <exercise label="ti-ell">
+      <title><m>\star</m> Four little Ls</title>
+      <statement>
+        <p>This L is made of three equal squares. Cut it into four pieces that are congruent to each other, so that each piece is a small copy of the whole L. Could you cut each of <em>those</em> pieces up in the same way? What does that tell you about how many congruent little Ls can make a big one?</p>
+        <image source="img/ch12b-ell.svg" width="50%"><shortdescription>An L shape made of three squares</shortdescription></image>
+      </statement>
+      <hint><p>Cut each of the three squares into four smaller squares. You have 12 of them now. How many go in each piece?</p></hint>
+      <solution>
+        <p>Cutting each square into four gives 12 small squares, so each piece gets 3. Put one little L in the middle, tucked into the inside corner, and one in each of the three ends.</p>
+        <image source="img/ch12b-ell-cut.svg" width="50%"><shortdescription>The L cut into four smaller Ls: one in the middle, and one around it in each of the three squares</shortdescription></image>
+        <p>Each little L is the same shape as the big one with every side half as long, so you can cut it up in the same way, again and again. That makes 4 little Ls, then 16, then 64. So 4 congruent Ls can make a bigger L, and so can 16, 64, or any power of 4.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="take-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ti-praxis-shaded">
+      <statement><p>A square is cut into 4 equal smaller squares. One of the smaller squares is cut along both of its diagonals into 4 equal triangles. What fraction of the original square is one of the triangles?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac14</m></p></statement><feedback><p>That's the triangle's share of the <em>small</em> square. What's its share of the original one?</p></feedback></choice>
+        <choice><statement><p><m>\tfrac17</m></p></statement><feedback><p>There are 7 pieces in all, but they aren't equal in size.</p></feedback></choice>
+        <choice><statement><p><m>\tfrac18</m></p></statement><feedback><p>That would add 4 and 4. Each of the 4 small squares could hold 4 triangles.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac1{16}</m></p></statement><feedback><p>Yes. It's <m>\tfrac14</m> of <m>\tfrac14</m>, so 16 of them would cover the original square.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ti-praxis-compose">
+      <statement><p>A regular hexagon is cut along a segment that joins two opposite vertices. What two shapes result?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Two congruent triangles</p></statement><feedback><p>Count the sides of one half: the cut, plus three sides of the hexagon.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Two congruent trapezoids</p></statement><feedback><p>Yes. In each half, the cut is parallel to the opposite side of the hexagon.</p></feedback></choice>
+        <choice><statement><p>Two congruent pentagons</p></statement><feedback><p>You'd get pentagons by cutting through the middles of two opposite sides instead.</p></feedback></choice>
+        <choice><statement><p>Two congruent rhombuses</p></statement><feedback><p>It takes 3 rhombuses to fill the hexagon. In each half, the cut is longer than the other sides.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ti-praxis-solid">
+      <statement><p>A solid block in the shape of a cube is cut into two identical pieces by one flat cut that contains two opposite edges. What is the shape of each piece?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A rectangular prism</p></statement><feedback><p>You'd get those by cutting parallel to a face. This cut goes along a diagonal of the top and of the bottom.</p></feedback></choice>
+        <choice><statement><p>A square pyramid</p></statement><feedback><p>A pyramid comes to a point. Here, the top and the bottom of each piece are the same.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A triangular prism</p></statement><feedback><p>Yes. The square top is cut into two triangles, and each piece has that triangle for its top and its bottom.</p></feedback></choice>
+        <choice><statement><p>A triangular pyramid</p></statement><feedback><p>That's what you'd snip off at a corner. Each half here has two triangles and three rectangles.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ti-praxis-class">
+      <statement><p>A kindergarten teacher gives students a set of small wooden triangles and asks, <q>How many ways can you put two of these together so that sides match?</q> Which skill does this activity best develop?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Measuring lengths in standard units</p></statement><feedback><p>Students compare sides here, but nobody uses units.</p></feedback></choice>
+        <choice><statement><p>Naming angles as acute, right or obtuse</p></statement><feedback><p>That comes several years later. The question is about building new shapes.</p></feedback></choice>
+        <choice><statement><p>Counting to 100 by ones</p></statement><feedback><p>There are only a few ways to find, so there isn't much counting to do.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Composing shapes to form new shapes</p></statement><feedback><p>Yes. Students turn and flip the pieces, match sides, and see what larger shape appears.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

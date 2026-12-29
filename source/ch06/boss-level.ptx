@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-06">
+  <title>Boss Level: The Robot That Overshoots</title>
+
+  <introduction>
+    <p>A robot vacuum is trying to get home to its charging dock, and it's not very good at stopping. It always goes too far, turns around, and tries again. Where's the dock? Nobody told you. But you can find it exactly, and you'll need fractions, decimals and negatives to do it. Bring paper and 30 to 45 minutes.</p>
+  </introduction>
+
+  <exploration xml:id="boss6-robot" label="boss6-robot">
+    <title>Finding home</title>
+    <introduction>
+      <p>The robot starts at 0 in a long, straight hallway. Its first move is 1 meter forward. That's too far, so it turns around and goes half as far. That's too far again, so it turns around and goes half as far as <em>that</em>. It keeps doing this. The dock is the spot that it's closing in on.</p>
+      <figure xml:id="fig-boss6-robot">
+        <caption>The first four moves</caption>
+        <image source="img/ch06b-robot.svg" width="92%">
+          <shortdescription>Four arrows, one under another. The first goes from 0 to 1. Each one after that reverses direction and is half as long.</shortdescription>
+        </image>
+      </figure>
+      <p>Call forward positive and backward negative. Then there's one short way to say what the robot does: <em>each move is <m>-\frac12</m> times the move before it</em>.</p>
+    </introduction>
+    <task>
+      <title>Watch it wander</title>
+      <statement><p>Write down the first five moves, with their signs. After each move, where is the robot? Give each position as a fraction and as a decimal.</p></statement>
+      <solution>
+        <tabular halign="center">
+          <row header="yes" bottom="medium"><cell>Move</cell><cell>Position</cell><cell>Decimal</cell></row>
+          <row><cell><m>1</m></cell><cell><m>1</m></cell><cell>1</cell></row>
+          <row><cell><m>-\frac12</m></cell><cell><m>\frac12</m></cell><cell>0.5</cell></row>
+          <row><cell><m>\frac14</m></cell><cell><m>\frac34</m></cell><cell>0.75</cell></row>
+          <row><cell><m>-\frac18</m></cell><cell><m>\frac58</m></cell><cell>0.625</cell></row>
+          <row><cell><m>\frac1{16}</m></cell><cell><m>\frac{11}{16}</m></cell><cell>0.6875</cell></row>
+        </tabular>
+        <p>The signs take turns, because multiplying by a negative number reverses the sign every time.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Squeeze it</title>
+      <statement><p>The dock is always between the robot's last two positions. Why? Do two more moves, and use them to trap the dock between two decimals. Then make a guess at its exact address.</p></statement>
+      <hint><p>The next two moves are <m>-\frac1{32}</m> and <m>\frac1{64}</m>.</p></hint>
+      <solution><p>After any move, the robot turns around, and its next move is only half as long. So it can't get back to where the last move began, and after that it can't get back to where the last move ended, either. The rest of its trip happens between those two spots, and so the dock is there, too.</p>
+        <p>The next positions are <m>\frac{22}{32}-\frac1{32}=\frac{21}{32}=0.65625</m> and <m>\frac{42}{64}+\frac1{64}=\frac{43}{64}=0.671875</m>. The dock is between those two. A good guess is <m>\frac23</m>.</p></solution>
+    </task>
+    <task>
+      <title>The trip inside the trip</title>
+      <statement><p>A guess isn't a proof. So cover up the first move, and look at everything that comes after it. How does the rest of the trip compare with the <em>whole</em> trip? Use that to find the dock exactly, with one division.</p></statement>
+      <hint><p>Someone who only saw the second move and beyond would say, <q>That robot started with a move of <m>-\frac12</m>, and it kept going <m>-\frac12</m> times as far.</q> So if the whole trip ends up <m>D</m> meters from where it began, how far does the rest of the trip go?</p></hint>
+      <solution>
+        <p>The rest of the trip is a copy of the whole trip, but it's backward and half as big. So if the whole trip gets the robot to <m>D</m>, the rest of it goes <m>-\frac12\times D</m>. The first move is what's left:
+          <md>
+            <mrow>\text{first move}\amp=D-\left(-\tfrac12\times D\right)</mrow>
+            <mrow>\amp=D+\tfrac12\times D=\tfrac32\times D.</mrow>
+          </md>
+          The first move was 1 meter. So 1 is <m>\frac32</m> of <m>D</m>, and <m>D=1\div\frac32=\frac23</m>.</p>
+        <image source="img/ch06b-trip.svg" width="88%"><shortdescription>The 1-meter first move, cut into 3 equal parts. Two parts reach the dock, and the third gets undone.</shortdescription></image>
+        <p>In the picture, the first move is 3 equal parts. The robot spends the rest of its life undoing one of them.</p>
+      </solution>
+    </task>
+    <task>
+      <title>How far is left?</title>
+      <statement><p>Suppose that the dock is right where you say it is. How far does the robot still have to go when it starts? After 1 move? After 2, 3 and 4 moves? (Use a negative number if the dock is behind it.) What's the pattern?</p>
+        <p>After how many moves is it within 1 centimeter of the dock?</p></statement>
+      <hint><p>Subtract each position from <m>\frac23</m>. A centimeter is 0.01 meter.</p></hint>
+      <solution>
+        <p>The distances left are <m>\frac23,\ {-}\frac13,\ \frac16,\ {-}\frac1{12},\ \frac1{24}</m>. Each one is <m>-\frac12</m> times the one before it.</p>
+        <p>That has to keep happening. The first move, 1, was <m>\frac32</m> of the distance left. A move like that always leaves <m>1-\frac32=-\frac12</m> of the distance. Then the next move and the distance left have <em>both</em> been multiplied by <m>-\frac12</m>, so the next move is <m>\frac32</m> of what's left, too. Forever. The distance left is cut in half every time, so it gets smaller than any size you can name, and the dock is at <m>\frac23</m> and nowhere else.</p>
+        <p>After 6 moves, the robot is <m>\frac23\times\frac1{64}=\frac1{96}</m> meter away, which is just over a centimeter. After 7, it's <m>\frac1{192}</m> meter away. So it takes 7 moves.</p>
+      </solution>
+    </task>
+    <task>
+      <title>The new model</title>
+      <statement><p>The company sells a better robot. Its first move is still 1 meter, but each move is <m>-0.2</m> times the one before. Find its first four moves and positions, all in decimals. Estimate where its dock is.</p>
+        <p>Then find the dock exactly. (You'll be dividing by a decimal.)</p></statement>
+      <hint><p>This time, the rest of the trip is <m>-0.2</m> times the whole trip. So how many trips long is the first move?</p></hint>
+      <solution><p>The moves are 1, <m>-0.2</m>, 0.04 and <m>-0.008</m>, and the positions are 1, 0.8, 0.84 and 0.832. (Two tenths of two tenths is 4 hundredths.) The dock is a bit past 0.83. The first move is <m>1-(-0.2)=1.2</m> times the trip, so the trip is <m>1\div1.2=10\div12=\frac56</m> of a meter, or <m>0.8333\ldots</m></p></solution>
+    </task>
+    <task>
+      <title>Design your own</title>
+      <statement><p>What should each move be multiplied by, if you want the dock to be at <m>\frac58</m> of a meter?</p>
+        <p>What if you want it at <m>1\frac14</m> meters? Something is different about the second robot. What is it, and where in this chapter have you met a robot like that one?</p></statement>
+      <hint><p>If the first move is 1 meter and the trip is <m>\frac58</m> of a meter, how many trips long is the first move?</p></hint>
+      <solution>
+        <p>For <m>\frac58</m>: <m>1\div\frac58=\frac85=1.6</m>, so the first move is 1.6 trips long. The rest of the trip has to undo the extra 0.6, so multiply each move by <m>-0.6</m>. Check: <m>1\div1.6=10\div16=0.625</m>.</p>
+        <p>For <m>1\frac14</m>: <m>1\div\frac54=\frac45</m>, so the first move is only 0.8 of the trip. The rest has to cover the other 0.2. Multiply each move by 0.2. It's positive, so this robot never overshoots and never turns around. It goes <m>1+0.2+0.04+0.008+\cdots=1.25</m>.</p>
+        <p>That's the pile of paper from <xref ref="sec-tear-it-up" text="title"/>. There, every piece was <m>\frac14</m> of the one before, and the whole sheet was the first move. The rule here gives <m>1\div\frac34=\frac43</m>. Take away the 1, and you have <m>\frac14+\frac1{16}+\cdots=\frac13</m> again.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Play it backward</title>
+      <statement><p>Back to the first robot. A security camera shows that it was already wandering before you walked in, and following the same rule. What was the move just <em>before</em> its 1-meter move? What were the two moves before that? Where was the robot before those three moves?</p></statement>
+      <hint><p>Something times <m>-\frac12</m> is 1. And to undo a move, subtract it.</p></hint>
+      <solution><p>The move before was <m>1\div(-\frac12)=-2</m>. Before that came <m>-2\div(-\frac12)=4</m>, and before that, <m>4\div(-\frac12)=-8</m>. Going back in time, each move is <m>-2</m> times the next one. Now undo them, one at a time, from 0: <m>0-(-2)=2</m>, then <m>2-4=-2</m>, then <m>-2-(-8)=6</m>. It was 6 meters down the hall. In reverse, the film shows a robot that gets wilder and wilder.</p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> The broken robot</title>
+      <statement><p>One robot comes out of the box broken. Its first move is 1 meter, and each move is <m>-2</m> times the one before. Where are its first five positions?</p>
+        <p>If you trust the method from <q>The trip inside the trip,</q> where's its dock? What's really going on at that spot? When can the method be trusted?</p></statement>
+      <hint><p>Find the distance from each position to the spot that the method gives you.</p></hint>
+      <solution>
+        <p>The moves are <m>1,\ {-}2,\ 4,\ {-}8,\ 16</m>, and the positions are <m>1,\ {-}1,\ 3,\ {-}5,\ 11</m>. It never gets anywhere. The method says that the first move is <m>1-(-2)=3</m> trips long, so the dock is at <m>\frac13</m>.</p>
+        <p>That sounds like nonsense, but look at the distance left from each position to <m>\frac13</m>. It starts at <m>\frac13</m>, and then it's <m>-\frac23,\ \frac43,\ {-}\frac83,\ \frac{16}3</m>. Each one is <m>-2</m> times the one before. So <m>\frac13</m> really is a special spot. It's the one place that this robot is running <em>away</em> from. Play its film backward, and it closes in on <m>\frac13</m>.</p>
+        <p>The method finds the center of the wandering. The robot closes in on that spot only if the distances shrink, and that takes a multiplier between <m>-1</m> and 1. The method assumed that the trip <em>has</em> an end, and for this robot, it doesn't.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>Anything that steers itself has this problem, from a thermostat to a person riding a bike. If you correct by too little, you're slow. If you correct by too much, you wobble. If each mistake is smaller than the last, you still get there. That's not a bad thing to know about learning math, either.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss6-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss6-teach-it" label="boss6-teach-it">
+      <title>Ten minutes with a rule that needs a reason</title>
+      <introduction>
+        <p>Plan a 10-minute activity for a fifth-grade class. Fifth graders are multiplying and dividing with fractions and decimals, many for the first time, and some of what they've always believed about those operations is about to stop being true. Your job is to let them find that out with something in their hands. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Receipt rescue.</em> Pairs get four lines from a store receipt with the points missing, such as 3.9 pounds at $2.10 for <q>819.</q> They can't multiply. They have to agree on where the point goes and write one sentence that says how they know.</p></li>
+          <li><p><em>A tenth of a dime.</em> Each group has play money. What's a tenth of a dollar? What's a tenth of <em>that</em>? Write it as multiplication: <m>0.1\times0.1</m>. Is the answer 0.1? What about 0.3 of 0.2 of a dollar?</p></li>
+          <li><p><em>How many scoops?</em> Put out 2 cups of rice and a <m>\frac14</m>-cup scoop. Predict, and then scoop. Now try a <m>\frac34</m>-cup scoop, and argue about how to say what's left.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. What will the children predict, and commit to on paper, before they find out? What will you ask at the end that needs more than a number?</p></statement>
+        <solution><p>Plans vary. A strong one makes children choose before they check, and leaves time for somebody to be surprised. For <em>How many scoops?</em> a good last question is <q>We got two full scoops, and there was half a cup left. So is the answer <m>2\frac12</m>?</q> (It's <m>2\frac23</m>, because half a cup fills <m>\frac23</m> of the scoop.) Always run your own numbers first, so that you know what's coming.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child says, <q>It has to be bigger, because we're multiplying.</q> Ask for half <em>of</em> 8. <q>Was that multiplying?</q></p></li>
+            <li><p>A child places a point by counting places and never looks at the size. Ask, <q>If you had only 5 dollars, could you buy it?</q></p></li>
+            <li><p>A child says that a tenth of a dime is <q>nothing.</q> Hand them a penny.</p></li>
+            <li><p>A child names a leftover in cups when the answer is counted in scoops. Hold up the scoop, and ask, <q>How full would this be?</q></p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss6-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss6-hike">
+      <title>What's left of the trail</title>
+      <statement><p>A trail is 5 miles long. You hike <m>1\frac34</m> miles, rest, and hike <m>2\frac13</m> more. Is there more or less than a mile to go? Decide by estimating. Then find out exactly how far it is.</p></statement>
+      <answer><p>Less than a mile; <m>\frac{11}{12}</m> mile</p></answer>
+      <solution><p><m>\frac34</m> and <m>\frac13</m> add up to more than 1, so you've gone more than 4 miles, and there's less than 1 to go. Exactly, <m>1\frac9{12}+2\frac4{12}=3\frac{13}{12}=4\frac1{12}</m>, and <m>5-4\frac1{12}=\frac{11}{12}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss6-bus">
+      <title>Reading on the bus</title>
+      <statement><p>You've read <m>\frac35</m> of a book, and you did <m>\frac23</m> of that reading on the bus. What fraction of the book have you read on the bus? What fraction did you read somewhere else? Draw one picture that shows both.</p></statement>
+      <answer><p><m>\frac25</m> on the bus, and <m>\frac15</m> somewhere else</p></answer>
+      <solution><p><m>\frac23\times\frac35=\frac6{15}=\frac25</m>. Draw a strip with 5 equal parts and shade 3. Two thirds of 3 parts is 2 parts, so that's <m>\frac25</m> on the bus. The other shaded part, <m>\frac15</m>, was somewhere else. You don't even need to cut anything.</p></solution>
+    </exercise>
+
+    <exercise label="boss6-bottles">
+      <title>Twice, two ways</title>
+      <statement><p>A pitcher holds <m>2\frac14</m> liters, and a glass holds <m>\frac38</m> of a liter. How many glasses does the pitcher fill? Do it with fractions. Then write both numbers as decimals, and do it again.</p></statement>
+      <answer><p>6 glasses</p></answer>
+      <solution><p>In eighths, it's <m>\frac{18}8\div\frac38=18\div3=6</m>. In decimals, it's <m>2.25\div0.375</m>. Count in thousandths: <m>2250\div375=6</m>. In both, you made the pieces match and then counted. It's the same idea in different clothes.</p></solution>
+    </exercise>
+
+    <exercise label="boss6-believe">
+      <title>Which ones can't be right?</title>
+      <statement><p>Don't work these out. Find the ones that can't be right, and say how you know.</p>
+        <p>(a) <m>7.9\times0.48=37.92</m></p>
+        <p>(b) <m>6.3\div0.9=7</m></p>
+        <p>(c) <m>0.52\times0.5=2.6</m></p>
+        <p>(d) <m>12\div0.25=3</m></p></statement>
+      <solution><p>(a) can't be right. It's about half of 8, or about 4. (It's 3.792.)</p>
+        <p>(b) is reasonable, since dividing by a little less than 1 should give a little more than 6.3, and in fact it's right.</p>
+        <p>(c) can't be right. It's half of about a half, so it's near a fourth. (It's 0.26.)</p>
+        <p>(d) can't be right. There are 4 fourths in every 1, so there have to be more than 12. (It's 48.)</p></solution>
+    </exercise>
+
+    <exercise label="boss6-plane">
+      <title>Coming in to land</title>
+      <statement><p>A plane is descending at a steady 0.3 kilometer per minute. Call its height now 0.</p>
+        <p>(a) Where was it 5 minutes ago?</p>
+        <p>(b) When was it 2.4 kilometers higher than it is now?</p>
+        <p>Write an equation with negative numbers for each one. What does each negative sign mean?</p></statement>
+      <answer><p>(a) <m>(-5)\times(-0.3)=1.5</m>, so 1.5 kilometers higher.</p>
+      <p>(b) <m>2.4\div(-0.3)=-8</m>, so 8 minutes ago</p></answer>
+      <solution><p>In both, <m>-0.3</m> means that the plane is going down. The <m>-5</m> means 5 minutes in the past. In (b), the quotient <m>-8</m> also means the past. Check: <m>(-8)\times(-0.3)=2.4</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss6-four">
+      <title>Explain why</title>
+      <statement><p>Put these in order from least to greatest, without a calculator: <m>8\times(-\frac12)</m>, <m>8\div(-\frac12)</m>, <m>(-8)\times(-\frac12)</m>, <m>(-8)\div(-\frac12)</m>. How do you know the signs? How do you know which ones are farther from 0?</p></statement>
+      <answer><p><m>8\div(-\frac12)=-16</m>, then <m>8\times(-\frac12)=-4</m>, then <m>(-8)\times(-\frac12)=4</m>, then <m>(-8)\div(-\frac12)=16</m></p></answer>
+      <solution><p>When the two signs are different, the answer is negative, and when they match, it's positive. For the sizes, half <em>of</em> 8 is 4. But <m>8\div\frac12</m> asks how many halves are in 8, and that's 16. So the quotients are farther from 0 than the products.</p></solution>
+    </exercise>
+
+    <exercise label="boss6-chatbot">
+      <title>Grade the chatbot</title>
+      <statement><p>A chatbot is asked for <m>(-\frac12)\div(-\frac14)</m>. It says, <q>Two negatives make a positive, so the answer is positive. Dividing makes numbers smaller, so the answer is <m>\frac18</m>.</q> Which parts are right? Which part is wrong, and what's the correct answer? Write a better explanation.</p></statement>
+      <solution><p>The sign is right, though <q>two negatives</q> should say that both numbers in a <em>division</em> are negative. The size is wrong. <m>\frac18</m> is <m>\frac12\times\frac14</m>. Dividing by a positive number less than 1 makes a positive number bigger. A better explanation: <q>How many <m>-\frac14</m>s make <m>-\frac12</m>? If you owe a quarter to each of some friends, and you owe half a dollar in all, there are 2 friends. So it's 2.</q></p></solution>
+    </exercise>
+
+    <exercise label="boss6-pick-two">
+      <title><m>\star</m> Pick two</title>
+      <statement><p>Here are four numbers: <m>-3</m>, <m>-\frac12</m>, 0.4 and 5. Choose two different ones each time. What's the greatest product you can make? The least product? The greatest quotient? The least quotient? Explain how you can be sure without trying everything.</p></statement>
+      <hint><p>Decide on the sign first. Then, to make a quotient large, what do you want to divide by?</p></hint>
+      <solution>
+        <p><em>Products.</em> A positive product needs matching signs, so there are only two: <m>(-3)\times(-\frac12)=1.5</m> and <m>0.4\times5=2</m>. The greatest is 2. For the least, use different signs, and make both sizes as large as you can: <m>(-3)\times5=-15</m>.</p>
+        <p><em>Quotients.</em> Divide something far from 0 by something close to 0. With matching signs, you get <m>(-3)\div(-\frac12)=6</m> or <m>5\div0.4=12.5</m>, so the greatest is 12.5. With different signs, you get <m>5\div(-\frac12)=-10</m> or <m>(-3)\div0.4=-7.5</m>, so the least is <m>-10</m>. (Turning any of these upside down gives a number closer to 0.)</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss6-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss6-praxis-story">
+      <statement><p>Which word problem can be solved by finding <m>\frac34\div\frac18</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Lin has <m>\frac34</m> yard of felt and uses <m>\frac18</m> yard. How much is left?</p></statement><feedback><p>That's subtraction, <m>\frac34-\frac18</m>.</p></feedback></choice>
+        <choice><statement><p>Lin has <m>\frac34</m> yard of felt and uses <m>\frac18</m> of it. How much does Lin use?</p></statement><feedback><p><q><m>\frac18</m> of it</q> means <m>\frac18\times\frac34</m>.</p></feedback></choice>
+        <choice><statement><p>Lin has <m>\frac34</m> yard of felt and cuts it into 8 equal pieces. How long is each piece?</p></statement><feedback><p>That's <m>\frac34\div8</m>. Eight pieces isn't the same as pieces that are <m>\frac18</m> yard long.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Lin has <m>\frac34</m> yard of felt and cuts it into pieces that are <m>\frac18</m> yard long. How many pieces are there?</p></statement><feedback><p>Yes. It asks how many eighths are in 6 eighths, and there are 6.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss6-praxis-decimal">
+      <statement><p>What is <m>0.06\times0.5</m>? <fillin mode="number" answer="0.03" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's half of 6 hundredths. (The rule gives three places, 0.030.)</p></feedback></test>
+          <test><numcmp value="0.3"/><feedback><p>That's more than 0.06. Half of something should be less than what you started with.</p></feedback></test>
+          <test><numcmp value="0.003"/><feedback><p><m>6\times5</m> is 30, and the 0 counts. Give 30 three decimal places.</p></feedback></test>
+          <test><numcmp value="0.12"/><feedback><p>That's <m>0.06\div0.5</m>.</p></feedback></test>
+          <feedback><p>Not yet. 0.5 is a half. What's half of 6 hundredths?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Half of 0.06 is 0.03.</p></solution>
+    </exercise>
+
+    <exercise label="boss6-praxis-line">
+      <statement><p>On a number line, point <m>A</m> is between <m>-1</m> and 0, and point <m>B</m> is between 1 and 2. Which expression has the greatest value?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>A\times B</m></p></statement><feedback><p>The signs are different, so this is negative. One of the choices is positive.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>B-A</m></p></statement><feedback><p>Yes. Taking away a negative makes it more than <m>B</m>, and all of the others are negative.</p></feedback></choice>
+        <choice><statement><p><m>A-B</m></p></statement><feedback><p>This starts below 0 and goes even lower.</p></feedback></choice>
+        <choice><statement><p><m>A\div B</m></p></statement><feedback><p>The signs are different, so this is negative. One of the choices is positive.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss6-praxis-model">
+      <statement>
+        <p>A teacher shows this picture on a grid of 100 squares. Six columns are shaded, and in those columns, three rows have stripes. The striped part represents which product?</p>
+        <image source="img/ch06b-hundred.svg" width="52%"><shortdescription>A 10 by 10 grid. The first 6 columns are shaded, and the top 3 rows of those columns are striped.</shortdescription></image>
+      </statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>0.3\times0.6=0.18</m></p></statement><feedback><p>Yes: 3 tenths of 6 tenths is 18 hundredths.</p></feedback></choice>
+        <choice><statement><p><m>0.3\times0.6=1.8</m></p></statement><feedback><p>The factors are right. But the striped part is less than one whole square.</p></feedback></choice>
+        <choice><statement><p><m>3\times6=18</m></p></statement><feedback><p>There are 18 small squares. If the whole grid is 1, how much is each one worth?</p></feedback></choice>
+        <choice><statement><p><m>0.03\times0.06=0.18</m></p></statement><feedback><p>One column is a <em>tenth</em> of the grid. What part of the grid is 6 columns?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss6-praxis-close">
+      <statement><p>Which is the best estimate of <m>4\frac78\times2.1</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>8</p></statement><feedback><p>That uses 4 for <m>4\frac78</m>. Is <m>4\frac78</m> closer to 4 or to 5?</p></feedback></choice>
+        <choice><statement><p>7</p></statement><feedback><p>That adds 5 and 2.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10</p></statement><feedback><p>Yes, about <m>5\times2</m>.</p></feedback></choice>
+        <choice><statement><p>100</p></statement><feedback><p>That would be about <m>5\times21</m>. Where's the point in 2.1?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss6-praxis-followup">
+      <statement><p>A student says that <m>6\div\frac12=3</m>. Which question would best help the student see the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Do you remember what to do with the second fraction?</p></statement><feedback><p>That asks for a rule. The student could follow it and still think that <m>6\div\frac12</m> means half of 6.</p></feedback></choice>
+        <choice><statement><p>What is 6 divided by 2?</p></statement><feedback><p>The student knows that one. It's the question that got answered by mistake.</p></feedback></choice>
+        <choice correct="yes"><statement><p>If you have 6 feet of rope, how many half-foot pieces can you cut?</p></statement><feedback><p>Yes. It gives the expression a meaning, and the student can see that the answer is more than 6.</p></feedback></choice>
+        <choice><statement><p>Would you like to check that on a calculator?</p></statement><feedback><p>That would show that the answer is wrong. It wouldn't show why.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

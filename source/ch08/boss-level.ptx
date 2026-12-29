@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-08">
+  <title>Boss Level: The Longest Light Show</title>
+
+  <introduction>
+    <p>You've been put in charge of a light show, and the budget is infinite. There's a Lamp 1, a Lamp 2, a Lamp 3, and so on, one for every counting number. At second 0 they all flash at once. After that, Lamp 1 flashes every second, Lamp 2 flashes every 2 seconds, Lamp 3 every 3 seconds, and Lamp 1,000 every 1,000 seconds.</p>
+    <p>Everything in this chapter is somewhere in that show. Give yourself 30 to 45 minutes, and bring a friend if you can.</p>
+  </introduction>
+
+  <exploration xml:id="boss-lights" label="boss-lights">
+    <title>Running the show</title>
+    <introduction>
+      <figure xml:id="fig-show">
+        <caption>The first 24 seconds of Lamps 1 through 12. A dot means the lamp flashes.</caption>
+        <image source="img/ch08b-show.svg" width="100%">
+          <shortdescription>A grid of 12 lamps by 24 seconds. Each lamp has dots at the seconds that are multiples of its number.</shortdescription>
+        </image>
+      </figure>
+    </introduction>
+    <task>
+      <statement><p><em>Get your bearings.</em> Which lamps flash at second 12? Is that all of them, or could a lamp that isn't in the picture be flashing too? Then list the seconds from 1 to 24 when <em>exactly two</em> lamps flash, counting every lamp there is.</p></statement>
+      <hint><p>For the second question, who always flashes, no matter what second it is?</p></hint>
+      <answer><p>Lamps 1, 2, 3, 4, 6 and 12, and no others. Exactly two lamps flash at seconds 2, 3, 5, 7, 11, 13, 17, 19 and 23.</p></answer>
+      <solution><p>Lamp <m>k</m> flashes at second <m>n</m> when <m>k</m> is a factor of <m>n</m>. So at second 12 we see the factors of 12. Lamp 13 and beyond haven't flashed yet. At every second, Lamp 1 flashes, and so does the lamp with that second's own number. If nobody else does, the number is prime.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The photographer.</em> Your photographer wants one photo with as many lamps lit as possible, but has to leave after two minutes. At which second, from 1 to 120, should the photo be taken? How many lamps will be lit?</p></statement>
+      <hint><p>Don't list factors. Count them from prime factorizations. What kinds of numbers have a lot?</p></hint>
+      <answer><p>At second 120, with 16 lamps lit.</p></answer>
+      <solution><p>To get a lot of factors, you want several small primes. With one of each, <m>30=2\times 3\times 5</m> has 8 factors. Adding another 2 gives <m>60=2^2\times 3\times 5</m>, which has <m>3\times 2\times 2=12</m>. Adding one more gives <m>120=2^3\times 3\times 5</m>, which has <m>4\times 2\times 2=16</m>. The other contenders, such as <m>72=2^3\times 3^2</m>, 84, 90, 96 and 108, all have 12. (Four different primes would have to multiply to at least 210, and that's too late.) The photographer will be cutting it close.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The bell.</em> You hook up a bell that rings at any second when an <em>odd</em> number of lamps flash. In the first minute after second 0, when does it ring? Explain how you know.</p></statement>
+      <answer><p>At seconds 1, 4, 9, 16, 25, 36 and 49.</p></answer>
+      <solution><p>Lamps that flash at second <m>n</m> come in pairs, <m>d</m> with <m>n\div d</m>. The only lamp that can be without a partner is one with <m>d\times d=n</m>. So the bell rings at the square numbers. It's the locker problem, with a better sound system.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The regulars.</em> How often do Lamps 12 and 18 flash together? Whenever they do, which other lamps are <em>certain</em> to be flashing? (One of them has a bigger number than either.) Somebody on your crew says that whenever Lamps 4 and 6 both flash, Lamp 24 does too. Set them straight.</p></statement>
+      <hint><p>Every common multiple is a multiple of the least one.</p></hint>
+      <answer><p>Every 36 seconds. Lamps 1, 2, 3, 4, 6, 9 and 36 always join in. At second 12, Lamps 4 and 6 flash and Lamp 24 doesn't.</p></answer>
+      <solution><p>The LCM of 12 and 18 is 36, so they flash together at the multiples of 36. Any factor of 36 is also a factor of every multiple of 36, so all of the factors of 36 are flashing. Those are the lamps on our list. As for the crew member, 4 and 6 share a factor of 2, so being a multiple of both guarantees only a multiple of 12.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The finale.</em> When will Lamps 1 through 10 all flash together again? How long does the audience have to wait? What happens to the wait if you include Lamp 11? Lamp 12? Lamp 13?</p></statement>
+      <hint><p>You need enough primes to build each of the numbers. Which lamp needs the most 2s? The most 3s?</p></hint>
+      <answer><p>At second 2,520, which is 42 minutes. With Lamp 11 it's 27,720 seconds, or 7 hours 42 minutes. Lamp 12 adds nothing. With Lamp 13 it's 360,360 seconds, which is a little over 4 days.</p></answer>
+      <solution><p>Lamp 8 needs three 2s, Lamp 9 needs two 3s, and Lamps 5 and 7 need a 5 and a 7. Those also take care of all the others, so the LCM is <m>2^3\times 3^2\times 5\times 7=2520</m>. Lamp 11 brings a new prime, so multiply by 11. Lamp 12 is <m>2^2\times 3</m>, and those are already there. Lamp 13 is a new prime again. One more lamp can cost you nothing or cost you days. It depends on what it's made of.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The coffee spill.</em> The log says that Lamps 8, 9 and 11 all flashed together at second <m>5\square 4\square</m>, but coffee got on two of the digits. What was the second?</p></statement>
+      <hint><p>Use the tests for 9 and 11 together to find out what the two missing digits add up to. Then use the test for 8.</p></hint>
+      <answer><p>5,544</p></answer>
+      <solution><p>Call the missing digits <m>x</m> and <m>y</m>. For 9, the sum <m>5+x+4+y=9+x+y</m> is a multiple of 9, so <m>x+y</m> is 0, 9 or 18. For 11, <m>y-4+x-5=x+y-9</m> is a multiple of 11. Of our three choices, only <m>x+y=9</m> works. For 8, <m>y</m> has to be even, and the last three digits have to make a multiple of 8. The candidates are 940, 742, 544, 346 and 148, and only <m>544=8\times 68</m> works.</p></solution>
+    </task>
+    <task>
+      <statement>
+        <p><em>The recordings.</em> You record a lamp as a decimal. After the decimal point, write a digit for each second: 1 if the lamp flashes, and 0 if it doesn't. Lamp 2's recording is <m>0.010101\ldots</m></p>
+        <p>What fraction is Lamp 2's recording? What about Lamp 3's? Now wire Lamps 2 and 3 to a buzzer that sounds when <em>at least one</em> of them flashes. Write the buzzer's recording. How long is its repeating block, and why?</p>
+      </statement>
+      <answer><p>Lamp 2 is <m>\frac1{99}</m> and Lamp 3 is <m>\frac1{999}</m>. The buzzer is <m>0.\overline{011101}</m>, with a block of 6.</p></answer>
+      <solution><p>Lamp 2's block is 01, so it's <m>\frac{1}{99}</m>. Lamp 3's block is 001, so it's <m>\frac1{999}</m>. The buzzer sounds at seconds 2, 3, 4 and 6, is silent at 1 and 5, and then does it all again, because at second 6 both lamps flash, just as they did at second 0. The block is 6 digits long because the LCM of 2 and 3 is 6. As a fraction, it's <m>\frac{11{,}101}{999{,}999}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><em>The last question.</em> The bell rings only when an odd number of the infinitely many lamps flash. An assistant offers to save electricity: <q>Give me a few hundred lamps and the right wiring, and I'll make a buzzer that sounds at exactly the same seconds as your bell, forever.</q> Can it be done? Write the start of the bell's recording, and decide.</p></statement>
+      <hint><p>What has to be true about the recording of anything that's run by a <em>finite</em> number of lamps? Is that true of the bell?</p></hint>
+      <answer><p>It can't be done. The bell's recording, <m>0.100100001000000100\ldots</m>, is an irrational number.</p></answer>
+      <solution>
+        <p>Take any finite collection of lamps, wired any way you like. At some second, all of them flash together (at their LCM), and from there everything happens over again exactly as it did from second 0. So the buzzer's recording repeats, and it's a rational number.</p>
+        <p>The bell rings at 1, 4, 9, 16, 25, and so on. The gaps between rings are 3, 5, 7, 9, and they grow forever. If the recording repeated a block, then the block would have to contain a 1, since the bell never stops ringing. So there would be a ring in every block, and the gaps could never get longer than two blocks. But they do. So the recording never repeats, and it's an irrational number.</p>
+        <p>No finite number of lamps can do it. You really do need them all.</p>
+      </solution>
+    </task>
+  </exploration>
+
+  <investigation xml:id="boss-08-teach" label="boss-08-teach">
+    <title>Plan ten minutes</title>
+    <introduction>
+      <p>Plan a 10-minute activity for a grade you name. Start with one of these ideas, or one of your own from this chapter. Then try it on some real people. Roommates count.</p>
+      <p><ul>
+        <li><p><em>Human lamps (fourth grade).</em> Each child gets a number card from 1 to 12. The class counts to 24 out loud, and you stand on every count that's a multiple of your number. When is only one person standing? When are the most people up?</p></li>
+        <li><p><em>Odd ones out (second or third grade).</em> Each pair of children grabs two odd handfuls of cubes and pushes them together. Is the total odd or even? Does anybody get something different? Can you tell why without counting?</p></li>
+        <li><p><em>Catch my mistake (fifth grade).</em> Every code in the class club is a multiple of 9. Children write down three real codes and one with a typing mistake, then trade papers and try to catch the fake.</p></li>
+      </ul></p>
+    </introduction>
+    <task>
+      <statement><p>Write your plan: the grade, what you'll say first (in under 30 seconds), what the children will do, and the one question you most want them to ask. How will you know if it worked?</p></statement>
+      <hint><p>Begin with something to do, not something to explain.</p></hint>
+    </task>
+    <task>
+      <statement><p>Pick a moment when it could go wrong. What might a child say or do, what would it tell you, and how would you respond?</p></statement>
+      <solution>
+        <p>Here's what to watch for in the three ideas.</p>
+        <p><em>Human lamps.</em> Some children will stand on the <em>factors</em> of their number. The 12 card stands on 2, 3 and 4. Have the child skip count quietly by their own number. Don't rush past count 1, when only one person stands, or 13, when it happens again because nobody has the 13 card. Ask who's missing.</p>
+        <p><em>Odd ones out.</em> Children may count the total and stop there. Ask them to pair up the cubes in each handful first, and to find the lonely ones. A child who says <q>it's always even because we tried it a lot</q> is ready for the question <q>What would happen with a million?</q></p>
+        <p><em>Catch my mistake.</em> A child may make a fake by swapping two digits, and nobody will be able to catch it. That isn't a failure. It's the best thing that could happen. Ask the class why adding the digits didn't help.</p>
+      </solution>
+    </task>
+  </investigation>
+
+  <exercises xml:id="boss-08-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="b8-mix-recipe">
+      <statement><p>A number's prime factorization is <m>2^2\times 3\times 11</m>. Without multiplying it out, say how many factors it has, whether it's a square, and which of these are factors: 6, 8, 33, 44.</p></statement>
+      <solution><p>It has <m>3\times 2\times 2=12</m> factors. It isn't a square, because 3 and 11 have odd exponents. 6, 33 and 44 are factors, since each can be built from two 2s, a 3 and an 11. 8 isn't, because it needs three 2s.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-consecutive">
+      <statement><p>One of these claims is always true, and the other is <em>never</em> true. Decide which is which, and prove both answers.</p><p><ol marker="(a)">
+        <li><p>The sum of three whole numbers in a row is a multiple of 3.</p></li>
+        <li><p>The sum of four whole numbers in a row is a multiple of 4.</p></li>
+      </ol></p></statement>
+      <hint><p>Call the first number <m>n</m>. Or use stacks of tiles, and level them out.</p></hint>
+      <solution><p>(a) is always true: <m>n+(n+1)+(n+2)=3n+3=3(n+1)</m>. With tiles, move one from the tallest stack to the shortest, and all three match.</p>
+      <p>(b) is never true: <m>n+(n+1)+(n+2)+(n+3)=4n+6</m>. That's a multiple of 4, plus 6, so there are always 2 left over.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-both">
+      <statement><p>Find the GCF and LCM of 84 and 90. Then write <m>\frac{84}{90}</m> in simplest form, and say whether its decimal terminates or repeats before you find it.</p></statement>
+      <solution><p>The difference is 6, and 6 is a factor of both, so the GCF is 6. The LCM is <m>84\times 90\div 6=1260</m>. The fraction is <m>\frac{14}{15}</m>. In simplest form its denominator has a 3, so the decimal repeats: <m>0.9\overline3</m>.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-nine-factors">
+      <statement><p>What's the smallest number with exactly 9 factors? With exactly 7? How could you have known, before finding them, that both answers would be squares?</p></statement>
+      <hint><p>To get 9 when you add 1 to each exponent and multiply, what could the exponents be?</p></hint>
+      <solution><p>9 and 7 are odd, and only squares have an odd number of factors. For 9 factors, the exponents are 2 and 2, or just 8. The smallest choices are <m>2^2\times 3^2=36</m> and <m>2^8=256</m>, so the answer is 36. For 7 factors, 7 is prime, so there's only one exponent, 6. The smallest is <m>2^6=64</m>.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-monday">
+      <statement><p>Naomi has a lab shift every 9 days and calls home every 6 days. Today is Monday, and both happen today. In how many days will both happen on the same day again? In how many days will both happen on a <em>Monday</em> again?</p></statement>
+      <solution><p>The LCM of 9 and 6 is 18, so both happen every 18 days. Mondays come every 7 days. Since 18 and 7 share no factor except 1, the wait is <m>18\times 7=126</m> days, or 18 weeks.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-boxes">
+      <statement><p>Find every way to fill in the boxes so that <m>6{,}\square 3\square</m> is a multiple of 45.</p></statement>
+      <hint><p>Which two tests, with no common factor, make a test for 45?</p></hint>
+      <solution><p>Test 5 and 9. The last digit has to be 0 or 5. If it's 0, the digits add up to 9 and the other box, so that box is 0 or 9. If it's 5, they add up to 14 and the other box, so that box is 4. The numbers are 6,030, 6,930 and 6,435.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-sixths">
+      <statement><p>A fifth grader has been dividing: <m>\frac16</m> repeats, <m>\frac26</m> repeats, <m>\frac36</m> stops, <m>\frac46</m> repeats, <m>\frac56</m> repeats. The student says, <q>Six can't make up its mind.</q> What has this student done well? What question would help explain the odd one out?</p></statement>
+      <solution><p>The student has tested a whole family in order and found an exception, which is how discoveries get made. Ask, <q>Is there another way to write <m>\frac36</m>?</q> It's <m>\frac12</m>, so the 3 in the 6 cancels, and only a 2 is left on the bottom. In the others, a factor of 3 stays: they're <m>\frac16</m>, <m>\frac13</m>, <m>\frac23</m> and <m>\frac56</m>. A good next step is to predict the ninths, or the twelfths.</p></solution>
+    </exercise>
+
+    <exercise label="b8-mix-three-in-a-row">
+      <title><m>\star</m> Three in a row</title>
+      <statement><p>Multiply any three counting numbers in a row, such as <m>7\times 8\times 9</m>. Prove that the answer is always a multiple of 6. Then figure out when it's a multiple of 24, and prove that too.</p></statement>
+      <hint><p>For 24, test some triples that start with an even number, and some that start with an odd number.</p></hint>
+      <solution>
+        <p>Among any three numbers in a row, one is a multiple of 3, and at least one is even. So the product is a multiple of 3 and of 2. Those share no factor except 1, so it's a multiple of 6.</p>
+        <p>If the first number is even, then so is the third. Even numbers take turns being multiples of 4, so one of those two is a multiple of 4, and the other gives one more factor of 2. That makes the product a multiple of 8. It's also a multiple of 3, and 8 and 3 share no factor except 1, so it's a multiple of 24.</p>
+        <p>If the first number is odd, only the middle one is even, and all of the 2s have to come from there. So the product is a multiple of 24 only when the middle number is a multiple of 8, as in <m>7\times 8\times 9=504=24\times 21</m>. For <m>1\times 2\times 3=6</m>, it fails.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-08-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="b8-praxis-most">
+      <statement><p>Which of these numbers has the most factors?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>49</p></statement><feedback><p>49 has only three factors: 1, 7 and 49.</p></feedback></choice>
+        <choice correct="yes"><statement><p>54</p></statement><feedback><p>Yes. <m>54=2\times 3^3</m>, so it has <m>2\times 4=8</m> factors.</p></feedback></choice>
+        <choice><statement><p>75</p></statement><feedback><p>75 is the second largest, but it has only six: 1, 3, 5, 15, 25 and 75.</p></feedback></choice>
+        <choice><statement><p>97</p></statement><feedback><p>97 is the largest number here, but it's prime, so it has just two.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b8-praxis-bells">
+      <statement><p>In one hallway of a school, the bell rings every 45 minutes. In another, it rings every 60 minutes. Both bells ring at 8:00 a.m. When will they next ring at the same time?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>8:15 a.m.</p></statement><feedback><p>15 is the greatest common factor of 45 and 60. Neither bell has rung again by then.</p></feedback></choice>
+        <choice><statement><p>9:45 a.m.</p></statement><feedback><p>That adds 45 and 60. At 105 minutes, neither bell rings.</p></feedback></choice>
+        <choice correct="yes"><statement><p>11:00 a.m.</p></statement><feedback><p>Yes. The LCM of 45 and 60 is 180 minutes, which is 3 hours.</p></feedback></choice>
+        <choice><statement><p>5:00 p.m.</p></statement><feedback><p>That's 540 minutes later. Both do ring then, but it isn't the first time.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b8-praxis-twelve">
+      <statement><p>Which digit makes <m>5{,}3\square 4</m> a multiple of 12?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2</p></statement><feedback><p>24 is a multiple of 4, but the digits add up to 14, so this isn't a multiple of 3.</p></feedback></choice>
+        <choice><statement><p>3</p></statement><feedback><p>The digits add up to 15, so it's a multiple of 3. But 34 isn't a multiple of 4.</p></feedback></choice>
+        <choice><statement><p>8</p></statement><feedback><p>84 is a multiple of 4, but the digits add up to 20, so this isn't a multiple of 3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>6</p></statement><feedback><p>Yes. The digits add up to 18, and 64 is a multiple of 4.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b8-praxis-question">
+      <statement><p>A student says that the least common multiple of 9 and 12 is 108 <q>because you multiply them.</q> Which response would best help the student see what's wrong?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><q>List the multiples of 12, and circle each one that's also a multiple of 9.</q></p></statement><feedback><p>Yes. The student will circle 36 long before reaching 108, and can see that 108 is a common multiple but not the least one.</p></feedback></choice>
+        <choice><statement><p><q>Divide 108 by 3 and you'll have it.</q></p></statement><feedback><p>That gives the right number, but the student won't know where the 3 came from.</p></feedback></choice>
+        <choice><statement><p><q>Check your multiplication of 9 and 12.</q></p></statement><feedback><p>The multiplication is right. It's the method that doesn't always work.</p></feedback></choice>
+        <choice><statement><p><q>You should have added them.</q></p></statement><feedback><p>That gives 21, which isn't a multiple of 9 or of 12.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b8-praxis-repeat">
+      <statement><p>Which of these fractions has a decimal that repeats?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac{7}{40}</m></p></statement><feedback><p><m>40=2^3\times 5</m>, so this one terminates. It's 0.175.</p></feedback></choice>
+        <choice><statement><p><m>\frac{9}{60}</m></p></statement><feedback><p>60 has a factor of 3, but it cancels: <m>\frac{9}{60}=\frac{3}{20}=0.15</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac{5}{24}</m></p></statement><feedback><p>Yes. It's in simplest form, and 24 has a factor of 3.</p></feedback></choice>
+        <choice><statement><p><m>\frac{13}{125}</m></p></statement><feedback><p><m>125=5^3</m>, so this one terminates. It's 0.104.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="b8-praxis-lcm">
+      <statement><p>The product of two numbers is 300, and their greatest common factor is 5. What is their least common multiple? <fillin mode="number" answer="60" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The GCF times the LCM is the product of the numbers. (They could be 15 and 20.)</p></feedback></test>
+          <test><numcmp value="300"/><feedback><p>That would be true if the GCF were 1. Here the numbers share a 5.</p></feedback></test>
+          <test><numcmp value="1500"/><feedback><p>You multiplied. The LCM can't be bigger than the product of the two numbers.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>You divided by 5 twice. The shared 5 still has to be in the LCM once.</p></feedback></test>
+          <feedback><p>Not yet. What do you get when you multiply a GCF by an LCM?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>For any two numbers, the GCF times the LCM equals the product. So the LCM is <m>300\div 5=60</m>.</p></solution>
+    </exercise>
+  </exercises>
+</section>

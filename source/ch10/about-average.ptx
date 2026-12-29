@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-about-average">
+  <title>About Average</title>
+
+  <introduction>
+    <p>Nine friends each make about $30,000 a year. Then one of them signs a record deal. The next time they all have dinner together, the <em>average</em> income at the table is $160,000. Eight of them got no raise at all, and nobody there makes anything close to $160,000. So what is that number an average <em>of</em>?</p>
+  </introduction>
+
+  <subsection xml:id="about-average-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-beam" label="play-beam">
+      <title>Balance the beam</title>
+      <introduction>
+        <figure xml:id="fig-beam">
+          <caption>Seven equal dots on a beam. Drag the dots or the triangle, or use the arrow keys.</caption>
+          <interactive xml:id="int-about-average" label="int-about-average" iframe="widgets/about-average.html" width="100%" aspect="4:5">
+            <shortdescription>Drag seven dots along a beam marked from 0 to 12, and find where the triangle has to go to balance it</shortdescription>
+            <static>
+              <p>Lay a ruler across a pencil, and find the point where it balances. Then set identical coins on the ruler at 2, 3, 3, 4, 5, 5 and 6 inches (stack them when they share a number). Where does the pencil have to go now? (A real ruler has weight of its own, so use a light one or a lot of coins.) Move the coin at 6 to 12 and find the balance point again.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Slide the triangle to where you think the beam will balance, and then let go. Press <q>New dots</q> and play a few rounds. How good is your eye?</p></statement>
+      </task>
+      <task>
+        <statement><p>Check <q>Keep it balanced for me</q> and <q>Mark the middle dot.</q> Grab the dot that's farthest to the right, and drag it back and forth without passing the other dots. What does the triangle do? What does the mark on the middle dot do?</p></statement>
+        <answer><p>The triangle follows every move you make, but only a little way each time. The middle dot doesn't care at all.</p></answer>
+      </task>
+      <task>
+        <statement><p>Move two dots so that the triangle ends up right where it was. What's the secret?</p></statement>
+        <hint><p>Check <q>Show the numbers</q> if you'd like some help.</p></hint>
+        <answer><p>Move one dot some distance to the left and another dot the same distance to the right.</p></answer>
+      </task>
+      <task>
+        <statement><p>Arrange the dots so that the triangle is at 6 but the middle dot is at 2. Then arrange them so that six of the seven dots are to the <em>left</em> of the triangle.</p></statement>
+        <answer><p>There are many ways. For the first, try 2, 2, 2, 2, 10, 12, 12. For the second, put six dots at 1 and one dot at 12. The triangle lands at about 2.6.</p></answer>
+      </task>
+    </exploration>
+
+    <p>The triangle marks a number you've known for years, and you probably learned a recipe for it: add them up and divide. The recipe is correct. But it hides what the number <em>means</em>. We'll see it two ways, first with blocks and then with the beam.</p>
+  </subsection>
+
+  <subsection xml:id="about-average-level">
+    <title>What if everyone had the same amount?</title>
+
+    <p>Five housemates bring home some oranges: 3, 8, 2, 5 and 7. They decide to share so that everyone has the same number. Look at the picture before you do any arithmetic.</p>
+
+    <figure xml:id="fig-level-stacks">
+      <caption>Move the bright blocks into the empty spaces, and every stack has 5.</caption>
+      <image source="img/ch10-level-stacks.svg" width="88%">
+        <shortdescription>Stacks of 3, 8, 2, 5 and 7 blocks with a line at 5. Five blocks are above the line, and there are five empty spaces below it.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Take the 5 blocks that stick up above the line and drop them into the 5 empty spaces below it. The tops are level. Nobody added anything, and nobody divided.</p>
+
+    <definition xml:id="def-mean">
+      <title>Mean</title>
+      <statement><p><idx>mean</idx><idx>average</idx>The <term>mean</term> of a set of numbers is the amount each would have if the total were shared equally among them. In everyday talk, the mean is often called the <term>average</term>.</p></statement>
+    </definition>
+
+    <p>That's why the recipe works. <em>Add</em> puts all the oranges in one pile. <em>Divide</em> deals them out evenly:
+      <md>
+        <mrow>3+8+2+5+7 \amp= 25</mrow>
+        <mrow>25\div 5 \amp= 5</mrow>
+      </md></p>
+
+    <p>Now back to dinner. Before the deal, the friends made between $26,000 and $34,000, one at each thousand, for a mean of $30,000. The one who made $30,000 now makes $1,200,000. The total is $1,440,000, and shared among 9 people it comes to $160,000 each. So the mean answers this question: <q>What if they split it?</q> They aren't going to split it.</p>
+  </subsection>
+
+  <subsection xml:id="about-average-balance">
+    <title>Why does the beam balance there?</title>
+
+    <p>Look at the oranges again, but now think about <em>distance</em> from 5. The stacks of 8 and 7 are above by 3 and 2. The stacks of 3 and 2 are below by 2 and 3. That's 5 above and 5 below. It couldn't have come out any other way.</p>
+
+    <theorem xml:id="thm-mean-balance">
+      <title>The Balance Theorem</title>
+      <statement><p>The distances from the mean up to all the values above it add up to the same total as the distances from the mean down to all the values below it. The mean is the only number for which that's true.</p></statement>
+      <proof>
+        <p>Build a stack of blocks for each value (cut some blocks into pieces if you need to), and draw a line at the mean. When the blocks are leveled, everything above the line moves into the spaces below it, and it fills them exactly. So the total amount above equals the total amount of space below. Those are the two totals of distances.</p>
+        <p>What if you drew the line somewhere higher? There would be more space below it and no more blocks above it, so the totals couldn't match. If you drew it lower, they'd be off the other way.</p>
+      </proof>
+    </theorem>
+
+    <p>On a beam, a dot that's twice as far from the triangle pulls twice as hard, as anybody who has scooted back on a seesaw knows. The beam balances when the total pull on the left equals the total pull on the right. By the theorem, that happens at the mean and nowhere else.</p>
+
+    <figure xml:id="fig-record-deal">
+      <caption>The nine friends after the record deal. The mean balances one person who's very far away against eight who are close.</caption>
+      <image source="img/ch10-record-deal.svg" width="98%">
+        <shortdescription>Eight dots near 30 thousand dollars, one at 1.2 million, and an arrow at 160 thousand, where there are no dots</shortdescription>
+      </image>
+    </figure>
+
+    <p>Nothing says that anyone has to be <em>at</em> the balance point. Eight of the nine friends are below average, and all eight are doing the same as they were before.</p>
+  </subsection>
+
+  <subsection xml:id="about-average-median">
+    <title>Who's in the middle?</title>
+
+    <definition xml:id="def-median-mode">
+      <title>Median, mode and range</title>
+      <statement>
+        <p><idx>median</idx>Put the values in order. The <term>median</term> is the one in the middle. If there are two in the middle, the median is the number halfway between them.</p>
+        <p><idx>mode</idx>The <term>mode</term> is the value that occurs most often. There can be more than one, and if every value occurs just once, we say that there's no mode.</p>
+        <p><idx>range</idx>The <term>range</term> is the distance from the smallest value to the largest.</p>
+      </statement>
+    </definition>
+
+    <example xml:id="ex-friends-median">
+      <title>Back to dinner</title>
+      <statement><p>Find the median income of the nine friends before and after the record deal.</p></statement>
+      <solution>
+        <p>In thousands, the incomes were 26, 27, 28, 29, <em>30</em>, 31, 32, 33 and 34. The fifth one is in the middle, so the median was $30,000.</p>
+        <p>Afterward they're 26, 27, 28, 29, <em>31</em>, 32, 33, 34 and 1200. The median is $31,000. The mean went up by $130,000, and the median by $1,000.</p>
+      </solution>
+    </example>
+
+    <p>The median went from $30,000 to $31,000. It would be $31,000 whether the deal paid a hundred thousand or a hundred million. That's because the median asks only <em>who's in line where</em>, and never <em>how far away</em>. The mean feels every dollar.</p>
+
+    <p>So which one is <q>the average</q>? It depends on what you're asking.</p>
+
+    <p><ul>
+      <li><p><em>What's typical?</em> If there are outliers or the data are skewed, use the median. That's why news stories usually give a median home price.</p></li>
+      <li><p><em>What's the total?</em> Use the mean. If guests eat a mean of 2.5 tacos and you expect 40 guests, make 100. The median can't tell you that.</p></li>
+      <li><p><em>What's most popular?</em> Use the mode. It's also the only one that works for categories. A favorite color can't be added up or put in order.</p></li>
+    </ul></p>
+
+    <p>When somebody quotes you an average, ask which one it is, and whether the other one would tell a different story. The range says how far the data stretch, and there's much more about that in <xref ref="sec-spread-out" text="title"/>.</p>
+  </subsection>
+
+  <subsection xml:id="about-average-new">
+    <title>What happens when somebody new walks in?</title>
+
+    <p>The five housemates have 5 oranges each. A sixth moves in, carrying 11. What's the new mean?</p>
+
+    <p>You could start over. Or you could think about leveling. The newcomer keeps 5, like everyone else, and has 6 extra to share among 6 people. Everybody gets 1 more. The new mean is 6.</p>
+
+    <p>Notice what that says. A newcomer who's exactly average changes nothing. One who's above the mean pulls it up, but only a little, because the extra gets shared with everyone. The bigger the group, the smaller each share.</p>
+
+    <p>The same idea finds a missing number.</p>
+
+    <example xml:id="ex-tips">
+      <title>What do you need on Friday?</title>
+      <statement><p>Marisol waits tables. Over four nights, tips averaged $62 a night. What would Friday's tips have to be to bring the mean for all five nights up to $70?</p></statement>
+      <solution>
+        <p><em>With totals:</em> Four nights at $62 make <m>4\times62=248</m> dollars. Five nights at $70 would make <m>5\times70=350</m>. Friday has to supply <m>350-248=102</m> dollars.</p>
+        <p><em>By leveling:</em> Each of the four nights is $8 short of 70. Friday has to have its own $70, plus <m>4\times8=32</m> to fill in the others. That's $102.</p>
+      </solution>
+    </example>
+
+    <p>The key to every question like this is that a mean secretly knows the total: <em>the mean times the number of values</em>.</p>
+  </subsection>
+
+  <subsection xml:id="about-average-lens">
+    <title>Teacher's Lens</title>
+    <p>Many children can find a mean by the recipe years before they know what it's telling them. Blocks first, and recipe later, turns that around.</p>
+
+    <activity xml:id="lens-average" label="lens-average">
+      <title>What does the number say?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Four days of rain, in inches: 3, 0, 4, 1. Rosa adds and gets 8, and then she divides by 3. <q>Zero is nothing,</q> she says, <q>so I didn't count it.</q></p></stack>
+          </sidebyside>
+          <p>What makes sense about Rosa's idea? How could blocks help?</p>
+        </statement>
+        <solution><p>She's right that adding 0 doesn't change the total. But the dry day is still a day, and it still gets a share. Build stacks of 3, 0, 4 and 1, with an empty plate for the 0. When you level them, does the empty plate get any? It does, and every plate ends up with 2. Rosa's answer, <m>8\div3</m>, is the mean of the days when it rained. That's a fine number, too. It just answers a different question.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>In Theo's class, 3 children have no pets, 6 have one pet, and 4 have two pets. Theo looks at the numbers 3, 6 and 4 and says, <q>The mode is 6.</q></p></stack>
+          </sidebyside>
+          <p>What did Theo find, and what did he miss?</p>
+        </statement>
+        <solution><p>He found the biggest group, and that's the right place to look. But the mode is the <em>value</em> that happens most often, not the number of times it happens. Six is a number of children. Have the 13 children line up and say how many pets they have: 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2. Which number did you hear most? The mode is 1 pet.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>The class finds that its families have a mean of 4.3 people. Ada wants to know, <q>What does three tenths of a person look like?</q></p></stack>
+          </sidebyside>
+          <p>How would you answer her?</p>
+        </statement>
+        <solution><p>Enjoy it first. Then say that no family has 4.3 people, just as no friend made $160,000. A mean isn't somebody you can go and meet. It's what each family <em>would</em> have if the people could be shared out evenly. Try it with 3 families of 4, 4 and 5 people. Level them, and there's 1 person left over for 3 families. Then ask what 4.3 is good for: if 10 families come to a picnic, bring about 43 plates.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>Half of all songs are below average,</q> says Pat. <q>That's just what average means.</q></p></stack>
+          </sidebyside>
+          <p>For which kind of average is Pat close to right? Find a small data set that shows the trouble with the other kind.</p>
+        </statement>
+        <solution><p>It's about right for the <em>median</em>: at most half of the values are below it, and at most half are above it. It can be far off for the <em>mean</em>. In the group of nine friends, eight of the nine are below the mean. Or turn it around: for 1, 10, 10, 10 and 10, the mean is 8.2, and four out of five are <em>above</em> average.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="about-average-check">
+    <title>Check Yourself</title>
+
+    <exercise label="avg-check-mean">
+      <title>Level it</title>
+      <statement><p>Find the mean of 3, 9, 0, 7 and 6. <fillin mode="number" answer="5" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The total is 25, shared five ways. Zero got a share, too.</p></feedback></test>
+          <test><numcmp value="6.25"/><feedback><p>You divided by 4. There are five values, and the 0 is one of them.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's the median, the one in the middle when they're in order.</p></feedback></test>
+          <test><numcmp value="0"/><feedback><p>That's just the one written in the middle. For the mean, level all five.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>That's the total. Now share it.</p></feedback></test>
+          <feedback><p>Not yet. How many are there in all? How many values share them?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>3+9+0+7+6=25</m>, and <m>25\div5=5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="avg-check-median">
+      <title>Two in the middle</title>
+      <statement><p>Find the median of 12, 5, 9, 21, 8 and 10. <fillin mode="number" answer="9.5" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. In order they're 5, 8, 9, 10, 12 and 21, and 9.5 is halfway between 9 and 10.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>You went halfway between 9 and 21, the two in the middle of the list <em>as it's written</em>. What has to happen first?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>Close. With six values, there are two in the middle.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>Close. With six values, there are two in the middle.</p></feedback></test>
+          <test><numcmp min="10.8" max="10.9"/><feedback><p>That's the mean. The 21 pulled it up.</p></feedback></test>
+          <feedback><p>Write the six numbers in order. Then cross off one from each end until only the middle is left.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Put them in order first.</p></hint>
+      <solution><p>In order: 5, 8, 9, 10, 12, 21. The two in the middle are 9 and 10, so the median is 9.5.</p></solution>
+    </exercise>
+
+    <exercise label="avg-check-shift">
+      <title>Two dollars more</title>
+      <statement><p>A thrift store raises the price of every jacket on a rack by $2. What happens to the mean, the median and the range of the prices?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The mean goes up by $2. The others stay the same.</p></statement><feedback><p>Everybody in line moved up $2, including the one in the middle. So what happens to the median?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The mean and the median go up by $2. The range stays the same.</p></statement><feedback><p>Yes. The whole picture slides over by 2. The balance point and the middle slide with it, and the distance from end to end doesn't change.</p></feedback></choice>
+        <choice><statement><p>All three go up by $2.</p></statement><feedback><p>The most expensive and the cheapest both went up. What does that do to the distance between them?</p></feedback></choice>
+        <choice><statement><p>It depends on how many jackets there are.</p></statement><feedback><p>That would matter if only <em>one</em> price changed. Here every jacket got the same $2, so no sharing is needed.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="avg-check-half">
+      <title>Late to the show</title>
+      <statement correct="yes"><p>It's possible for 99 out of 100 people at a concert to arrive earlier than the mean arrival time.</p></statement>
+      <feedback><p>True. Suppose that 99 people arrive at 7:00 and one arrives 100 minutes later. Level out those 100 minutes, and the mean arrival time is 7:01. Everybody but one person beat it. The mean doesn't have to split a group in half.</p></feedback>
+    </exercise>
+
+    <exercise label="avg-check-which">
+      <title>Which one do you want?</title>
+      <statement><p>Match each question with the number that answers it best.</p></statement>
+      <cardsort>
+        <match><premise>What does a typical house cost in a town that has one giant mansion?</premise><response order="3">Median</response></match>
+        <match><premise>How much lemonade does each guest drink, so that I can plan for 200 guests?</premise><response order="1">Mean</response></match>
+        <match><premise>Which size of rental skates should the rink buy the most of?</premise><response order="4">Mode</response></match>
+        <match><premise>How far apart were yesterday's highest and lowest temperatures?</premise><response order="2">Range</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="avg-check-missing">
+      <title>The fourth playlist</title>
+      <statement><p>Four friends added songs to a playlist. The mean was 6 songs each. Three of them added 2, 9 and 5. How many did the fourth friend add? <fillin mode="number" answer="8" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Four friends at 6 each is 24 songs, and <m>24-16=8</m>.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>The other three would have to have a mean of 6 already. Do they?</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>That's how many the three friends added. What was the total for all four?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>The three friends are 2 short of 6 each. The fourth has to have 6 <em>and</em> make up those 2.</p></feedback></test>
+          <test><numcmp min="5.3" max="5.4"/><feedback><p>That's the mean of the three you know. You're looking for the fourth.</p></feedback></test>
+          <feedback><p>If the mean is 6 for four friends, how many songs were there in all?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>The mean knows the total.</p></hint>
+      <solution><p>The total is <m>4\times6=24</m>. The three friends account for <m>2+9+5=16</m>. So the fourth added <m>24-16=8</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="about-average-practice">
+    <title>Practice</title>
+
+    <exercise label="avg-pets">
+      <title>Read the dots</title>
+      <statement>
+        <image source="img/ch10-pets.svg" width="85%"><shortdescription>Dot plot of number of pets: three dots at 0, four at 1, two at 2, one at 3, none at 4 and two at 5</shortdescription></image>
+        <p>Each dot is one person. How many people are there? Find the mean, median, mode and range of the number of pets. Before you calculate, point to where you think the graph would balance.</p>
+      </statement>
+      <answer><p>12 people; mean 1.75, median 1, mode 1, range 5</p></answer>
+      <solution><p>The total number of pets is <m>3\times0+4\times1+2\times2+1\times3+2\times5=21</m>, and <m>21\div12=1.75</m>. In order, the 6th and 7th people both have 1 pet, so the median is 1. The most common value is 1. The range is <m>5-0=5</m>. The two people with 5 pets pull the mean above the median.</p></solution>
+    </exercise>
+
+    <exercise label="avg-draw">
+      <title>No adding allowed</title>
+      <statement><p>Draw stacks of 6, 1, 4 and 5 squares. Find the mean by moving squares, without adding up the total. Mark the squares you moved. How many were above the line, and how many spaces were below it?</p></statement>
+      <answer><p>The mean is 4. Three squares move.</p></answer>
+      <solution><p>Move 2 from the stack of 6 and 1 from the stack of 5, all to the stack of 1. Now every stack has 4. There were 3 squares above the line and 3 spaces below it, as the Balance Theorem says.</p></solution>
+    </exercise>
+
+    <exercise label="avg-design">
+      <title>Made to order</title>
+      <statement><p>Make up five whole numbers with mean 6, median 4 and mode 3.</p></statement>
+      <hint><p>Start with the middle. Then decide where the 3s have to go.</p></hint>
+      <answer><p>For example, 3, 3, 4, 9, 11</p></answer>
+      <solution><p>In order, the third number has to be 4. The mode is 3, so the first two are both 3. The total has to be <m>5\times6=30</m>, so the last two add up to <m>30-10=20</m>. Any two different numbers that are both more than 4 and add up to 20 will do. (If they were both 10, there'd be two modes.)</p></solution>
+    </exercise>
+
+    <exercise label="avg-between">
+      <title>Explain why</title>
+      <statement><p>The mean of a set of numbers can never be greater than the largest number in the set, or less than the smallest. Explain why, using stacks of blocks. When is the mean <em>equal</em> to the largest number?</p></statement>
+      <solution><p>Leveling moves blocks down from the tall stacks to the short ones. Nothing ever gets added to the tallest stack, so the final level can't be higher than it was. In the same way, the shortest stack never loses any, so the level can't be lower than that. The mean equals the largest number only when there's nothing to move, because all the numbers are the same.</p></solution>
+    </exercise>
+
+    <exercise label="avg-rent">
+      <title>Average rent</title>
+      <statement><p>Seven apartments in a building rent for $700, $720, $740, $750, $760, $780 and $2,400 a month.</p>
+      <p>(a) Find the mean and the median, to the nearest dollar.</p>
+      <p>(b) Pat says, <q>Most of the apartments here rent for less than the average.</q> Somebody laughs. Which average would make Pat right?</p>
+      <p>(c) The owner wants to tell investors how much money comes in each month. Which average helps?</p></statement>
+      <answer><p>(a) mean $979, median $750 (b) the mean (c) the mean</p></answer>
+      <solution><p>(a) The total is $6,850, and <m>6850\div7\approx979</m>. The fourth of the seven rents is $750.</p>
+      <p>(b) The mean, and Pat gets the last laugh. Six of the seven rents are below $979, because one at $2,400 pulls the mean up past the others. Only three are below the median, which is the fairer description of a typical apartment.</p>
+      <p>(c) The mean, since 7 times the mean gives the total.</p></solution>
+    </exercise>
+
+    <exercise label="avg-delivery">
+      <title>One slow night</title>
+      <statement><p>Ten food deliveries took a mean of 24 minutes. The eleventh took 46 minutes. Find the new mean by leveling: how many extra minutes did the eleventh bring, and how many deliveries share them? Then check your answer with totals.</p></statement>
+      <answer><p>26 minutes</p></answer>
+      <solution><p>The eleventh delivery is 22 minutes over 24. Shared among 11 deliveries, that's 2 minutes each, so the new mean is 26. With totals: <m>10\times24+46=286</m>, and <m>286\div11=26</m>.</p></solution>
+    </exercise>
+
+    <exercise label="avg-combine">
+      <title>The average of the averages</title>
+      <statement><p>Ten freshmen say they sleep a mean of 7 hours a night. Thirty seniors say they sleep a mean of 5 hours. A friend says, <q>So the mean for all 40 is 6.</q> Is it? Find the right number, and explain what your friend forgot. When would your friend's method work?</p></statement>
+      <hint><p>How many hours do the 10 freshmen sleep in all?</p></hint>
+      <answer><p>No. It's 5.5 hours.</p></answer>
+      <solution><p>The freshmen sleep <m>10\times7=70</m> hours in all, and the seniors <m>30\times5=150</m>. That's 220 hours for 40 people, or 5.5 hours each. On a beam, there are 30 dots at 5 and only 10 at 7, so the balance point is closer to 5. Averaging the averages works when the groups are the same size.</p></solution>
+    </exercise>
+
+    <exercise label="avg-class">
+      <title>Plan the blocks</title>
+      <statement><p>You're introducing the mean to fifth graders with stacks of blocks.</p>
+      <p>(a) Choose four different stack heights that level out to exactly 6.</p>
+      <p>(b) Change <em>one</em> stack so that the blocks no longer level out evenly. What might children say when they get stuck, and what would you ask them?</p></statement>
+      <solution><p>(a) Any four different heights with a total of 24 work, such as 4, 9, 5 and 6.</p>
+      <p>(b) Make the 9 a 10. Now each stack gets 6, with 1 block left over for 4 stacks. Some children will say <q>it doesn't work</q> or <q>the mean is 6 remainder 1.</q> Ask, <q>If this were a granola bar and not a block, what would you do?</q> Cutting it into fourths gives <m>6\tfrac14</m>. It's a good first look at a mean that isn't a whole number.</p></solution>
+    </exercise>
+
+    <exercise label="avg-median-why">
+      <title>The stubborn median</title>
+      <statement><p>Eleven numbers have a median of 50. You're allowed to replace <em>one</em> of them with any number you like. Can you make the mean larger than a million? Can you make the median larger than a million? Explain the difference.</p></statement>
+      <solution><p>You can make the mean as large as you like. Replace one number with something enormous, and even a share of <m>\tfrac{1}{11}</m> of it is enormous. The median won't go along. Changing one number can move the middle of the line by only one place, so the new median is still 50 or one of its neighbors in the original list (or the new number, if it lands between them). To drag the median past a million, you'd have to change several of the numbers, at least enough for more than half of them to be over a million. (That's true unless the original numbers were already that big.)</p></solution>
+    </exercise>
+
+    <exercise label="avg-switch">
+      <title><m>\star</m> Everybody's average goes up</title>
+      <statement><p>The members of the Monday band are 18, 20 and 22 years old. The members of the Friday band are 30, 50 and 70. The 30-year-old switches from Friday to Monday.</p>
+      <p>(a) Find both mean ages before and after the switch. What's strange?</p>
+      <p>(b) Nobody got any older. Explain how both means could go up.</p>
+      <p>(c) Which people could switch from Friday to Monday and make <em>both</em> means go up? Give a rule that works for any two groups.</p></statement>
+      <hint><p>What happens to a mean when someone who's below it leaves? When someone who's above it arrives?</p></hint>
+      <answer><p>(a) Monday goes from 20 to 22.5, and Friday goes from 50 to 60.</p></answer>
+      <solution><p>(a) Before: <m>60\div3=20</m> and <m>150\div3=50</m>. After: <m>90\div4=22.5</m> and <m>120\div2=60</m>. Both went up!</p>
+      <p>(b) The 30-year-old was <em>below</em> Friday's mean, so without them it rose. But they were <em>above</em> Monday's mean, so they pulled that one up, too. The mean of all six people is 35 the whole time.</p>
+      <p>(c) Anyone whose age is between the two means: greater than the mean of the group they join and less than the mean of the group they leave. So if a school moves some students from one class to another and announces that both classes' averages improved, it's possible that no one learned a thing.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="about-average-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="avg-praxis-table">
+      <statement>
+        <p>The table shows the number of siblings of each of the 20 students in a class.</p>
+        <tabular halign="center">
+          <row header="yes" bottom="medium"><cell>Siblings</cell><cell>0</cell><cell>1</cell><cell>2</cell><cell>3</cell></row>
+          <row><cell>Students</cell><cell>4</cell><cell>6</cell><cell>7</cell><cell>3</cell></row>
+        </tabular>
+        <p>What is the mean number of siblings per student?</p>
+      </statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>1.45</p></statement><feedback><p>Yes. The total is <m>0+6+14+9=29</m> siblings, and <m>29\div20=1.45</m>.</p></feedback></choice>
+        <choice><statement><p>1.5</p></statement><feedback><p>That's the mean of 0, 1, 2 and 3, as if there were the same number of students in each column.</p></feedback></choice>
+        <choice><statement><p>5</p></statement><feedback><p>That's the mean number of <em>students</em> in a column. You want the number of siblings per student.</p></feedback></choice>
+        <choice><statement><p>7.25</p></statement><feedback><p>29 siblings is the right total. But it's shared by 20 students, not by 4 columns.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="avg-praxis-range">
+      <statement><p>What is the range of the data set 14, 9, 26, 9, 17? <fillin mode="number" answer="17" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>26-9=17</m>.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's the last value minus the first. The range uses the largest and the smallest.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That's the median.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>That's the mean.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's the smallest value, and it's also the mode. How far is it from there to the largest?</p></feedback></test>
+          <feedback><p>Find the largest value and the smallest value. How far apart are they?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The largest value is 26 and the smallest is 9, so the range is <m>26-9=17</m>.</p></solution>
+    </exercise>
+
+    <exercise label="avg-praxis-outlier">
+      <statement><p>The eight members of a book club have read 3, 4, 4, 5, 6, 7, 8 and 11 books. A new member who has read 60 books joins. Which of these measures changes the most?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The mode</p></statement><feedback><p>4 is still the only value that occurs twice, so the mode doesn't change.</p></feedback></choice>
+        <choice><statement><p>The median</p></statement><feedback><p>It goes from 5.5 to 6. An outlier barely moves the middle of the line.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The mean</p></statement><feedback><p>Yes. It goes from 6 to 12. The new member brings 54 extra books, and nine people share them.</p></feedback></choice>
+        <choice><statement><p>They all change by the same amount.</p></statement><feedback><p>The mode doesn't change at all. Find the other two before and after.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="avg-praxis-class">
+      <statement><p>A student is asked to find the median of 3, 8, 7, 2 and 5. The student answers 7. Which question from the teacher would best address the student's error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>What do you get when you add the five numbers?</q></p></statement><feedback><p>That leads to the mean. The student needs to think about what <em>middle</em> means.</p></feedback></choice>
+        <choice><statement><p><q>Which number occurs most often?</q></p></statement><feedback><p>That's about the mode, and in this data set no number repeats.</p></feedback></choice>
+        <choice><statement><p><q>How far is it from the smallest number to the largest?</q></p></statement><feedback><p>That's the range. The student's error is about something else.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>How many of the numbers are less than 7, and how many are greater?</q></p></statement><feedback><p>Yes. Three are less and only one is greater, so 7 can't be in the middle. The student chose the middle of the list without putting it in order. The median is 5.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

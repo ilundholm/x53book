@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Leftover Wheel</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.card{text-align:center}.row{justify-content:center}
+#wheel{width:100%;max-width:340px;height:auto;display:block;margin:.3rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#digits{display:flex;flex-wrap:wrap;gap:6px 2px;justify-content:center;align-items:flex-start;min-height:46px}
+#digits .d{width:26px;border-radius:6px;border:1px solid #8b8f95;line-height:1.15;padding:1px 0}
+#digits .d b{display:block;font-size:1.15rem}#digits .d small{display:block;font-size:.72rem;color:#23262B;border-top:1px dotted #8b8f95}
+#digits .d.loop{border-top:4px solid #23262B}
+#digits .zero{font-size:1.3rem;font-weight:800;padding-right:3px}
+#say{min-height:3rem;margin:.3rem 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><label for="top">Divide</label><select id="top"></select><label for="bot">by</label><select id="bot"></select></div>
+  <svg id="wheel" viewBox="0 0 300 300" role="img"></svg>
+  <p id="say" aria-live="polite"></p>
+  <div id="digits"></div>
+  <div class="row"><button id="next" class="main">Next digit</button><button id="fast">Skip ahead</button><button id="clear">Clear</button></div>
+</main>
+<script>
+// Long division n / d, one digit at a time. Every possible leftover has a spot on the wheel. MIT License.
+var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), MOST = 36;
+var n = +q.get('n') || 1, d = +q.get('d') || 7, left = [], digits = [];
+function hue(r) { return r ? 'hsl(' + Math.round(r * 137.5 + 230) % 360 + ',72%,' + (r % 2 ? 84 : 76) + '%)' : '#fff'; }
+function spot(r) { var a = 2 * Math.PI * r / d - Math.PI / 2; return [150 + 129 * Math.cos(a), 150 + 129 * Math.sin(a)]; }
+function loopFrom() { var r = left[left.length - 1]; if (!r) return -1; var i = left.indexOf(r); return i < left.length - 1 ? i : -1; }
+function firstLoop() {                                           // where the first repeated leftover shows up: [start, end]
+  for (var j = 1; j < left.length; j++) { var i = left.indexOf(left[j]); if (left[j] && i < j) return [i, j]; }
+  return null;
+}
+function done() { return left[left.length - 1] === 0 || digits.length >= MOST; }
+function wheel() {
+  var s = Kit.clear($('wheel')), R = Math.min(17, 12 + (30 - d) * .3), seen = {}, now = left[left.length - 1];
+  for (var i = 0; i < digits.length; i++) {
+    var a = left[i], b = left[i + 1]; if (seen[a]) continue; seen[a] = true;
+    var P = spot(a), Q = spot(b), t = i === digits.length - 1, col = t ? Kit.color.orange : Kit.color.gray;
+    if (a === b) {
+      var ux = (150 - P[0]) / 129, uy = (150 - P[1]) / 129;
+      Kit.svg('circle', { cx: P[0] + ux * (R + 9), cy: P[1] + uy * (R + 9), r: 12, fill: 'none', stroke: col, 'stroke-width': 2, 'class': 'go' }, s); continue;
+    }
+    var k = Math.hypot(P[0] - Q[0], P[1] - Q[1]) < 80 ? .93 : .8, mx = (P[0] + Q[0]) / 2 * k + 150 * (1 - k), my = (P[1] + Q[1]) / 2 * k + 150 * (1 - k), L = Math.hypot(Q[0] - mx, Q[1] - my), ex = Q[0] - (Q[0] - mx) / L * (R + 1), ey = Q[1] - (Q[1] - my) / L * (R + 1);
+    Kit.svg('path', { d: 'M' + P[0] + ' ' + P[1] + 'Q' + mx + ' ' + my + ' ' + ex + ' ' + ey, fill: 'none', stroke: col, 'stroke-width': t ? 2.6 : 1.7, 'class': 'go' }, s);
+    var g = Math.atan2(ey - my, ex - mx);
+    Kit.svg('path', { d: 'M' + ex + ' ' + ey + 'L' + (ex - 9 * Math.cos(g - .42)) + ' ' + (ey - 9 * Math.sin(g - .42)) + 'L' + (ex - 9 * Math.cos(g + .42)) + ' ' + (ey - 9 * Math.sin(g + .42)) + 'Z', fill: col }, s);
+  }
+  for (var r = 0; r < d; r++) {
+    var p = spot(r), used = left.indexOf(r) >= 0;
+    if (r === now) Kit.svg('circle', { cx: p[0], cy: p[1], r: R + 3, fill: Kit.color.ink }, s);
+    Kit.svg('circle', { cx: p[0], cy: p[1], r: R - 1, fill: used ? hue(r) : '#fff', stroke: used ? Kit.color.ink : Kit.color.light, 'stroke-width': 1.5, 'class': used ? 'used' : 'free' }, s);
+    Kit.svg('text', { x: p[0], y: p[1] + (d > 20 ? 4.8 : 5.6), 'text-anchor': 'middle', 'font-size': d > 20 ? 13.5 : 16, 'font-weight': used ? 800 : 500, fill: used ? Kit.color.ink : Kit.color.gray }, s, r);
+  }
+  s.setAttribute('aria-label', 'Leftovers from 0 to ' + (d - 1) + ' in a circle. Visited so far, in order: ' + left.join(', '));
+}
+function draw() {
+  $('top').value = n; $('bot').value = d; wheel();
+  var box = Kit.clear($('digits')), lp = firstLoop();
+  Kit.html('span', { 'class': 'zero' }, box, '0.');
+  digits.forEach(function (x, i) {
+    var c = Kit.html('span', { 'class': 'd' + (lp && i >= lp[0] && i < lp[1] ? ' loop' : ''), style: 'background:' + hue(left[i + 1]) }, box);
+    Kit.html('b', {}, c, x); Kit.html('small', {}, c, left[i + 1]);
+  });
+  var k = digits.length, was = left[k - 1], now = left[k];
+  $('say').textContent = !k ? 'Start with ' + n + '. Each digit leaves something over, and the wheel shows how much.'
+    : was + ' becomes ' + 10 * was + '. ' + d + ' goes in ' + digits[k - 1] + (digits[k - 1] === 1 ? ' time' : ' times') + ', with ' + now + ' left over.' + (now === 0 ? ' Finished.' : loopFrom() >= 0 ? ' You\u2019ve had ' + now + ' before.' : '');
+  $('next').disabled = $('fast').disabled = done(); $('clear').disabled = !k;
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function step() { if (done()) return; var r = left[left.length - 1] * 10; digits.push(Math.floor(r / d)); left.push(r % d); }
+function clear() { left = [n]; digits = []; draw(); }
+function tops() { Kit.clear($('top')); for (var i = 1; i < d; i++) Kit.html('option', { value: i }, $('top'), i); n = Math.min(n, d - 1); }
+for (var i = 2; i <= 30; i++) Kit.html('option', { value: i }, $('bot'), i);
+$('top').onchange = function () { n = +this.value; clear(); };
+$('bot').onchange = function () { d = +this.value; tops(); clear(); };
+$('next').onclick = function () { step(); draw(); };
+$('fast').onclick = function () { var had = !!firstLoop(); do step(); while (!done() && (had || !firstLoop())); draw(); };
+$('clear').onclick = clear;
+tops(); clear();
+
+window.selfTest = function () {                         // against digits read off of a big whole-number division
+  var bad = [], keep = [n, d], T = 10n ** 40n;
+  for (var b = 2; b <= 30; b++) {
+    $('bot').value = b; $('bot').onchange();
+    if ($('top').options.length !== b - 1 || document.querySelectorAll('#wheel .free').length !== b - 1) bad.push('spots for ' + b);
+    for (var a = 1; a < b; a++) {
+      $('top').value = a; $('top').onchange();
+      var want = (BigInt(a) * T / BigInt(b)).toString().padStart(40, '0'), seen = {}, r = a, len = 0;
+      while (r && !seen[r]) { seen[r] = 1; r = r * 10 % b; len++; }
+      if ((a + b) % 3) $('fast').click(); else while (!done() && !firstLoop()) $('next').click();
+      var got = [].map.call(document.querySelectorAll('#digits b'), function (x) { return x.textContent; }).join('');
+      if (got !== want.slice(0, len)) bad.push(a + '/' + b + ' gave ' + got);
+      if ((left[left.length - 1] === 0) !== (/Finished/.test($('say').textContent)) || !!r !== /before/.test($('say').textContent)) bad.push(a + '/' + b + ': ' + $('say').textContent);
+      var block = document.querySelectorAll('.loop').length, per = 0;
+      if (r) { var z = r; do { z = z * 10 % b; per++; } while (z !== r); }
+      if (block !== per) bad.push(a + '/' + b + ' marks a block of ' + block + ', not ' + per);
+      if (document.querySelectorAll('#wheel .go').length !== len) bad.push(a + '/' + b + ' arrows');
+      if (r) { $('fast').click(); if (digits.length !== MOST || digits.join('') !== want.slice(0, MOST) || !$('next').disabled) bad.push(a + '/' + b + ' to the end'); }
+    }
+  }
+  n = keep[0]; d = keep[1]; $('bot').value = d; tops(); clear();
+  return bad;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-proportional-or-not">
+  <title>Proportional or Not?</title>
+
+  <introduction>
+    <p>One friend finishes a level of a game in 6 minutes. How long do <em>three</em> friends take? If you said 18, you're quick with arithmetic. If you said, <q>Wait, are they taking turns?</q> then you're doing mathematics.</p>
+  </introduction>
+
+  <subsection xml:id="pon-play">
+    <title>Play</title>
+
+    <exploration xml:id="pon-play-double" label="pon-play-double">
+      <title>Double it</title>
+      <introduction>
+        <p>Here are twelve situations. In each one, the first number doubles. Decide what happens to the second number. When you're right, the card goes up on the wall.</p>
+        <figure xml:id="fig-pon-double">
+          <caption>Double It</caption>
+          <interactive xml:id="int-pon" label="int-pon" iframe="widgets/proportional-or-not.html" width="100%" aspect="4:5">
+            <shortdescription>Sort twelve situations by what happens when one amount doubles, then compare their tables and graphs</shortdescription>
+            <static>
+              <p>For each situation, make a table and sketch a graph. Then sort them by what happens to the second amount when the first one doubles. (1) Pounds of thrift store clothes, and the cost at $3 a pound. (2) The number of friends who split a $60 gift, and what each one pays. (3) The miles of a ride, and the cost, which is $4 plus $2 a mile. (4) The number of friends watching a 2-hour movie, and how long it lasts. (5) Your speed on a 120-mile drive, and the time it takes. (6) The side of a square photo, and its area. (7) Your age, and the age of a cousin who's 4 years older. (8) Drops of red and drops of yellow, in a shade that takes 3 yellow for every 2 red. (9) How long a faucet runs, and the water in the tub, at 2 gallons a minute. (10) The hours since you charged a phone, and the percent left, if it loses 10 percentage points an hour. (11) The number of people raking one yard, all at the same pace, and the hours it takes. (12) The width and height of a photo whose height is always 1.5 times its width.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Sort all twelve cards. Which ones made you stop and think?</p></statement>
+        <hint><p>When you aren't sure, don't look for a rule. Work out the second number twice, and compare.</p></hint>
+      </task>
+      <task>
+        <statement><p>Look at the wall. What do all of the graphs in the <q>It doubles</q> row have in common? Two of the graphs in the <q>Neither</q> row are also straight lines that go up. What's different about them?</p></statement>
+        <answer><p>In the first row, every graph is a straight line that starts at the corner, where both amounts are 0. The ride and the cousin make straight lines, too, but they start higher up.</p></answer>
+      </task>
+      <task>
+        <statement><p>What do the graphs in the <q>cut in half</q> row have in common? Will they ever touch the bottom?</p></statement>
+        <answer><p>They fall quickly at first and then level off. They never touch the bottom. However many friends split the gift, each one still pays something.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now go back to the three friends and the game. Can you tell a story in which the answer is 18 minutes? One in which it's 6? One in which it's <em>less</em> than 6?</p></statement>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="pon-stories">
+    <title>So is it 18, 6 or 2?</title>
+
+    <p>It could be any of them.</p>
+
+    <figure xml:id="fig-pon-stories">
+      <caption>Three friends, three stories</caption>
+      <image source="img/ch07-three-stories.svg" width="94%">
+        <shortdescription>Bars for A, B and C. One at a time: 18 minutes. All at once: 6 minutes. Splitting one level: 2 minutes.</shortdescription>
+      </image>
+    </figure>
+
+    <p>If they share one controller and take turns, it's <m>3\times6=18</m> minutes. If they all play at once on their own phones, it's 6 minutes for one friend or for thirty. And if it's a game where three people can clear one level together, each doing a third of the work, then it's <m>6\div3=2</m>.</p>
+
+    <p>The numbers are the same in all three. They can't tell you what to do with them. You have to know <em>how the two amounts are connected</em>. A good way to find out is to ask, <q>If I doubled one of them, what would happen to the other?</q></p>
+  </subsection>
+
+  <subsection xml:id="pon-prop">
+    <title>What makes a relationship proportional?</title>
+
+    <definition xml:id="def-pon-proportional">
+      <title>Proportional relationship</title>
+      <statement>
+        <p><idx>proportional relationship</idx><idx>constant of proportionality</idx>Two amounts <m>x</m> and <m>y</m> are in a <term>proportional relationship</term> if <m>y</m> is always the same number times <m>x</m>:
+          <md>y=kx.</md>
+          The number <m>k</m> (not 0) is the <term>constant of proportionality</term>.</p>
+      </statement>
+    </definition>
+
+    <p>You've met <m>k</m> before. If <m>y=kx</m>, then <m>\frac yx=k</m>, so it's the amount of <m>y</m> for <em>one</em> of <m>x</m>. It's the unit rate. At the thrift store, <m>k</m> is $3 per pound.</p>
+
+    <p>And doubling works. If <m>x</m> doubles, then <m>y</m> becomes <m>k\times2x</m>, and that's twice as much as <m>kx</m>. The same goes for tripling, or cutting in half.</p>
+
+    <p>That gives you a test for a table. Divide each <m>y</m> by its <m>x</m>, and see whether you always get the same number.</p>
+
+    <table xml:id="table-pon-test">
+      <title>Clothes by the pound, and a ride that costs $4 plus $2 a mile</title>
+      <tabular halign="center" row-headers="yes">
+        <row bottom="minor"><cell>Pounds</cell><cell>1</cell><cell>2</cell><cell>5</cell></row>
+        <row><cell>Dollars</cell><cell>3</cell><cell>6</cell><cell>15</cell></row>
+        <row bottom="medium"><cell>Dollars ÷ pounds</cell><cell>3</cell><cell>3</cell><cell>3</cell></row>
+        <row bottom="minor"><cell>Miles</cell><cell>1</cell><cell>2</cell><cell>5</cell></row>
+        <row><cell>Dollars</cell><cell>6</cell><cell>8</cell><cell>14</cell></row>
+        <row><cell>Dollars ÷ miles</cell><cell>6</cell><cell>4</cell><cell>2.8</cell></row>
+      </tabular>
+    </table>
+
+    <p>The clothes pass, and the ride fails. A longer ride really is a better deal per mile, because the $4 gets spread over more miles. When the distance doubles, the <em>mileage</em> part of the cost doubles. The $4 doesn't.</p>
+
+    <p>You can see the same thing in the graphs. Remember the map of dyes in <xref ref="sec-every-shade-of-orange" text="title"/>? All of the cups of one shade were on a line from the corner. That wasn't a coincidence.</p>
+
+    <figure xml:id="fig-pon-lines">
+      <caption>Both are straight. Only one starts at the corner.</caption>
+      <image source="img/ch07-two-lines.svg" width="98%">
+        <shortdescription>Thrift store: a line from (0,0) with steps up 3. Ride: a line from (0,4) with steps up 2.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-pon-corner">
+      <title>The Line from the Corner</title>
+      <statement><p>The graph of a proportional relationship <m>y=kx</m> is a straight line through <m>(0,0)</m>. And if a graph is a straight, slanted line through <m>(0,0)</m>, then the relationship is proportional.</p></statement>
+      <proof>
+        <p>When <m>x</m> is 0, <m>y</m> is <m>k\times0=0</m>, so the graph starts at the corner. Now walk to the right. Every time <m>x</m> goes up by 1, <m>y</m> goes up by <m>k</m>. All of the stairs are exactly alike, so the staircase climbs along a straight line. (Partway along a stair, it works the same way: half a step over, half a step up.)</p>
+        <p>Going the other way, suppose that a straight line starts at <m>(0,0)</m>. A straight line has stairs that are all alike, so say that each one goes up by <m>k</m>. After <m>x</m> steps from the corner, you've climbed <m>x</m> stairs and nothing else. Your height is <m>k</m> times <m>x</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>The words <q>and nothing else</q> matter. On the ride's graph, the stairs are all alike, too. But you were already standing at 4 before you climbed the first one. That's called a <em>linear</em> relationship. (Later on, <xref ref="sec-straight-or-not" text="title"/> is all about those.) Every proportional relationship is linear. Not every linear one is proportional.</p>
+
+    <p>So there are two quick questions to ask: <q>What happens at zero?</q> and <q>What happens when it doubles?</q> No clothes cost $0. No miles cost $4.</p>
+
+    <example xml:id="ex-pon-graph">
+      <title>One point is enough, if you know</title>
+      <statement><p>The amount of paint you need is proportional to the area of the wall. You used 6 cups of paint on 150 square feet. Write an equation for the cups, <m>y</m>, that <m>x</m> square feet will take. How much do you need for 400 square feet?</p></statement>
+      <solution><p>The constant is <m>k=\frac6{150}=0.04</m> cup per square foot, so <m>y=0.04x</m>. For 400 square feet, that's <m>0.04\times400=16</m> cups, which is one gallon. We could find <m>k</m> from a single point only because the problem <em>told</em> us that the relationship is proportional. One point can't prove it.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="pon-inverse">
+    <title>What if doubling cuts it in half?</title>
+
+    <p>A yard full of leaves is 12 hours of work for one person. With two people, it takes 6 hours. With four, it takes 3. More people means less time. But there's still something that never changes. Multiply each pair, and you get 12 every time.</p>
+
+    <figure xml:id="fig-pon-inverse">
+      <caption>Every rectangle from the corner to the curve has an area of 12</caption>
+      <image source="img/ch07-inverse.svg" width="92%">
+        <shortdescription>A falling curve through (2,6), (3,4), (4,3), (6,2) and (12,1), with a 2 by 6 rectangle and a 4 by 3 rectangle under it</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>inverse relationship</idx><idx>inversely proportional</idx>When the <em>product</em> <m>xy</m> is always the same number (not 0), the amounts are <term>inversely proportional</term>. If one doubles, then the other has to be cut in half to keep the product the same. Think of a rectangle that has to keep its area. If you make it twice as wide, then it has to be half as tall.</p>
+
+    <p>What is the 12? It's the size of the job, 12 <em>person-hours</em> (hours of one person's work). For the $60 gift, the product is the price. For the 120-mile drive, speed times time is the distance. In each story, there's one fixed amount of something, and you're cutting it up in different ways.</p>
+
+    <p>One warning. The leaves work out this way only if everybody works at the same pace and nobody gets in the way. Sixty people won't finish in 12 minutes. They'd be standing on each other's leaves. Every one of these equations is a <em>model</em>, and part of your job is to say what it assumes.</p>
+
+    <exploration xml:id="pon-play-same" label="pon-play-same">
+      <title>Same numbers, different stories</title>
+      <introduction>
+        <p>When <m>x</m> is 4, <m>y</m> is 10. Now <m>x</m> goes up to 8. What's <m>y</m>?</p>
+      </introduction>
+      <task>
+        <statement><p>You can't know without a story. So write one in which <m>y</m> becomes 20.</p></statement>
+        <answer><p>For example: 4 pounds of apples cost $10. How much do 8 pounds cost?</p></answer>
+      </task>
+      <task>
+        <statement><p>Write one in which <m>y</m> becomes 5.</p></statement>
+        <answer><p>For example: 4 friends each pay $10 to split the cost of a tent. If 8 friends split it, what does each one pay?</p></answer>
+      </task>
+      <task>
+        <statement><p>Write one in which <m>y</m> becomes 14, and one in which it stays 10.</p></statement>
+        <answer><p>For example: when you were 4, your brother was 10. How old was he when you were 8? And: 4 people ride an elevator for 10 seconds. How long is the same ride with 8 people?</p></answer>
+      </task>
+      <task>
+        <statement><p>Trade stories with somebody. Take away the answers. Can they tell which story goes with which number?</p></statement>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="pon-lens">
+    <title>Teacher's Lens</title>
+    <p>After a week of proportion problems, children start to treat everything as a proportion problem. Can you blame them? Every question on the page worked that way. The cure is to mix in some that don't.</p>
+
+    <activity xml:id="pon-lens-act" label="pon-lens-act">
+      <title>Does it double?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo is 7, and his sister is 14. <q>She's always going to be twice as old as me,</q> he says. <q>When I'm 20, she'll be 40!</q></p></stack>
+          </sidebyside>
+          <p>What did Milo notice that's true? What would you have him make?</p>
+        </statement>
+        <solution><p>It's true <em>this year</em>. She is twice as old. But one pair of numbers fits a lot of rules: times 2, plus 7, and others. Have him make a table of their ages for the next few birthdays, and one for the past, too. Next year they'll be 8 and 15. When Milo was born, she was 7, not 0. The question <q>What about zero?</q> settles it. The difference stays the same, so it's an adding relationship. She'll be 27 when he's 20.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Four children can set up the chairs for a concert in 30 minutes. How long will 6 children take? Theo writes <m>\frac4{30}=\frac6x</m> and gets 45 minutes.</p></stack>
+          </sidebyside>
+          <p>What could you ask that has nothing to do with the arithmetic? What's a better way to find the answer?</p>
+        </statement>
+        <solution><p>Ask, <q>If more people help, does it take more time or less?</q> Theo knows this from real life, and he'll see right away that 45 can't be right. His proportion would fit a different story, one where more children means more chairs. Here, the job is what stays the same. It's <m>4\times30=120</m> child-minutes, so 6 children need <m>120\div6=20</m> minutes, if they all work at the same pace. It would be good for him to predict <q>more</q> or <q>less</q> before every one of these problems.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa graphs the height of a bean plant. It was 3 centimeters tall when she got it, and it grows 2 centimeters each week. <q>It's a straight line, so it's proportional.</q></p></stack>
+          </sidebyside>
+          <p>Which half of the rule does Rosa have? What two points would you ask her to compare?</p>
+        </statement>
+        <solution><p>She's right that proportional graphs are straight. But the line also has to go through <m>(0,0)</m>, and hers starts at 3. Ask her to compare week 2 with week 4. The plant is 7 centimeters tall, and then 11. If the weeks doubled, did the height? Then ask what <em>does</em> double. It's the growth, from 4 centimeters to 8. If she graphed <q>how much it's grown,</q> she'd have a proportional relationship. That's a good way to show her that her idea was close.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="pon-check">
+    <title>Check Yourself</title>
+
+    <exercise label="pon-check-k">
+      <title>Find the constant</title>
+      <statement><p>The cost of bulk rice is proportional to its weight. Six pounds cost $15. If <m>y=kx</m> gives the cost in dollars of <m>x</m> pounds, what is <m>k</m>? (Write a decimal.) <fillin mode="number" answer="2.5" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's $2.50 per pound.</p></feedback></test>
+          <test><numcmp value="0.4"/><feedback><p>That's pounds per dollar. Check it: 0.4 times 6 pounds isn't 15 dollars.</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>It looks as though you subtracted. What number do you <em>multiply</em> 6 by to get 15?</p></feedback></test>
+          <test><numcmp value="90"/><feedback><p>It looks as though you multiplied. That would be useful if the product were constant.</p></feedback></test>
+          <feedback><p>Not yet. <m>15=k\times6</m>.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>k=\frac{15}6=2.5</m></p></solution>
+    </exercise>
+
+    <exercise label="pon-check-table">
+      <title>Which pairs?</title>
+      <statement><p>Which set of pairs <m>(x,y)</m> could come from a proportional relationship?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>(1,5),\ (2,6),\ (3,7)</m></p></statement><feedback><p>Here <m>y</m> is always 4 <em>more</em> than <m>x</m>. When <m>x</m> doubles from 1 to 2, <m>y</m> doesn't double.</p></feedback></choice>
+        <choice><statement><p><m>(1,5),\ (2,9),\ (3,13)</m></p></statement><feedback><p>It goes up by 4 every time, so the graph is straight. But at <m>x=0</m> it would be 1, not 0.</p></feedback></choice>
+        <choice><statement><p><m>(2,12),\ (3,8),\ (4,6)</m></p></statement><feedback><p>Here the <em>products</em> are all 24. When <m>x</m> doubles, <m>y</m> is cut in half.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(2,5),\ (4,10),\ (10,25)</m></p></statement><feedback><p>Yes. Each <m>y</m> is 2.5 times its <m>x</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="pon-check-match">
+      <title>Stories and equations</title>
+      <statement><p>Match each story with its equation.</p></statement>
+      <cardsort>
+        <match><premise><m>y</m> is the cost of <m>x</m> tickets at $12 each.</premise><response order="2"><m>y=12x</m></response></match>
+        <match><premise><m>y</m> is each person's share when <m>x</m> people split 12 cookies.</premise><response order="3"><m>y=\frac{12}x</m></response></match>
+        <match><premise><m>y</m> is the age of somebody 12 years older than a person who's <m>x</m>.</premise><response order="4"><m>y=x+12</m></response></match>
+        <match><premise><m>y</m> is the number of dozens in <m>x</m> eggs.</premise><response order="1"><m>y=\frac1{12}x</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="pon-check-crew">
+      <title>A smaller crew</title>
+      <statement><p>Ten people can paint the set for a play in 6 hours, all working at the same pace. How many hours would 4 people need? <fillin mode="number" answer="15" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The job is 60 person-hours.</p></feedback></test>
+          <test><numcmp value="2.4"/><feedback><p>That's less time with fewer people. Does that make sense?</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>It looks as though you took away 6 people and added 6 hours. How many hours of work is the whole job?</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>That's how long it would take <em>one</em> person. What if 4 people share it?</p></feedback></test>
+          <feedback><p>Not yet. How long would it take one person?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The job takes <m>10\times6=60</m> person-hours. Four people need <m>60\div4=15</m> hours.</p></solution>
+    </exercise>
+
+    <exercise label="pon-check-true">
+      <title>True or false?</title>
+      <statement correct="no"><p>If a graph is a straight line that goes up, then doubling <m>x</m> doubles <m>y</m>.</p></statement>
+      <feedback><p>False. The line also has to go through <m>(0,0)</m>. A ride that costs $4 plus $2 a mile makes a straight line, but 2 miles cost $8 and 4 miles cost $12.</p></feedback>
+    </exercise>
+
+    <exercise label="pon-check-kind">
+      <title>Which is which?</title>
+      <statement><p>In which situations are the two amounts proportional? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>The side of a square and its perimeter</p></statement><feedback><p>Yes. The perimeter is always 4 times the side.</p></feedback></choice>
+        <choice><statement><p>The number of candles on a cake and how long it takes to sing the song</p></statement><feedback><p>The song takes just as long for a 6-year-old as for a 60-year-old.</p></feedback></choice>
+        <choice><statement><p>The number of hours a candle has burned and its height</p></statement><feedback><p>As the hours go up, the height goes down. And at 0 hours, the height isn't 0.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The number of quarters in a jar and their value</p></statement><feedback><p>Yes. The value is always 25 cents times the number of quarters.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="pon-practice">
+    <title>Practice</title>
+
+    <exercise label="pon-fill">
+      <title>Fill in the table</title>
+      <statement>
+        <p>In this table, <m>y</m> is proportional to <m>x</m>. Find the missing numbers, and write an equation. Then make a new table with the same first column in which <m>y</m> is <em>inversely</em> proportional to <m>x</m>.</p>
+        <tabular halign="center" row-headers="yes">
+          <row bottom="medium"><cell><m>x</m></cell><cell>4</cell><cell>10</cell><cell></cell><cell>1</cell></row>
+          <row><cell><m>y</m></cell><cell>14</cell><cell></cell><cell>42</cell><cell></cell></row>
+        </tabular>
+      </statement>
+      <answer><p><m>y=3.5x</m>. The missing numbers are 35, 12 and 3.5.</p></answer>
+      <solution><p><m>k=\frac{14}4=3.5</m>, so 10 goes with 35, and 1 goes with 3.5. For 42, divide: <m>42\div3.5=12</m>. In the inverse table, the product has to be <m>4\times14=56</m>. So 10 goes with 5.6, and 1 goes with 56.</p></solution>
+    </exercise>
+
+    <exercise label="pon-abc">
+      <title>Read the graphs</title>
+      <statement>
+        <p>Which of these graphs shows a proportional relationship? Find its constant of proportionality. For each of the other two, find a pair of points that proves it isn't proportional.</p>
+        <image source="img/ch07-abc.svg" width="92%"><shortdescription>A: solid line, (0,0) to (8,12). B: dashed line, (0,3) to (8,9). C: dotted curve through (0,0), (4,3), (8,12)</shortdescription></image>
+      </statement>
+      <answer><p>A, with <m>k=1.5</m></p></answer>
+      <solution><p>Graph A is a straight line from the corner. It goes through <m>(8,12)</m>, so <m>k=\frac{12}8=1.5</m>. Graph B goes through <m>(4,6)</m> and <m>(8,9)</m>. When <m>x</m> doubled, <m>y</m> didn't. (It also misses the corner.) Graph C does start at the corner, but it isn't straight. It goes through <m>(4,3)</m> and <m>(8,12)</m>, so when <m>x</m> doubled, <m>y</m> was multiplied by 4.</p></solution>
+    </exercise>
+
+    <exercise label="pon-sort">
+      <title>What kind?</title>
+      <statement><p>Is each relationship proportional, inversely proportional, or neither? Write an equation for each.</p>
+      <p>(a) A streaming plan costs $9 a month. How do the months and the total cost go together?</p>
+      <p>(b) The same plan, but with a $15 setup fee.</p>
+      <p>(c) You have 90 minutes to call some friends, and you'll give each one the same amount of time. How do the number of friends and the minutes for each go together?</p>
+      <p>(d) A 12-inch candle burns down 1.5 inches each hour. How do the hours and the height go together?</p></statement>
+      <answer><p>(a) proportional, <m>y=9x</m>; (b) neither, <m>y=9x+15</m>; (c) inversely proportional, <m>y=\frac{90}x</m>; (d) neither, <m>y=12-1.5x</m></p></answer>
+      <solution><p>Ask what happens at 0, and what happens when the first amount doubles. In (d), it's tempting to say <q>inverse</q> because one goes up while the other goes down. But when the hours go from 2 to 4, the height goes from 9 inches to 6, and that isn't half. For an inverse relationship, the <em>product</em> has to stay the same.</p></solution>
+    </exercise>
+
+    <exercise label="pon-commute">
+      <title>Getting there</title>
+      <statement><p>It takes 45 minutes to get to your internship at an average of 40 miles per hour. How long would it take at 60 miles per hour? How long at 30? Which is it, proportional or inversely proportional? What's the thing that stays the same?</p></statement>
+      <answer><p>30 minutes, and 60 minutes. It's inversely proportional. The distance, 30 miles, stays the same.</p></answer>
+      <solution><p>45 minutes is <m>\frac34</m> of an hour, and <m>40\times\frac34=30</m> miles. At 60 miles per hour, 30 miles takes half an hour. At 30 miles per hour, it takes a whole hour.</p></solution>
+    </exercise>
+
+    <exercise label="pon-explain">
+      <title>Explain why</title>
+      <statement><p>A friend says, <q>If a table goes up by the same amount every time, it's proportional.</q> Use the table with <m>x=1,2,3,4</m> and <m>y=7,10,13,16</m> to explain why that isn't enough. What would you have to change about the <m>y</m> values to make them proportional, without changing how much they go up by?</p></statement>
+      <solution><p>These go up by 3 each time, so the graph is a straight line. But <m>\frac71=7</m> and <m>\frac{16}4=4</m>, so <m>\frac yx</m> isn't constant. Going back one step to <m>x=0</m> gives <m>y=4</m>, not 0. If you subtract that extra 4 from every <m>y</m>, you get 3, 6, 9, 12, and that's <m>y=3x</m>. Going up by the same amount makes a relationship <em>linear</em>. To be proportional, it has to start from 0, too.</p></solution>
+    </exercise>
+
+    <exercise label="pon-gears">
+      <title>Gears on a bike</title>
+      <statement><p>A chain connects a front gear that has 40 teeth to a back gear that has 16 teeth. When you turn the front gear 6 times, how many times does the back gear turn? Suppose that you shift to a back gear with 20 teeth. How many times does it turn now? What kind of relationship is there between the number of teeth on the back gear and the number of times it turns?</p></statement>
+      <hint><p>Every tooth on the front gear pulls the chain forward by one link. How many links go by in 6 turns?</p></hint>
+      <answer><p>15 times, and then 12 times. It's inversely proportional.</p></answer>
+      <solution><p>Six turns of the front gear pull <m>6\times40=240</m> links. The back gear moves one tooth for each link, so it turns <m>240\div16=15</m> times. With 20 teeth, it's <m>240\div20=12</m>. For the back gear, teeth times turns is always 240. (That's why shifting to a bigger back gear is good for hills. The wheel turns fewer times for each push, so each push is easier.)</p></solution>
+    </exercise>
+
+    <exercise label="pon-flip">
+      <title>Turn it around</title>
+      <statement><p>Paint is proportional to area: <m>y=0.04x</m>, where <m>y</m> is cups of paint and <m>x</m> is square feet of wall. Is area proportional to paint? If so, what's the constant, and what does it mean? Explain why <q>if <m>y</m> is proportional to <m>x</m>, then <m>x</m> is proportional to <m>y</m></q> is always true.</p></statement>
+      <answer><p>Yes: <m>x=25y</m>. One cup covers 25 square feet.</p></answer>
+      <solution><p>If <m>y=0.04x</m>, then <m>x=y\div0.04=25y</m>. In general, if <m>y=kx</m> and <m>k</m> isn't 0, then <m>x=\frac1k\,y</m>, which is a number times <m>y</m>. These are the two unit rates that every rate has, cups per square foot and square feet per cup, and they're reciprocals.</p></solution>
+    </exercise>
+
+    <exercise label="pon-homework">
+      <title>Fix the homework page</title>
+      <statement><p>You're making a homework page on proportions, and all eight problems can be solved by multiplying. Why might that be a problem? Write two problems to add: one where the amounts are <em>added</em> to, and one where one amount goes down as the other goes up. Make them look as much like the others as you can.</p></statement>
+      <solution><p>If every problem works the same way, then students can get them all right without reading. They're practicing arithmetic, not deciding. Here are two that would make them stop. <em>Adding:</em> <q>Jo and Max run laps at the same speed, but Jo started first. When Max had run 4 laps, Jo had run 10. When Max has run 8 laps, how many has Jo run?</q> (14, not 20.) <em>Inverse:</em> <q>A bag of dog food feeds 4 dogs for 10 days. How long would it feed 8 dogs that eat the same amount?</q> (5 days.)</p></solution>
+    </exercise>
+
+    <exercise label="pon-share-level">
+      <title><m>\star</m> When helping stops helping</title>
+      <statement><p>A level of a game takes one player 6 minutes. The first 2 minutes are a scene that nobody can skip. The other 4 minutes are spent collecting stars, and players on a team can split that up equally.</p>
+      <p>(a) How long does the level take for 2 players? For 4? For 8?</p>
+      <p>(b) Is the time inversely proportional to the number of players?</p>
+      <p>(c) Write an equation for the time, <m>y</m>, with <m>x</m> players. How large would a team have to be to finish in less than 2 minutes?</p>
+      <p>(d) Describe something in your own life that works this way.</p></statement>
+      <answer><p>(a) 4, 3 and 2.5 minutes.</p>
+      <p>(b) No.</p>
+      <p>(c) <m>y=2+\frac4x</m>. No team can do it in less than 2 minutes.</p></answer>
+      <solution><p>The scene always takes 2 minutes, and the stars take <m>\frac4x</m>. Going from 1 player to 2 cuts the time from 6 to 4, not to 3, so it isn't inverse. The products are 6, 8, 12 and 20. The <em>star-collecting</em> part is inversely proportional, but the scene adds the same 2 minutes for everyone, just as the $4 fee did for the ride. However large the team is, <m>\frac4x</m> is more than 0, so the time is always more than 2 minutes. Group projects work this way. You can split up the slides, but everybody still has to sit through the meeting.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="pon-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="pon-praxis-equation">
+      <statement>
+        <p>The table shows a proportional relationship. Which equation represents it?</p>
+        <tabular halign="center" row-headers="yes">
+          <row bottom="medium"><cell><m>x</m></cell><cell>6</cell><cell>9</cell><cell>15</cell></row>
+          <row><cell><m>y</m></cell><cell>4</cell><cell>6</cell><cell>10</cell></row>
+        </tabular>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p><m>y=x-2</m></p></statement><feedback><p>That works for the first pair. Does it work for 9 and 6?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>y=\frac23x</m></p></statement><feedback><p>Yes. Each <m>y</m> divided by its <m>x</m> is <m>\frac23</m>.</p></feedback></choice>
+        <choice><statement><p><m>y=\frac32x</m></p></statement><feedback><p>This turns 6 into 9. It's the constant for <m>x</m> in terms of <m>y</m>.</p></feedback></choice>
+        <choice><statement><p><m>y=\frac{24}x</m></p></statement><feedback><p>That works for the first pair, but the product isn't constant: <m>9\times6=54</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="pon-praxis-teacher">
+      <statement><p>A teacher wants a real situation that will help students see a relationship that is linear but <em>not</em> proportional. Which one should the teacher choose?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The cost of buying notebooks at $2 each</p></statement><feedback><p>This one is proportional. No notebooks cost $0.</p></feedback></choice>
+        <choice><statement><p>The area of a square with a given side length</p></statement><feedback><p>This one isn't linear. The graph curves upward.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The cost of bowling when shoes are $3 and each game is $5</p></statement><feedback><p>Yes. Each game adds the same amount, so it's linear, but 0 games cost $3.</p></feedback></choice>
+        <choice><statement><p>The time it takes to walk a mile at different speeds</p></statement><feedback><p>This one is inversely proportional. Its graph is a curve.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="pon-praxis-value">
+      <statement><p>If <m>y</m> is proportional to <m>x</m>, and <m>y=18</m> when <m>x=12</m>, what is <m>y</m> when <m>x=20</m>? <fillin mode="number" answer="30" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The constant is 1.5.</p></feedback></test>
+          <test><numcmp value="26"/><feedback><p>That adds 8 to both. In a proportional relationship, you multiply. What times 12 is 18?</p></feedback></test>
+          <test><numcmp value="10.8"/><feedback><p>That would be right if they were <em>inversely</em> proportional. Here, <m>y</m> goes up when <m>x</m> does.</p></feedback></test>
+          <test><numcmp value="1.5"/><feedback><p>That's the constant of proportionality. Now use it with <m>x=20</m>.</p></feedback></test>
+          <feedback><p>Not yet. Find <m>y</m> for one <m>x</m> first.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>k=\frac{18}{12}=1.5</m>, and <m>1.5\times20=30</m>.</p></solution>
+    </exercise>
+
+    <exercise label="pon-praxis-point">
+      <statement><p>The graph of the distance a train travels, in miles, against time, in hours, is a straight line through <m>(0,0)</m> and <m>(3,150)</m>. What does the point <m>(1,50)</m> on this line tell you?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The train's speed is 50 miles per hour.</p></statement><feedback><p>Yes. The height of the line at 1 is always the unit rate.</p></feedback></choice>
+        <choice><statement><p>The train started 50 miles away.</p></statement><feedback><p>The starting point is where the time is 0, and there the distance is 0.</p></feedback></choice>
+        <choice><statement><p>The train takes 50 hours to go 1 mile.</p></statement><feedback><p>That switches the two coordinates. Time comes first here.</p></feedback></choice>
+        <choice><statement><p>The train speeds up by 50 miles per hour each hour.</p></statement><feedback><p>If it were speeding up, the line would curve. A straight line means a constant speed.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

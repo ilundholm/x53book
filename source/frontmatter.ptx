@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<frontmatter xml:id="frontmatter">
+  <title>Front Matter</title>
+  <bibinfo>
+    <author><personname>Ian Lundholm</personname></author>
+    <date>Working draft, December 2026</date>
+    <copyright>
+      <year>2026</year>
+      <holder>Ian Lundholm</holder>
+      <shortlicense>Working draft. The plan is to release this book under the Creative Commons Attribution-ShareAlike 4.0 license.</shortlicense>
+    </copyright>
+  </bibinfo>
+  <titlepage><titlepage-items/></titlepage>
+  <colophon xml:id="front-colophon"><colophon-items/></colophon>
+  <preface xml:id="to-the-student">
+    <title>To the Student</title>
+    <p>You already know how to add fractions. Soon, a nine-year-old will ask you why it works.</p>
+    <p>This book is about that second part. We'll play games, take things apart, tie knots in ropes, tear up paper, and argue about whether a square is a rectangle. Along the way, you'll rebuild elementary mathematics from the inside, so that you can explain it, draw it, and enjoy it with children.</p>
+    <p>Each section has the same rhythm:</p>
+    <p><dl width="medium">
+      <li><title>Play</title><p>Start here, before you read on. Try things. Being stuck for a while is part of the plan.</p></li>
+      <li><title>Make sense of it</title><p>Now we'll explain what happened, with words, pictures and good vocabulary.</p></li>
+      <li><title>Teacher's Lens</title><p>Children's work and children's ideas. What are they thinking, and what would you ask next?</p></li>
+      <li><title>Check yourself</title><p>Quick questions that answer back.</p></li>
+      <li><title>Practice</title><p>Problems with hints and solutions. A star means it will really make you think.</p></li>
+      <li><title>Praxis practice</title><p>A few questions in the style of the elementary mathematics licensure test.</p></li>
+    </dl></p>
+    <p>You don't have to do all of it. If you have twenty minutes, do Play and Check Yourself, and skim the pictures in between. If a proof makes your stomach tighten, read the sentence before it and the sentence after it, and come back when you're curious. Nobody reads a math book straight through, including the people who write them.</p>
+    <p>If you're studying for a licensure test, start with the <xref ref="appendix-praxis-map" text="title"/>. It tells you which sections go with each topic.</p>
+    <p>Find a friend, grab a pencil, and have fun with it.</p>
+  </preface>
+</frontmatter>

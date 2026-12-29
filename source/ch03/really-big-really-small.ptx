@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-really-big-really-small">
+  <title>Really Big, Really Small</title>
+
+  <introduction>
+    <p>Two quick bets. Write them down before you read on. A <em>million</em> seconds from right now, will your next long break be over? And how old will you be a <em>billion</em> seconds from now?</p>
+    <p>No calculating. Go with your gut. We'll check your bets after a trip to the edge of the galaxy.</p>
+  </introduction>
+
+  <subsection xml:id="rbs-play">
+    <title>Play</title>
+
+    <exploration xml:id="rbs-play-box" label="rbs-play-box">
+      <title>What size box?</title>
+      <introduction>
+        <p>Here is a box. Each time you press +, you get a new box ten times as wide. Each time you press −, you get one that's a tenth as wide. The widths are in meters, and a meter is a little longer than a yard.</p>
+        <p>The page names something, and you zoom to the <em>smallest</em> box it would fit in. Commit to a guess before you press Check.</p>
+        <figure xml:id="rbs-fig-box">
+          <caption>What Size Box? From an atom to a galaxy, by tens</caption>
+          <interactive xml:id="rbs-int-box" label="rbs-int-box" iframe="widgets/really-big-really-small.html" width="100%" aspect="4:5">
+            <shortdescription>Zoom by powers of ten from an atom to the Milky Way, guessing the smallest box each thing fits in</shortdescription>
+            <static>
+              <p>Draw a line with 32 marks and label them <m>10^{-10}</m> to <m>10^{21}</m>. Each mark is a box that many meters wide. Guess the smallest box that would hold each of these: a red blood cell, the width of a human hair, Mount Everest, Earth, the Moon's path around Earth, the trip to the next star, and our galaxy. The answers are <m>10^{-5}</m>, <m>10^{-4}</m>, <m>10^{4}</m>, <m>10^{8}</m>, <m>10^{9}</m>, <m>10^{17}</m> and <m>10^{21}</m>.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play all eight rounds. Which guess was the farthest off? When you missed by three steps, how many times too wide or too narrow was your box?</p></statement>
+        <answer><p>Each step is ten times, so the box was <m>10\times 10\times 10=1000</m> times too wide or too narrow.</p></answer>
+      </task>
+      <task>
+        <statement><p>Press <q>Look around</q> and go to your own box, <m>10^1</m>. Count the steps down to the atom. Then count the steps from you up to the galaxy. Which one are you closer to?</p></statement>
+        <answer><p>It's 11 steps down to <m>10^{-10}</m> and 20 steps up to <m>10^{21}</m>. Counting by tens, you're a lot closer to the atom.</p></answer>
+      </task>
+      <task>
+        <statement><p>How many times as wide is the <m>10^9</m> box as the <m>10^4</m> box? How can you tell from the exponents, without writing any zeros?</p></statement>
+        <hint><p>How many times would you press +?</p></hint>
+        <answer><p><m>100{,}000</m> times, because it's <m>9-4=5</m> steps up.</p></answer>
+      </task>
+      <task>
+        <statement><p>What does the page call the box that's exactly one meter wide? What about one a hundredth of a meter wide? Do those exponents make any sense to you yet?</p></statement>
+        <answer><p>They're <m>10^0</m> and <m>10^{-2}</m>. We're about to make sense of them.</p></answer>
+      </task>
+    </exploration>
+
+    <p>People have loved this trip for a long time. Kees Boeke, a Dutch educator, drew it in a 1957 book called <em>Cosmic View</em>, and Charles and Ray Eames made it into a famous short film, <em>Powers of Ten</em>. The surprise is always the same: it takes so <em>few</em> steps. Thirty-one of them take you from an atom to a galaxy.</p>
+  </subsection>
+
+  <subsection xml:id="rbs-bets">
+    <title>How far apart are a million and a billion?</title>
+
+    <p>Time to check your bets. A day has <m>60\times 60\times 24=86{,}400</m> seconds. A million seconds is about 11 and a half days. (It's 11 days, 13 hours, 46 minutes and 40 seconds.) You could wait that out over winter break.</p>
+
+    <p>A billion seconds is about 31 years and 8 months. Add that to your age.</p>
+
+    <p>If that seems wrong, you're in good company. <q>Million</q> and <q>billion</q> rhyme. They show up in the same headlines. But a billion is a <em>thousand</em> millions.</p>
+
+    <figure xml:id="rbs-fig-billion">
+      <caption>If the one dark square is a million, the whole rectangle is a billion.</caption>
+      <image source="img/ch03b-billion.svg" width="90%">
+        <shortdescription>A rectangle of 1000 small squares, 40 across and 25 down, with a single dark square in the corner</shortdescription>
+      </image>
+    </figure>
+
+    <p>So here's the thing to remember about large numbers. We tend to compare them by <em>subtracting</em>, or by how the words sound. What usually matters is how many <em>times</em> as large one is as the other. That's a multiplication question, and the exponent on 10 was made for it.</p>
+  </subsection>
+
+  <subsection xml:id="rbs-exponent">
+    <title>What does the exponent count?</title>
+
+    <p>At first, it counts tens. In <m>10^3</m>, three 10s are multiplied: <m>10\times 10\times 10=1000</m>. That story works for any exponent that's a counting number. But it falls apart at <m>10^0</m>. What would it mean to multiply <em>no</em> tens? And nobody can multiply <m>-2</m> of them.</p>
+
+    <p>So look for a pattern in the steps instead.</p>
+
+    <figure xml:id="rbs-fig-ladder">
+      <caption>The exponent goes down by 1 each time, and the number gets divided by 10.</caption>
+      <image source="img/ch03b-ladder.svg" width="100%">
+        <shortdescription>Boxes for ten to the 3, 2, 1, 0, negative 1, negative 2 and negative 3, worth 1000, 100, 10, 1, 0.1, 0.01 and 0.001</shortdescription>
+      </image>
+    </figure>
+
+    <p>Start at 1000 and keep dividing by 10. After 10 comes 1, so <m>10^0</m> ought to be 1. After 1 comes one tenth, so <m>10^{-1}</m> ought to be 0.1. The pattern never has to stop, and you've seen these numbers before. They're the places in our number system.</p>
+
+    <definition xml:id="rbs-def-power">
+      <title>Powers of ten</title>
+      <statement>
+        <p><idx>power of ten</idx><idx>exponent</idx>The numbers <m>\ldots, 0.01, 0.1, 1, 10, 100, \ldots</m> are the <term>powers of ten</term>. For a counting number <m>n</m>:</p>
+        <p><ul>
+          <li><p><m>10^n</m> is what you get by starting at 1 and multiplying by 10, <m>n</m> times.</p></li>
+          <li><p><m>10^0=1</m>. You start at 1 and stay there.</p></li>
+          <li><p><m>10^{-n}</m> is what you get by starting at 1 and <em>dividing</em> by 10, <m>n</m> times.</p></li>
+        </ul></p>
+      </statement>
+    </definition>
+
+    <p>Notice that a negative exponent doesn't make a negative number. <m>10^{-2}</m> is 0.01, which is small but positive. The sign tells you which <em>direction</em> to go from 1.</p>
+
+    <p>Is that a fact, or an agreement? Go back to the test from <xref ref="sec-order-matters-sometimes" text="title"/>. Nobody could stop us from declaring that <m>10^0</m> is 7. But then a very useful fact would break. Here it is.</p>
+
+    <theorem xml:id="rbs-thm-add">
+      <title>The Zoom Theorem</title>
+      <statement><p>To multiply powers of ten, add the exponents: <m>10^a\times 10^b=10^{a+b}</m>. This works for all integers <m>a</m> and <m>b</m>.</p></statement>
+      <proof>
+        <p>Every power of ten is a set of directions for walking from 1. The exponent says how many steps to take. A step up multiplies by 10, and a step down divides by 10.</p>
+        <p>To multiply <m>10^a</m> by <m>10^b</m>, follow both sets of directions, one after the other. Taking <m>a</m> steps and then <m>b</m> steps puts you <m>a+b</m> steps from the start. If some go up and some go down, they cancel in pairs, since multiplying by 10 and then dividing by 10 changes nothing. That's just how adding positive and negative numbers works.</p>
+      </proof>
+    </theorem>
+
+    <p>For example, <m>10^5\times 10^{-2}=10^3</m>. A hundredth of a hundred thousand is a thousand.</p>
+
+    <p>That's why <m>10^0</m> <em>has</em> to be 1 if we want the rule to keep working. Since <m>3+0=3</m>, multiplying 1000 by <m>10^0</m> has to give 1000 back. Only 1 does that.</p>
+
+    <p>The theorem also tells you how to compare. To get from <m>10^6</m> to <m>10^9</m> takes 3 more steps, so a billion is <m>10^3</m> times a million. Subtract the exponents, and you know how many <em>times</em> as large.</p>
+  </subsection>
+
+  <subsection xml:id="rbs-notation">
+    <title>How do you write a number with twenty-one digits?</title>
+
+    <p>You don't. The Milky Way is about 950,000,000,000,000,000,000 meters across, and nobody can read that. Which place is the 9 in? You'd have to count. So let the exponent do the counting: <m>9.5\times 10^{20}</m>.</p>
+
+    <definition xml:id="rbs-def-sci">
+      <title>Scientific notation</title>
+      <statement><p><idx>scientific notation</idx>A positive number is in <term>scientific notation</term> when it's written as <m>a\times 10^n</m>, where <m>a</m> is at least 1 and less than 10, and <m>n</m> is an integer.</p></statement>
+    </definition>
+
+    <p>The exponent names the <em>place</em> of the first digit, and <m>a</m> gives the digits. In the Milky Way's width, the 9 is in the <m>10^{20}</m> place. A red blood cell is about 0.000008 meters across, and its 8 is in the millionths place, so that's <m>8\times 10^{-6}</m>.</p>
+
+    <exploration xml:id="rbs-play-second" label="rbs-play-second">
+      <title>Your billionth second</title>
+      <introduction><p>You need a calendar, a calculator and your date of birth. Use <m>3.2\times 10^7</m> seconds for a year.</p></introduction>
+      <task>
+        <statement><p>About how many seconds old are you? Write it in scientific notation.</p></statement>
+        <solution><p>For a 20-year-old, it's <m>20\times 3.2\times 10^7=64\times 10^7=6.4\times 10^8</m>, or 640 million seconds.</p></solution>
+      </task>
+      <task>
+        <statement><p>About when does your billionth second happen? What will you be doing on that day? (If it has already gone by, what were you doing?)</p></statement>
+        <answer><p>Add 31 years, 8 months and about 8 days to your date of birth. If you teach, you'll be a several-year veteran, and your class would love to help you count it down.</p></answer>
+      </task>
+      <task>
+        <statement><p>About how long is a <em>trillion</em> seconds? Use the answer you already have.</p></statement>
+        <answer><p>It's a thousand times as long as a billion seconds, so about 32,000 years.</p></answer>
+      </task>
+      <task>
+        <statement><p>Someone hands you a million dollars, and you spend 1000 dollars every day. How long does it last? What if they hand you a billion?</p></statement>
+        <solution><p><m>10^6</m> is <m>10^3</m> times <m>10^3</m>, so a million lasts 1000 days, or a little under 3 years. A billion lasts <m>10^6</m> days. A million days is more than 2700 years.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Why must <m>a</m> be from 1 up to 10? So that every number has just <em>one</em> name, and so that you can compare two numbers by looking at the exponents first. <m>2\times 10^5</m> beats <m>9\times 10^4</m>, even though 9 is more than 2, because its first digit is in a bigger place.</p>
+
+    <example xml:id="rbs-ex-light">
+      <title>How far is a light-year?</title>
+      <statement><p>Light goes about <m>3\times 10^8</m> meters every second. A year has about <m>3.2\times 10^7</m> seconds. How far does light go in a year?</p></statement>
+      <solution>
+        <p>Multiplication lets us reorder and regroup, so put the powers of ten together:
+          <md>
+            <mrow>\amp (3\times 10^8)\times(3.2\times 10^7)</mrow>
+            <mrow>\amp =(3\times 3.2)\times(10^8\times 10^7)</mrow>
+            <mrow>\amp =9.6\times 10^{15}</mrow>
+          </md></p>
+        <p>That's nearly ten quadrillion meters. (We rounded, so it's a little off. A more careful answer is <m>9.46\times 10^{15}</m>.)</p>
+      </solution>
+    </example>
+
+    <example xml:id="rbs-ex-photos">
+      <title>How many photos fit?</title>
+      <statement><p>A phone has room for <m>2\times 10^{11}</m> bytes, and one photo takes about <m>4\times 10^6</m> bytes. About how many photos fit?</p></statement>
+      <solution>
+        <p>We want to know how many <em>times</em> as large <m>2\times 10^{11}</m> is. Compare the parts: <m>2\div 4=0.5</m>, and from <m>10^6</m> to <m>10^{11}</m> is 5 steps. That makes <m>0.5\times 10^5</m>, or 50,000 photos.</p>
+        <p>But 0.5 is less than 1, so this isn't in scientific notation yet. Since 0.5 is <m>5\times 10^{-1}</m>, we have <m>5\times 10^{-1}\times 10^5=5\times 10^4</m>.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="rbs-lens">
+    <title>Teacher's Lens</title>
+    <p>Fifth graders start using exponents to write powers of ten. The notation is tiny, and it's easy to read it as something you already know.</p>
+
+    <activity xml:id="rbs-lens-think" label="rbs-lens-think">
+      <title>What does the little number say?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo writes <m>10^3=30</m>.</p></stack>
+          </sidebyside>
+          <p>What is Milo thinking? What could you show him?</p>
+        </statement>
+        <solution><p>He reads the 3 as <q>three tens,</q> which would be <m>10+10+10</m>. He knows that the 3 counts tens. He just has them being added. Have him make both with blocks: three ten-rods for <m>3\times 10</m>, and for <m>10^3</m>, ten, then ten of those, then ten of <em>those</em>. The big cube makes the point quickly.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q><m>10^{-2}</m> is <m>-100</m>, because <m>10^2</m> is 100 and there's a negative.</q></p></stack>
+          </sidebyside>
+          <p>What does she understand? What pattern would you have her continue?</p>
+        </statement>
+        <solution><p>She knows <m>10^2=100</m>, and she knows the negative sign has to do <em>something</em>. Write <m>10^3</m>, <m>10^2</m>, <m>10^1</m> with their values underneath, ask what's happening from each one to the next, and let her keep going. She'll divide by ten again and again and never get below zero. Then ask what the negative sign turned out to mean.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat says, <q>The program costs a million dollars and the budget is a billion. Those are both huge numbers. A million is a big bite out of a billion!</q></p></stack>
+          </sidebyside>
+          <p>Give Pat a comparison that a fourth grader would understand.</p>
+        </statement>
+        <solution><p>A million out of a billion is one out of a thousand. It's like 1 dollar out of 1000 dollars, or 1 second out of about 17 minutes. That doesn't tell us whether the program is worth it. It does tell us that <q>big bite</q> is wrong.</p></solution>
+      </task>
+      <task>
+        <statement><p>You want a class to <em>feel</em> how large a million is. Which would you choose: (A) writing 1,000,000 on the board and counting the zeros, or (B) a sheet of paper with 1000 dots, and the question <q>How many sheets would we need?</q> Why?</p></statement>
+        <solution><p>B gives them something to multiply. A thousand dots is a lot to look at, and it takes a thousand sheets, enough to paper the classroom and the hallway. Counting zeros is worth doing later, but by itself it teaches that a million is <q>six,</q> and that a billion is only a little more, <q>nine.</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="rbs-check">
+    <title>Check Yourself</title>
+
+    <exercise label="rbs-check-times">
+      <title>How many times?</title>
+      <statement><p>How many times as large as <m>10^4</m> is <m>10^7</m>? <fillin mode="number" answer="1000" width="8"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's 3 steps up, and each step multiplies by 10.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>3 is the number of <em>steps</em>. What does each step do?</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>You have three tens. Are they being added or multiplied?</p></feedback></test>
+          <test><numcmp value="9990000"/><feedback><p>That's how much <em>more</em> it is. The question asks how many <em>times</em> as large.</p></feedback></test>
+          <feedback><p>Not yet. How many times would you press + to zoom from one to the other?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Count the steps from one exponent to the other.</p></hint>
+      <solution><p>It takes <m>7-4=3</m> steps, so it's <m>10^3=1000</m> times as large.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-check-negative">
+      <title>Down the ladder</title>
+      <statement><p>Which number is <m>10^{-3}</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>-1000</m></p></statement><feedback><p>The negative sign is on the exponent, not on the number. Keep dividing by 10, and you never go below zero.</p></feedback></choice>
+        <choice><statement><p><m>-30</m></p></statement><feedback><p>That's <m>10\times(-3)</m>. An exponent counts steps that multiply or divide by 10.</p></feedback></choice>
+        <choice><statement><p>0.0001</p></statement><feedback><p>That's one step too far. Start at 1 and divide by 10 three times.</p></feedback></choice>
+        <choice correct="yes"><statement><p>0.001</p></statement><feedback><p>Yes. From 1, three steps down: 0.1, then 0.01, then 0.001.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rbs-check-match">
+      <title>Same digits, different places</title>
+      <statement><p>Match each number with its scientific notation.</p></statement>
+      <cardsort>
+        <match><premise>4,500,000</premise><response order="2"><m>4.5\times 10^6</m></response></match>
+        <match><premise>45,000</premise><response order="3"><m>4.5\times 10^4</m></response></match>
+        <match><premise>0.045</premise><response order="4"><m>4.5\times 10^{-2}</m></response></match>
+        <match><premise>0.00045</premise><response order="1"><m>4.5\times 10^{-4}</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="rbs-check-add">
+      <title>Two zooms</title>
+      <statement><p>What exponent goes in the blank? <m>10^8\times 10^{-3}=10^{?}</m> <fillin mode="number" answer="5" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Eight steps up and three steps down leaves you five steps up.</p></feedback></test>
+          <test><numcmp value="-24"/><feedback><p>You multiplied the exponents. Think of them as steps. Where do you end up?</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>That's <m>8+3</m>. Which direction does a negative exponent go?</p></feedback></test>
+          <feedback><p>Not yet. Take 8 steps up, and then 3 steps down.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Each exponent is a set of directions.</p></hint>
+      <solution><p><m>8+(-3)=5</m></p></solution>
+    </exercise>
+
+    <exercise label="rbs-check-zero">
+      <title>Nothing doing</title>
+      <statement correct="no"><p>True or false? <q><m>10^0</m> is 0, because you have zero tens.</q></p></statement>
+      <feedback><p>It's false. <m>10^0=1</m>. The exponent tells how many steps you take <em>from 1</em>, and zero steps leaves you at 1. It also has to be 1 so that multiplying by <m>10^0</m> adds nothing to an exponent.</p></feedback>
+    </exercise>
+
+    <exercise label="rbs-check-order">
+      <title>Line them up</title>
+      <statement><p>Put these in order from smallest to largest.</p></statement>
+      <blocks>
+        <block order="4"><p><m>{9\times 10^{-5}}</m></p></block>
+        <block order="1"><p><m>{4\times 10^{-2}}</m></p></block>
+        <block order="5"><p><m>{7\times 10^{0}}</m></p></block>
+        <block order="2"><p><m>{8\times 10^{3}}</m></p></block>
+        <block order="3"><p><m>{2\times 10^{4}}</m></p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="rbs-check-form">
+      <title>One name each</title>
+      <statement><p>All four of these equal 62,000. Which one is in scientific notation?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>62\times 10^3</m></p></statement><feedback><p>62 is too large. The first part has to be less than 10.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>6.2\times 10^4</m></p></statement><feedback><p>Yes. 6.2 is between 1 and 10, and the 6 is in the <m>10^4</m> place.</p></feedback></choice>
+        <choice><statement><p><m>0.62\times 10^5</m></p></statement><feedback><p>0.62 is too small. The first part has to be at least 1.</p></feedback></choice>
+        <choice><statement><p><m>6200\times 10</m></p></statement><feedback><p>It's a fine way to write 62,000, but 6200 isn't between 1 and 10.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="rbs-practice">
+    <title>Practice</title>
+
+    <exercise label="rbs-convert">
+      <statement><p>Write (a) and (b) in scientific notation. Write (c) and (d) without exponents.</p>
+        <p><ol marker="(a)">
+          <li><p>5,300,000</p></li>
+          <li><p>0.00062</p></li>
+          <li><p><m>4.07\times 10^5</m></p></li>
+          <li><p><m>9\times 10^{-3}</m></p></li>
+        </ol></p></statement>
+      <answer><p>(a) <m>5.3\times 10^6</m>; (b) <m>6.2\times 10^{-4}</m>; (c) 407,000; (d) 0.009</p></answer>
+    </exercise>
+
+    <exercise label="rbs-compute">
+      <statement><p>Compute, and write each answer in scientific notation.</p>
+        <p><ol marker="(a)">
+          <li><p><m>(2\times 10^5)\times(4\times 10^3)</m></p></li>
+          <li><p><m>(5\times 10^6)\times(6\times 10^2)</m></p></li>
+          <li><p><m>(8\times 10^9)\div(2\times 10^4)</m></p></li>
+        </ol></p></statement>
+      <answer><p>(a) <m>8\times 10^8</m>; (b) <m>3\times 10^9</m>; (c) <m>4\times 10^5</m></p></answer>
+      <solution><p>For (b), the parts give <m>30\times 10^8</m>. Since 30 is <m>3\times 10^1</m>, that's <m>3\times 10^9</m>. For (c), <m>8\div 2=4</m>, and from <m>10^4</m> to <m>10^9</m> is 5 steps.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-line">
+      <title>Where's a million?</title>
+      <statement>
+        <p>One of these letters marks one million. Which one? What number does each of the others mark, about?</p>
+        <image source="img/ch03b-line-billion.svg" width="95%"><shortdescription>A number line from 0 to 1 billion. A looks like it's at 0, B is a tenth of the way, C a third, and D halfway.</shortdescription></image>
+      </statement>
+      <answer><p>A. The others are 100 million, about 333 million, and 500 million.</p></answer>
+      <solution><p>A million is one thousandth of the way to a billion. On a line as wide as your phone, that's less than the thickness of the mark at 0. B is a tenth of a billion, 100 million.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-why-one">
+      <statement><p>A friend says, <q><m>10^0=1</m> is just something they made up.</q> In what way is your friend right? In what way is your friend missing something? Answer in three or four sentences.</p></statement>
+      <solution><p>Your friend is right that it's a definition, and people chose it. But they didn't choose at random. Each time the exponent drops by 1, the number gets divided by 10, and <m>10\div 10=1</m>. And if <m>10^3\times 10^0</m> is going to be <m>10^{3+0}</m>, then <m>10^0</m> has to be a number that doesn't change 1000 when you multiply. The only such number is 1.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-bars">
+      <title>A bar chart that won't fit</title>
+      <statement><p>One video has <m>10^6</m> views, and another has <m>10^9</m>. You draw a bar 1 centimeter long for the first one. How long is the bar for the second? What would that look like in a classroom?</p></statement>
+      <answer><p>1000 centimeters, which is 10 meters</p></answer>
+      <solution><p>It takes 3 steps to go from <m>10^6</m> to <m>10^9</m>, so the second bar is 1000 times as long. That's 1000 centimeters, or 10 meters. It would stretch all the way across a typical classroom, and maybe out the door.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-moon">
+      <title>Where do you put the Moon?</title>
+      <statement><p>A class uses a basketball, about 24 centimeters wide, for Earth. How far away should they hold the Moon? (Guess first.) Earth is about <m>1.3\times 10^7</m> meters wide, and the Moon is about <m>3.8\times 10^8</m> meters away.</p></statement>
+      <hint><p>How many Earths would fit side by side between here and the Moon?</p></hint>
+      <answer><p>About 7 meters away</p></answer>
+      <solution><p>Compare: <m>3.8\div 1.3</m> is about 2.9, and from <m>10^7</m> to <m>10^8</m> is one step. So the Moon is about 29 Earths away. In basketballs, that's <m>29\times 24=696</m> centimeters, or about 7 meters, which is most of the way across the room. If you guessed much too close, blame the pictures in books. They have to fit on a page.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-class-zeros">
+      <statement><p>A fifth grader says, <q>The exponent tells you how many zeros to add, so <m>4.2\times 10^3</m> is 4.2000.</q> When does the student's rule work? Why did it fail here? What would you say the exponent tells you instead?</p></statement>
+      <solution><p>It works when the first number is whole: <m>4\times 10^3</m> is 4 with three zeros. But writing zeros at the end of 4.2 doesn't move any digits, so the number doesn't change. Multiplying by 10 moves every digit one place to the left, so multiplying by <m>10^3</m> moves them three places: <m>4.2\times 10^3=4200</m>. Say, <q>The exponent tells how many places each digit moves.</q> A place-value chart and sticky notes make that visible.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-base-four">
+      <title>Zooming with four fingers</title>
+      <statement><p>On <xref ref="sec-the-planet-of-four-fingers" text="title"/>, each step multiplies by 4. Write 64, 16, 4 and 1 as powers of 4. What comes after 1, and what is its exponent? Then use powers of 4 to show what <m>213\four</m> means.</p></statement>
+      <answer><p><m>4^3, 4^2, 4^1, 4^0</m>; next is one fourth, <m>4^{-1}</m>; <m>213\four=39</m></p></answer>
+      <solution><p>Each step to the right divides by 4, so after 1 comes one fourth, and the exponent goes from 0 to <m>-1</m>. And <m>213\four = 2\times 4^2+1\times 4^1+3\times 4^0=32+4+3=39</m>. The zoom rule isn't special to ten. It works for any bundle size.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-star">
+      <title><m>\star</m> Two kinds of halfway</title>
+      <statement><p>What's halfway between something <m>10^{-10}</m> meters wide (an atom) and something <m>10^{20}</m> meters wide (part of a galaxy)? Find two good answers, one that thinks by adding and one that thinks by multiplying. What's a thing about that size, for each? Why are they so different?</p></statement>
+      <hint><p>One of them has the same number of zooms on each side. The other has the same number of meters on each side.</p></hint>
+      <solution>
+        <p>By adding: halfway between almost nothing and <m>10^{20}</m> is half of <m>10^{20}</m>, or <m>5\times 10^{19}</m> meters. That's still a large piece of the galaxy. The atom might as well be 0.</p>
+        <p>By multiplying: from <m>-10</m> to 20 is 30 steps, so take 15 steps from either end. You land on <m>10^5</m> meters, which is 100 kilometers, about an hour's drive on a highway. That drive is as many <em>times</em> as wide as the atom (<m>10^{15}</m>) as the galaxy piece is as wide as the drive.</p>
+        <p>The first one splits the <em>meters</em> evenly. The second splits the <em>zooms</em> evenly. When sizes are this different, the second one is usually what we want to know.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="rbs-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="rbs-praxis-small">
+      <statement><p>Which of these is equal to 0.00047?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>4.7\times 10^4</m></p></statement><feedback><p>That's 47,000. A positive exponent goes up from 1.</p></feedback></choice>
+        <choice><statement><p><m>4.7\times 10^{-3}</m></p></statement><feedback><p>That's 0.0047. Which place is the 4 in?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>4.7\times 10^{-4}</m></p></statement><feedback><p>Yes. The 4 is in the ten-thousandths place, which is <m>10^{-4}</m>.</p></feedback></choice>
+        <choice><statement><p><m>4.7\times 10^{-5}</m></p></statement><feedback><p>That's 0.000047. If you counted the zeros after the point and added two, you went one too far.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rbs-praxis-times">
+      <statement><p>The value <m>6\times 10^8</m> is how many times the value <m>6\times 10^4</m>? <fillin mode="number" answer="10000" width="8"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The 6s match, and the exponents are 4 steps apart.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>4 is how far apart the exponents are. Each step is a factor of 10.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>The exponent is twice as large, but the number isn't. How many factors of 10 are there from one to the other?</p></feedback></test>
+          <test><numcmp value="60000"/><feedback><p>That's 6 times too large. Both numbers start with a 6 already.</p></feedback></test>
+          <feedback><p>Not yet. Compare the powers of ten.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>10^8</m> is <m>8-4=4</m> steps above <m>10^4</m>, and <m>10^4=10{,}000</m>.</p></solution>
+    </exercise>
+
+    <exercise label="rbs-praxis-student">
+      <statement><p>A student claims that <m>8\times 10^4</m> is greater than <m>3\times 10^5</m> because 8 is greater than 3. Which response would best help the student see the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Tell the student to always compare the exponents before anything else.</p></statement><feedback><p>That gives the right answer here, but it's one more rule with no reason behind it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Have the student write both numbers in a place-value chart and compare the places of the 8 and the 3.</p></statement><feedback><p>Yes. The student will see 8 ten-thousands next to 3 hundred-thousands, and why the place matters more than the digit.</p></feedback></choice>
+        <choice><statement><p>Ask the student to find <m>8\times 4</m> and <m>3\times 5</m> and compare the products.</p></statement><feedback><p>That treats the exponent as a factor. It gives 32 and 15, which supports the student's mistake.</p></feedback></choice>
+        <choice><statement><p>Ask the student to subtract 3 from 8 and 4 from 5.</p></statement><feedback><p>Those differences don't show how large either number is.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rbs-praxis-value">
+      <statement><p>In the number 507,300, the value of the digit 7 can be written as</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>7\times 10^2</m></p></statement><feedback><p>That's 700. Count the places from the right, starting with 0 for the ones place.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>7\times 10^3</m></p></statement><feedback><p>Yes. The 7 is in the thousands place.</p></feedback></choice>
+        <choice><statement><p><m>7\times 10^4</m></p></statement><feedback><p>That's 70,000. If you called the ones place 1, remember that it's <m>10^0</m>.</p></feedback></choice>
+        <choice><statement><p><m>7.3\times 10^3</m></p></statement><feedback><p>That's the 7 and the 3 together.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

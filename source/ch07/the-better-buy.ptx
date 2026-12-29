@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-better-buy">
+  <title>The Better Buy</title>
+
+  <introduction>
+    <p>The coffee shop has three sizes of iced coffee: 12 ounces for $3.00, 16 ounces for $3.20, and 24 ounces for $5.40. Everybody knows that the biggest one is the best deal. Everybody is about to be wrong.</p>
+  </introduction>
+
+  <subsection xml:id="tbb-play">
+    <title>Play</title>
+
+    <exploration xml:id="tbb-play-line" label="tbb-play-line">
+      <title>Stretch it until it fits</title>
+      <introduction>
+        <p>The ruler on top counts ounces, and it never moves. Below it is a piece of elastic marked in dollars. It's nailed down at 0, and you can stretch the rest. Each coffee has a pole at its size and a price tag at its price.</p>
+        <figure xml:id="fig-tbb-line">
+          <caption>The Stretchy Line</caption>
+          <interactive xml:id="int-tbb" label="int-tbb" iframe="widgets/the-better-buy.html" width="100%" aspect="4:5">
+            <shortdescription>Stretch an elastic number line of dollars under a fixed number line of ounces until a price tag lines up with its size</shortdescription>
+            <static>
+              <p>Cut open a wide rubber band, and mark it evenly from $0 to $6 while it's relaxed. On paper, draw a ruler from 0 to 32 ounces that's longer than the rubber band. Hold the two zeros together, and stretch until $3.20 is right below 16 ounces. Now what's below 24 ounces? What's below 12? Do it again with $3.00 below 12 ounces.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you touch anything, rank the three coffees from best deal to worst.</p></statement>
+      </task>
+      <task>
+        <statement><p>Stretch until M's price tag is at its pole. The other two tags miss. What does it mean that they landed <em>past</em> their poles?</p></statement>
+        <hint><p>At M's rate, how many ounces should L's $5.40 buy? How many does it really buy?</p></hint>
+        <answer><p>At M's rate, $5.40 should buy 27 ounces, but L has only 24. And $3.00 should buy 15 ounces, but S has only 12. Both of them give you less for the money than M does.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now make S fit, and then L. How can you tell from the picture alone which coffee is the best deal? Which is the worst?</p></statement>
+        <answer><p>M is the best deal, because when it fits, both of the other tags are past their poles. S is the worst. When it fits, both of the others fall short of theirs.</p></answer>
+      </task>
+      <task>
+        <statement><p>Choose <q>The fast lecture.</q> Guess, and then stretch. Were you surprised? Do the road trip and a few surprises, too. What does one good stretch tell you?</p></statement>
+        <answer><p>At 1.5 speed, a 60-minute lecture takes 40 minutes, not 30. The road trip takes 64 minutes. Once a single pair lines up, every other pair with the same rate lines up, too.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="tbb-unit">
+    <title>What does one of them cost?</title>
+
+    <p>Three coffees with three sizes and three prices are hard to compare. They'd be easier if they were all the same size, or all the same price. So shrink every one of them down to <em>one</em>. What does one ounce cost, and does that tell you which coffee to buy?</p>
+
+    <definition xml:id="def-tbb-rate">
+      <title>Rate, unit rate</title>
+      <statement>
+        <p><idx>rate</idx>A <term>rate</term> is a ratio of two amounts with different units, such as dollars and ounces, or miles and hours.</p>
+        <p><idx>unit rate</idx><idx>unit price</idx>A <term>unit rate</term> tells how much of one thing there is for <em>one</em> of the other. When it's an amount of money for one of something, it's also called a <term>unit price</term>.</p>
+      </statement>
+    </definition>
+
+    <p>But one of what? You get to choose. Every rate has <em>two</em> unit rates.</p>
+
+    <figure xml:id="fig-tbb-two">
+      <caption>The medium coffee, two ways</caption>
+      <image source="img/ch07-two-rates.svg" width="92%">
+        <shortdescription>Ounces above dollars. 1 ounce is across from 20 cents, and 5 ounces are across from 1 dollar.</shortdescription>
+      </image>
+    </figure>
+
+    <table xml:id="table-tbb-coffee">
+      <title>Three coffees, both unit rates</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Size</cell><cell>Cost of 1 ounce</cell><cell>Ounces for $1</cell></row>
+        <row><cell>S</cell><cell>25¢</cell><cell>4</cell></row>
+        <row><cell>M</cell><cell>20¢</cell><cell>5</cell></row>
+        <row><cell>L</cell><cell>22.5¢</cell><cell>about 4.4</cell></row>
+      </tabular>
+    </table>
+
+    <p>Read the headings carefully, because the two columns run in opposite directions. In the first one, you want the <em>smallest</em> number. In the second, you want the <em>largest</em>. They always agree about which deal is best, because they're reciprocals: if an ounce costs <m>\frac15</m> of a dollar, then a dollar buys 5 ounces.</p>
+
+    <p>To find a unit rate, divide. But which way? Let the units decide. <q>Dollars <em>per</em> ounce</q> is dollars divided by ounces: <m>3.20\div16=0.20</m>. <q>Ounces per dollar</q> is ounces divided by dollars: <m>16\div3.20=5</m>. Your calculator won't tell you which one you just did.</p>
+
+  </subsection>
+
+  <subsection xml:id="tbb-choose">
+    <title>Does that tell you which one to buy?</title>
+
+    <p>It tells you which one has the best <em>rate</em>, and that isn't always the best <em>choice</em>. If all you want is 12 ounces of coffee, then the small one costs 20 cents less than the medium, and that's a fine reason to buy it. A unit price also assumes that you'll use everything you pay for. So find the cost of one, and then ask how many you need.</p>
+  </subsection>
+
+  <subsection xml:id="tbb-double">
+    <title>Can you do it without dividing?</title>
+
+    <p><idx>double number line</idx>In a classroom, the Stretchy Line is called a <term>double number line</term>: two lines that share a zero, with matching amounts across from each other. You don't need the unit rate to use it.</p>
+
+    <figure xml:id="fig-tbb-coffee">
+      <caption>At the medium's rate, 24 ounces should cost $4.80</caption>
+      <image source="img/ch07-coffee-line.svg" width="96%">
+        <shortdescription>Ounces from 0 to 24 by 4s above dollars from 0 to 4.80 by 80 cents. 16 ounces is across from $3.20.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Half of 16 ounces is 8, so that's $1.60. Half again: 4 ounces for $0.80. Six of those make 24 ounces for $4.80. The large costs $5.40, so it's a worse deal, and we never found the price of an ounce.</p>
+
+    <p>A speed is a rate, too, and it works the same way.</p>
+
+    <example xml:id="ex-tbb-trip">
+      <title>The road trip</title>
+      <statement><p>The first 45 miles took 40 minutes. At that speed, how long will 72 miles take?</p></statement>
+      <solution>
+        <p>Look for a friendly stopping place. Divide both by 5: you go 9 miles every 8 minutes. How many 9s are in 72? Eight. So it takes <m>8\times8=64</m> minutes.</p>
+        <p>Watch out for this one: <q>72 is 27 more than 45, so it's 27 more minutes, or 67.</q> That would be true only if you drove exactly one mile each minute for the rest of the trip. You're driving a little faster than that.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="tbb-cross">
+    <title>What do the cross products count?</title>
+
+    <p>Shop A sells 7 stickers for $4. Shop B sells 12 stickers for $7. Which is the better deal? The unit rates are messy. So don't buy one sticker. Buy a lot of them, and spend the <em>same amount</em> at both shops.</p>
+
+    <p>What's an amount you can spend in $4 packs and also in $7 packs? <m>4\times7=28</m> dollars. That's 7 packs at Shop A, or 4 packs at Shop B.</p>
+
+    <figure xml:id="fig-tbb-stickers">
+      <caption>$28 at each shop</caption>
+      <image source="img/ch07-stickers.svg" width="94%">
+        <shortdescription>7 packs of 7 stickers at $4 each make 49 stickers. 4 packs of 12 at $7 each make 48. Both rows cost $28.</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>cross products</idx>Shop A gives you <m>7\times7=49</m> stickers and Shop B gives you <m>12\times4=48</m>. Shop A wins, by one sticker. Now look at where those numbers came from: <m>\frac74</m> and <m>\frac{12}7</m>, multiplied along the diagonals. That's cross-multiplying. In <xref ref="sec-always-one-between" text="title"/>, we saw why it always works, and the products counted tiny pieces. Here, they count stickers for the same money.</p>
+
+    <p><idx>proportion</idx>A <term>proportion</term> is an equation that says two ratios are equal, such as <m>\frac{16}{3.20}=\frac{24}{4.80}</m>. If two shops have the same rate, then the same money buys the same number of things at both. So in a proportion, the cross products are equal.</p>
+
+    <p>For the road trip, you could write <m>\frac{45}{40}=\frac{72}x</m>, and then <m>45x=2880</m>, so <m>x=64</m>. It works. But what is 2,880? Miles times minutes, which isn't anything you'd care about on a trip. Cross products are reliable, but they give you nothing to check yourself against.</p>
+
+    <p>So reason first. Look for <q>half of it,</q> <q>three times as much,</q> or <q>what does one get me?</q> Save cross-multiplying for the numbers that won't cooperate. And when you do set up a proportion, write the units first, so that both sides say the same thing: miles over minutes equals miles over minutes.</p>
+  </subsection>
+
+  <subsection xml:id="tbb-lens">
+    <title>Teacher's Lens</title>
+    <p>Rate problems have a lot of numbers and only a few ways to combine them, so a child can land on a wrong answer that looks very professional. Ask what each number is a number <em>of</em>.</p>
+
+    <activity xml:id="tbb-lens-act" label="tbb-lens-act">
+      <title>Which one would you buy?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo works fast. <q>Small is 12 divided by 3, so 4. Medium is 16 divided by 3.20, so 5. The small one is only $4 an ounce, so it's cheaper.</q></p></stack>
+          </sidebyside>
+          <p>Theo's arithmetic is perfect. What question would help him see what's wrong?</p>
+        </statement>
+        <solution><p>His 4 and 5 are ounces per dollar, not dollars per ounce. Ask him to act it out: <q>If an ounce costs $4, what would the 12-ounce cup cost?</q> $48 for a coffee should get his attention. Then ask, <q>So what is the 4 counting?</q> His method is fine, and he can keep it. He needs to say the units out loud, and then decide whether he wants the bigger number or the smaller one.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo prefers Shop B's 12 stickers for $7 to Shop A's 7 for $4. <q>You pay 3 more dollars, and you get 5 more stickers. 5 is more than 3!</q></p></stack>
+          </sidebyside>
+          <p>Milo is looking at the <em>extra</em>. Is that a silly thing to look at? How could you finish his idea?</p>
+        </statement>
+        <solution><p>It isn't silly at all. He just compared the wrong things: 5 stickers and 3 dollars have different units, so <q>more</q> doesn't mean anything. But the extra is a deal of its own, 5 stickers for $3. Is <em>that</em> better than 7 for $4? For $12, the first gives you 20 stickers, and the second gives you 21. So the extra part is a slightly worse deal, and it drags Shop B down. (That's the Pouring Theorem from <xref ref="sec-every-shade-of-orange" text="title"/>, with stickers for dye.) Ask Milo, <q>If Shop A charged you $3 more for 5 more, would that be the same price as before?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Four markers cost $3. Rosa wants to know the cost of 10. She writes <m>\frac43=\frac x{10}</m>, cross-multiplies correctly, and gets about $13.33.</p></stack>
+          </sidebyside>
+          <p>How could Rosa catch this without redoing it? What would you have her write before she writes any numbers?</p>
+        </statement>
+        <solution><p>Four markers cost less than $4, so 10 markers should cost less than $10. $13.33 can't be right. Her cross-multiplying was fine, but the left side is markers over dollars, and the right side is dollars over markers. Have her write the words first: <m>\frac{\text{markers}}{\text{dollars}}</m> on both sides, and then fill in <m>\frac43=\frac{10}x</m>, for $7.50. Better yet, ask her to do it once with a double number line. Two markers cost $1.50, and five of those make 10 markers.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="tbb-check">
+    <title>Check Yourself</title>
+
+    <exercise label="tbb-check-unit">
+      <title>One ounce</title>
+      <statement><p>An 18-ounce jar of peanut butter costs $4.50. How many <em>cents</em> does one ounce cost? <fillin mode="number" answer="25" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. $4.50 divided by 18 is $0.25.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>It looks as though you divided 18 by 4.50. That's how many ounces you get for one dollar.</p></feedback></test>
+          <test><numcmp value="0.25"/><feedback><p>That's in dollars. How many cents is it?</p></feedback></test>
+          <test><numcmp value="81"/><feedback><p>It looks as though you multiplied. At 81 cents an ounce, this jar would cost more than $14.</p></feedback></test>
+          <feedback><p>Not yet. Share $4.50 equally among 18 ounces.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>4.50\div18=0.25</m> dollars, or 25 cents.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-check-best">
+      <title>Granola bars</title>
+      <statement><p>Which box is the best deal?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>4 bars for $1.76</p></statement><feedback><p>It has the lowest price, but each bar costs 44 cents.</p></feedback></choice>
+        <choice><statement><p>6 bars for $2.70</p></statement><feedback><p>Each bar costs 45 cents. That's the worst of the four.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10 bars for $4.20</p></statement><feedback><p>Yes. Each bar costs 42 cents.</p></feedback></choice>
+        <choice><statement><p>15 bars for $6.60</p></statement><feedback><p>It's the biggest box, but each bar costs 44 cents.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tbb-check-match">
+      <title>Per what?</title>
+      <statement><p>Match each situation with a unit rate.</p></statement>
+      <cardsort>
+        <match><premise>48 pages in 12 minutes</premise><response order="4">4 pages per minute</response></match>
+        <match><premise>12 songs in 48 minutes</premise><response order="1">4 minutes per song</response></match>
+        <match><premise>$12 for 8 pounds</premise><response order="2">$1.50 per pound</response></match>
+        <match><premise>$8 for 12 pounds</premise><response order="3">1.5 pounds per dollar</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="tbb-check-print">
+      <title>At this rate</title>
+      <statement><p>A printer takes 35 seconds to print 14 pages. At that rate, how many seconds will 50 pages take? <fillin mode="number" answer="125" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It takes 2.5 seconds for each page, or 5 seconds for every 2.</p></feedback></test>
+          <test><numcmp value="71"/><feedback><p>It looks as though you added 36 to both. That would be true only if the extra pages took one second each.</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>That's less time than the 14 pages took. Is that possible?</p></feedback></test>
+          <test><numcmp value="2.5"/><feedback><p>That's the time for one page. You need 50 of them.</p></feedback></test>
+          <feedback><p>Not yet. What if it printed only 2 pages?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Divide both numbers by 7.</p></hint>
+      <solution><p>Two pages take <m>35\div7=5</m> seconds. Fifty pages is 25 of those, so it takes <m>25\times5=125</m> seconds.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-check-true">
+      <title>True or false?</title>
+      <statement correct="yes"><p>If a laundry soap costs $0.25 for each load, then one dollar of it washes 4 loads.</p></statement>
+      <feedback><p>True. The two unit rates are reciprocals: <m>\frac14</m> dollar per load, and 4 loads per dollar.</p></feedback>
+    </exercise>
+
+    <exercise label="tbb-check-proof">
+      <title>Put the argument in order</title>
+      <statement><p>These steps explain why Shop A (7 stickers for $4) beats Shop B (12 stickers for $7). Put them in order.</p></statement>
+      <blocks>
+        <block order="3"><p>Choose an amount of money that you can spend at both shops: 4 times 7, or 28 dollars.</p></block>
+        <block order="1"><p>So buy 7 packs at Shop A, and 4 packs at Shop B.</p></block>
+        <block order="4"><p>Count the stickers in those packs: 49 from Shop A, and 48 from Shop B.</p></block>
+        <block order="2"><p>The same money bought more stickers at Shop A, so it has the better rate.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="tbb-practice">
+    <title>Practice</title>
+
+    <exercise label="tbb-soap">
+      <title>Laundry day</title>
+      <statement><p>Three bottles of laundry soap: 25 loads for $6.50, 40 loads for $9.60, and 64 loads for $14.72. Find the cost of one load for each, and rank them. Then give a good reason for buying the one with the <em>worst</em> rate.</p></statement>
+      <answer><p>26¢, 24¢ and 23¢. The largest bottle is the best deal this time.</p></answer>
+      <solution><p><m>6.50\div25=0.26</m>, <m>9.60\div40=0.24</m> and <m>14.72\div64=0.23</m>. But the small bottle takes the least money today. It's also the lightest one to carry on the bus, and you might be moving out in a month.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-pages">
+      <title>Read the lines</title>
+      <statement>
+        <p>Someone read 45 pages in 24 minutes. Find the two amounts marked with question marks. What are the two unit rates? Which one would help you plan your evening?</p>
+        <image source="img/ch07-trip-line.svg" width="92%"><shortdescription>Pages over minutes in 5 equal steps. Step 1: 15 pages. Step 3: 45 pages, 24 minutes. Step 4: ? minutes. Step 5: ? pages</shortdescription></image>
+      </statement>
+      <answer><p>32 minutes (for 60 pages) and 75 pages (in 40 minutes)</p></answer>
+      <solution><p>Forty-five pages is 3 steps, so each step is 15 pages and 8 minutes. The fourth mark is 32 minutes, and the fifth is 75 pages. The unit rates are <m>45\div24=1.875</m> pages per minute, and <m>24\div45=0.5\overline3</m> minutes per page. If you know how many pages you have to read, the second one tells you how long you'll be up.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-bikes">
+      <title>Who's faster?</title>
+      <statement><p>Ines rides her bike 9 miles in 40 minutes. Cal rides 14 miles in an hour. Who's faster? Show it with a double number line or a table, not with cross-multiplying.</p></statement>
+      <answer><p>Cal, a little</p></answer>
+      <solution><p>Ines goes 4.5 miles in 20 minutes, so she goes 13.5 miles in 60 minutes. Cal goes 14.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-meaning">
+      <title>What do they count?</title>
+      <statement><p>For Ines (9 miles in 40 minutes) and Cal (14 miles in 60 minutes), a classmate cross-multiplies and gets <m>9\times60=540</m> and <m>14\times40=560</m>. Explain what the 540 and the 560 count.</p></statement>
+      <hint><p>Send both of them on the same very long ride. How many minutes is it?</p></hint>
+      <solution><p>Suppose that they each ride for <m>40\times60=2400</m> minutes. Ines rides 9 miles 60 times, for 540 miles. Cal rides 14 miles 40 times, for 560 miles. In the same time, Cal goes farther. The cross products are miles.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-setup">
+      <title>Three setups</title>
+      <statement>
+        <p>A class of 20 is making slime. The recipe uses 3 cups of glue for 5 students. Three students write three proportions for the amount of glue, <m>x</m>:
+          <md><mrow>\text{(a)}\quad \frac35 \amp=\frac x{20}</mrow><mrow>\text{(b)}\quad \frac35 \amp=\frac{20}x</mrow><mrow>\text{(c)}\quad \frac3x \amp=\frac5{20}</mrow></md></p>
+        <p>Which ones are right? For each right one, say what the ratios compare. How would you solve it without any of these?</p>
+      </statement>
+      <answer><p>(a) and (c) are right, and both give 12 cups.</p></answer>
+      <solution><p>In (a), each side is cups over students. In (c), the left side is cups over cups, and the right side is students over students. It says that the small group's glue is the same fraction of all the glue as the small group is of the class. In (b), the left side is cups over students and the right side is students over cups. Without a proportion: 20 students is 4 groups of 5, so you need <m>4\times3=12</m> cups.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-labels">
+      <title>Read the shelf tag</title>
+      <statement><p>The shelf tag for one brand of cheese says <q>30¢ per ounce.</q> The tag for another brand says <q>$4.48 per pound.</q> There are 16 ounces in a pound. Which one is the better buy? Why might two tags on the same shelf use different units?</p></statement>
+      <answer><p>The second one, at 28¢ per ounce</p></answer>
+      <solution><p><m>4.48\div16=0.28</m>. (Or go the other way: 30¢ an ounce is <m>16\times0.30=4.80</m> dollars a pound.) There may be a harmless reason. Sliced cheese is often sold by the ounce, and cheese from the counter by the pound. But different units make it hard to compare, so it's worth a moment to convert.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-pass">
+      <title>Is the pass worth it?</title>
+      <statement><p>A climbing gym charges $12 for one visit, or $95 for a pass good for 10 visits this semester. What's the unit price with the pass? A friend says, <q>$9.50 beats $12, so you'd be silly not to buy it.</q> You think you'll go about 7 times. Explain why your friend's unit rate is the wrong one for you. How many visits would make the pass worth it?</p></statement>
+      <answer><p>$9.50, but only if you use all 10. The pass is worth it if you go 8 times or more.</p></answer>
+      <solution><p>If you go 7 times, then the pass costs you <m>95\div7</m>, or about $13.57 for each visit that you actually make. Paying as you go would be <m>7\times12=84</m> dollars. For 8 visits, it's $96, and the pass wins by a dollar. A unit rate assumes that you use everything you paid for.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-explain">
+      <title>Explain why</title>
+      <statement><p>A sixth grader asks, <q>How come for price per ounce I want the small number, but for ounces per dollar I want the big number? Isn't it the same coffee?</q> Write an answer that uses the coffees from the start of this section.</p></statement>
+      <solution><p>It's the same coffee, but you're asking two different questions. <q>How much do I pay for one ounce?</q> You want to pay little, so the medium's 20¢ beats the small's 25¢. <q>How much coffee do I get for one dollar?</q> You want to get a lot, so the medium's 5 ounces beat the small's 4. If each ounce costs less, then a dollar stretches over more ounces. One number goes down exactly when the other goes up.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-play-speed">
+      <title>How much time does it save?</title>
+      <statement>
+        <p>A video app lets you play a recorded lecture faster. The lecture is 60 minutes long.</p>
+        <p>(a) How long does it take at 1.25 speed? At 1.5? At 2? At 3?</p>
+        <p>(b) Going from 1 to 1.5 and going from 1.5 to 2 both speed you up by 0.5. How many minutes does each one save? Why aren't they the same?</p>
+        <p>(c) A friend says, <q>1.5 is 50% faster, so it takes 50% less time.</q> What speed would really take 50% less time?</p>
+      </statement>
+      <hint><p>At 2 speed, each of your minutes covers 2 minutes of lecture. For (b), find the <em>other</em> unit rate: how many of your minutes go to one minute of lecture?</p></hint>
+      <answer><p>(a) 48, 40, 30 and 20 minutes; (b) 20 minutes, and then only 10; (c) 2</p></answer>
+      <solution>
+        <p>(a) Divide 60 by the speed.</p>
+        <p>(b) Going from 60 minutes to 40 saves 20, and going from 40 to 30 saves 10. Speed is <q>lecture minutes for one of mine.</q> But time depends on the other unit rate, <q>my minutes for one of the lecture's.</q> At speeds of 1, 1.5 and 2, that's 1, <m>\frac23</m> and <m>\frac12</m>. Those don't go down in equal steps. The faster you already are, the less there is left to save.</p>
+        <p>(c) Half the time means twice the speed.</p>
+      </solution>
+    </exercise>
+
+    <exercise label="tbb-half-fast">
+      <title><m>\star</m> Half fast</title>
+      <statement><p>You have a 60-minute lecture. Plan 1: play the first half of the <em>lecture</em> at normal speed and the second half at 2 speed. Plan 2: spend half of your <em>time</em> at normal speed and the other half at 2 speed. How long does each plan take? What's your overall speed in each one? Why isn't it 1.5 both times?</p></statement>
+      <hint><p>For Plan 2, suppose that you spend 1 minute at each speed. How much of the lecture did you cover?</p></hint>
+      <answer><p>Plan 1 takes 45 minutes, for an overall speed of <m>\frac43</m>. Plan 2 takes 40 minutes, for an overall speed of 1.5.</p></answer>
+      <solution>
+        <p>Plan 1: the first 30 minutes of lecture take 30 minutes, and the next 30 take 15. That's 45 minutes for 60 minutes of lecture, and <m>60\div45=\frac43</m>.</p>
+        <p>Plan 2: every 2 minutes of your time (one at each speed) covers <m>1+2=3</m> minutes of lecture. That's 1.5 overall, so it takes <m>60\div1.5=40</m> minutes. Of those, 20 are at normal speed and 20 are at double.</p>
+        <p>In Plan 1, you spend twice as much of your <em>time</em> at the slow speed, so the slow speed counts for more. The overall speed is halfway between the two speeds only when you spend equal time at each.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="tbb-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="tbb-praxis-drive">
+      <statement><p>A bus travels 165 miles in 3 hours. At the same average speed, how long will it take to travel 440 miles?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>5.5 hours</p></statement><feedback><p>In 5.5 hours, the bus would go only a little over 300 miles. How far does it go in one hour?</p></feedback></choice>
+        <choice correct="yes"><statement><p>8 hours</p></statement><feedback><p>Yes. The bus goes 55 miles per hour, and <m>440\div55=8</m>.</p></feedback></choice>
+        <choice><statement><p>9 hours</p></statement><feedback><p>In 9 hours, it would go three times as far as in 3 hours: 495 miles.</p></feedback></choice>
+        <choice><statement><p>11 hours</p></statement><feedback><p>That would be an average of only 40 miles per hour. How far does this bus go in one hour?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tbb-praxis-strategies">
+      <statement><p>Six notebooks cost $7.50. A teacher asks for the cost of 10 notebooks at the same rate. Which students have a correct strategy? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>Ana finds that 1 notebook costs $1.25 and multiplies by 10.</p></statement><feedback><p>Correct. Ana uses the unit rate.</p></feedback></choice>
+        <choice><statement><p>Ben says that it's 4 more notebooks, so it's 4 more dollars.</p></statement><feedback><p>That's true only if each extra notebook costs exactly $1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Cruz finds that 2 notebooks cost $2.50 and multiplies by 5.</p></statement><feedback><p>Correct. Cruz found a friendly amount that fits into both 6 and 10.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Dee multiplies $7.50 by <m>\frac{10}6</m>.</p></statement><feedback><p>Correct. Ten notebooks is <m>\frac{10}6</m> times as many, so it's <m>\frac{10}6</m> times the price.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tbb-praxis-feet">
+      <statement><p>A drone flies 90 feet in 6 seconds. What is its speed in feet per <em>minute</em>? <fillin mode="number" answer="900" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. A minute is ten times as long as 6 seconds.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>That's in feet per second. How many seconds are in a minute?</p></feedback></test>
+          <test><numcmp value="0.25"/><feedback><p>It looks as though you divided by 60. In a minute, does the drone go farther than it goes in a second, or less far?</p></feedback></test>
+          <test><numcmp value="540"/><feedback><p>It looks as though you multiplied 90 by 6. How many times does 6 seconds fit into a minute?</p></feedback></test>
+          <feedback><p>Not yet. How many groups of 6 seconds are in one minute?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are 10 groups of 6 seconds in a minute, so it flies <m>10\times90=900</m> feet.</p></solution>
+    </exercise>
+
+    <exercise label="tbb-praxis-expression">
+      <statement><p>If <m>p</m> pounds of apples cost <m>c</m> dollars, which expression gives the cost, in dollars, of 1 pound?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac pc</m></p></statement><feedback><p>That's how many pounds you get for 1 dollar. Try it with 4 pounds for $8.</p></feedback></choice>
+        <choice><statement><p><m>pc</m></p></statement><feedback><p>If 4 pounds cost $8, this would say that 1 pound costs $32.</p></feedback></choice>
+        <choice><statement><p><m>c-p</m></p></statement><feedback><p>Dollars minus pounds doesn't have a meaning. If 4 pounds cost $8, what does 1 pound cost?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac cp</m></p></statement><feedback><p>Yes. Share the dollars equally among the pounds.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

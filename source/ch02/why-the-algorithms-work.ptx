@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-why-the-algorithms-work">
+  <title>Why the Algorithms Work</title>
+
+  <introduction>
+    <p>A parent posts a photo of their child's math homework. The caption says, <q>Why can't they just teach it the <em>normal</em> way?</q></p>
+    <figure xml:id="fig-wtaw-post">
+      <caption>The homework in the photo</caption>
+      <image source="img/ch02-post.svg" width="85%">
+        <shortdescription>A worksheet solving 403 minus 167 with jumps of 3, 30, 200 and 3 on a number line, for a total of 236</shortdescription>
+      </image>
+    </figure>
+    <p>We made this post up, but you've probably seen one like it. Before you pick a side, do <m>403-167</m> the normal way. (Steps like those are called an <em>algorithm</em>.) Then explain out loud, to an actual person if there's one nearby, what each little crossed-out number is saying.</p>
+  </introduction>
+
+  <subsection xml:id="wtaw-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-why-the-algorithms-work" label="play-why-the-algorithms-work">
+      <title>The Trading Board</title>
+      <introduction>
+        <p>The blocks are on top, and the written work appears below them. You can do things in any order you like, including orders that no teacher ever showed you. First, predict how many trades it will take.</p>
+        <figure xml:id="fig-wtaw-board">
+          <caption>The Trading Board</caption>
+          <interactive xml:id="int-why-the-algorithms-work" label="int-why-the-algorithms-work" iframe="widgets/why-the-algorithms-work.html" width="100%" aspect="4:5">
+            <shortdescription>Base-ten blocks that can be traded and taken away in any order while the written algorithm appears below them</shortdescription>
+            <static>
+              <p>Make 403 with base-ten blocks, or with squares, lines and dots on paper. Take away 167. When you don't have enough of something, trade one larger piece for ten smaller ones. Each time you move blocks, write down what happened. Do it again in a different order. Then put 186 and 247 together, and trade up until you have fewer than ten of each piece.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Solve <m>403-167</m> twice, in two different orders. Start with the hundreds at least once. Does the order change the answer? Does it change the number of trades?</p></statement>
+        <answer><p>The answer is 236 either way, with 2 trades either way.</p></answer>
+      </task>
+      <task>
+        <statement><p>Reset it. Trade a hundred for tens, and then trade a ten for ones, but don't take anything away yet. What number is on the board now?</p></statement>
+        <answer><p>It's still 403.</p></answer>
+        <solution><p>Now it's 3 hundreds, 9 tens and 13 ones, and <m>300+90+13=403</m>. The pieces are different, and the number isn't.</p></solution>
+      </task>
+      <task>
+        <statement><p>Choose <m>186+247</m>. When you trade, a little 1 shows up above a column. What is that 1 made of?</p></statement>
+        <answer><p>The 1 above the tens is a ten made out of 10 ones. The 1 above the hundreds is a hundred made out of 10 tens.</p></answer>
+      </task>
+      <task>
+        <statement><p>Watch the number of pieces on the board. How does one trade change it? Use that to figure out how many trades <m>495+308</m> will take, knowing only that the answer is 803.</p></statement>
+        <hint><p>How many pieces do you start with? How many pieces does it take to show 803?</p></hint>
+        <solution><p>Every trade up turns 10 pieces into 1, so the board loses 9 pieces. The two numbers start with <m>4+9+5+3+0+8=29</m> pieces, and 803 needs only <m>8+0+3=11</m>. That's 18 fewer, so there must be 2 trades. If this feels familiar, it's the same 9 that was hiding in <xref ref="sec-mind-reader" text="title"/>.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="wtaw-little">
+    <title>What do the little numbers say?</title>
+
+    <p>Here's what happened on the board before anything was taken away.</p>
+
+    <figure xml:id="fig-wtaw-names">
+      <caption>Three names for 403</caption>
+      <image source="img/ch02-names-403.svg" width="88%">
+        <shortdescription>403 as 4 hundreds and 3 ones, as 3 hundreds 10 tens 3 ones, and as 3 hundreds 9 tens 13 ones</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>regrouping</idx><idx>trading</idx>Exchanging a piece for ten of the next smaller size, or the other way around, is called <term>regrouping</term> or <term>trading</term>. The little numbers above a subtraction problem aren't doing any subtracting. They're <em>renaming</em> the top number. When you cross out 4, 0, 3 and write 3, 9, 13, you're saying that 403 is also called 3 hundreds, 9 tens and 13 ones. You chose that name because you can take 7 ones from 13, and you can't take them from 3.</p>
+
+    <theorem xml:id="thm-wtaw-trade">
+      <title>Why the Subtraction Algorithm Works</title>
+      <statement><p>Trading never changes the value of a number. As long as you aren't taking away more than you have, you can trade until every place has enough, and then subtract place by place to get the correct difference.</p></statement>
+      <proof>
+        <p>A hundred is worth exactly ten tens, and a ten is worth exactly ten ones. Each trade swaps a piece for others with the same total value, so the value of the whole collection stays the same.</p>
+        <p>Now take the second number away. You have to remove some hundreds, some tens and some ones. If there are enough of each piece, you can remove them one place at a time, in any order, and what's left is the difference:
+          <md>
+            <mrow>\amp (300+90+13)-(100+60+7)</mrow>
+            <mrow>\amp \quad =200+30+6.</mrow>
+          </md>
+          Trading is how we make sure that there are enough. If a place is short, break open a bigger piece. There has to be one, because otherwise you'd be taking away more than you have.</p>
+      </proof>
+    </theorem>
+
+    <p>Many of us were taught to say <q>borrow.</q> It's a friendly word, but nothing ever gets paid back, and it can make children think that the top number has gotten smaller. <q>Trade</q> tells the truth.</p>
+
+    <p>Zeros feel scary for the same reason. In 403 there are no tens to break open, so you have to break a hundred first, and then break one of <em>its</em> tens. That's how a 0 turns into a 10 and then into a 9. There's no special rule for zeros. There are just two trades in a row.</p>
+
+    <p>Addition runs the same movie backward. Here's <m>186+247</m> with every step showing.</p>
+
+    <example xml:id="ex-wtaw-partial">
+      <title>Partial sums</title>
+      <statement><p>Add <m>186+247</m> by adding the hundreds, the tens and the ones separately. Where are the little 1s of the usual algorithm?</p></statement>
+      <solution>
+        <p><md>
+          \begin{array}{rl}
+          186 \amp \\
+          +\ 247 \amp \\ \hline
+          300 \amp \ (100+200) \\
+          120 \amp \ (80+40) \\
+          13 \amp \ (6+7) \\ \hline
+          433 \amp
+          \end{array}
+        </md></p>
+        <p>The usual algorithm writes the 13 as a 3 with a little 1 over the tens, because 13 is 1 ten and 3 ones. It then adds that ten along with the others to get 13 tens, and writes that as 3 with a little 1 over the hundreds. So the little 1s are the 10 from the 13, and the 100 from the 130.</p>
+      </solution>
+    </example>
+
+    <p><idx>partial sums</idx>When you add <m>186+247</m> place by place, you get 300, 120 and 13. Those are called <term>partial sums</term>. This way takes more ink than the usual one, and in exchange nothing is hidden. You can also start from either end.</p>
+  </subsection>
+
+  <subsection xml:id="wtaw-normal">
+    <title>So who's right about the homework?</title>
+
+    <p><idx>algorithm</idx>An <term>algorithm</term> is a step-by-step procedure that works every time for a whole class of problems. The parent's normal way is what teachers call the <em>standard algorithm</em>, and it deserves some respect. It fits in a small space. You write each digit of the answer once. It uses the same few steps whether the numbers have three digits or thirty. For people keeping books by hand, that was worth a lot.</p>
+
+    <p>That speed has a price. The algorithm gets short by <em>leaving out</em> what the digits are worth. In the tens column you say <q>8 and 4 is 12,</q> when you mean 80 and 40. Someone who already understands place value doesn't miss anything. Someone who doesn't is pushing symbols around in the dark, and can't tell when something has gone wrong.</p>
+
+    <p>So the homework in the photo isn't a replacement for the standard algorithm. It's a look underneath it. The child found the gap from 167 to 403, and that takes real number sense. The parent wants their child to have a method that's quick and dependable. That's reasonable too, and most schools teach the standard algorithm as well. Good teaching connects the two.</p>
+
+    <p>Why does the normal way go from right to left, by the way? On the Trading Board, you found out that it doesn't <em>have</em> to. But a trade changes the place to the left. If you've already written an answer there, you have to go back and fix it. Starting on the right means that by the time you write a digit, it's finished.</p>
+
+    <exploration xml:id="play-wtaw-stranger" label="play-wtaw-stranger">
+      <title>A stranger's method</title>
+      <introduction>
+        <p>A new student in your class solves <m>403-167</m> like this. There's no crossing out at all.
+          <md>
+            \begin{array}{r}
+            403 \\
+            -\ 167 \\ \hline
+            300 \\
+            -\ 60 \\
+            -\ \ \, 4 \\ \hline
+            236
+            \end{array}
+          </md></p>
+      </introduction>
+      <task>
+        <statement><p>Where did the 300, the 60 and the 4 come from? Explain the student's thinking.</p></statement>
+        <hint><p>What happens in the ones place if you have 3 and need to take away 7?</p></hint>
+        <solution><p>The student works one place at a time. 4 hundreds take away 1 hundred is 300. In the tens, 0 take away 6 leaves you 60 <em>short</em>. In the ones, 3 take away 7 leaves you 4 short. So you have 300, but you still owe 60 and 4: <m>300-60-4=236</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>Try it on <m>721-456</m>. Does it always work, or did the student get lucky?</p></statement>
+        <solution><p><m>700-400=300</m>. In the tens, <m>20-50</m> is 30 short. In the ones, <m>1-6</m> is 5 short. So <m>300-30-5=265</m>, which is right. It always works. The student takes away everything there is in each place and keeps track of how much is still owed, and then takes that away at the end.</p></solution>
+      </task>
+    </exploration>
+
+    <p>The student is writing down numbers that are less than zero, without calling them that. We'll get to those in <xref ref="sec-below-zero" text="title"/>. For now, notice what the question was. It wasn't <q>Is that the way I'd do it?</q> It was <q>Does it always work, and why?</q></p>
+  </subsection>
+
+  <subsection xml:id="wtaw-decimals">
+    <title>What do you line up when there's a decimal point?</title>
+
+    <p>On the Trading Board, switch <q>Blocks</q> to <q>Money.</q> Now the big squares are dollars, the strips are dimes and the small squares are pennies. Nothing else changes. Ten pennies still make a dime, and ten dimes still make a dollar, so every trade works exactly as it did before.</p>
+
+    <p>What does change is how the numbers look on paper. Take <m>3.5+1.25</m>. If you push both numbers to the right, the way you would with whole numbers, the 5 tenths end up above the 5 hundredths. That's like adding 5 dimes and 5 pennies and saying you have 10 of something. Ten what?</p>
+
+    <table xml:id="table-wtaw-decimals">
+      <title>Lining up places: <m>3.5+1.25=4.75</m></title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell></cell><cell>Ones</cell><cell>Tenths</cell><cell>Hundredths</cell></row>
+        <row><cell>3.5</cell><cell>3</cell><cell>5</cell><cell>0</cell></row>
+        <row bottom="minor"><cell>1.25</cell><cell>1</cell><cell>2</cell><cell>5</cell></row>
+        <row><cell>Sum</cell><cell>4</cell><cell>7</cell><cell>5</cell></row>
+      </tabular>
+    </table>
+
+    <p>You've heard <q>line up the decimal points.</q> Here's the reason: when the points are lined up, so are all the places, and you're combining tenths with tenths. Whole numbers follow the same rule. We just never notice, because their points are all sitting invisibly at the right end.</p>
+  </subsection>
+
+  <subsection xml:id="wtaw-lens">
+    <title>Teacher's Lens</title>
+    <p>When an algorithm goes wrong, the answer is usually a clue. Children rarely write random digits. They're following a rule, and your job is to find out which one.</p>
+
+    <activity xml:id="lens-why-the-algorithms-work" label="lens-why-the-algorithms-work">
+      <title>Three children and a comment section</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo gets <m>403-167=364</m>. He says, <q>You can't take 7 from 3, so you do 7 take away 3.</q></p></stack>
+          </sidebyside>
+          <p>What rule is Milo following? What would you do next?</p>
+        </statement>
+        <solution><p>In every column, he subtracts the smaller digit from the larger: 1 from 4, 0 from 6, and 3 from 7. He may have heard, <q>You always take the small one from the big one.</q> He does know that his columns should give digits, and his subtraction facts are fine. Have him build 403 with blocks and hand you 167 of them. When he reaches the ones, he can't hand you 7. That's the moment to ask, <q>Is there anywhere you could get some more ones?</q> Estimating helps too: <m>403-167</m> is close to <m>400-170=230</m>, so 364 is suspicious.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa gets <m>403-167=246</m>. Over the 4, the 0 and the 3, she has written 3, 10 and 13.</p></stack>
+          </sidebyside>
+          <p>What did Rosa trade? What number does her top row name now?</p>
+        </statement>
+        <solution><p>She traded 1 hundred and gave 10 tens to the tens place <em>and</em> 10 ones to the ones place. That's 110 for the price of 100. Her top row says <m>300+100+13=413</m>, and her answer is exactly 10 too big. She understands that a trade makes the 4 smaller, and that both other places need more. Ask her to read her top row as a number, or to act out the trade with blocks. The ten ones have to come from somewhere, and she'll see that a ten should be missing.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>The parent's post has reached you. You're the teacher, and this is a kind person who feels shut out of their own child's homework. Write a reply of three or four sentences. It can't sound superior, and it can't use the words <q>deeper understanding.</q></p>
+        </statement>
+        <solution><p>Here's one: <q>Hi! I like the way you learned it, and your child will learn it too. In this problem, your child was counting up from 167 to 403, the way a cashier counts change back to you. Try it with 20 dollars and a 13-dollar lunch, and you may find that you already do it. If you'd like, sit down together and solve one both ways, and see whether you get the same answer.</q> Good replies respect the method the parent knows, explain the picture with something familiar, and give parent and child something to do together.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="wtaw-check">
+    <title>Check Yourself</title>
+
+    <exercise label="wtaw-check-rename">
+      <title>A new name for 612</title>
+      <statement><p>You're finding <m>612-278</m>, and you've made every trade you need. What does the top number say now? <fillin mode="number" answer="5" width="4"/> hundreds, <fillin mode="number" answer="10" width="4"/> tens and <fillin mode="number" answer="12" width="4"/> ones</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Right. One hundred was broken open.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>After you give a ten to the ones, there are 0 tens, and you need 7. Where can more come from?</p></feedback></test>
+          <feedback><p>Hundreds: how many of the 6 did you have to trade?</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Right. The 1 ten went to the ones place, and then 10 more came from a hundred.</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>There were 11 for a moment, if you traded a hundred first. But one of the tens became 10 ones.</p></feedback></test>
+          <test><numcmp value="0"/><feedback><p>With 0 tens, can you take away 7 tens?</p></feedback></test>
+          <feedback><p>Tens: start with 1. One leaves, and ten arrive.</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Right. That's the 2 and 10 more.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>You need to take away 8 ones. Are 2 enough?</p></feedback></test>
+          <feedback><p>Ones: start with 2. How many does a ten bring?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Check your three numbers by adding: they should still make 612.</p></hint>
+      <solution><p>5 hundreds, 10 tens and 12 ones, because <m>500+100+12=612</m>. The answer is <m>300+30+4=334</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-check-little">
+      <title>That little 1</title>
+      <statement><p>When you add <m>372+485</m> with the standard algorithm, you write a little 1 above the 3. What does that 1 stand for?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A ten made out of 10 ones</p></statement><feedback><p>The ones here are <m>2+5=7</m>, so there's nothing to trade in that place. Which column was too full?</p></feedback></choice>
+        <choice><statement><p>The 1 in the number 15</p></statement><feedback><p>That's where it was copied from. But 15 of what? What does the 1 mean?</p></feedback></choice>
+        <choice correct="yes"><statement><p>A hundred made out of 10 tens</p></statement><feedback><p>Yes. The 7 tens and 8 tens make 15 tens, which is 1 hundred and 5 tens.</p></feedback></choice>
+        <choice><statement><p>A reminder that you carried</p></statement><feedback><p>It does remind you. But it also has a value, and it gets added to the other hundreds.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wtaw-check-match">
+      <title>Four answers to one problem</title>
+      <statement><p>Four children solved <m>502-236</m>. Match each answer with what the child did.</p></statement>
+      <cardsort>
+        <match><premise>334</premise><response order="4">Subtracted the smaller digit from the larger one in every column</response></match>
+        <match><premise>276</premise><response order="1">Traded 1 hundred for 10 tens and 10 ones</response></match>
+        <match><premise>366</premise><response order="2">Forgot to cross out the 5 after trading a hundred</response></match>
+        <match><premise>266</premise><response order="3">Traded 1 hundred for 9 tens and 10 ones</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="wtaw-check-tf">
+      <title>True or false?</title>
+      <statement correct="no"><p>After you cross out digits and write in the trades, the top number is worth less than it was before.</p></statement>
+      <feedback><p>It's false. Trading breaks big pieces into small ones, and nothing leaves the table. The top number has a new name and the same value. It doesn't lose anything until you subtract.</p></feedback>
+    </exercise>
+
+    <exercise label="wtaw-check-order">
+      <title>Across two zeros</title>
+      <statement><p>These are the steps for <m>700-352</m>, making both trades first and then taking away from right to left. Put them in order.</p></statement>
+      <blocks>
+        <block order="4"><p>Trade 1 hundred for 10 tens.</p></block>
+        <block order="2"><p>Trade 1 ten for 10 ones.</p></block>
+        <block order="5"><p>Take 2 ones from 10 ones.</p></block>
+        <block order="1"><p>Take 5 tens from 9 tens.</p></block>
+        <block order="3"><p>Take 3 hundreds from 6 hundreds.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="wtaw-check-decimal">
+      <title>Mind the places</title>
+      <statement><p><m>7.2+1.85=</m> <fillin mode="number" answer="9.05" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The 2 tenths and 8 tenths make a new one, so there are 9 ones, 0 tenths and 5 hundredths.</p></feedback></test>
+          <test><numcmp value="2.57"/><feedback><p>It looks as though the numbers were lined up on the right, so tenths were added to hundredths. The answer has to be more than 7.2.</p></feedback></test>
+          <test><numcmp value="8.87"/><feedback><p>You added the 2 to the 85. But the 2 counts tenths, like 2 dimes, and the 85 is 85 pennies.</p></feedback></test>
+          <test><numcmp value="8.05"/><feedback><p>You're almost there. Ten tenths make a new one. Where did it go?</p></feedback></test>
+          <test><numcmp value="9.5"/><feedback><p>There are 0 tenths left after trading. The 5 is in the hundredths place.</p></feedback></test>
+          <feedback><p>Not yet. Think of it as money: $7.20 and $1.85.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Write 7.2 as 7.20.</p></hint>
+      <solution><p><m>7.20+1.85</m> is 8 ones, 10 tenths and 5 hundredths. The 10 tenths make another one, so it's 9.05.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wtaw-practice">
+    <title>Practice</title>
+
+    <exercise label="wtaw-both">
+      <statement><p>(a) Find <m>478+356</m> with partial sums and with the standard algorithm. Circle the places in the partial sums where the little 1s are hiding.</p>
+        <p>(b) Find <m>604-278</m> with a drawing of blocks (squares, lines and dots) and with the standard algorithm. Match each trade in your drawing to a crossed-out number.</p></statement>
+      <answer><p>(a) 834 (b) 326</p></answer>
+      <solution><p>(a) The partial sums are 700, 120 and 14, which make 834. The little 1 above the tens is the 10 in 14. With it there are 13 tens, and the little 1 above the hundreds is the 100 in 130.</p>
+        <p>(b) Break 1 hundred into 10 tens (the 6 becomes 5 and the 0 becomes 10). Then break 1 ten into 10 ones (the 10 becomes 9 and the 4 becomes 14). Taking away 278 leaves <m>300+20+6=326</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-read-blocks">
+      <statement>
+        <p>In the middle of a subtraction problem, a student's blocks look like this. Nothing has been taken away yet, and exactly one trade has been made.</p>
+        <image source="img/ch02-read-blocks.svg" width="85%"><shortdescription>2 hundreds, 13 tens and 4 ones drawn as blocks</shortdescription></image>
+        <p>What number did the student start with? What would the crossed-out digits and little numbers look like? Make up a number that the student could be taking away.</p>
+      </statement>
+      <answer><p>334, with the first 3 changed to 2 and the second 3 changed to 13</p></answer>
+      <solution><p><m>200+130+4=334</m>. A hundred was traded for 10 tens, so the hundreds went from 3 to 2 and the tens went from 3 to 13. The number being taken away must need more than 3 tens and no more than 4 ones, and it can use up to 2 hundreds. For example, <m>334-182=152</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-left">
+      <title>Explain why</title>
+      <statement><p>Add <m>638+285</m> from <em>left</em> to right, one column at a time, writing a digit under each column as you go. What do you have to go back and fix? Explain to a third grader why most people start on the right.</p></statement>
+      <solution><p>The hundreds give 8. The tens give <m>3+8=11</m>, so you write 1 and go back to change the 8 to a 9. The ones give <m>8+5=13</m>, so you write 3 and go back to change the 1 to a 2. The answer is 923. You could say, <q>Both ways are fine. But a trade always changes the column on its left. If you start on the right, you haven't written anything there yet, so you never have to erase.</q></p></solution>
+    </exercise>
+
+    <exercise label="wtaw-one">
+      <title>Explain why</title>
+      <statement><p>When you add two numbers with the standard algorithm, the little number you write is never more than 1. Explain why. What's the most it could be when you add <em>three</em> numbers?</p></statement>
+      <hint><p>What's the fullest that a column could possibly be?</p></hint>
+      <solution><p>The fullest a column can be is 9 and 9, and a little 1 from the column before: 19. That's 1 ten and 9 left over, so you never trade more than once. (In the first column there's no little 1, so the most is 18.) With three numbers, the first column is at most 27, so the little number is at most 2. After that a column is at most <m>27+2=29</m>, so it's still at most 2.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-theo">
+      <title>In a second-grade classroom</title>
+      <statement><p>Theo writes <m>58+67=1115</m>. He says, <q>5 and 6 is 11, and 8 and 7 is 15.</q> What is right about his work? Give two different ways to help him see the problem without telling him what to do.</p></statement>
+      <solution><p>His facts are right, and he knows which digits go together. What's missing is that the 11 counts <em>tens</em>. You could ask for an estimate: <q>Is 58 more or less than 100? What about 67? Could two numbers like that make more than a thousand?</q> Or you could have him say what each part is worth: 11 tens is 110, and <m>110+15=125</m>. Partial sums suit the way he's already thinking, since they let him write 110 and 15 on separate lines.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-equal">
+      <title>Somebody's grandmother's way</title>
+      <statement>
+        <p>In some countries, children have long learned a different way to subtract. For <m>403-167</m>, the work goes like this. Make the 3 in the top number a 13, and make the 6 in the bottom number a 7. Take away: 13 minus 7 is 6. Now make the 0 in the top number a 10, and make the 1 in the bottom number a 2. Take away: 10 minus 7 is 3, and 4 minus 2 is 2. The answer is 236.</p>
+        <p>Nothing was traded. Why does it work?</p>
+      </statement>
+      <hint><p>How much was added to the top number? How much was added to the bottom number? Think back to <xref ref="sec-number-talk" text="title"/>.</p></hint>
+      <solution><p>It uses constant difference. First, 10 was added to both numbers: as 10 ones on top, and as 1 ten on the bottom. Then 100 was added to both: as 10 tens on top, and as 1 hundred on the bottom. When both numbers go up by the same amount, the difference stays the same. So instead of <m>403-167</m>, it finds <m>513-277</m>, which is also 236. If a child brings this method from home, it's a gift to your class.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-ribbon">
+      <statement><p>A 12.4-meter roll of ribbon has 3.75 meters cut from it. How much is left? Show your trades, and say what each one means in meters.</p></statement>
+      <answer><p>8.65 meters</p></answer>
+      <solution><p>Write 12.4 as 12.40. There are 0 hundredths, so trade 1 tenth for 10 hundredths, which leaves 3 tenths. That isn't enough to take away 7 tenths, so trade 1 meter for 10 tenths. Now there are 11 ones, 13 tenths and 10 hundredths. Take away 3 ones, 7 tenths and 5 hundredths, and 8.65 meters are left.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-missing">
+      <statement><p>Coffee was spilled on this problem. Find the missing digits, and explain how you know that there's only one answer.
+          <md>
+            \begin{array}{r}
+            5\,\Box\,3 \\
+            -\ \Box\,8\,\Box \\ \hline
+            2\,4\,6
+            \end{array}
+          </md></p></statement>
+      <hint><p>Start with the ones. Can anything from 0 to 3 be taken from 3 to leave 6?</p></hint>
+      <answer><p><m>533-287=246</m></p></answer>
+      <solution><p>In the ones, 3 is less than 6, so there was a trade: 13 minus something is 6, and it's 7. That used a ten. In the tens, one less than the missing digit, minus 8, has to leave 4. That needs another trade: 12 minus 8 is 4, so after giving up a ten there were 2, and the digit was 3. In the hundreds, 5 became 4, and 4 minus 2 is 2. Each step had only one possibility. Check: <m>246+287=533</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wtaw-pieces">
+      <title><m>\star</m> The mistake detector</title>
+      <statement><p>Count the pieces it takes to show each number. (For 478, that's <m>4+7+8=19</m>.)</p>
+        <p>(a) Explain why, for any correct addition, the pieces in the two numbers minus the pieces in the sum is 9 times the number of trades.</p>
+        <p>(b) Without adding, show that <m>478+356=824</m> must be wrong.</p>
+        <p>(c) Find a <em>wrong</em> answer to <m>478+356</m> that this test wouldn't catch.</p></statement>
+      <hint><p>In (c), what common mistake with digits leaves the number of pieces the same?</p></hint>
+      <solution><p>(a) Put both numbers on the board. The number of pieces is the total of all the digits. Each trade up replaces 10 pieces with 1, so it removes 9. When the trading is finished, the pieces that are left are the digits of the sum. So the number of pieces lost is 9 times the number of trades.</p>
+        <p>(b) The two numbers have <m>19+14=33</m> pieces, and 824 has 14. That's a loss of 19, which isn't a multiple of 9, so no number of trades could have done it.</p>
+        <p>(c) The right answer is 834. Anything whose pieces differ from it by a multiple of 9 gets past the test, such as 843, which has two digits switched. The test can prove an answer wrong, but it can't prove an answer right.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wtaw-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="wtaw-praxis-error">
+      <statement><p>A student writes <m>523-187=464</m>. If the student uses the same procedure on <m>641-259</m>, what answer will the student get?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>382</p></statement><feedback><p>That's the correct difference, but this student's procedure isn't correct. How did the student get 6 from 2 and 8?</p></feedback></choice>
+        <choice><statement><p>392</p></statement><feedback><p>That would come from trading a hundred for 10 tens and 10 ones. Try that on <m>523-187</m>, and you won't get 464.</p></feedback></choice>
+        <choice><statement><p>482</p></statement><feedback><p>That would come from not reducing the hundreds after a trade. Look at how the student handled each column of <m>523-187</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>418</p></statement><feedback><p>Yes. The student subtracts the smaller digit from the larger one in every column: <m>6-2</m>, <m>5-4</m> and <m>9-1</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wtaw-praxis-name">
+      <statement><p>Which of these names the same number as 706, and would let you subtract 238 without any more regrouping?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>6 hundreds, 10 tens and 16 ones</p></statement><feedback><p>That's 716. The 10 extra ones have to come from one of the tens.</p></feedback></choice>
+        <choice correct="yes"><statement><p>6 hundreds, 9 tens and 16 ones</p></statement><feedback><p>Yes. <m>600+90+16=706</m>, and there are enough tens and ones to take away 3 tens and 8 ones.</p></feedback></choice>
+        <choice><statement><p>6 hundreds, 10 tens and 6 ones</p></statement><feedback><p>That does equal 706. But can you take 8 ones from 6 ones?</p></feedback></choice>
+        <choice><statement><p>7 hundreds, 9 tens and 16 ones</p></statement><feedback><p>That's 806. A hundred was traded, so there should be one fewer.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wtaw-praxis-partial">
+      <statement><p>A teacher asks students to add <m>276+158</m> using partial sums based on place value. Which line of work shows this method correctly?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>300+120+14</m></p></statement><feedback><p>Yes. The hundreds make 300, the tens make 120 and the ones make 14. The total is 434.</p></feedback></choice>
+        <choice><statement><p><m>300+12+14</m></p></statement><feedback><p>The 12 counts tens. What is it worth?</p></feedback></choice>
+        <choice><statement><p><m>3+12+14</m></p></statement><feedback><p>These are the sums of the digits, without their values.</p></feedback></choice>
+        <choice><statement><p><m>280+154</m></p></statement><feedback><p>This gives the right total, but it's a different strategy: it moves 4 from one number to the other.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wtaw-praxis-number">
+      <statement><p><m>15-8.46=</m> <fillin mode="number" answer="6.54" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Check: <m>6.54+8.46=15</m>.</p></feedback></test>
+          <test><numcmp value="7.46"/><feedback><p>It looks as though the 0.46 was brought down. It has to be taken away from something.</p></feedback></test>
+          <test><numcmp value="7.54"/><feedback><p>You're 1 too high. When you open up a one to get tenths, there are only 14 ones left.</p></feedback></test>
+          <test><numcmp value="6.64"/><feedback><p>When you open a tenth to get hundredths, only 9 tenths are left.</p></feedback></test>
+          <feedback><p>Not yet. Write 15 as 15.00, or count up from 8.46.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>15 is 14 ones, 9 tenths and 10 hundredths. Take away 8 ones, 4 tenths and 6 hundredths: 6.54.</p></solution>
+    </exercise>
+  </exercises>
+</section>

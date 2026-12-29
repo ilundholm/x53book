@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-how-many-fit">
+  <title>How Many Fit?</title>
+
+  <introduction>
+    <p>You post a 6-minute video of your friend's recital, and the app chops it into clips that are <m>\frac34</m> of a minute long. How many clips will your followers have to tap through? You could flip something and multiply. But what would you be flipping, and why would that count clips?</p>
+  </introduction>
+
+  <subsection xml:id="fit-play">
+    <title>Play</title>
+
+    <exploration xml:id="fit-play-clips" label="fit-play-clips">
+      <title>Lay down the clips</title>
+      <introduction>
+        <p>Lay clips along the video, and decide how many clips it is altogether. When you tap an answer, the page lays out exactly that many clips, so you can see for yourself whether it's right.</p>
+        <figure xml:id="fig-fit-clips">
+          <caption>Lay Down the Clips</caption>
+          <interactive xml:id="int-fit" label="int-fit" iframe="widgets/how-many-fit.html" width="100%" aspect="4:5">
+            <shortdescription>A strip for a video, clips to lay along it one at a time, and four possible answers that you can lay out and test</shortdescription>
+            <static>
+              <p>Cut a strip of paper 18 inches long. That's a 3-minute video, with 6 inches for each minute. A clip is <m>\frac23</m> of a minute, so cut some strips that are 4 inches long. Lay them along the video. How many fit? What part of a clip do you need to fill the rest?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Do Video 1. Guess before you lay any clips. How does the number of clips compare with the number of minutes, and why?</p></statement>
+        <answer><p>There are 8 clips, more than the 6 minutes. Each clip is shorter than a minute, so it takes more of them.</p></answer>
+      </task>
+      <task>
+        <statement><p>In Video 2, four clips fit, and there's <m>\frac13</m> of a minute left over. So is the video <m>4\frac13</m> clips long? Try it. Then find the right answer, and explain what the fraction in it is a fraction <em>of</em>.</p></statement>
+        <hint><p>How much of a <em>clip</em> would you need to fill that last <m>\frac13</m> of a minute?</p></hint>
+        <answer><p>It's <m>4\frac12</m> clips. The leftover is <m>\frac13</m> of a minute, but it's only <m>\frac12</m> of a clip.</p></answer>
+      </task>
+      <task>
+        <statement><p>Do Videos 3 and 4. For each one, say the leftover in two ways: as a part of a minute, and as a part of a clip.</p></statement>
+        <answer><p>Video 3: the leftover is <m>\frac14</m> of a minute, or <m>\frac12</m> of a clip, so it's <m>2\frac12</m> clips. Video 4: it's <m>\frac15</m> of a minute, or <m>\frac13</m> of a clip, so it's <m>3\frac13</m> clips.</p></answer>
+      </task>
+      <task>
+        <statement><p>In Video 5, the clip is <em>longer</em> than the video. What does the answer mean now?</p></statement>
+        <answer><p>The video fills <m>\frac23</m> of a clip.</p></answer>
+      </task>
+      <task>
+        <statement><p>Go back through the videos, and check <q>Cut into equal bits</q> each time. How can you get the answer from the two numbers of bits?</p></statement>
+        <hint><p>In Video 4, the video is 10 bits, and a clip is 3 bits.</p></hint>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="fit-leftover">
+    <title>What is the leftover a part of?</title>
+
+    <p><m>12\div3</m> can mean <q>How many 3s are in 12?</q> That's the <em>how many groups</em> meaning from <xref ref="sec-sharing-or-measuring" text="title"/>, and it works just as well with fractions. <m>3\div\frac23</m> asks how many <m>\frac23</m>s are in 3. How many clips fit?</p>
+
+    <figure xml:id="fig-fit-leftover">
+      <caption>Video 2. The gap is <m>\frac13</m> of a minute, and it's <m>\frac12</m> of a clip.</caption>
+      <image source="img/ch06-leftover.svg" width="96%">
+        <shortdescription>A 3-minute strip above four clips of two thirds of a minute. The gap at the end is half as long as a clip.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Four clips fit, and there's a gap. The gap is <m>\frac13</m> of a <em>minute</em>. But nobody asked about minutes. The question was <q>How many <em>clips?</em></q> so the answer has to be all clips. The gap takes half of a clip, so the answer is <m>4\frac12</m>.</p>
+
+    <p>This is a very common mistake in dividing fractions, and it doesn't come from being careless. It comes from having two wholes in the same problem. A minute is one, and a clip is the other. The answer to <q>how many groups?</q> is always counted in groups, so its fraction is a fraction of a group. (Rounding is a separate question. If you want to know how many clips the app will <em>post</em>, it's 5.)</p>
+  </subsection>
+
+  <subsection xml:id="fit-count">
+    <title>Can we just count?</title>
+
+    <p>Now cut everything into equal bits. In Video 3, the video is <m>\frac54</m> of a minute, and a clip is <m>\frac12</m>, or <m>\frac24</m>. In fourths, the question is, <q>How many 2s are in 5?</q> The minutes have disappeared:
+      <md>\frac54\div\frac24=5\div2=2\tfrac12.</md></p>
+
+    <theorem xml:id="thm-fit-common">
+      <title>Dividing with a common denominator</title>
+      <statement><p><idx><h>fraction</h><h>dividing</h></idx>If two fractions have the same denominator, dividing them is the same as dividing their numerators:
+        <md>\frac ab\div\frac cb=a\div c=\frac ac.</md></p></statement>
+      <proof>
+        <p>Both numbers are made of the same bits, <m>\frac1b</m>. You have <m>a</m> bits, and each group takes <m>c</m> bits. The number of groups is <m>a\div c</m>, whether the bits are fourths of a minute, inches or grains of rice.</p>
+      </proof>
+    </theorem>
+
+    <p>If <q>6 eggs divided into cartons of 2 eggs</q> gives 3 cartons, then <q>6 sevenths divided into groups of 2 sevenths</q> gives 3 groups. The denominators only told you what you were counting. If they're different, find a common one first, and then count.</p>
+  </subsection>
+
+  <subsection xml:id="fit-flip">
+    <title>So why does everybody flip?</title>
+
+    <p>Here's another way to count clips. Don't look at the whole video. Look at just <em>one minute</em>.</p>
+
+    <figure xml:id="fig-fit-one">
+      <caption>One minute holds <m>1\frac12</m>, or <m>\frac32</m>, of the clips that are <m>\frac23</m> of a minute long</caption>
+      <image source="img/ch06-one-minute.svg" width="92%">
+        <shortdescription>A strip for 1 minute above one whole clip and half of another. The clip is two thirds of the minute.</shortdescription>
+      </image>
+    </figure>
+
+    <p>A clip is 2 thirds long, and a minute is 3 thirds. So one minute holds <m>\frac32</m> clips. If one minute holds <m>\frac32</m> clips, then 3 minutes hold <m>3\times\frac32</m>, and <m>\frac54</m> of a minute holds <m>\frac54\times\frac32</m>. There's the flip. It isn't a trick at all. <m>\frac32</m> is the number of clips in <em>one</em>.</p>
+
+    <theorem xml:id="thm-fit-reciprocal">
+      <title>Why we multiply by the reciprocal</title>
+      <statement><p><idx>reciprocal</idx>To divide by a fraction (not 0), multiply by its reciprocal:
+        <md>\frac ab\div\frac cd=\frac ab\times\frac dc.</md></p></statement>
+      <proof>
+        <p>How many groups of <m>\frac cd</m> are in 1? Cut 1 into <m>d</m> equal bits. A group takes <m>c</m> of them, so there are <m>d\div c=\frac dc</m> groups in 1.</p>
+        <p>Every 1 holds <m>\frac dc</m> groups. The number <m>\frac ab</m> is <m>\frac ab</m> of 1, so it holds <m>\frac ab</m> of those groups, and that's <m>\frac ab\times\frac dc</m>.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-fit-recital">
+      <title>The recital, twice</title>
+      <statement><p>How many <m>\frac34</m>-minute clips are in a 6-minute video?</p></statement>
+      <solution>
+        <p><em>By counting.</em> 6 minutes is 24 fourths, and a clip is 3 fourths. <m>24\div3=8</m>.</p>
+        <p><em>By the reciprocal.</em> One minute holds <m>\frac43</m> clips, so 6 minutes hold <m>6\times\frac43=8</m>.</p>
+      </solution>
+    </example>
+
+    <p>With a unit fraction, you hardly need a rule. How many fourths are in 1? Four. So <m>6\div\frac14=6\times4=24</m>. That's a good place for children to start, and many of them invent it themselves. It also answers the old complaint that dividing is supposed to make things smaller. If the pieces are small, a lot of them fit.</p>
+  </subsection>
+
+  <subsection xml:id="fit-share">
+    <title>What if you're looking for the size of the whole?</title>
+
+    <p>Division has a second meaning. <m>12\div3</m> can also ask, <q>If 12 fills 3 groups, how much is in <em>one</em> group?</q> Can 6 fill <m>\frac34</m> of a group? It can, and it happens all the time.</p>
+
+    <exploration xml:id="fit-play-trip" label="fit-play-trip">
+      <title>Are we there yet?</title>
+      <introduction>
+        <p>You've biked 6 miles, and your map says that you're <m>\frac34</m> of the way there.</p>
+        <figure xml:id="fig-fit-trip">
+          <caption>6 miles fills <m>\frac34</m> of the trip</caption>
+          <image source="img/ch06-whole-trip.svg" width="92%">
+            <shortdescription>A strip of 4 equal parts. The first three are labeled 2 and marked 6 miles so far. The last is a question mark.</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>How long is the whole trip? Say the two steps that you did, in order.</p></statement>
+        <answer><p>8 miles. The 6 miles are 3 of the parts, so divide by 3 to get one part, 2 miles. There are 4 parts in the trip, so multiply by 4.</p></answer>
+      </task>
+      <task>
+        <statement><p>Explain why the equation for this story is <m>6\div\frac34=8</m>. (What does the <m>\frac34</m> count? What does the 8 tell you?)</p></statement>
+        <hint><p>Write it as multiplication with a missing number: <m>\frac34\times{?}=6</m>.</p></hint>
+        <answer><p>The <m>\frac34</m> counts <em>trips</em>: 6 miles is <m>\frac34</m> of one trip. The 8 is how many miles are in one whole trip, the size of one group.</p></answer>
+      </task>
+      <task>
+        <statement><p>Divide by 3, and then multiply by 4. What single number could you have multiplied by? Where have you seen it?</p></statement>
+        <answer><p><m>\frac43</m>, the reciprocal of <m>\frac34</m></p></answer>
+      </task>
+      <task>
+        <statement><p>Try it with worse numbers. You've biked <m>1\frac12</m> miles, and that's <m>\frac35</m> of the way. How long is the whole trip?</p></statement>
+        <answer><p>One part is <m>\frac32\div3=\frac12</m> mile, and there are 5 parts, so it's <m>2\frac12</m> miles.</p></answer>
+      </task>
+    </exploration>
+
+    <p>So the reciprocal shows up for a second reason. If you know <m>\frac34</m> of something, the 3 tells you to divide, and the 4 tells you to multiply. Undoing <q>three fourths of</q> <em>is</em> multiplying by four thirds.</p>
+
+    <p>Now you have two reasons for the flip and a way to do without it. Whole-number divisors fit right in. If 3 people split <m>\frac12</m> of a pizza, each one gets <m>\frac13</m> of that half: <m>\frac12\div3=\frac12\times\frac13=\frac16</m>. Dividing by 3 and taking a third of something have always been the same thing.</p>
+  </subsection>
+
+  <subsection xml:id="fit-lens">
+    <title>Teacher's Lens</title>
+    <p>A child who can say <q>keep, change, flip</q> may still have no idea whether an answer is reasonable. Ask for a picture or a story, and you'll find out quickly.</p>
+
+    <activity xml:id="fit-lens-act" label="fit-lens-act">
+      <title>What's being counted?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo has 2 yards of ribbon, and each bow takes <m>\frac38</m> of a yard. He draws it carefully and says, <q>I can make 5 bows, and <m>\frac18</m> is left. So <m>2\div\frac38=5\frac18</m>.</q></p></stack>
+          </sidebyside>
+          <p>What did Theo do right? What one question might get him the rest of the way?</p>
+        </statement>
+        <solution><p>His drawing is right, his 5 is right, and there really is <m>\frac18</m> of a <em>yard</em> left. But the 5 counts bows and the <m>\frac18</m> counts yards. Ask him, <q>How much of a <em>bow</em> could you make with what's left?</q> A bow takes 3 eighths, and he has 1 of them, so it's <m>\frac13</m> of a bow. The answer is <m>5\frac13</m>. (If the question is how many bows he can <em>finish</em>, then it's just 5.)</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q>8 divided by a half is 4.</q></p></stack>
+          </sidebyside>
+          <p>What question did Milo answer? How would you help him hear the difference?</p>
+        </statement>
+        <solution><p>Milo found <em>half of</em> 8, which is <m>8\div2</m> or <m>8\times\frac12</m>. In everyday talk, <q>divide it in half</q> means just that, so it's a reasonable way to hear it. Ask him to say it as <q>How many halves are in 8?</q> and to show it with 8 sandwiches, all cut in half. He'll count 16. Then have him write a story for <m>8\div2</m> and another for <m>8\div\frac12</m>, and compare.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada finds <m>\frac8{15}\div\frac25=\frac43</m>. <q>I just divided the tops and divided the bottoms. If it works for multiplying, why not?</q></p></stack>
+          </sidebyside>
+          <p>Is her answer right? Does her way always work? When would you rather use something else?</p>
+        </statement>
+        <solution><p>It's right: <m>\frac8{15}\times\frac52=\frac{40}{30}=\frac43</m>. And it always works, because division undoes multiplication: <m>\frac43\times\frac25=\frac8{15}</m>, tops and bottoms separately. The trouble is that the numbers don't usually divide evenly. For <m>\frac34\div\frac25</m>, she'd get <m>\frac{3\div2}{4\div5}</m>, which is correct but not very helpful. She could rewrite <m>\frac34</m> as <m>\frac{30}{40}</m> first, and get <m>\frac{15}8</m>. Tell her that it's a real method, and let her find out where it gets hard.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A class is writing stories for <m>5\div\frac12</m>. Which of these fit? What calculation does each of the others need?</p>
+          <p>(1) We have 5 pounds of soil. Each pot takes half a pound. How many pots can we fill?</p>
+          <p>(2) We have 5 pounds of soil. We split it equally between 2 pots. How much goes in each?</p>
+          <p>(3) We've filled half of a pot with 5 pounds of soil. How much will the whole pot take?</p>
+        </statement>
+        <solution><p>Stories 1 and 3 fit, and both answers are 10. Story 1 asks how many groups of <m>\frac12</m> are in 5. Story 3 says that 5 fills <m>\frac12</m> of a group, and asks for the size of the whole group. Story 2 is <m>5\div2=2\frac12</m>. It has <q>half</q> hiding in it, which is why children write it so often. Story 3 is the one that people tend to reject, so save time to draw it.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="fit-check">
+    <title>Check Yourself</title>
+
+    <exercise label="fit-check-bows">
+      <title>Clips and more clips</title>
+      <statement><p>How many <m>\frac25</m>-minute clips are in a 4-minute video? <fillin mode="number" answer="10" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 4 minutes is 20 fifths, and each clip takes 2 of them.</p></feedback></test>
+          <test><numcmp value="1.6"/><feedback><p>That's <m>\frac25</m> <em>of</em> 4. If each clip is shorter than a minute, should there be more than 4 clips or fewer?</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>That's how many <em>fifths</em> are in 4 minutes. How many fifths does each clip take?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>If you're giving each minute 2 clips, look again: two clips take only <m>\frac45</m> of a minute.</p></feedback></test>
+          <feedback><p>Not yet. Cut the video into fifths of a minute. How many are there, and how many does a clip take?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>How many fifths are in 4?</p></hint>
+      <solution><p><m>\frac{20}5\div\frac25=20\div2=10</m></p></solution>
+    </exercise>
+
+    <exercise label="fit-check-leftover">
+      <title>Name the leftover</title>
+      <statement><p>A jug holds 3 liters, and a bottle holds <m>\frac45</m> of a liter. After you fill 3 bottles, there's <m>\frac35</m> of a liter left. What is <m>3\div\frac45</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>3</p></statement><feedback><p>That's how many bottles are completely full. What about the part of the next one?</p></feedback></choice>
+        <choice><statement><p><m>3\frac35</m></p></statement><feedback><p>The 3 counts bottles, but the <m>\frac35</m> counts liters. What part of a <em>bottle</em> would it fill?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>3\frac34</m></p></statement><feedback><p>Yes. A bottle takes 4 fifths and you have 3 of them, so it's <m>\frac34</m> of a bottle.</p></feedback></choice>
+        <choice><statement><p><m>2\frac25</m></p></statement><feedback><p>That's <m>\frac45</m> <em>of</em> 3 liters, which is how much is in the 3 full bottles.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fit-check-bigger">
+      <title>Bigger or smaller?</title>
+      <statement correct="yes"><p>True or false? When you divide 10 by a positive number less than 1, the answer is always greater than 10.</p></statement>
+      <feedback><p>It's true. One 1 holds more than one group, so 10 of them hold more than 10 groups.</p></feedback>
+    </exercise>
+
+    <exercise label="fit-check-stories">
+      <title>Threes and fourths</title>
+      <statement><p>Match each question with its expression.</p></statement>
+      <cardsort>
+        <match><premise><p>How many <m>\frac14</m>-hour shows fit in 3 hours?</p></premise><response order="4"><m>3\div\frac14</m></response></match>
+        <match><premise><p>Three people share <m>\frac14</m> of a cake. How much of a cake does each one get?</p></premise><response order="1"><m>\frac14\div3</m></response></match>
+        <match><premise><p>Three quarter-hour shows, back to back. How many hours?</p></premise><response order="2"><m>3\times\frac14</m></response></match>
+        <match><premise><p>You have 3 hours and use a quarter of an hour. How many hours are left?</p></premise><response order="3"><m>3-\frac14</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="fit-check-tank">
+      <title>The whole tank</title>
+      <statement><p>8 gallons of gas fills <m>\frac23</m> of a tank. How many gallons does the whole tank hold? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each third holds 4 gallons, and there are 3 thirds.</p></feedback></test>
+          <test><numcmp min="5.3" max="5.4"/><feedback><p>That's <m>\frac23</m> of 8. But 8 gallons is only <em>part</em> of the tank, so the whole tank has to hold more.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's how much one <em>third</em> of the tank holds. How many thirds are there?</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>That would be right if 8 gallons filled half of the tank. It fills more than half.</p></feedback></test>
+          <feedback><p>Not yet. Draw the tank in 3 equal parts, and fill 2 of them with 8 gallons.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>How much is in each third?</p></hint>
+      <solution><p><m>8\div\frac23=8\div2\times3=12</m></p></solution>
+    </exercise>
+
+    <exercise label="fit-check-same">
+      <title>Same value</title>
+      <statement><p>Which of these are equal to <m>\frac34\div\frac25</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>\frac34\times\frac52</m></p></statement><feedback><p>Yes. There are <m>\frac52</m> groups of <m>\frac25</m> in every 1.</p></feedback></choice>
+        <choice><statement><p><m>\frac43\times\frac25</m></p></statement><feedback><p>This one flips the wrong fraction. Which number tells you the size of a group?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>15\div8</m></p></statement><feedback><p>Yes. In twentieths, it's 15 bits, in groups of 8 bits.</p></feedback></choice>
+        <choice><statement><p><m>\frac25\div\frac34</m></p></statement><feedback><p>Order matters when you divide. <m>\frac25</m> is the smaller number, so this answer is less than 1. What about the other one?</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fit-practice">
+    <title>Practice</title>
+
+    <exercise label="fit-pr-compute">
+      <title>Four quotients</title>
+      <statement><p>Find each quotient. Do at least one with a common denominator and at least one with the reciprocal.</p>
+        <p>(a) <m>5\div\frac13</m></p>
+        <p>(b) <m>\frac13\div5</m></p>
+        <p>(c) <m>\frac56\div\frac14</m></p>
+        <p>(d) <m>2\frac14\div1\frac12</m></p></statement>
+      <answer><p>(a) 15; (b) <m>\frac1{15}</m>; (c) <m>3\frac13</m>; (d) <m>1\frac12</m></p></answer>
+    </exercise>
+
+    <exercise label="fit-pr-read">
+      <title>Read the brackets</title>
+      <statement>
+        <p>Each bracket marks one group, and the last group isn't full. Write a division equation for this picture. What is the leftover a fraction of?</p>
+        <image source="img/ch06-read-fit.svg" width="92%"><shortdescription>A strip from 0 to five thirds on a line from 0 to 2. Brackets mark a group of two thirds, another, and then one third.</shortdescription></image>
+      </statement>
+      <answer><p><m>\frac53\div\frac23=2\frac12</m></p></answer>
+      <solution><p>The strip is 5 thirds long, and each group is 2 thirds, so <m>\frac53\div\frac23=5\div2=2\frac12</m>. The last bracket covers <m>\frac13</m> of a unit, which is <m>\frac12</m> of a group. The <m>\frac12</m> in the answer is a fraction of a group.</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-two-stories">
+      <title>One problem, two stories</title>
+      <statement><p>Write two stories for <m>4\div\frac23</m>. In one, the answer is how many groups. In the other, it's the size of one whole group. Then draw a picture for each one.</p></statement>
+      <solution><p>There are lots of possibilities. How many groups: <q>A song takes <m>\frac23</m> of a page in my notebook. How many songs fit on 4 pages?</q> Size of one group: <q>4 cups of paint covers <m>\frac23</m> of a wall. How much paint covers the whole wall?</q> Both answers are 6. The first picture is 4 pages, cut into thirds, with every 2 thirds circled. The second is one wall cut into thirds, with 2 cups of paint on each of the first two.</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-podcast">
+      <title>A long episode</title>
+      <statement><p>A podcast episode runs <m>1\frac34</m> hours. Your walk to campus and back takes <m>\frac12</m> hour a day. How many days of walking will it take to finish? Give the exact quotient, and then the answer that you'd tell a friend. Are they the same?</p></statement>
+      <solution><p>In fourths, <m>\frac74\div\frac24=7\div2=3\frac12</m>. You'd finish halfway through the fourth day's walk. You'd probably tell a friend <q>four days,</q> or <q>I'll finish on the fourth day.</q> The quotient is <m>3\frac12</m>, but the question that's being asked decides what to do with it.</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-wrong">
+      <title>Too small</title>
+      <statement><p>Someone writes <m>\frac12\div\frac13=\frac16</m>. Explain how a picture or a sentence shows that this can't be right. Then find the right answer, and say what it means.</p></statement>
+      <solution><p><m>\frac12\div\frac13</m> asks how many thirds fit in a half. A half is more than a third, so at least one fits, and <m>\frac16</m> is too small. In sixths, it's <m>3\div2=1\frac12</m>. One whole third fits in a half, along with half of another third. (<m>\frac16</m> is <m>\frac12\times\frac13</m>, and it's also what's left after you take one third from the half.)</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-switch">
+      <title>Trade places</title>
+      <statement><p>Find <m>\frac34\div\frac12</m> and <m>\frac12\div\frac34</m>. How are the answers related? Try another pair of your own. Explain why it always happens.</p></statement>
+      <hint><p>Use the same bits for both. How many bits is each number?</p></hint>
+      <solution><p>The answers are <m>\frac32</m> and <m>\frac23</m>, and they're reciprocals. In fourths, the two numbers are 3 bits and 2 bits. One question asks how many 2s are in 3, and the other asks how many 3s are in 2. In general, if the numbers are <m>a</m> bits and <m>c</m> bits, the quotients are <m>\frac ac</m> and <m>\frac ca</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-class">
+      <title>In the classroom</title>
+      <statement><p>A sixth grader finds <m>\frac23\div4</m> by drawing a rectangle, shading 2 of its 3 columns, and then cutting the whole thing into 4 rows. The child circles one shaded row, and says that the answer is <m>\frac2{12}</m>. A classmate says, <q>That's wrong. I kept, changed and flipped, and I got <m>\frac16</m>.</q> What would you say to the two of them?</p></statement>
+      <solution><p>They agree, since <m>\frac2{12}=\frac16</m>. Ask each child to find the other's answer in their own work. In the drawing, the circled part is 2 of the 12 small pieces. Cut the rectangle differently, and it's one of 6. In the classmate's work, <m>\frac23\times\frac14=\frac2{12}</m> before simplifying. You might also ask the classmate, <q>Where is the <m>\frac14</m> in the drawing?</q> Splitting something among 4 is the same as taking a fourth of it, and that's one of the four rows.</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-backward">
+      <title>Undo the shrinking</title>
+      <statement><p>A photo is reduced to <m>\frac58</m> of its width, and the smaller one is <m>7\frac12</m> inches wide. How wide was the original? What would you multiply by to undo a reduction to <m>\frac58</m>? Explain.</p></statement>
+      <solution><p><m>7\frac12</m> inches is 5 of the 8 equal parts of the original, so each part is <m>1\frac12</m> inches, and the original was <m>8\times1\frac12=12</m> inches wide. To undo it, divide by 5 and multiply by 8. That's multiplying by <m>\frac85</m>, and <m>\frac{15}2\times\frac85=12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fit-pr-minus">
+      <title><m>\star</m> When dividing is subtracting</title>
+      <statement><p>A student claims that dividing is the same as subtracting, and has proof: <m>4\div2=4-2</m>. That's only one pair, of course. But is it the <em>only</em> pair? Find another number to divide by 3 so that the quotient and the difference match. Then do it for 4 and for 5. Find a pattern, and explain why it works. Is there one for <m>\frac32</m>?</p></statement>
+      <hint><p>Suppose the number is <m>x</m>, and you want <m>x-3=\frac x3</m>. If you subtract 3, how many thirds of <m>x</m> do you want to be left? So the 3 must be how many thirds of <m>x</m>?</p></hint>
+      <solution>
+        <p>For 3, it's <m>4\frac12</m>: <m>4\frac12-3=1\frac12</m>, and <m>4\frac12\div3=1\frac12</m>. For 4, it's <m>5\frac13</m>, and both answers are <m>1\frac13</m>. For 5, it's <m>6\frac14</m>, and both answers are <m>1\frac14</m>.</p>
+        <p>Here's why. Dividing by 3 leaves <m>\frac13</m> of the number. If subtracting 3 also leaves <m>\frac13</m> of it, then the 3 that you took away must be the other <m>\frac23</m>. So the number is <m>3\div\frac23=3\times\frac32=4\frac12</m>. For any <m>n</m> greater than 1, the number is <m>n\div\frac{n-1}n=n\times\frac n{n-1}</m>. That's the same as <m>n+1+\frac1{n-1}</m>, which is the pattern in <m>4\frac12</m>, <m>5\frac13</m> and <m>6\frac14</m>.</p>
+        <p>For <m>\frac32</m>, dividing leaves <m>\frac23</m> of the number, so <m>\frac32</m> is the other <m>\frac13</m> of it. The number is <m>\frac92</m>. Check: <m>\frac92-\frac32=3</m>, and <m>\frac92\div\frac32=3</m>.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fit-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="fit-px-story">
+      <statement><p>Which word problem can be solved by finding <m>2\div\frac14</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Two loaves of bread are shared equally by 4 people. How much bread does each person get?</p></statement><feedback><p>That's <m>2\div4</m>. Each person gets half a loaf.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A lap around a pond is <m>\frac14</m> mile. How many laps make 2 miles?</p></statement><feedback><p>Yes. It asks how many <m>\frac14</m>s are in 2, and there are 8.</p></feedback></choice>
+        <choice><statement><p>A plant grew 2 inches in June and <m>\frac14</m> as much in July. How much did it grow in July?</p></statement><feedback><p><q><m>\frac14</m> as much</q> means <m>\frac14\times2</m>.</p></feedback></choice>
+        <choice><statement><p>A 2-pound bag of rice loses <m>\frac14</m> pound through a hole. How much is left?</p></statement><feedback><p>That's <m>2-\frac14</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fit-px-error">
+      <statement><p>A student has <m>1\frac14</m> cups of beads, and each bracelet uses <m>\frac12</m> cup. The student fills 2 bracelets, sees <m>\frac14</m> cup of beads left, and writes <m>1\frac14\div\frac12=2\frac14</m>. Which statement best describes the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student should have multiplied <m>1\frac14</m> by <m>\frac12</m>.</p></statement><feedback><p>That would find half of the beads. Division fits this story. Look at the last step.</p></feedback></choice>
+        <choice><statement><p>The student found the wrong number of whole bracelets.</p></statement><feedback><p>Two bracelets use 1 cup, so 2 is right.</p></feedback></choice>
+        <choice><statement><p>The student should have ignored the leftover beads and answered 2.</p></statement><feedback><p>That tells how many bracelets are finished, but it isn't the quotient. What part of a bracelet would the leftover make?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student gave the leftover as a fraction of a cup. It should be a fraction of a bracelet.</p></statement><feedback><p>Yes. <m>\frac14</m> cup is half of what a bracelet takes, so the quotient is <m>2\frac12</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fit-px-water">
+      <statement><p>A pump moves 9 gallons of water in <m>\frac34</m> of an hour. At that rate, how many gallons does it move in 1 hour? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 3 gallons in every quarter of an hour, and 4 quarters.</p></feedback></test>
+          <test><numcmp value="6.75"/><feedback><p>That's <m>\frac34</m> of 9. A whole hour is longer than <m>\frac34</m> of an hour, so should it be more than 9 gallons or less?</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's how much it moves in one <em>quarter</em> of an hour.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>You multiplied by 4, but 9 gallons is for three quarters of an hour, not one. What should you do first?</p></feedback></test>
+          <feedback><p>Not yet. How much does it move in one quarter of an hour?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Split the 9 gallons among the 3 quarter hours.</p></hint>
+      <solution><p><m>9\div\frac34=9\times\frac43=12</m></p></solution>
+    </exercise>
+
+    <exercise label="fit-px-size">
+      <statement><p>If <m>n</m> is a positive number, which expression has the greatest value?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>n\times\frac23</m></p></statement><feedback><p>That's only part of <m>n</m>.</p></feedback></choice>
+        <choice><statement><p><m>n\div\frac32</m></p></statement><feedback><p>That's the same as <m>n\times\frac23</m>, which is less than <m>n</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>n\div\frac23</m></p></statement><feedback><p>Yes. It's <m>n\times\frac32</m>, the only one that's more than <m>n</m>.</p></feedback></choice>
+        <choice><statement><p><m>n\times1</m></p></statement><feedback><p>That's just <m>n</m>. One of the others is more.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

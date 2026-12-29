@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-clocks-and-coins">
+  <title>Clocks and Coins</title>
+
+  <introduction>
+    <p>Your flight leaves at 6:10 a.m. You want to be at the airport 1 hour and 30 minutes early. The drive takes 45 minutes, and you need 35 minutes to get up and get out the door. That's 2 hours and 50 minutes in all. So when do you set the alarm?</p>
+    <p>You're tired, so you type <m>6.10-2.50</m> into a calculator, and it says 3.60. Please don't set your alarm for 3:60.</p>
+  </introduction>
+
+  <subsection xml:id="cc-play">
+    <title>Play</title>
+
+    <exploration xml:id="cc-play-jump" label="cc-play-jump">
+      <title>How few jumps can you make?</title>
+      <introduction>
+        <p>Here's a line you can jump along, forward or backward. Get where you're going in as few jumps as you can. (The <q>Money</q> tab is for later. It's nearly the same game.)</p>
+        <figure xml:id="cc-fig-jump">
+          <caption>The Jump Line</caption>
+          <interactive xml:id="cc-int-jump" label="cc-int-jump" iframe="widgets/clocks-and-coins.html" width="100%" aspect="4:5">
+            <shortdescription>Jump along a time line by an hour, 10 minutes or 1 minute, forward or backward, or along a money line by coins and bills</shortdescription>
+            <static>
+              <p>Draw a line and mark 10:50 a.m. at the left and 2:38 p.m. at the right. Get from one to the other with jumps of 1 hour, 10 minutes and 1 minute. You may jump forward or backward. Label each jump. How few can you use? How much time passed?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Do the movie. Then do the bus ride, from 10:50 a.m. to 2:38 p.m. Can you make it in 7 jumps?</p></statement>
+        <hint><p>What if you jump past 2:38 and come back?</p></hint>
+        <answer><p>Yes: 4 hours forward, 10 minutes back, and 1 minute back twice. That's 3 hours and 48 minutes.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now settle the alarm. The third puzzle starts at the flight and goes backward. When do you wake up?</p></statement>
+        <answer><p>At 3:20 a.m. Three hours back is 3:10, and that's 10 minutes too far, so come forward 10.</p></answer>
+      </task>
+      <task>
+        <statement><p>Someone who sleeps from 10:52 p.m. to 6:20 a.m. can't subtract 10:52 from 6:20 at all. Why doesn't the line have any trouble with it?</p></statement>
+        <solution><p>The line just keeps going past midnight. Clock numbers start over at 12 o'clock, twice a day, but time doesn't. The sleep was 7 hours and 28 minutes, in 12 jumps at best.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="cc-borrow">
+    <title>Why does borrowing go wrong?</title>
+
+    <p>Here are two subtractions with exactly the same digits. The first one is about money, and the second is about time.</p>
+
+    <p><ul>
+      <li><p>You have $5.15 and spend $2.40. How much is left?</p></li>
+      <li><p>It's 5:15. You've been here since 2:40. How long is that?</p></li>
+    </ul></p>
+
+    <p>For the money, you can't take 40 cents from 15 cents, so you break a dollar. A dollar is 100 cents, which gives you 4 dollars and 115 cents. Now <m>115-40=75</m> and <m>4-2=2</m>, for $2.75. Perfect.</p>
+
+    <p>For the time, you break an hour. But an hour is only <em>60</em> minutes. That makes 4 hours and 75 minutes, and <m>75-40=35</m>. You've been here for 2 hours and 35 minutes, not <q>2:75.</q></p>
+
+    <p>Children learn to borrow in base ten, where every trade is worth 10 of the next thing. (See <xref ref="sec-mind-reader" text="title"/>.) On paper, 5:15 looks like more of the same. Nothing about that little colon says <em>sixty</em>.</p>
+
+    <theorem xml:id="cc-thm-forty">
+      <title>The 40-minute mistake</title>
+      <statement><p>If you subtract two times and borrow 100 minutes for an hour, then your answer is exactly 40 minutes too large.</p></statement>
+      <proof>
+        <p>When you break an hour, you should add 60 minutes to the minutes you have. You added 100 instead, so you're holding 40 minutes that don't exist. Nothing you do after that gets rid of them.</p>
+      </proof>
+    </theorem>
+
+    <p>That explains the calculator. It said 3.60, and 40 minutes less is 3:20, which is right. What makes this mistake sneaky is that it doesn't always happen. From 2:10 to 6:50 there's nothing to borrow, <m>6.50-2.10</m> is 4.40, and 4 hours 40 minutes is correct. A method that works about half of the time is hard to give up.</p>
+  </subsection>
+
+  <subsection xml:id="cc-line">
+    <title>What does the line do for you?</title>
+
+    <p><idx>elapsed time</idx>The amount of time between a start and an end is called <term>elapsed time</term>. You can always subtract, if you break hours into 60s. But many people who are good at this don't subtract. They <em>count up</em>, and they stop at friendly times along the way.</p>
+
+    <example xml:id="cc-ex-field">
+      <title>Field trip</title>
+      <statement><p>A class leaves for the science center at 9:20 a.m. and gets back at 1:35 p.m. How long are they gone?</p></statement>
+      <solution>
+        <p>Go up to the next hour, then jump by hours, and then take what's left.</p>
+        <image source="img/ch13-class-time.svg" width="95%"><shortdescription>A time line with jumps of 40 minutes to 10:00, 3 hours to 1:00, and 35 minutes to 1:35</shortdescription></image>
+        <p>That's 3 hours and <m>40+35=75</m> minutes. An hour is hiding in those 75 minutes, so it's 4 hours and 15 minutes.</p>
+      </solution>
+    </example>
+
+    <p>Going backward works too, and there you don't even need to know the total. Here's the whole trip to the airport:</p>
+
+    <figure xml:id="cc-fig-flight">
+      <caption>Backward from the flight, one piece at a time. Read it from right to left.</caption>
+      <image source="img/ch13-flight.svg" width="95%"><shortdescription>From 6:10, back 1 hour 30 minutes to 4:40, back 45 minutes to 3:55, and back 35 minutes to 3:20</shortdescription></image>
+    </figure>
+
+    <p>Two notes about names. After 12:59, the clock starts over at 1:00. And 12:00 p.m. is <em>noon</em>, while 12:00 a.m. is midnight. A lot of people have learned that by missing something.</p>
+  </subsection>
+
+  <subsection xml:id="cc-zones">
+    <title>Can you land before you take off?</title>
+
+    <p>A plane leaves Knoxville, Tennessee, at 1:05 p.m. It lands in Nashville at 12:55 p.m. the same day. Nobody has broken a law of physics. What happened?</p>
+
+    <p><idx>time zone</idx>Tennessee is in two <term>time zones</term>. When it's noon in Knoxville, it's only 11:00 a.m. in Nashville. From the Atlantic to the Pacific, the main part of the United States has four zones, and each one is an hour behind the one to its east. That way, noon comes near the middle of the day for everybody.</p>
+
+    <figure xml:id="cc-fig-zones">
+      <caption>The same moment in four places</caption>
+      <image source="img/ch13-zones.svg" width="95%"><shortdescription>Pacific 9:00, Mountain 10:00, Central 11:00, Eastern 12:00. Going west, it's one hour earlier each time.</shortdescription></image>
+    </figure>
+
+    <exploration xml:id="cc-play-zones" label="cc-play-zones">
+      <title>The plane that landed early</title>
+      <introduction><p>Before you do any arithmetic with two times, put them on the same clock.</p></introduction>
+      <task>
+        <statement><p>How long was the flight?</p></statement>
+        <hint><p>What time is it in Knoxville when it's 12:55 in Nashville?</p></hint>
+        <answer><p>50 minutes. On a Knoxville clock, it went from 1:05 to 1:55.</p></answer>
+      </task>
+      <task>
+        <statement><p>The plane turns around and leaves Nashville at 1:30 p.m. The flight takes 50 minutes again. What time is it in Knoxville when it lands?</p></statement>
+        <answer><p>3:20 p.m. It's 2:20 on a Nashville clock, and Knoxville is an hour ahead.</p></answer>
+      </task>
+      <task>
+        <statement><p>The two flights took the same time, but one seemed to take less than no time and the other seemed to take nearly 2 hours. Why?</p></statement>
+        <solution><p>Going west, you set your clock back an hour, and it hides an hour of the trip. Going east, you set it forward, and it adds one. A 50-minute flight shows up as <m>50-60=-10</m> minutes one way and <m>50+60=110</m> minutes the other way.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="cc-change">
+    <title>What does this have to do with money?</title>
+
+    <p>Go back to the interactive and open the <q>Money</q> tab. A lunch costs $13.35 and you hand over $20. You could subtract. But a good cashier doesn't. They count <em>up</em> from the price, putting money in your hand as they go: <q>thirteen forty, thirteen fifty, fourteen, fifteen, twenty.</q></p>
+
+    <p><idx>making change</idx>That's a nickel, a dime, two quarters, a one and a five, for $6.65. It's the same strategy that found the field trip: from the start to a friendly place, and on to the end. Subtraction tells you how far apart two numbers are, and one way to find out is to walk from one to the other.</p>
+
+    <p>Money is kinder than time in one way. A dollar is 100 cents, so cents are hundredths, and money behaves like any other decimal. But the decimal needs its zeros. Five dollars and five cents is $5.05, because 5 cents is 5 <em>hundredths</em> of a dollar. The number 5.5 means five dollars and five <em>dimes</em>.</p>
+
+    <example xml:id="cc-ex-coins">
+      <title>Fewest coins</title>
+      <statement><p>Using pennies, nickels, dimes and quarters, what's the smallest number of coins that makes 68 cents? Why can't you do better?</p></statement>
+      <solution>
+        <p>Take the largest coin that fits, again and again: 25, 25, 10, 5, 1, 1, 1. That's 7 coins.</p>
+        <p>To see why it's the fewest, look at what would be wasteful. Five pennies could be a nickel. Two nickels could be a dime. Two dimes and a nickel could be a quarter, and three dimes could be a quarter and a nickel. If you make every trade like that, the coins that aren't quarters come to 24 cents at most: 4 pennies and two dimes. So you have to have both quarters, and the rest is forced in the same way.</p>
+      </solution>
+    </example>
+
+    <p>Did you try the last money puzzle, in the country with no nickels? Taking the largest coin first gives 30 cents as a quarter and 5 pennies, which is 6 coins. Three dimes would do it. So <q>largest first</q> doesn't work everywhere. It works in the United States because of the coins we happen to have.</p>
+  </subsection>
+
+  <subsection xml:id="cc-lens">
+    <title>Teacher's Lens</title>
+    <p>Elapsed time is hard for a good reason. A child has to bring together three ideas: 60 minutes in an hour, numbers that start over at 12, and a clock face that uses one ring of numbers for two different units.</p>
+
+    <activity xml:id="cc-lens-time" label="cc-lens-time">
+      <title>What's getting in the way?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa takes 1 hour 45 minutes away from 3 hours 10 minutes. She gets <q>1 hour 65 minutes,</q> and then fixes it: <q>65 is too many, so it's 2 hours 5 minutes.</q></p></stack>
+          </sidebyside>
+          <p>Rosa noticed that something was odd. What had already gone wrong? How could you help her see it?</p>
+        </statement>
+        <solution><p>She borrowed 100 minutes: <m>110-45=65</m>. She knows that 65 minutes is more than an hour, so trading it was a smart move, but the 40 extra minutes were already in there. The answer is 1 hour 25 minutes. Ask her to add her answer back on: 1 hour 45 minutes and 2 hours 5 minutes make 3 hours 50 minutes, not 3 hours 10. Then ask, <q>When you broke that hour, how many minutes did you get?</q> Let her break an hour on a clock, or count up on a time line.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>From 9 to 11 is 2 hours, and <m>11-9=2</m>. From 11 to 1 is 2 hours, too. So why isn't <m>11-1</m> two?</q></p></stack>
+          </sidebyside>
+          <p>What has Ada noticed? What could the class do with her question?</p>
+        </statement>
+        <solution><p>She's noticed that subtracting works until you pass 12, because that's where the numbers start over. Let the class make a line of hours that runs through noon, and write a second set of numbers under it that <em>doesn't</em> start over: 11, 12, 13. Now it's <m>13-11=2</m>. That second line is the 24-hour clock, which is used in many countries, and in hospitals, too. Ada has found a reason for it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>In the class store, Milo makes a price tag for an eraser that costs three dollars and eight cents. He writes $3.8.</p></stack>
+          </sidebyside>
+          <p>What does Milo's tag say to a customer? What would you have him do?</p>
+        </statement>
+        <solution><p>It says 3 dollars and 8 tenths, which is $3.80. Milo is writing what he hears, 3 and then 8, with a dot to keep them apart. Ask him to pay for the eraser with play money. How many dimes? None. How many pennies? Eight. The first place after the point is for dimes, and the second is for pennies, so the tag needs a 0 to show that there are no dimes: $3.08.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="cc-check">
+    <title>Check Yourself</title>
+
+    <exercise label="cc-check-elapsed">
+      <title>Moving day</title>
+      <statement><p>You and your roommate start moving at 8:25 a.m. and finish at 1:10 p.m. How long did it take? <fillin mode="number" answer="4" width="4"/> hours and <fillin mode="number" answer="45" width="4"/> minutes (use fewer than 60 minutes)</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The hours are right.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>Five hours after 8:25 is 1:25. That's too late, so there are fewer than 5 full hours.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>That's <m>8-1</m>, but the clock started over at noon.</p></feedback></test>
+          <feedback><p>Hours: jump ahead from 8:25, one hour at a time. How many jumps fit before 1:10?</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The minutes are right.</p></feedback></test>
+          <test><numcmp value="85"/><feedback><p>That's 40 too many. An hour broke into 100 minutes instead of 60.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>That's <m>25-10</m>, which is how far <em>short</em> of 5 hours you are. How much is left after 4 hours?</p></feedback></test>
+          <test><numcmp value="35"/><feedback><p>It takes 35 minutes to get from 8:25 to 9:00. There are 10 more after 1:00.</p></feedback></test>
+          <feedback><p>Minutes: go from 8:25 to 9:00, and don't forget the part after 1:00.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>From 8:25 to 9:00 is 35 minutes, from 9:00 to 1:00 is 4 hours, and from 1:00 to 1:10 is 10 minutes. That's 4 hours and 45 minutes.</p></solution>
+    </exercise>
+
+    <exercise label="cc-check-forty">
+      <title>Fix it fast</title>
+      <statement><p>A student borrowed 100 minutes for an hour and got <q>2 hours 58 minutes.</q> The rest of the work is right. What's the correct answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1 hour 58 minutes</p></statement><feedback><p>That takes away a whole hour. How many minutes too many did the student pick up?</p></feedback></choice>
+        <choice correct="yes"><statement><p>2 hours 18 minutes</p></statement><feedback><p>Yes. The answer is 40 minutes too large, no matter what the times were.</p></feedback></choice>
+        <choice><statement><p>2 hours 38 minutes</p></statement><feedback><p>You took away 20. The student used 100 where there should have been 60.</p></feedback></choice>
+        <choice><statement><p>3 hours 38 minutes</p></statement><feedback><p>The extra minutes made the answer too large, not too small.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="cc-check-count-up">
+      <title>In your hand</title>
+      <statement><p>A plant costs $6.35 and you pay with $10. The cashier counts up from the price. Put these in the order you'd hear them.</p></statement>
+      <blocks>
+        <block order="3"><p>Here's a nickel. That makes $6.40.</p></block>
+        <block order="1"><p>And a dime makes $6.50.</p></block>
+        <block order="4"><p>Two quarters, and we're at $7.</p></block>
+        <block order="2"><p>Three ones make $10. Enjoy your plant!</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="cc-check-noon">
+      <title>Read the ticket</title>
+      <statement correct="no"><p>True or false: a bus ticket for 12:15 a.m. on Friday is for the middle of the day.</p></statement>
+      <feedback><p>It's false. 12:15 a.m. is 15 minutes after midnight, at the very start of Friday. You'd want to be at the bus stop late on Thursday night.</p></feedback>
+    </exercise>
+
+    <exercise label="cc-check-sevens">
+      <title>Seven of a kind</title>
+      <statement><p>Match each set of coins with its value.</p></statement>
+      <cardsort>
+        <match><premise>7 pennies</premise><response order="2">$0.07</response></match>
+        <match><premise>7 nickels</premise><response order="3">$0.35</response></match>
+        <match><premise>7 dimes</premise><response order="4">$0.70</response></match>
+        <match><premise>7 quarters</premise><response order="1">$1.75</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="cc-check-call">
+      <title>Is it too late to call?</title>
+      <statement><p>It's 8:40 p.m. where you are, in Eastern time. What time is it for your cousin, in Pacific time?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>11:40 p.m.</p></statement><feedback><p>The sun reaches the East first, so the West is earlier.</p></feedback></choice>
+        <choice><statement><p>7:40 p.m.</p></statement><feedback><p>That's only one zone over, in Central time. How many zones away is Pacific?</p></feedback></choice>
+        <choice><statement><p>4:40 p.m.</p></statement><feedback><p>There are four zones, but only three steps from the first one to the last.</p></feedback></choice>
+        <choice correct="yes"><statement><p>5:40 p.m.</p></statement><feedback><p>Yes. Pacific time is 3 hours behind. Go ahead and call.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="cc-practice">
+    <title>Practice</title>
+
+    <exercise label="cc-four">
+      <statement><p>Use a time line for each.</p>
+      <p>(a) How long is it from 7:48 a.m. to 11:05 a.m.?</p>
+      <p>(b) From 9:35 p.m. to 6:15 a.m.?</p>
+      <p>(c) What time is it 2 hours 35 minutes after 10:40 a.m.?</p>
+      <p>(d) What time was it 1 hour 50 minutes before 4:20 p.m.?</p></statement>
+      <answer><p>(a) 3 hours 17 minutes; (b) 8 hours 40 minutes; (c) 1:15 p.m.; (d) 2:30 p.m.</p></answer>
+      <solution><p>(a) 12 minutes to 8:00, 3 hours to 11:00, and 5 more minutes.</p>
+      <p>(b) 25 minutes to 10:00, 2 hours to midnight, 6 hours to 6:00, and 15 minutes.</p>
+      <p>(c) 2 hours takes you to 12:40, 20 minutes more to 1:00, and 15 more to 1:15.</p>
+      <p>(d) Go back 2 hours to 2:20, and come forward 10 minutes.</p></solution>
+    </exercise>
+
+    <exercise label="cc-clocks">
+      <statement>
+        <p>A soccer practice starts at the time on the first clock and ends at the time on the second one, the same afternoon. (The short, thick hand shows the hours.) How long is it? A child reads the first clock as <q>2:52.</q> Why is that a reasonable mistake?</p>
+        <image source="img/ch13-two-clocks.svg" width="92%"><shortdescription>Start: hour hand just before 2, minute hand 2 marks past 10. End: hour hand just past 4, minute hand 2 marks past 1.</shortdescription></image>
+      </statement>
+      <answer><p>It goes from 1:52 to 4:07, which is 2 hours 15 minutes.</p></answer>
+      <solution><p>From 1:52 to 2:00 is 8 minutes, to 4:00 is 2 hours, and then 7 minutes more: 2 hours 15 minutes. As for the mistake, the hour hand really is closest to the 2. It creeps along all hour, and at 52 minutes past 1 it has almost arrived. Ask the child, <q>Has it gotten to 2 yet?</q></p></solution>
+    </exercise>
+
+    <exercise label="cc-playlist">
+      <statement><p>Your road trip playlist has 14 songs, and they average 3 minutes 40 seconds each. Will it last for a drive of 52 minutes? How close is it? (Careful: 14 times 3.40 is 47.60, and that isn't the answer.)</p></statement>
+      <answer><p>Not quite. It lasts 51 minutes 20 seconds, 40 seconds short.</p></answer>
+      <solution><p>Multiply the parts: <m>14\times 3=42</m> minutes and <m>14\times 40=560</m> seconds. Since <m>560=9\times 60+20</m>, that's 9 more minutes and 20 seconds, for 51 minutes 20 seconds. The calculator answer goes wrong because 3 minutes 40 seconds is <m>3\tfrac23</m> minutes, not 3.40.</p></solution>
+    </exercise>
+
+    <exercise label="cc-same-digits">
+      <statement><p>Find <m>\$7.20-\$3.55</m>. Then find the time from 3:55 to 7:20. Explain to a fourth grader why the digits are the same and the answers aren't.</p></statement>
+      <answer><p>$3.65; 3 hours 25 minutes</p></answer>
+      <solution><p>Something like: <q>In both of them you don't have enough of the little things, so you break one big thing. When you break a dollar, 100 pennies fall out. When you break an hour, only 60 minutes fall out. So for the money you have <m>120-55=65</m> cents, and for the time you have <m>80-55=25</m> minutes.</q> The difference is 40, as the theorem says it has to be.</p></solution>
+    </exercise>
+
+    <exercise label="cc-video-call">
+      <statement><p>You live in Eastern time, and you're free from 7:30 to 9:15 p.m. Your old roommate moved to Pacific time and is free from 5:00 to 6:30 p.m. there. When can you talk, on your clock? For how long, at most?</p></statement>
+      <answer><p>From 8:00 to 9:15 p.m. your time, up to 1 hour 15 minutes</p></answer>
+      <solution><p>Put both on your clock. Pacific is 3 hours behind, so 5:00 to 6:30 there is 8:00 to 9:30 for you. You're both free from 8:00, when your roommate is ready, until 9:15, when you have to stop.</p></solution>
+    </exercise>
+
+    <exercise label="cc-extra-coins">
+      <statement><p>Something costs $4.62. Pundit Pat hands the cashier a five-dollar bill, a dime and two pennies, and the cashier tries to give back the extra coins. <q>Trust me,</q> says Pat. What's the change? Should the cashier trust Pat?</p></statement>
+      <answer><p>50 cents, or two quarters</p></answer>
+      <solution><p>For once, yes. Pat paid $5.12, and <m>5.12-4.62=0.50</m>. With only the five, the change would have been 38 cents: a quarter, a dime and three pennies. Adding 12 cents to what you pay adds 12 cents to your change, and turns it into two coins. Pat gives away three small coins and comes home with two quarters.</p></solution>
+    </exercise>
+
+    <exercise label="cc-sign">
+      <statement><p>A handwritten sign at a fruit stand says <q>Lemons .50¢ each.</q> What does the sign say, if you take it literally? How many lemons could you get for a dollar at that price? What should it say? Why would this be a good sign to show a fifth-grade class?</p></statement>
+      <answer><p>Half of one cent each; 200 lemons; it should say $0.50 or 50¢.</p></answer>
+      <solution><p>The ¢ means that the unit is cents, so .50¢ is half of a cent. A dollar is 100 cents, and each cent buys 2 lemons, for 200 lemons. The writer mixed two units, dollars and cents, in one price. It's a good one for a class because everybody has seen a sign like it, and the number alone doesn't tell you what's wrong. You have to read the unit.</p></solution>
+    </exercise>
+
+    <exercise label="cc-choose">
+      <statement><p>You're planning the first two elapsed-time problems for your third graders: (A) 9:15 to 11:45, and (B) 10:45 to 1:10. What does B demand that A doesn't? Which would you use first? Write a problem (C) that fits between them.</p></statement>
+      <solution><p>In A, both parts can be subtracted as they are, <m>11-9</m> and <m>45-15</m>. A child can get it right without thinking about 60 at all. B goes past noon, <em>and</em> the minutes go from 45 to 10, so it needs the whole idea. A makes a good start. Between them, change one thing at a time: 9:45 to 11:10 has the trouble with the minutes, but not with noon. Don't stay on problems like A for long, though, or children will decide that you subtract times like any other numbers.</p></solution>
+    </exercise>
+
+    <exercise label="cc-pocket">
+      <title><m>\star</m> The perfect pocket</title>
+      <statement><p>You want to carry a set of coins (pennies, nickels, dimes and quarters) that can pay <em>exactly</em> any amount from 1 cent to 99 cents. What's the smallest number of coins that will do it? Explain why nobody can do it with fewer.</p></statement>
+      <hint><p>How many pennies do you need, just to be ready for 4 cents? After that, think in groups of 5 cents.</p></hint>
+      <solution><p>Ten coins: 4 pennies, 1 nickel, 2 dimes and 3 quarters. You need 4 pennies to pay 4 cents. You never need more than 4, because any time you carry 5 extra pennies you'd do better with a nickel. So the other coins have to make every multiple of 5 up to 95 cents. For 5, 10, 15 and 20 cents, quarters are no help, and two coins can't make all four amounts, so you need at least 3 nickels and dimes. The most those 3 can be worth is a nickel and two dimes, 25 cents, since you need a nickel. To reach 95 you need 70 cents more, and that takes 3 quarters. (Carrying extra dimes to save a quarter doesn't pay: it takes more than two of them.) So it's <m>4+3+3=10</m>. (Two nickels and one dime work, too, with the same number of coins.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="cc-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="cc-praxis-end">
+      <statement><p>A play begins at 6:45 p.m. The first act lasts 1 hour 25 minutes, there's a 20-minute break, and the second act lasts 55 minutes. When does the play end?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>8:45 p.m.</p></statement><feedback><p>Check your total for the three parts. It's more than 2 hours.</p></feedback></choice>
+        <choice><statement><p>9:05 p.m.</p></statement><feedback><p>It looks as if you left out the break.</p></feedback></choice>
+        <choice correct="yes"><statement><p>9:25 p.m.</p></statement><feedback><p>Yes. The parts add up to 2 hours 40 minutes.</p></feedback></choice>
+        <choice><statement><p>9:45 p.m.</p></statement><feedback><p>That's 3 hours after the start. The parts come to 2 hours 40 minutes.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="cc-praxis-student">
+      <statement><p>A student finds the time from 2:35 to 6:20 by writing <m>620-235=385</m> and answers <q>3 hours 85 minutes.</q> What is the most likely source of the error?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The student traded 1 hour for 100 minutes.</p></statement><feedback><p>Yes. The correct answer is 3 hours 45 minutes, which is 40 minutes less.</p></feedback></choice>
+        <choice><statement><p>The student subtracted the start time from the end time.</p></statement><feedback><p>That's a good plan for elapsed time. Look at how the subtraction was carried out.</p></feedback></choice>
+        <choice><statement><p>The student made a mistake with a basic fact.</p></statement><feedback><p>As whole numbers, <m>620-235</m> really is 385.</p></feedback></choice>
+        <choice><statement><p>The student confused a.m. and p.m.</p></statement><feedback><p>Both times are in the same half of the day, and nothing in the work depends on which half.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="cc-praxis-coins">
+      <statement><p>A jar contains 5 quarters, 4 dimes, 6 nickels and 9 pennies. How much money is in the jar, in dollars? Write a decimal, such as 1.50. <fillin mode="number" answer="2.04" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>1.25+0.40+0.30+0.09=2.04</m>.</p></feedback></test>
+          <test><numcmp value="204"/><feedback><p>That's in cents. The question asks for dollars.</p></feedback></test>
+          <test><numcmp value="2.4"/><feedback><p>Look at the zeros. 204 cents is 2 dollars and 4 <em>cents</em>.</p></feedback></test>
+          <test><numcmp value="2.34"/><feedback><p>It looks as if you counted each nickel as 10 cents.</p></feedback></test>
+          <feedback><p>Not yet. Find the value of each kind of coin in cents, and add them up.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>In cents, <m>125+40+30+9=204</m>. That's $2.04.</p></solution>
+    </exercise>
+
+    <exercise label="cc-praxis-flight">
+      <statement><p>A flight leaves at 4:50 p.m. Eastern time and arrives at 6:35 p.m. Mountain time. Mountain time is 2 hours behind Eastern time. How long is the flight?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1 hour 45 minutes</p></statement><feedback><p>That's the difference between the two clocks. Put both times in the same zone first.</p></feedback></choice>
+        <choice><statement><p>2 hours 45 minutes</p></statement><feedback><p>You moved the clock by one hour. Mountain time is two hours behind.</p></feedback></choice>
+        <choice><statement><p>4 hours 25 minutes</p></statement><feedback><p>You're 40 minutes over. How many minutes did you get when you broke an hour?</p></feedback></choice>
+        <choice correct="yes"><statement><p>3 hours 45 minutes</p></statement><feedback><p>Yes. The plane lands at 8:35 p.m. Eastern time, 3 hours 45 minutes after 4:50.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

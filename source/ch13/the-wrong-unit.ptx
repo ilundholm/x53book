@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-wrong-unit">
+  <title>The Wrong Unit</title>
+
+  <introduction>
+    <p>On September 23, 1999, a NASA spacecraft called the Mars Climate Orbiter reached Mars after a trip of more than nine months. It fired its engine, passed behind the planet, and was never heard from again.</p>
+    <p>The investigators traced the loss to a mistake that wasn't in anybody's arithmetic. One computer program reported the small pushes from the spacecraft's thrusters in <em>pound-seconds</em> (one is a pound of push for one second). The program that read the report was expecting <em>newton-seconds</em>, the metric version.</p>
+    <p>A pound is about 4.45 newtons, so every push was really about 4.45 times as strong as the navigators thought. They'd noticed for months that something didn't agree, but nobody tracked it down. They had the right numbers with the wrong unit.</p>
+  </introduction>
+
+  <subsection xml:id="wu-play">
+    <title>Play</title>
+
+    <exploration xml:id="wu-play-ladder" label="wu-play-ladder">
+      <title>Can you deliver the right amount?</title>
+      <introduction>
+        <p>You run a delivery service, and every customer wants a different unit. Move one rung at a time toward the flag. At each rung, decide what happens to the number. The picture shows what the customer will really get.</p>
+        <figure xml:id="wu-fig-ladder">
+          <caption>The Unit Ladder</caption>
+          <interactive xml:id="wu-int-ladder" label="wu-int-ladder" iframe="widgets/the-wrong-unit.html" width="100%" aspect="4:5">
+            <shortdescription>A ladder of units, largest at the top. Choose to multiply or divide at each rung, and compare the amount you have with the amount ordered.</shortdescription>
+            <static>
+              <p>Write <q>miles, yards, feet, inches</q> down the side of a page, with 1760, 3 and 12 in the spaces between them. Start with 5 yards. Move down to inches, one rung at a time, and write the new number at each rung. Then go back up. When do you multiply, and when do you divide?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Fill the first three orders correctly.</p></statement>
+        <answer><p>5 yards is 180 inches. 3 gallons is 48 cups. 352 ounces is 22 pounds.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look at the numbers on the rungs. As you go down the ladder, what happens to the size of the unit? What happens to the number?</p></statement>
+        <answer><p>The units get smaller, and the numbers get larger. Going up, the units get larger and the numbers get smaller.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now go wrong on purpose. Take 5 yards to feet, but press <m>\div 3</m>. Before you look at the picture, guess: what fraction of the order does the customer get?</p></statement>
+        <answer><p>Only <m>\tfrac19</m> of it. If you guessed <m>\tfrac13</m>, you have company.</p></answer>
+      </task>
+      <task>
+        <statement><p>Where does that 9 come from? Test your idea on a rung that isn't 3.</p></statement>
+        <hint><p>What should have happened to the number? What did you do instead?</p></hint>
+        <solution><p>The number should have become 3 times as large, and you made it 3 times as <em>small</em>. So it's off by a factor of <m>3\times 3=9</m>. Go the wrong way between feet and inches, and you're off by <m>12\times 12=144</m>. Between pounds and tons, it's four million. Wrong turns are never a little bit wrong, and that's good news, because it makes them possible to catch.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="wu-opposite">
+    <title>Why do the number and the unit move in opposite directions?</title>
+
+    <p>A length doesn't care what you call it. When you convert, the thing you measured stays exactly the same, and only its name changes. If the unit shrinks, you need more of them to make up for it.</p>
+
+    <figure xml:id="wu-fig-opposite">
+      <caption>One length with three names</caption>
+      <image source="img/ch13-opposite.svg" width="95%"><shortdescription>Three bars of equal length, cut into 2 yards, 6 feet and 72 inches</shortdescription></image>
+    </figure>
+
+    <p>You saw the reason in <xref ref="sec-what-are-you-measuring" text="title"/>: each yard trades for 3 feet, so the number of feet is 3 times the number of yards. Trading back, every 3 feet become 1 yard, so you divide by 3. That gives a plan that needs no memorized rule about when to multiply.</p>
+
+    <principle xml:id="wu-pri-convert">
+      <title>Converting by reasoning</title>
+      <statement>
+        <p><idx>unit conversion</idx><ol>
+          <li><p>Ask which unit is <em>larger</em>, and how many of the small one make one of the large one.</p></li>
+          <li><p>Decide whether the new number should be larger or smaller than the old one.</p></li>
+          <li><p>Multiply or divide to make that happen, and check that the answer is sensible.</p></li>
+        </ol></p>
+      </statement>
+    </principle>
+
+    <example xml:id="wu-ex-ounces">
+      <title>Is my bag too heavy?</title>
+      <statement><p>A bus line allows 45 pounds for each bag. Your roommate's kitchen scale says that a packed bag weighs 760 ounces. Is it allowed?</p></statement>
+      <solution><p>A pound is the larger unit, and it takes 16 ounces to make one. So the number of pounds should be <em>smaller</em> than 760. Divide: <m>760\div 16=47.5</m>. The bag is <m>2\tfrac12</m> pounds over. Take out a pair of shoes.</p></solution>
+    </example>
+
+    <p><idx>metric system</idx>The <term>metric system</term> uses this same idea, with friendlier numbers. Every step is a power of 10, and the prefix tells you which one. <em>Kilo</em> means 1000, <em>centi</em> means one hundredth, and <em>milli</em> means one thousandth. So a kilogram is 1000 grams, a centimeter is <m>\tfrac1{100}</m> of a meter, and a milliliter is <m>\tfrac1{1000}</m> of a liter. Learn three prefixes once, and they work for length, weight and capacity.</p>
+  </subsection>
+
+  <subsection xml:id="wu-one">
+    <title>What if two units change at once?</title>
+
+    <p>You're driving 30 miles per hour through town, and you look down at a message for 3 seconds. How many feet does the car travel while nobody is watching the road?</p>
+
+    <p>Now there are two units to change, miles into feet and hours into seconds, and they pull in different directions. Here's a tool that keeps everything straight. It's built on the least surprising fact in arithmetic: multiplying by 1 doesn't change anything.</p>
+
+    <p><idx>conversion factor</idx>Since 5280 feet and 1 mile are the same length, the fraction <m>\dfrac{5280\text{ ft}}{1\text{ mi}}</m> compares a length with itself. It's equal to 1. So is <m>\dfrac{1\text{ mi}}{5280\text{ ft}}</m>. A fraction like this is called a <term>conversion factor</term>. You can multiply by it whenever you like. A unit on top cancels the same unit on the bottom, just as a number would, so choose the version that gets rid of the unit you don't want.</p>
+
+    <example xml:id="wu-ex-text">
+      <title>Three seconds at 30 miles per hour</title>
+      <statement><p>Change 30 miles per hour to feet per second. Then find the distance covered in 3 seconds.</p></statement>
+      <solution>
+        <p>To cancel miles, put miles on the bottom. To cancel hours, put hours on the top:</p>
+        <p><md>
+          <mrow>\amp\frac{30\text{ mi}}{1\text{ h}}\times\frac{5280\text{ ft}}{1\text{ mi}}\times\frac{1\text{ h}}{3600\text{ s}}</mrow>
+          <mrow>\amp=\frac{30\times 5280\text{ ft}}{3600\text{ s}}=\frac{44\text{ ft}}{1\text{ s}}.</mrow>
+        </md></p>
+        <p>In 3 seconds, that's <m>3\times 44=132</m> feet. For a sense of scale, a basketball court is 94 feet long.</p>
+      </solution>
+    </example>
+
+    <p>Notice how the units guard you. If you flip a conversion factor by mistake, the units come out as something silly, such as <q>square miles per foot-hour,</q> and you know it before you ever touch a calculator. A number by itself can't warn you like that. The Mars team had a plan to pass about 226 kilometers above the planet. When engineers redid the calculations with the correct units, the answer was about 57, far too low to survive. So here's the habit to build, in yourself and in your students: <em>keep the units attached.</em></p>
+  </subsection>
+
+  <subsection xml:id="wu-square">
+    <title>What about square and cubic units?</title>
+
+    <exploration xml:id="wu-play-square" label="wu-play-square">
+      <title>Twelve inches, twelve what?</title>
+      <introduction><p>Don't calculate at first. Go with your gut.</p></introduction>
+      <task>
+        <statement><p>A square foot is a square that's 1 foot on every side. How many square inches fit in it? Write a guess. Then sketch it, or cut one out of newspaper, and count one row.</p></statement>
+        <answer><p>There are 12 square inches in a row and 12 rows, so <m>12\times 12=144</m> of them.</p></answer>
+      </task>
+      <task>
+        <statement><p>A cubic yard is a box that's 1 yard on every edge. It's how garden stores sell soil. How many cubic <em>feet</em> of soil is that? Count one layer first.</p></statement>
+        <hint><p>The bottom of the box is a square yard.</p></hint>
+        <answer><p>The bottom layer has <m>3\times 3=9</m> cubic feet, and there are 3 layers, so it's 27.</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="wu-fig-square">
+      <caption>1 yard is 3 feet, but 1 square yard is 9 square feet, and 1 cubic yard is 27 cubic feet.</caption>
+      <image source="img/ch13-square-cubic.svg" width="95%"><shortdescription>A square yard cut into 3 rows of 3 square feet, and a cubic yard built from 27 cubic feet</shortdescription></image>
+    </figure>
+
+    <theorem xml:id="wu-thm-square">
+      <title>Square and cubic conversions</title>
+      <statement><p><idx>square units</idx><idx>cubic units</idx>If 1 large unit of length is <m>k</m> small units, then 1 large square unit is <m>k^2</m> small square units, and 1 large cubic unit is <m>k^3</m> small cubic units.</p></statement>
+      <proof>
+        <p>The large square is <m>k</m> small units along the bottom, so <m>k</m> small squares fit in a row. It's also <m>k</m> small units tall, so there are <m>k</m> rows. That makes <m>k\times k=k^2</m> small squares. A large cube holds a layer of <m>k^2</m> small cubes, and there are <m>k</m> layers, so it holds <m>k\times k^2=k^3</m>. (If <m>k</m> isn't a whole number, the last row, column and layer are made of parts of squares and cubes, and the totals are still <m>k^2</m> and <m>k^3</m>.)</p>
+      </proof>
+    </theorem>
+
+    <p>In metric, this turns ordinary-looking conversions into huge ones. A meter is only 100 centimeters. A square meter is <m>10{,}000</m> square centimeters, and a cubic meter is a million cubic centimeters.</p>
+
+    <p>One more bridge: inches and centimeters. By definition, 1 inch is <em>exactly</em> 2.54 centimeters. The other crossings are messy, so people round them. A kilogram is about 2.2 pounds, a mile is about 1.6 kilometers, and a liter is a little more than a quart.</p>
+  </subsection>
+
+  <subsection xml:id="wu-lens">
+    <title>Teacher's Lens</title>
+    <p>When a conversion goes wrong, the arithmetic is usually fine. Listen for what the student thinks is happening to the <em>amount</em>.</p>
+
+    <activity xml:id="wu-lens-convert" label="wu-lens-convert">
+      <title>Right arithmetic, wrong amount</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa needs to change 48 feet to inches. She writes <m>48\div 12=4</m> and explains, <q>Inches are smaller than feet, so the answer has to be smaller.</q></p></stack>
+          </sidebyside>
+          <p>Rosa has a reason, which is worth a lot. What's true in it? What could you do?</p>
+        </statement>
+        <solution><p>It's true that an inch is smaller than a foot, and she knows that 12 is the right number to use. She's attached <q>smaller</q> to the count instead of to the unit. Have her hold up her hands to show 1 foot, and then ask how many inches fit in it. Now she has <m>1\text{ foot}=12\text{ inches}</m> in front of her, where the smaller unit has the bigger number. Then ask, <q>Could 48 feet be only 4 inches long?</q> A length she can picture does more than a rule about when to multiply.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo is planning a class garden. <q>There are 3 feet in a yard. Our garden is 36 square feet, so that's 12 square yards.</q></p></stack>
+          </sidebyside>
+          <p>What does Theo know, and what is he missing? What would you ask him to draw?</p>
+        </statement>
+        <solution><p>He knows how many feet are in a yard, and that he should divide. What he's missing is that a square yard is 3 feet in <em>both</em> directions. Ask him to draw one square yard and fill it with square feet. He'll get 9, and then <m>36\div 9=4</m> square yards. His answer of 12 was 3 times too big, which means the class would have dug up 3 times as much ground as it planned to.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>A chatbot says, <q>Your bookshelf is 6 feet 4 inches tall. Converted to feet, that's 6.4 feet.</q> A fifth grader shows it to you as proof. How would you respond?</p>
+        </statement>
+        <solution><p>The decimal 6.4 means 6 feet and 4 <em>tenths</em> of a foot, but the 4 inches are 4 <em>twelfths</em> of a foot. That's <m>\tfrac13</m>, so the shelf is about 6.33 feet tall. Ask the student, <q>What would the chatbot say about 6 feet 11 inches?</q> It would have to write 6.11, which is less than 6.4, though the shelf is taller. The difference is small enough that you'd never notice it in the answer, and that's why it's worth asking <em>where</em> a number came from.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="wu-check">
+    <title>Check Yourself</title>
+
+    <exercise label="wu-check-inches">
+      <title>A tall order</title>
+      <statement><p>A climbing wall is 13 feet high. How many inches is that? <fillin mode="number" answer="156" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 12 inches for each of the 13 feet.</p></feedback></test>
+          <test><numcmp value="130"/><feedback><p>That would be right if a foot were 10 inches, as in metric. How many inches are in a foot?</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>You added 12 and 13. <em>Each</em> of the 13 feet turns into 12 inches.</p></feedback></test>
+          <test><numcmp value="39"/><feedback><p>You multiplied by 3, which would work for changing yards to feet.</p></feedback></test>
+          <feedback><p>Not yet. An inch is smaller than a foot, so should the number be larger or smaller than 13?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each foot trades for 12 inches: <m>13\times 12=156</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wu-check-direction">
+      <title>Going up</title>
+      <statement correct="yes"><p>True or false: when you change a measurement from milliliters to liters, the number gets smaller.</p></statement>
+      <feedback><p>It's true. A liter is much larger than a milliliter, so it takes fewer of them to make the same amount. The number is divided by 1000.</p></feedback>
+    </exercise>
+
+    <exercise label="wu-check-factor">
+      <title>Cancel it</title>
+      <statement><p>A snail travels 45 inches per hour. You want feet per hour. What should you multiply by?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\dfrac{12\text{ in}}{1\text{ ft}}</m></p></statement><feedback><p>This is equal to 1, but it puts inches on top a second time. Nothing cancels.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\dfrac{1\text{ ft}}{12\text{ in}}</m></p></statement><feedback><p>Yes. The inches cancel, and feet are left on top: 3.75 feet per hour.</p></feedback></choice>
+        <choice><statement><p><m>\dfrac{1\text{ in}}{12\text{ ft}}</m></p></statement><feedback><p>This isn't equal to 1. An inch and 12 feet are different lengths.</p></feedback></choice>
+        <choice><statement><p><m>\dfrac{60\text{ min}}{1\text{ h}}</m></p></statement><feedback><p>This one is for changing hours, and the hours are already what you want.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wu-check-match">
+      <title>Flat, or full?</title>
+      <statement><p>Match the amounts that are equal.</p></statement>
+      <cardsort>
+        <match><premise>1 square foot</premise><response order="2">144 square inches</response></match>
+        <match><premise>1 square yard</premise><response order="4">9 square feet</response></match>
+        <match><premise>1 cubic yard</premise><response order="1">27 cubic feet</response></match>
+        <match><premise>1 cubic foot</premise><response order="3">1728 cubic inches</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="wu-check-order">
+      <title>Line up the units</title>
+      <statement><p>Put these lengths in order, from shortest to longest.</p></statement>
+      <blocks>
+        <block order="4"><p>1 centimeter</p></block>
+        <block order="2"><p>1 inch</p></block>
+        <block order="6"><p>1 foot</p></block>
+        <block order="1"><p>1 meter</p></block>
+        <block order="5"><p>1 kilometer</p></block>
+        <block order="3"><p>1 mile</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="wu-check-wrong-way">
+      <title>How wrong?</title>
+      <statement><p>A recipe calls for 2 quarts of broth. A cook means to change that to cups, but divides by 4 instead of multiplying. The cook uses <fillin mode="number" answer="0.5" width="5"/> cups. The recipe really needed <fillin mode="number" answer="16" width="5"/> times as much as that.</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The first number is right: <m>2\div 4=0.5</m>.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>8 cups is what the recipe needed. The cook divided 2 by 4.</p></feedback></test>
+          <feedback><p>First blank: follow the cook's mistake, and divide 2 by 4.</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>The second number is right: 8 cups is 16 times half a cup.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>It's worse than that. Compare 8 cups with half a cup.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>8 is the number of <em>cups</em> the recipe needed. How many half cups is that?</p></feedback></test>
+          <feedback><p>Second blank: find the right number of cups, and then see how many times as large it is.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The cook used <m>2\div 4=0.5</m> cup, but 2 quarts is <m>2\times 4=8</m> cups. That's <m>8\div 0.5=16</m> times as much, which is <m>4\times 4</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wu-practice">
+    <title>Practice</title>
+
+    <exercise label="wu-four">
+      <statement><p>For each one, first say whether the number will go up or down. Then convert.</p>
+      <p>(a) <m>3\tfrac12</m> feet to inches.</p>
+      <p>(b) 96 ounces to pounds.</p>
+      <p>(c) 650 milliliters to liters.</p>
+      <p>(d) <m>2\tfrac14</m> hours to minutes.</p></statement>
+      <answer><p>(a) up, 42 inches; (b) down, 6 pounds; (c) down, 0.65 liter; (d) up, 135 minutes</p></answer>
+    </exercise>
+
+    <exercise label="wu-cocoa">
+      <statement><p>Forty campers will each get 1 cup of hot cocoa, and there should be enough for 8 of them to have seconds. The kitchen has jugs that hold 1 gallon. How many jugs do you need?</p></statement>
+      <answer><p>3 jugs</p></answer>
+      <solution><p>You need 48 cups. A gallon is 4 quarts, each quart is 2 pints, and each pint is 2 cups, so a gallon is <m>4\times 2\times 2=16</m> cups. Then <m>48\div 16=3</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wu-stage">
+      <statement>
+        <p>The shaded part of this diagram is a stage. Each small square is 1 square foot. Give the area of the stage in square feet, in square yards, and in square inches.</p>
+        <image source="img/ch13-stage.svg" width="85%"><shortdescription>Two square yards side by side, each cut into 9 square feet. One is all shaded, and the other has 6 of its 9 squares shaded.</shortdescription></image>
+      </statement>
+      <answer><p>15 square feet; <m>1\tfrac23</m> square yards; 2160 square inches</p></answer>
+      <solution><p>Count: <m>9+6=15</m> square feet. A square yard is 9 square feet, so <m>15\div 9=1\tfrac69=1\tfrac23</m> square yards. You can see it: one full square yard, and 6 of the 9 squares in the next. Each square foot is 144 square inches, and <m>15\times 144=2160</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wu-sprinter">
+      <statement><p>A sprinter runs 100 meters in 10 seconds. If the sprinter could keep that up for an hour, how many kilometers would they go? Is that faster or slower than a car at 25 miles per hour? (A mile is about 1.6 kilometers.)</p></statement>
+      <answer><p>36 kilometers; slower</p></answer>
+      <solution><p>That's 10 meters each second. An hour has <m>60\times 60=3600</m> seconds, so the distance is <m>36{,}000</m> meters, or 36 kilometers. The car goes about <m>25\times 1.6=40</m> kilometers in an hour, so the car wins, but not by much.</p></solution>
+    </exercise>
+
+    <exercise label="wu-orbiter">
+      <statement><p>Suppose a thruster gave the spacecraft a push of 100 pound-seconds. (That number is made up.) One program wrote down <q>100.</q> The other program read it as 100 newton-seconds. What should the number have been? Did the navigators think the push was stronger or weaker than it was? What could each program have done to prevent the mix-up?</p></statement>
+      <hint><p>A newton is smaller than a pound.</p></hint>
+      <solution><p>A newton is the smaller unit, so the number should have gone <em>up</em>, to about <m>100\times 4.45=445</m> newton-seconds. Reading it as 100 made the push look 4.45 times weaker than it was. If the first program had written <q>100 pound-seconds</q> and the second had checked the unit before using the number, the mistake would have shown itself right away.</p></solution>
+    </exercise>
+
+    <exercise label="wu-off-by">
+      <statement><p>Someone changes 30 inches to feet by <em>multiplying</em> by 12. What do they get? What should they have gotten? Explain why the answer is 144 times too big, and not 12 times too big.</p></statement>
+      <solution><p>They get 360 feet, and they should have gotten <m>2\tfrac12</m> feet. The number should have been divided by 12, and it was multiplied by 12 instead. Going from <m>\tfrac1{12}</m> of 30 up to 30 is one factor of 12. Going from 30 up to 12 times 30 is another. Together that's <m>12\times 12=144</m>, and <m>144\times 2\tfrac12=360</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wu-soil">
+      <statement><p>A school is filling garden beds that need 81 cubic feet of soil in all. A garden store sells it by the cubic yard. How many cubic yards should the school order? A volunteer says 27. Where did that number come from, and what would the delivery look like?</p></statement>
+      <answer><p>3 cubic yards</p></answer>
+      <solution><p>A cubic yard is 27 cubic feet, and <m>81\div 27=3</m>. The volunteer divided by 3, which is right for lengths. An order of 27 cubic yards would be 9 times too much, enough to bury the beds and a good part of the parking lot.</p></solution>
+    </exercise>
+
+    <exercise label="wu-meters">
+      <statement><p>In your fourth-grade class, a student measures a hallway as 3 meters and 5 centimeters, and writes 3.5 m. Another writes 35 cm. What did each one do? What single drawing or tool would help both of them?</p></statement>
+      <answer><p>It should be 3.05 m, or 305 cm.</p></answer>
+      <solution><p>The first student used the decimal point as a divider between two units. But the first place after the point is tenths of a meter, and 5 centimeters is only 5 hundredths. The second student pushed the 3 and the 5 together, without trading each meter for 100 centimeters. A meter stick, marked off in centimeters, helps both. Three full sticks are 300 centimeters, and then 5 more marks on a fourth stick make 305. Of the 100 marks on that last stick, 5 is <m>\tfrac5{100}=0.05</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wu-temperature">
+      <title><m>\star</m> The conversion that won't multiply</title>
+      <statement><p>Water freezes at <m>0^\circ</m> Celsius, which is <m>32^\circ</m> Fahrenheit. It boils at <m>100^\circ</m> Celsius, which is <m>212^\circ</m> Fahrenheit. A weather app says that it's <m>10^\circ</m> C today and will be <m>20^\circ</m> C tomorrow, <q>twice as warm!</q> Change both temperatures to Fahrenheit. Is it twice as warm in Fahrenheit? What makes temperature different from every other conversion in this section?</p></statement>
+      <hint><p>From freezing to boiling is 100 Celsius degrees, or 180 Fahrenheit degrees. How many Fahrenheit degrees go with 10 Celsius degrees?</p></hint>
+      <solution><p>Each 10 Celsius degrees match 18 Fahrenheit degrees. So <m>10^\circ</m> C is <m>32+18=50</m> degrees Fahrenheit, and <m>20^\circ</m> C is <m>32+36=68</m>. But 68 isn't twice 50, so <q>twice as warm</q> doesn't mean anything here. For lengths, weights and times, zero of one unit is zero of the other, so you can convert by multiplying. The two temperature scales start in different places, so you have to multiply <em>and</em> shift. (It's like measuring with two rulers when one of them is broken.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wu-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="wu-praxis-feet">
+      <statement><p>A trail is <m>2\tfrac14</m> miles long. How many feet is that? (1 mile = 5,280 feet) <fillin mode="number" answer="11880" width="8"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>10{,}560+1320=11{,}880</m>.</p></feedback></test>
+          <test><numcmp value="10560"/><feedback><p>That's 2 miles. Don't forget the quarter of a mile.</p></feedback></test>
+          <test><numcmp value="3960"/><feedback><p>That's 2.25 miles in <em>yards</em>. The question asks for feet.</p></feedback></test>
+          <test><numcmp value="11088"/><feedback><p>It looks as if you used 2.1 miles. As a decimal, <m>2\tfrac14</m> is 2.25.</p></feedback></test>
+          <feedback><p>Not yet. Find the number of feet in 2 miles and in <m>\tfrac14</m> mile, and put them together.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Two miles is <m>10{,}560</m> feet, and a quarter of a mile is <m>5280\div 4=1320</m> feet. Together, that's <m>11{,}880</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wu-praxis-carpet">
+      <statement><p>A reading corner has an area of 126 square feet. Carpet is priced by the square yard. How many square yards of carpet will cover it?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>14</p></statement><feedback><p>Yes. A square yard is 9 square feet, and <m>126\div 9=14</m>.</p></feedback></choice>
+        <choice><statement><p>42</p></statement><feedback><p>You divided by 3. A square yard is 3 feet long <em>and</em> 3 feet wide.</p></feedback></choice>
+        <choice><statement><p>378</p></statement><feedback><p>A square yard is larger than a square foot, so the number should go down.</p></feedback></choice>
+        <choice><statement><p>1,134</p></statement><feedback><p>The factor of 9 is right. Should you multiply or divide by it?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wu-praxis-speed">
+      <statement><p>A delivery van travels 45 miles per hour. Which expression gives its speed in feet per <em>minute</em>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\dfrac{45\times 60}{5280}</m></p></statement><feedback><p>Miles are turning into feet, which are smaller, so that step should multiply by 5280.</p></feedback></choice>
+        <choice><statement><p><m>45\times 5280\times 60</m></p></statement><feedback><p>A minute is shorter than an hour. In a minute, does the van go more feet or fewer?</p></feedback></choice>
+        <choice><statement><p><m>\dfrac{45\times 5280}{3600}</m></p></statement><feedback><p>That's feet per second. The question asks for feet per minute.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\dfrac{45\times 5280}{60}</m></p></statement><feedback><p>Yes. Miles become feet, and the hour is shared among 60 minutes: 3,960 feet per minute.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wu-praxis-student">
+      <statement><p>Asked to change 4,000 grams to kilograms, a student multiplies and gets 4,000,000 kilograms. Which question is most likely to help the student find the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>How many zeros are in 1000?</q></p></statement><feedback><p>The student used 1000 correctly as a number. The trouble is in the direction.</p></feedback></choice>
+        <choice><statement><p><q>Did you line up the digits when you multiplied?</q></p></statement><feedback><p>The multiplication is right. It just wasn't the thing to do.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>Which is heavier, a gram or a kilogram, and which would you need more of?</q></p></statement><feedback><p>Yes. It sends the student back to the size of the units, which decides whether the number goes up or down.</p></feedback></choice>
+        <choice><statement><p><q>Can you say the metric prefixes in order?</q></p></statement><feedback><p>A list of prefixes doesn't tell the student what happens to the number.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

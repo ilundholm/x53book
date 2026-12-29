@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Mean, Different Dinner</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+svg{display:block;background:#fff;border:1px solid #E8C9B2;border-radius:12px;width:100%;height:auto;margin:.4rem 0;user-select:none;-webkit-user-select:none}
+.row{margin:.4rem 0}select{flex:1 1 200px;min-width:0;max-width:100%}
+#todo{list-style:none;margin:.3rem 0;padding:0;min-height:4.4em}#todo li{padding-left:1.5em;text-indent:-1.5em}#todo b{display:inline-block;width:1.5em;text-indent:0;color:#1F6670}
+#todo li.yes{font-weight:600}
+svg g:focus-visible{outline:3px solid #1F6670;outline-offset:1px}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="dim">Eight people rated each restaurant from 0 to 10. Drag the dots. The triangle marks the mean.</p>
+  <div class="row"><label for="pick">Challenge</label><select id="pick"></select></div>
+  <ul id="todo" aria-live="polite"></ul>
+  <svg id="pic" viewBox="0 0 320 336" role="group" aria-label="Two dot plots with a box plot under each"></svg>
+  <div class="row"><button id="copy">Copy A to B</button><button id="reset">Start over</button>
+    <label class="chk"><input type="checkbox" id="four"> Number the quarters</label></div>
+</main>
+<script>
+// Two sets of eight ratings, 0 to 10, with live box plots. Quartiles are medians of the lower and upper halves. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, MAX = 10, TOP = [0, 168], BASE = 104;
+var START = [[4, 4, 5, 5, 5, 5, 6, 6], [2, 3, 4, 5, 5, 6, 7, 8]], data = [], NAME = ['A', 'B'];
+function X(v) { return 20 + 28 * v; }
+function sorted(l) { return l.slice().sort(function (a, b) { return a - b; }); }
+function median(l) { var h = l.length / 2; return l.length % 2 ? l[Math.floor(h)] : (l[h - 1] + l[h]) / 2; }
+function stats(l) {
+  var s = sorted(l), h = Math.floor(s.length / 2), a = median(s.slice(0, h)), b = median(s.slice(-h));
+  return { min: s[0], q1: a, med: median(s), q3: b, max: s[s.length - 1], range: s[s.length - 1] - s[0], iqr: b - a, mean: s.reduce(function (x, y) { return x + y; }, 0) / s.length };
+}
+function r2(v) { return String(+v.toFixed(2)); }
+function apart(a, b) { b = b.slice(); return a.filter(function (v) { var k = b.indexOf(v); if (k < 0) return true; b.splice(k, 1); return false; }).length; }
+function either(f) { return function (s, t) { return f(s) || f(t); }; }
+var GOALS = [
+  ['Same mean, different dinner', [
+    ['Both means are 5', function (s, t) { return s.mean === 5 && t.mean === 5; }],
+    ['One box is 8 or more wide', either(function (s) { return s.iqr >= 8; })],
+    ['The other box is 1 wide or less', either(function (s) { return s.iqr <= 1; })]]],
+  ['All whisker, no box', [
+    ['One restaurant has a range of 10', either(function (s) { return s.range === 10; })],
+    ['The same restaurant has a box 1 wide or less', either(function (s) { return s.range === 10 && s.iqr <= 1; })],
+    ['Its mean is still 5', either(function (s) { return s.range === 10 && s.iqr <= 1 && s.mean === 5; })]]],
+  ['Same box plot, different crowd', [
+    ['The two box plots match exactly', function (s, t) { return ['min', 'q1', 'med', 'q3', 'max'].every(function (k) { return s[k] === t[k]; }); }],
+    ['At least 5 of A\u2019s dots have no match in B', function () { return apart(data[0], data[1]) >= 5; }]]],
+  ['The mean escapes', [
+    ['A mean that isn\u2019t in its own box', either(function (s) { return s.mean < s.q1 || s.mean > s.q3; })]]],
+  ['Just play', []]];
+GOALS.forEach(function (g, i) { Kit.html('option', { value: String(i) }, $('pick'), g[0]); });
+
+var svg = $('pic'), panel = TOP.map(function (y0, k) {
+  var g = Kit.svg('g', { transform: 'translate(0 ' + y0 + ')' }, svg), p = { g: g };
+  if (k) Kit.svg('line', { x1: 0, x2: 320, y1: 0, y2: 0, stroke: '#E8C9B2' }, g);
+  p.name = Kit.svg('text', { x: 8, y: 19, 'font-size': 16, 'font-weight': 700, fill: c.orange }, g, NAME[k]);
+  p.say = Kit.svg('text', { x: 312, y: 18, 'font-size': 14.5, 'text-anchor': 'end', fill: c.ink }, g);
+  Kit.svg('line', { x1: 8, x2: 312, y1: BASE, y2: BASE, stroke: c.ink, 'stroke-width': 1.5 }, g);
+  for (var v = 0; v <= MAX; v++) {
+    Kit.svg('line', { x1: X(v), x2: X(v), y1: BASE, y2: BASE + 4, stroke: c.ink }, g);
+    Kit.svg('text', { x: X(v), y: BASE + 27, 'font-size': 14.5, 'text-anchor': 'middle', fill: c.ink }, g, v);
+  }
+  p.tri = Kit.svg('path', { d: 'M0 1L7 13L-7 13Z', fill: c.gold, stroke: c.ink, 'stroke-width': 1.2 }, g);
+  p.wL = Kit.svg('line', { y1: 149, y2: 149, stroke: c.ink, 'stroke-width': 2 }, g); p.wR = Kit.svg('line', { y1: 149, y2: 149, stroke: c.ink, 'stroke-width': 2 }, g);
+  p.eL = Kit.svg('line', { y1: 143, y2: 155, stroke: c.ink, 'stroke-width': 2 }, g); p.eR = Kit.svg('line', { y1: 143, y2: 155, stroke: c.ink, 'stroke-width': 2 }, g);
+  p.box = Kit.svg('rect', { y: 138, height: 22, fill: c.mint, stroke: c.ink, 'stroke-width': 1.6 }, g);
+  p.med = Kit.svg('line', { y1: 138, y2: 160, stroke: c.orange, 'stroke-width': 4 }, g);
+  p.dots = START[k].map(function (_, i) {
+    var d = Kit.svg('g', { role: 'slider', 'aria-label': 'Restaurant ' + NAME[k] + ', rating ' + (i + 1), 'aria-valuemin': 0, 'aria-valuemax': MAX }, g);
+    Kit.svg('rect', { x: -14, width: 28, fill: 'transparent' }, d);
+    Kit.svg('circle', { r: 9.3, stroke: c.ink, 'stroke-width': 1.3 }, d); Kit.svg('text', { y: 4.9, 'font-size': 13.5, 'font-weight': 700, 'text-anchor': 'middle' }, d);
+    Kit.drag(d, { move: function (x) { put(k, i, Math.round((x - 20) / 28)); }, key: function (dx, dy) { put(k, i, data[k][i] + (dx || -dy)); } });
+    return d;
+  });
+  return p;
+});
+function put(k, i, v) { v = Math.max(0, Math.min(MAX, v)); if (v !== data[k][i]) { data[k][i] = v; draw(); } }
+function at(e, o) { for (var k in o) e.setAttribute(k, o[k]); }
+var FILL = [c.peach, c.white, c.mint, c.gold];
+function draw() {
+  var num = $('four').checked, st = data.map(stats);
+  panel.forEach(function (p, k) {
+    var s = st[k], seen = {}, many = {}; data[k].forEach(function (v) { many[v] = (many[v] || 0) + 1; });
+    data[k].map(function (v, i) { return [v, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (o, place) {
+      var v = o[0], d = p.dots[o[1]], n = seen[v] = (seen[v] || 0) + 1, step = Math.min(19.5, 61 / Math.max(1, many[v] - 1)), q = Math.floor(place / 2);
+      at(d, { transform: 'translate(' + X(v) + ' ' + (BASE - 10.5 - step * (n - 1)) + ')', 'aria-valuenow': v });
+      at(d.firstChild, { y: -step / 2 - (n === many[v] ? 6 : 0), height: step + (n === many[v] ? 6 : 0) });
+      d.children[1].setAttribute('fill', num ? FILL[q] : c.peach); d.lastChild.textContent = num ? q + 1 : '';
+    });
+    p.say.textContent = 'mean ' + r2(s.mean) + ',  range ' + s.range + ',  IQR ' + r2(s.iqr);
+    p.tri.setAttribute('transform', 'translate(' + X(s.mean).toFixed(2) + ' ' + BASE + ')');
+    at(p.wL, { x1: X(s.min), x2: X(s.q1) }); at(p.wR, { x1: X(s.q3), x2: X(s.max) }); at(p.eL, { x1: X(s.min), x2: X(s.min) }); at(p.eR, { x1: X(s.max), x2: X(s.max) });
+    at(p.box, { x: X(s.q1), width: Math.max(.5, X(s.q3) - X(s.q1)) }); at(p.med, { x1: X(s.med), x2: X(s.med) });
+  });
+  Kit.clear($('todo'));
+  var g = GOALS[+$('pick').value][1], all = g.length;
+  g.forEach(function (t) { var ok = t[1](st[0], st[1]); if (ok) all--; var li = Kit.html('li', { class: ok ? 'yes' : 'no' }, $('todo')); Kit.html('b', {}, li, ok ? '\u2713' : '\u25CB'); li.appendChild(document.createTextNode(t[0])); });
+  if (!g.length) Kit.html('li', { style: 'padding:0;text-indent:0' }, $('todo'), 'No goal. What\u2019s the strangest box plot you can make?');
+  else if (!all) Kit.html('li', { style: 'padding:0;text-indent:0' }, $('todo'), 'You did it. Can you find a different way?');
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('copy').onclick = function () { data[1] = data[0].slice(); draw(); };
+$('reset').onclick = function () { data = START.map(function (l) { return l.slice(); }); draw(); };
+$('pick').onchange = draw; $('four').onchange = draw;
+$('reset').onclick();
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(41), keep = data.map(function (l) { return l.slice(); }), p0 = $('pick').value, f0 = $('four').checked;
+  $('four').checked = true;
+  function marks() { return [].map.call($('todo').querySelectorAll('b'), function (b) { return b.textContent === '\u2713'; }); }
+  function set(a, b) { data = [a.slice(), b.slice()]; draw(); }
+  for (var t = 0; t < 500; t++) {
+    var L = [0, 1].map(function () { var a = r.int(0, 10), b = r.int(a, 10), l = []; for (var i = 0; i < 8; i++) l.push(r.int(a, b)); return l; });
+    set(L[0], L[1]); $('pick').value = t % 4; draw();
+    var k = r.int(0, 1), i = r.int(0, 7), was = data[k][i], right = r() < .5;
+    panel[k].dots[i].dispatchEvent(new KeyboardEvent('keydown', { key: right ? 'ArrowRight' : 'ArrowLeft' }));
+    if (data[k][i] !== Math.max(0, Math.min(10, was + (right ? 1 : -1)))) bad.push('arrow key from ' + was);
+    data.map(function (l) {                              // straight from the definition: the value with exactly n others in line before it
+      var s = l.map(function (v, i) { return v * 100 + i; });
+      var place = function (n) { return Math.floor(s.filter(function (v) { return s.filter(function (w) { return w < v; }).length === n; })[0] / 100); };
+      return { min: place(0), q1: (place(1) + place(2)) / 2, med: (place(3) + place(4)) / 2, q3: (place(5) + place(6)) / 2, max: place(7) };
+    }).forEach(function (o, k) {
+      var p = panel[k], v = function (e, a) { return (+e.getAttribute(a) - 20) / 28; }, near = function (a, b) { return Math.abs(a - b) < 1e-9; };
+      if (!near(v(p.eL, 'x1'), o.min) || !near(v(p.box, 'x'), o.q1) || !near(v(p.med, 'x1'), o.med) || !near(v(p.wR, 'x1'), o.q3) || !near(v(p.eR, 'x1'), o.max)) bad.push('box plot of ' + data[k]);
+      var m = (o.min + 2 * o.q1 + 2 * o.med + 2 * o.q3 + o.max) / 8, txt = 'mean ' + (+m.toFixed(2)) + ',  range ' + (o.max - o.min) + ',  IQR ' + (o.q3 - o.q1);
+      if (p.say.textContent !== txt) bad.push(p.say.textContent + ' should be ' + txt);
+      var four = [0, 0, 0, 0]; p.dots.forEach(function (d) {
+        var q = +d.lastChild.textContent, x = (+/\(([\d.]+)/.exec(d.getAttribute('transform'))[1] - 20) / 28; four[q - 1]++;
+        if (x < [o.min, o.q1, o.med, o.q3][q - 1] - 1e-9 || x > [o.q1, o.med, o.q3, o.max][q - 1] + 1e-9) bad.push('quarter ' + q + ' holds ' + x);
+      });
+      if (four.join() !== '2,2,2,2') bad.push('quarters ' + four);
+    });
+  }
+  [[0, [5, 5, 5, 5, 5, 5, 5, 5], [0, 0, 1, 1, 9, 9, 10, 10]], [1, [0, 5, 5, 5, 5, 5, 5, 10], [1, 1, 1, 1, 1, 1, 1, 1]], [2, [0, 2, 2, 5, 5, 8, 8, 10], [0, 1, 3, 3, 7, 7, 9, 10]], [3, [0, 5, 5, 5, 5, 5, 5, 5], [4, 4, 5, 5, 5, 5, 6, 6]]].forEach(function (g) {
+    $('pick').value = g[0]; set(g[1], g[2]); if (marks().indexOf(false) >= 0) bad.push('a solution to ' + GOALS[g[0]][0] + ' was turned down');
+    $('reset').click(); if (marks().indexOf(false) < 0) bad.push(GOALS[g[0]][0] + ' is solved at the start');
+  });
+  $('pick').value = 2; $('copy').click(); if (data[0].join() !== data[1].join() || marks().join() !== 'true,false') bad.push('copy');
+  data = keep; $('pick').value = p0; $('four').checked = f0; draw(); return bad;
+};
+</script>
+</body>
+</html>

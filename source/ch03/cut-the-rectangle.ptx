@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-cut-the-rectangle">
+  <title>Cut the Rectangle</title>
+
+  <introduction>
+    <p>Quick, what's <m>7\times 18</m>? If your mind just went blank, that happens to nearly everybody. You don't need to know more facts. You need one cut in the right place.</p>
+  </introduction>
+
+  <subsection xml:id="ctr-play">
+    <title>Play</title>
+
+    <exploration xml:id="ctr-play-cut" label="ctr-play-cut">
+      <title>One good cut</title>
+      <introduction>
+        <p>Here are 7 rows of 18 tiles. Drag the round handles to cut the rectangle down or across. (Drag a cut to the edge to get rid of it.) Work out each piece yourself, and then tap it to count its tiles.</p>
+        <figure xml:id="ctr-fig-cut">
+          <caption>Cut the Rectangle</caption>
+          <interactive xml:id="ctr-int-cut" label="ctr-int-cut" iframe="widgets/cut-the-rectangle.html" width="100%" aspect="1:1">
+            <shortdescription>A rectangle of tiles with one cut down and one cut across that you can drag, and pieces you tap to count</shortdescription>
+            <static>
+              <p>On grid paper, outline 7 rows of 18 squares. Draw one line, along the grid, that cuts it into two rectangles you can multiply in your head. Find both and add. Then outline 21 rows of 51. Shade 20 rows of 50 in one corner and a single square in the opposite corner. What's left?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>The first cut makes <m>7\times 5</m> and <m>7\times 13</m>. Not much help. Move it until you could do both pieces in your head in a few seconds. Where did you put it? Compare with a friend's.</p></statement>
+        <hint><p>Which rows would be quickest to multiply by 7?</p></hint>
+        <answer><p>Many people cut 18 into 10 and 8: <m>70+56=126</m>. You might also like 9 and 9, <m>63+63</m>, or a cut across.</p></answer>
+      </task>
+      <task>
+        <statement><p>Count every piece. Then, with everything still counted, drag the cut back and forth. What changes? What doesn't? Why?</p></statement>
+        <answer><p>The pieces and their products change, but the sum stays 126. A cut doesn't add or remove any tiles.</p></answer>
+      </task>
+      <task>
+        <statement><p>Switch to <m>21\times 51</m>. A post online says, <q>Easy! <m>20\times 50</m> is 1000, and <m>1\times 1</m> is 1, so it's 1001.</q> Cut the rectangle so that you can see those two pieces, and count only those two. What does the picture say?</p></statement>
+        <hint><p>Cut 51 into 50 and 1, and cut 21 into 20 and 1.</p></hint>
+        <answer><p>Two long, thin pieces haven't been counted.</p></answer>
+      </task>
+      <task>
+        <statement><p>Those two strips look like almost nothing. Before you tap them, guess how many tiles they have altogether. What's the real product?</p></statement>
+        <answer><p>They have <m>20+50=70</m> tiles. The product is <m>1001+70=1071</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Press <q>Surprise me</q> and challenge somebody. One of you uses a calculator, and the other uses cuts. (The cutter gets to be proud either way.)</p></statement>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="ctr-why">
+    <title>Why are you allowed to cut?</title>
+
+    <p>Think about groups. <m>7\times 18</m> is 7 groups of 18. Split each group into a 10 and an 8. You now have 7 groups of 10 and 7 groups of 8, and it's all still there.</p>
+
+    <figure xml:id="ctr-fig-eighteen">
+      <caption>7 rows of 18 are 7 rows of 10 and 7 rows of 8</caption>
+      <image source="img/ch03-cut18.svg" width="92%">
+        <shortdescription>A 7 by 18 rectangle of tiles cut into 7 by 10, with 70 tiles, and 7 by 8, with 56 tiles</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="ctr-thm-distribute">
+      <title>The distributive property</title>
+      <statement><p><idx>distributive property</idx>For any whole numbers <m>a</m>, <m>b</m> and <m>c</m>,
+        <md>a\times (b+c)=a\times b + a\times c.</md></p></statement>
+      <proof>
+        <p>Make a rectangle of tiles with <m>a</m> rows and <m>b+c</m> tiles in each row. It has <m>a\times (b+c)</m> tiles. Now cut every row after its first <m>b</m> tiles, with one straight cut down. On one side are <m>a</m> rows of <m>b</m>. On the other side are <m>a</m> rows of <m>c</m>. Cutting doesn't change the number of tiles, so the two pieces together have the same number as the whole.</p>
+      </proof>
+    </theorem>
+
+    <p>You can cut the rows apart, too. A cut across turns 23 rows into 20 rows and 3 rows, so <m>23\times 47</m> is <m>20\times 47</m> and <m>3\times 47</m> together. It's the same property, turned sideways.</p>
+
+    <p>Notice that this property connects two operations. The properties in <xref ref="sec-break-it-to-make-it" text="title"/> were only about multiplying. This one tells you how multiplying gets along with adding. It's what lets you build a hard product from easier ones.</p>
+
+    <p>It works for taking away as well. For <m>6\times 49</m>, you could cut 49 into 40 and 9. But 49 is <em>almost</em> 50. So take 6 rows of 50 and remove one tile from each row.</p>
+
+    <figure xml:id="ctr-fig-nearly">
+      <caption><m>6\times 49=6\times 50-6\times 1=300-6=294</m></caption>
+      <image source="img/ch03-nearly.svg" width="92%">
+        <shortdescription>6 rows of 50 tiles with the last tile of each row marked to be taken away, leaving 6 rows of 49</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="ctr-ex-tickets">
+      <title>Tickets and fees</title>
+      <statement><p>Eight friends each buy a concert ticket for 45 dollars and pay a 7-dollar service fee. Find the total in two different ways, and explain what each way counts.</p></statement>
+      <solution><p>One way is by person. Each pays <m>45+7=52</m> dollars, and <m>8\times 52=416</m>. The other is by kind of charge. The tickets cost <m>8\times 45=360</m>, the fees cost <m>8\times 7=56</m>, and <m>360+56=416</m>. The distributive property says that these have to agree. (It also shows you how much of your evening went to fees.)</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="ctr-four">
+    <title>What if both numbers have two digits?</title>
+
+    <p>Take <m>23\times 47</m>. Before you calculate, <em>estimate</em>. It's near <m>20\times 50=1000</m>. So if you end up with 235 or 9,000, something went wrong. An estimate takes five seconds, and it's the best mistake detector there is.</p>
+
+    <p>Now cut both ways: 47 into 40 and 7, and 23 into 20 and 3.</p>
+
+    <figure xml:id="ctr-fig-four">
+      <caption>23 rows of 47, cut into four pieces</caption>
+      <image source="img/ch03-four.svg" width="95%">
+        <shortdescription>A 23 by 47 rectangle cut into 20 by 40 with 800, 20 by 7 with 140, 3 by 40 with 120, and 3 by 7 with 21</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>area model</idx><idx>partial products</idx>A drawing like this is an <term>area model</term>. The numbers in its pieces are called <term>partial products</term>, and they add up to the whole:
+      <md>800+140+120+21=1081.</md></p>
+
+    <p>Why is <m>20\times 40</m> equal to 800? It's 2 tens times 4 tens. Ten tens make a hundred, so that's <m>2\times 4=8</m> <em>hundreds</em>. Each piece is a one-digit fact, along with a size.</p>
+
+    <p>Every digit of 23 has to meet every digit of 47. That's four meetings, so there are four pieces. The post online held only two of the meetings. The strips it forgot are only 1 tile wide, but they have 70 tiles in them, so the product is 1071.</p>
+
+    <figure xml:id="ctr-fig-missed">
+      <caption>What <q>1001</q> leaves out of <m>21\times 51</m></caption>
+      <image source="img/ch03-missed.svg" width="92%">
+        <shortdescription>A 21 by 51 rectangle. The 20 by 50 part and one corner tile are shaded, and strips of 20 and 50 tiles are not.</shortdescription>
+      </image>
+    </figure>
+  </subsection>
+
+  <subsection xml:id="ctr-algorithm">
+    <title>Where are those pieces in the method I learned?</title>
+
+    <p><idx><h>standard algorithm</h><h>for multiplication</h></idx>An <term>algorithm</term> is a step-by-step method that works every time. The one you probably learned is called the standard algorithm. On the right below, it has two rows and that suspicious zero. Compare it with the four pieces.</p>
+
+    <figure xml:id="ctr-fig-algorithm">
+      <caption>Four partial products, and the same four squeezed into two rows</caption>
+      <image source="img/ch03-algorithm.svg" width="95%">
+        <shortdescription>47 times 23 two ways. 21 and 120 combine into the row 141. 140 and 800 combine into the row 940. Both total 1081.</shortdescription>
+      </image>
+    </figure>
+
+    <p>The first row, 141, is <m>3\times 47</m>. That's the bottom two pieces of the rectangle. You find <m>3\times 7=21</m>, write the 1, and save the 2 tens to add to the 12 tens from <m>3\times 40</m>.</p>
+
+    <p>The second row, 940, is <m>20\times 47</m>. That's the top two pieces. And now the zero has an explanation. In this row, you're not multiplying by 2. You're multiplying by 20, or 2 <em>tens</em>. Every partial product here is a number of tens, so there are no loose ones. That's what the zero says.</p>
+
+    <p>So the algorithm is one cut across, with some clever bookkeeping. It's quick and it saves paper, but it hides the pieces. That's why many teachers start with the area model, move on to partial products, and get to the short form last, when children can say what every digit in it means.</p>
+  </subsection>
+
+  <subsection xml:id="ctr-lens">
+    <title>Teacher's Lens</title>
+    <p>A wrong product usually has a right idea inside it. Get out a rectangle, and ask the student which tiles have been counted.</p>
+
+    <activity xml:id="ctr-lens-tiles" label="ctr-lens-tiles">
+      <title>Which tiles got lost?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo says that <m>24\times 53=1012</m>. He explains, <q><m>20\times 50</m> is 1000 and <m>4\times 3</m> is 12. It works for adding, so why not?</q></p></stack>
+          </sidebyside>
+          <p>Theo's question deserves an answer. Why <em>does</em> the plan work for <m>24+53</m>? What would you have him do next?</p>
+        </statement>
+        <solution><p>In <m>24+53</m>, each part gets used once: tens with tens, ones with ones, <m>70+7=77</m>. In <m>24\times 53</m>, there are 24 whole rows of 53, so every part of 24 has to meet every part of 53. Have him sketch a rectangle, cut it both ways, and shade the two pieces he found. The unshaded ones are <m>20\times 3=60</m> and <m>4\times 50=200</m>, so the product is <m>1012+260=1272</m>. Theo does know how to break numbers apart by place value and multiply tens by tens. He just needs to see the whole rectangle.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo does <m>7\times 18</m> in his head: <q>18 is almost 20. 7 times 20 is 140. Take off the extra 2. It's 138.</q></p></stack>
+          </sidebyside>
+          <p>What's good about Milo's plan? What did he miss? What picture or story would let him fix it himself?</p>
+        </statement>
+        <solution><p>Going up to 20 is an excellent plan. But he took away 2 only once, when <em>every one</em> of the 7 rows is 2 too long. He should subtract <m>7\times 2=14</m>, for 126. Draw 7 rows of 20 and ask him to cross out the extra tiles. Or tell a story: <q>7 people each paid 20 dollars for something that cost 18. How much change do we owe altogether?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>For <m>23\times 47</m>, Rosa writes 141, then 94 lined up right under it, and gets 235. She says, <q>I always forget the rule about the zero.</q></p></stack>
+          </sidebyside>
+          <p>A classmate offers to help: <q>Just put a zero there. It's a placeholder. That's how you do it.</q> Why might Rosa forget again next week? What two things would you ask her?</p>
+        </statement>
+        <solution><p>The classmate gave her the same thing she already had, a rule without a reason, and those are easy to forget. First, ask for an estimate: <q>About how much is 20 times 47? Could the answer be 235?</q> Second, ask about the 2 in 23: <q>What's it worth? So what were you multiplying by when you got 94?</q> She found 2 forty-sevens but needed 20 of them, which is 94 <em>tens</em>, or 940. Everything else she did was right. If she knows that the second row counts tens, she won't need to remember the zero.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="ctr-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ctr-check-piece">
+      <title>The missing piece</title>
+      <statement><p>To find <m>36\times 52</m>, a friend cuts a rectangle into four pieces. Three of them are 1500, 60 and 300. How many tiles are in the fourth piece? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The missing piece is <m>6\times 2</m>, and the whole product is 1872.</p></feedback></test>
+          <test><numcmp value="1872"/><feedback><p>That's the whole product. How many of its tiles aren't in the three pieces?</p></feedback></test>
+          <test><numcmp value="1860"/><feedback><p>That's the total of the three pieces you were given. Which piece of the rectangle isn't there?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>It looks as if you added 6 and 2. The piece has 6 rows of 2.</p></feedback></test>
+          <feedback><p>Not yet. Cut 36 into 30 and 6, and 52 into 50 and 2. Which two parts haven't met?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>30\times 50=1500</m>, <m>30\times 2=60</m> and <m>6\times 50=300</m>. The one that's missing is <m>6\times 2=12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-check-cuts">
+      <title>Legal cuts</title>
+      <statement><p>Which of these are equal to <m>8\times 27</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>8\times 20+8\times 7</m></p></statement><feedback><p>Yes. This cuts 27 into 20 and 7.</p></feedback></choice>
+        <choice><statement><p><m>8\times 20+7</m></p></statement><feedback><p>The 7 is here only once. How many rows need their 7?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>8\times 30-8\times 3</m></p></statement><feedback><p>Yes. Make every row 30, and then take 3 off each of the 8 rows.</p></feedback></choice>
+        <choice><statement><p><m>8\times 30-3</m></p></statement><feedback><p>This takes 3 off one row. All 8 rows were 3 too long.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>5\times 27+3\times 27</m></p></statement><feedback><p>Yes. This cuts across: 5 rows and 3 rows.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ctr-check-second">
+      <title>That second row</title>
+      <statement>
+        <p>In the standard algorithm for <m>64\times 38</m>, with 38 written on top, what does the <em>second</em> row stand for?</p>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p><m>6\times 38</m></p></statement><feedback><p>That's what the steps feel like. But what is the 6 in 64 worth?</p></feedback></choice>
+        <choice><statement><p><m>4\times 38</m></p></statement><feedback><p>That's the first row, from the ones digit of 64.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>60\times 38</m></p></statement><feedback><p>Yes. The 6 means 6 tens, so the row is 228 tens, or 2280.</p></feedback></choice>
+        <choice><statement><p><m>64\times 30</m></p></statement><feedback><p>That would be a cut <em>down</em>, through the 38. The algorithm cuts across, through the 64.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ctr-check-match">
+      <title>Find the friendly cut</title>
+      <statement><p>Match each product with a quick way to do it.</p></statement>
+      <cardsort>
+        <match><premise><m>9\times 12</m></premise><response order="2"><m>90+18</m></response></match>
+        <match><premise><m>5\times 99</m></premise><response order="3"><m>500-5</m></response></match>
+        <match><premise><m>4\times 26</m></premise><response order="4"><m>80+24</m></response></match>
+        <match><premise><m>3\times 58</m></premise><response order="1"><m>180-6</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="ctr-check-estimate">
+      <title>Smell test</title>
+      <statement><p>A phone calculator says that <m>48\times 61</m> is 29,280. Without finding the exact product, what can you say?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It's right, because calculators don't make mistakes.</p></statement><feedback><p>Calculators don't, but thumbs do. About how big is <m>50\times 60</m>?</p></feedback></choice>
+        <choice><statement><p>It's too small by about a tenth.</p></statement><feedback><p>Estimate with <m>50\times 60</m>. Is 29,280 smaller or larger than that?</p></feedback></choice>
+        <choice><statement><p>It could be right, because it ends in 0.</p></statement><feedback><p>The ones digits are 8 and 1, so the product has to end in 8. The size is a clue, too: what's <m>50\times 60</m>?</p></feedback></choice>
+        <choice correct="yes"><statement><p>It's about ten times too big.</p></statement><feedback><p>Yes. <m>50\times 60=3000</m>, so the answer should be near 3,000. Somebody probably hit an extra key.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ctr-check-true">
+      <title>One rule for all?</title>
+      <statement correct="no"><p>True or false: <m>5\times (6\times 7)</m> is equal to <m>(5\times 6)\times (5\times 7)</m>.</p></statement>
+      <feedback><p>It's false. The left side is 210 and the right side is 1050. You hand out the 5 to each part of a <em>sum</em>, because every row has both parts in it. In <m>5\times(6\times 7)</m> there's no sum to split, and the 5 should be used only once.</p></feedback>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="ctr-practice">
+    <title>Practice</title>
+
+    <exercise label="ctr-head">
+      <statement><p>Find each product in your head with one cut, or by going a little too far and coming back. Write down what you did.</p><p><ol marker="(a)">
+        <li><p><m>8\times 23</m></p></li>
+        <li><p><m>6\times 98</m></p></li>
+        <li><p><m>15\times 14</m></p></li>
+        <li><p><m>21\times 35</m></p></li>
+      </ol></p></statement>
+      <answer><p>(a) 184; (b) 588; (c) 210; (d) 735</p></answer>
+      <solution><p>Here's one way for each. (a) <m>160+24</m>. (b) <m>600-12</m>. (c) 10 rows of 14 and 5 rows of 14: <m>140+70</m>. (d) 20 rows of 35 and 1 more row: <m>700+35</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-puzzle">
+      <statement>
+        <p>Some of the numbers have fallen off this area model. Find all the missing ones. What product was somebody working out, and what does it equal?</p>
+        <image source="img/ch03-puzzle.svg" width="85%"><shortdescription>A rectangle in four pieces. Top edge: 20 and unknown. Left edge: unknown and 4. Top left has 200 tiles, bottom right 24.</shortdescription></image>
+      </statement>
+      <hint><p>Start with the 200. How many rows of 20 is that?</p></hint>
+      <solution><p>200 tiles is 10 rows of 20, so the left edge is 10 and 4. The 24 tiles in 4 rows make 6 in each row, so the top edge is 20 and 6. The missing pieces are <m>10\times 6=60</m> and <m>4\times 20=80</m>. The product is <m>14\times 26=200+60+80+24=364</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-draw">
+      <statement><p>Draw an area model for <m>34\times 26</m>, cut into tens and ones. Write the four partial products. Then do the standard algorithm with 26 on top, and shade the part of your rectangle that goes with each row.</p></statement>
+      <solution><p>The pieces are <m>30\times 20=600</m>, <m>30\times 6=180</m>, <m>4\times 20=80</m> and <m>4\times 6=24</m>, for a total of 884. The first row of the algorithm is <m>4\times 26=104</m>, the bottom two pieces. The second row is <m>30\times 26=780</m>, the top two pieces. And <m>104+780=884</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-zeros">
+      <statement><p>A student says, <q>For <m>40\times 60</m>, do 4 times 6 and stick on two zeros.</q> It gives the right answer. Explain why, using tens and hundreds. Then find <m>50\times 60</m>. Why does that answer have <em>three</em> zeros?</p></statement>
+      <solution><p>4 tens times 6 tens is 24 groups of ten tens, or 24 hundreds, which is 2400. For <m>50\times 60</m>, you get <m>5\times 6=30</m> hundreds, or 3000. Two of the zeros say <q>hundreds,</q> and the third was already part of the 30. A student who counts zeros without knowing where they come from may decide that 3000 has one too many and cross it out.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-grades">
+      <statement><p>A fourth grader works out <m>52\times 38</m> and gets 266. The work shows a row of 76 and a row of 190, both lined up on the right.</p><p><ol marker="(a)">
+        <li><p>How could an estimate have warned the student?</p></li>
+        <li><p>Where did 76 and 190 come from? What went wrong?</p></li>
+        <li><p>What would you ask the student to draw?</p></li>
+      </ol></p></statement>
+      <hint><p>The student wrote 38 on top and multiplied by the digits of 52.</p></hint>
+      <solution><p>(a) <m>50\times 40=2000</m>, so 266 is far too small.</p>
+      <p>(b) <m>76=2\times 38</m> and <m>190=5\times 38</m>. The 5 in 52 is worth 50, so the second row should be 1900, and <m>76+1900=1976</m>.</p>
+      <p>(c) Ask for a rectangle with one side cut into 50 and 2. The big piece has 50 rows of 38. Could that be only 190 tiles?</p></solution>
+    </exercise>
+
+    <exercise label="ctr-story">
+      <statement><p>Write a story about real people for <m>12\times 35+12\times 4</m>. Then write the same total with the 12 appearing only once. What does each version count? What's the total?</p></statement>
+      <solution><p>One answer: 12 people sign up for a rafting trip. Each pays 35 dollars for the trip and 4 dollars to rent a dry bag. The first version finds the total for trips, <m>420</m>, and the total for bags, <m>48</m>. The second version is <m>12\times (35+4)=12\times 39</m>, which finds what each person pays and then counts 12 people. Either way, it's 468 dollars.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-six">
+      <statement><p>How many partial products will <m>21\times 132</m> have if you cut both numbers by place value? Explain how you know before you find them. Then find the product.</p></statement>
+      <answer><p>6 partial products; 2772</p></answer>
+      <solution><p>Each of the 2 parts of 21 meets each of the 3 parts of 132, so the rectangle has 2 rows of 3 pieces: 6. They're <m>20\times 100=2000</m>, <m>20\times 30=600</m>, <m>20\times 2=40</m>, <m>1\times 100=100</m>, <m>1\times 30=30</m> and <m>1\times 2=2</m>. The total is 2772.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-choose">
+      <statement><p>You have one problem to introduce fifth graders to the idea of going too far and coming back. Would you choose <m>7\times 34</m>, <m>7\times 39</m> or <m>7\times 50</m>? Explain your choice, and say why the other two aren't as good for this purpose.</p></statement>
+      <solution><p><m>7\times 39</m>. It's one short of 40, so <m>280-7=273</m> is much less work than <m>210+63</m>, and students can feel the difference. For <m>7\times 34</m>, going up to 40 means taking away <m>7\times 6=42</m>, which is no better than cutting into 30 and 4. And <m>7\times 50</m> is friendly already, so there's nothing to fix.</p></solution>
+    </exercise>
+
+    <exercise label="ctr-reverse">
+      <title><m>\star</m> Backward twins</title>
+      <statement><p>Check that <m>12\times 42</m> and <m>21\times 24</m> are equal, even though all the digits have been reversed. Then try <m>13\times 42</m> and <m>31\times 24</m>. Draw area models to find out why the first pair matches and the second doesn't. Then find another pair that matches.</p></statement>
+      <hint><p>In all four rectangles, find the two pieces that are tens times ones. Do they change when you reverse the digits? Which pieces do?</p></hint>
+      <solution>
+        <p><m>12\times 42=504=21\times 24</m>, but <m>13\times 42=546</m> and <m>31\times 24=744</m>.</p>
+        <p>Look at the four pieces. For <m>12\times 42</m>, they're 400, 20, 80 and 4. For <m>21\times 24</m>, they're 400, 80, 20 and 4. Reversing the digits always leaves the two middle pieces alone, apart from trading their places. In each one, a tens digit meets a ones digit, and that's still true afterward. What does change is that the tens digits and the ones digits switch jobs. So the products match when the two tens digits have the same product as the two ones digits. Here <m>1\times 4=2\times 2</m>. In the second pair, <m>1\times 4</m> isn't equal to <m>3\times 2</m>.</p>
+        <p>To make another pair, choose digits with that property. Since <m>1\times 6=3\times 2</m>, try <m>13\times 62=806=31\times 26</m>. Since <m>2\times 6=4\times 3</m>, try <m>24\times 63=1512=42\times 36</m>.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="ctr-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ctr-praxis-property">
+      <statement><p>A student finds <m>6\times 34</m> by adding <m>6\times 30</m> and <m>6\times 4</m>. Which property is the student using?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>the associative property of multiplication</p></statement><feedback><p>That one is about which pair of <em>factors</em> to multiply first. Here 34 was split into a sum.</p></feedback></choice>
+        <choice><statement><p>the commutative property of multiplication</p></statement><feedback><p>That one is about switching the order of the factors, and nothing was switched.</p></feedback></choice>
+        <choice correct="yes"><statement><p>the distributive property</p></statement><feedback><p>Yes: <m>6\times (30+4)=6\times 30+6\times 4</m>.</p></feedback></choice>
+        <choice><statement><p>the identity property of multiplication</p></statement><feedback><p>That one is about multiplying by 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ctr-praxis-model">
+      <statement><p>An area model for <m>45\times 27</m> is cut by place value into four pieces. Which list shows the number of square units in the pieces?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>8, 28, 10, 35</p></statement><feedback><p>These are the one-digit facts. What are the 4 and the 2 worth?</p></feedback></choice>
+        <choice correct="yes"><statement><p>800, 280, 100, 35</p></statement><feedback><p>Yes: <m>40\times 20</m>, <m>40\times 7</m>, <m>5\times 20</m> and <m>5\times 7</m>.</p></feedback></choice>
+        <choice><statement><p>80, 280, 100, 35</p></statement><feedback><p>Check the largest piece. 4 tens times 2 tens is 8 of what?</p></feedback></choice>
+        <choice><statement><p>800, 47, 25, 35</p></statement><feedback><p>800 and 35 are right. In the other two pieces, the sides were added when they should have been multiplied.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ctr-praxis-error">
+      <statement><p>A student writes <m>62\times 31=1802</m>. Which reasoning most likely led to this answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student left the zero out of the second row of the standard algorithm.</p></statement><feedback><p>That would give <m>62+186=248</m>, or something else much smaller.</p></feedback></choice>
+        <choice><statement><p>The student added 62 and 31 in place of multiplying.</p></statement><feedback><p>That would give 93.</p></feedback></choice>
+        <choice><statement><p>The student rounded both numbers to the nearest ten and stopped.</p></statement><feedback><p>That would give 1800. Where did the 2 come from?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student multiplied tens by tens and ones by ones, and left out the other two partial products.</p></statement><feedback><p>Yes: <m>60\times 30+2\times 1=1802</m>. The missing pieces are <m>60\times 1</m> and <m>2\times 30</m>, and the product is 1922.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ctr-praxis-number">
+      <statement><p>To find <m>9\times 48</m>, a student starts with <m>9\times 50=450</m>. What number should the student subtract from 450? <fillin mode="number" answer="18" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Each of the 9 groups is 2 too big, so subtract <m>9\times 2</m>. That leaves 432.</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>Each <em>group</em> is 2 too big. How many groups are there?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That would fix 1 extra in each group. How far is 48 from 50?</p></feedback></test>
+          <test><numcmp value="432"/><feedback><p>That's the final answer. What did you subtract to get there?</p></feedback></test>
+          <feedback><p>Not yet. Picture 9 rows of 50. How many extra tiles are in each row?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>9\times 50-9\times 2=450-18=432</m></p></solution>
+    </exercise>
+  </exercises>
+</section>

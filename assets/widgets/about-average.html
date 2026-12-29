@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance the Beam</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+svg{display:block;background:#fff;border:1px solid #E8C9B2;border-radius:12px;width:100%;height:auto;margin:.4rem 0;user-select:none;-webkit-user-select:none}
+.row{margin:.4rem 0}#msg{min-height:2.9em;margin:.3rem 0}
+.checks{display:flex;flex-wrap:wrap;gap:0 22px}
+svg g:focus-visible{outline:3px solid #1F6670;outline-offset:1px}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="dim">Seven dots sit on a beam that weighs nothing. Drag the dots, and drag the triangle.</p>
+  <svg id="pic" viewBox="0 0 320 226" role="group" aria-label="A beam with seven dots and a triangle to balance it on"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button class="main" id="go">Let go</button><button id="fresh">New dots</button></div>
+  <div class="checks">
+    <label class="chk"><input type="checkbox" id="auto"> Keep it balanced for me</label>
+    <label class="chk"><input type="checkbox" id="mid"> Mark the middle dot</label>
+    <label class="chk"><input type="checkbox" id="num"> Show the numbers</label>
+  </div>
+</main>
+<script>
+// Seven equal weights on a beam from 0 to 12. It balances exactly when the triangle is at the mean. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, rnd = Kit.rng(), MAX = 12, BASE = 158;
+var data = [2, 3, 3, 4, 5, 5, 6], tri = 7, free = false;
+function X(v) { return 16 + 24 * v; }
+function sum(l) { return l.reduce(function (a, b) { return a + b; }, 0); }
+function mean() { return sum(data) / 7; }
+function order() { return data.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); }
+function pulls() { var l = 0, r = 0; data.forEach(function (v) { if (v < tri) l += tri - v; else r += v - tri; }); return [l, r]; }
+function level() { return Math.abs(mean() - tri) < .08; }        // as close as a finger can get
+function r2(v) { return +v.toFixed(2); }
+var svg = $('pic'), beam = Kit.svg('g', { id: 'beam' }, svg);
+Kit.svg('rect', { x: 4, y: BASE, width: 312, height: 6, rx: 3, fill: c.ink }, beam);
+for (var k = 0; k <= MAX; k++) {
+  Kit.svg('line', { x1: X(k), x2: X(k), y1: BASE + 6, y2: BASE + 11, stroke: c.ink }, beam);
+  if (k % 2 === 0) Kit.svg('text', { x: X(k), y: BASE + 26, 'font-size': 15, 'text-anchor': 'middle', fill: c.ink, stroke: c.white, 'stroke-width': 3, 'paint-order': 'stroke' }, beam, k);
+}
+var medLine = Kit.svg('line', { y1: 20, y2: BASE, stroke: c.teal, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, beam);
+var medText = Kit.svg('text', { y: 15, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', fill: c.teal }, beam, 'middle dot');
+var props = [40, 280].map(function (x) { return Kit.svg('rect', { x: x - 5, y: BASE + 6, width: 10, height: 48, fill: c.light, stroke: c.gray }, svg); });
+Kit.svg('line', { x1: 0, x2: 320, y1: 212, y2: 212, stroke: c.gray, 'stroke-width': 1.5 }, svg);
+var tg = Kit.svg('g', { role: 'slider', 'aria-label': 'Triangle under the beam', 'aria-valuemin': 0, 'aria-valuemax': MAX }, svg);
+Kit.svg('rect', { x: -24, y: BASE + 8, width: 48, height: 58, fill: 'transparent' }, tg);
+Kit.svg('path', { d: 'M0 ' + (BASE + 6) + 'L19 212L-19 212Z', fill: c.gold, stroke: c.ink, 'stroke-width': 1.6 }, tg);
+Kit.drag(tg, { move: function (x) { slide((x - 16) / 24); }, key: function (dx, dy, big) { slide(tri + dx * (big ? 1 : .1)); } });
+var dots = data.map(function (_, i) {
+  var g = Kit.svg('g', { role: 'slider', 'aria-label': 'Dot ' + (i + 1), 'aria-valuemin': 0, 'aria-valuemax': MAX }, beam);
+  Kit.svg('circle', { r: 11, stroke: c.ink, 'stroke-width': 1.3 }, g); Kit.svg('text', { y: 5.2, 'font-size': 14.5, 'font-weight': 700, 'text-anchor': 'middle' }, g);
+  Kit.drag(g, { move: function (x) { put(i, Math.round((x - 16) / 24)); }, key: function (dx, dy) { put(i, data[i] + (dx || -dy)); } });
+  return g;
+});
+function slide(v) { if ($('auto').checked) return; tri = Math.max(0, Math.min(MAX, Math.round(v * 10) / 10)); draw(); }
+function put(i, v) { v = Math.max(0, Math.min(MAX, v)); if (v === data[i]) return; data[i] = v; draw(); }
+function draw() {
+  var auto = $('auto').checked, mid = order()[3]; if (auto) { tri = mean(); free = true; }
+  var m = mean(), seen = {}, many = {}; data.forEach(function (v) { many[v] = (many[v] || 0) + 1; });
+  var tilt = free && !level() ? Math.max(-9, Math.min(9, 7 * (m - tri))) : 0;
+  if (tilt && Math.abs(tilt) < 1.5) tilt = tilt < 0 ? -1.5 : 1.5;
+  beam.setAttribute('transform', 'rotate(' + tilt.toFixed(2) + ' ' + X(tri).toFixed(2) + ' ' + (BASE + 6) + ')'); beam.dataset.tilt = tilt;
+  order().forEach(function (o) {
+    var v = o[0], i = o[1], n = seen[v] = (seen[v] || 0) + 1, step = Math.min(22.5, 108 / Math.max(1, many[v] - 1)), g = dots[i], on = $('mid').checked && i === mid[1];
+    g.setAttribute('transform', 'translate(' + X(v) + ' ' + (BASE - 11.5 - step * (n - 1)) + ')'); g.setAttribute('aria-valuenow', v);
+    g.firstChild.setAttribute('fill', on ? c.teal : c.peach); g.lastChild.setAttribute('fill', on ? c.white : c.ink); g.lastChild.textContent = v;
+  });
+  tg.setAttribute('transform', 'translate(' + X(tri) + ' 0)'); tg.setAttribute('aria-valuenow', r2(tri)); tg.style.opacity = 1;
+  props.forEach(function (p) { p.style.visibility = free ? 'hidden' : 'visible'; });
+  [medLine, medText].forEach(function (e) { e.style.visibility = $('mid').checked ? 'visible' : 'hidden'; });
+  medLine.setAttribute('x1', X(mid[0])); medLine.setAttribute('x2', X(mid[0])); medText.setAttribute('x', Math.max(tilt < 0 ? 68 : 42, Math.min(tilt > 0 ? 252 : 278, X(mid[0]))));
+  $('go').textContent = free ? 'Hold it still' : 'Let go'; $('go').disabled = auto;
+  var p = pulls(), t = !free ? 'Slide the triangle to where you think the beam will balance. Then let go.' : tilt < 0 ? 'It tips to the left.' : tilt > 0 ? 'It tips to the right.' : Math.abs(m - tri) < 1e-9 ? 'It balances.' : 'It balances, or close enough.';
+  if ($('num').checked) t = (free ? t + ' ' : '') + 'Triangle at ' + r2(tri) + '. Middle dot at ' + mid[0] + '. Distances from the triangle: ' + r2(p[0]) + ' in all on the left, ' + r2(p[1]) + ' on the right.';
+  $('msg').textContent = t;
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+$('go').onclick = function () { free = !free; draw(); };
+$('fresh').onclick = function () {
+  var a = rnd.int(0, 5), b = rnd.int(7, 12); data = data.map(function () { return rnd() < .3 ? rnd.int(0, 12) : rnd.int(a, b); });
+  if (!$('auto').checked) { free = false; tri = mean() < 6 ? 11 : 1; } draw();
+};
+['auto', 'mid', 'num'].forEach(function (i) { $(i).onchange = draw; });
+draw();
+window.selfTest = function () {
+  var bad = [], keep = rnd, d0 = data.slice(), t0 = tri; rnd = Kit.rng(5);
+  if ($('auto').checked) $('auto').click(); if (!$('mid').checked) $('mid').click(); if (!$('num').checked) $('num').click();
+  for (var t = 0; t < 400; t++) {
+    $('fresh').click(); if (free) bad.push('new dots should be held still');
+    for (var j = 0; j < 4; j++) dots[rnd.int(0, 6)].dispatchEvent(new KeyboardEvent('keydown', { key: rnd.pick(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) }));
+    var s = data.slice().sort(function (a, b) { return a - b; });
+    if (s[0] < 0 || s[6] > 12) bad.push('dot off the beam');
+    slide(rnd() * 12); $('go').click();
+    // torque, worked out by itself: each dot turns the beam by its signed distance from the triangle
+    var torque = 0; s.forEach(function (v) { torque += Math.round(10 * v) - Math.round(10 * tri); });
+    var tilt = +beam.dataset.tilt;
+    if (Math.abs(torque) > 6 && Math.sign(tilt) !== Math.sign(torque)) bad.push('tips the wrong way for ' + s + ' at ' + tri);
+    if (torque === 0 && tilt !== 0) bad.push('should balance: ' + s + ' at ' + tri);
+    var shown = dots.map(function (g) { return +g.lastChild.textContent; }).sort(function (a, b) { return a - b; }).join();
+    if (shown !== s.join()) bad.push('labels ' + shown + ' for ' + s);
+    if (dots.filter(function (g) { return g.firstChild.getAttribute('fill') === c.teal; }).map(function (g) { return g.lastChild.textContent; }).join() !== String(s[3])) bad.push('median of ' + s);
+    $('auto').click(); if (Math.abs(7 * tri - (s[0] + s[1] + s[2] + s[3] + s[4] + s[5] + s[6])) > 1e-9 || +beam.dataset.tilt !== 0) bad.push('auto balance of ' + s);
+    var p = pulls(); if (Math.abs(p[0] - p[1]) > 1e-9) bad.push('distances of ' + s);
+    $('auto').click();
+  }
+  ['mid', 'num'].forEach(function (i) { $(i).click(); }); data = d0; tri = t0; free = false; rnd = keep; draw(); return bad;
+};
+</script>
+</body>
+</html>

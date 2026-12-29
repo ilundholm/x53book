@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Seconds</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#say{min-height:3em;margin:.2rem 0 .5rem}
+#wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+#field{flex:1 1 250px;max-width:350px;height:auto;display:block;border:1px solid #E8C9B2;border-radius:10px;background:#fff}
+#lens{flex:0 0 auto;text-align:center;font-size:.93rem;color:#5B5F66}
+#zoom{width:132px;height:132px;display:block;border:2px solid #1F6670;border-radius:10px;background:#fff}
+#lens button{font-size:.88rem;padding:.2rem .5rem;margin-top:5px}
+.sq{cursor:pointer}.sq:focus-visible{outline:none;stroke:#1F6670;stroke-width:3}
+#num{font:inherit;min-height:44px;width:6em;border-radius:10px;border:1.5px solid #B9BDC3;padding:0 .5rem}
+#log td,#log th{padding:.2rem .5rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <p id="say" aria-live="polite"></p>
+  <div id="wrap"><svg id="field" viewBox="0 0 300 240" role="group"></svg>
+    <div id="lens"><svg id="zoom" viewBox="0 0 60 60" role="img"></svg><button id="tally">Count it for me</button></div></div>
+  <div class="row" id="est"><label for="num">My estimate:</label><input id="num" inputmode="numeric" autocomplete="off" maxlength="7"><button class="main" id="lock">Lock it in</button><button id="all">Show everybody</button></div>
+  <table id="log"></table>
+  <div class="row"><button class="main" id="go">Show the crowd</button></div>
+</main>
+<script>
+// See a crowd for two seconds and guess. Then uncover a few of twenty equal squares and improve the estimate. MIT License.
+var $ = function (i) { return document.getElementById(i); }, c = Kit.color, r = Kit.rng(), COLS = 5, ROWS = 4, S = 60;
+var pts, stage, open, counted, now, log, timer, showFor = 2000;      // stage: ready, flash, guess, sample, end
+function cell(p) { return Math.floor(p[1] / S) * COLS + Math.floor(p[0] / S); }
+function crowd() {
+  var want = r.int(170, 460), hx = r.int(40, 260), hy = r.int(30, 210), tries = 0; pts = [];
+  while (pts.length < want && tries++ < 60000) {
+    var x = 4 + r() * 292, y = 4 + r() * 232, d = Math.hypot(x - hx, y - hy);
+    if (r() > .22 + .78 * Math.exp(-d * d / 9000)) continue;                       // thicker near one spot
+    if (x % S < 3.6 || x % S > S - 3.6 || y % S < 3.6 || y % S > S - 3.6) continue;  // nobody stands on a line
+    if (pts.some(function (p) { return Math.abs(p[0] - x) < 7 && Math.hypot(p[0] - x, p[1] - y) < 6.4; })) continue;
+    pts.push([x, y, r.int(0, 2)]);
+  }
+}
+function person(svg, p, ox, oy) { Kit.svg('circle', { class: 'man', cx: (p[0] - (ox || 0)).toFixed(1), cy: (p[1] - (oy || 0)).toFixed(1), r: 2.8, fill: [c.orange, c.teal, c.ink][p[2]] }, svg); }
+function show(id, on) { $(id).toggleAttribute('hidden', !on); }
+function draw(focus) {
+  var svg = Kit.clear($('field')), i;
+  if (stage === 'flash' || stage === 'end') pts.forEach(function (p) { person(svg, p); });
+  if (stage === 'ready' || stage === 'guess') { Kit.svg('rect', { width: 300, height: 240, fill: c.light }, svg); Kit.svg('text', { x: 150, y: 128, 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: c.gray }, svg, stage === 'ready' ? 'Ready?' : 'Gone!'); }
+  if (stage === 'sample' || stage === 'end') for (i = 0; i < COLS * ROWS; i++) (function (i) {
+    var x = i % COLS * S, y = Math.floor(i / COLS) * S, on = open.indexOf(i) >= 0;
+    if (stage === 'sample' && on) pts.forEach(function (p) { if (cell(p) === i) person(svg, p); });
+    var g = Kit.svg('rect', { class: 'sq', x: x, y: y, width: S, height: S, fill: stage === 'end' || on ? 'transparent' : c.light, stroke: on && i === now && stage === 'sample' ? c.teal : c.gray, 'stroke-width': on && i === now && stage === 'sample' ? 4 : 1 }, svg);
+    if (stage !== 'sample') { g.style.cursor = 'default'; return; }
+    [['role', 'button'], ['tabindex', 0], ['data-i', i], ['aria-label', 'Square ' + (i + 1) + (on ? ', uncovered' : ', covered')]].forEach(function (a) { g.setAttribute(a[0], a[1]); });
+    g.onclick = function () { lift(i); }; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lift(i, true); } };
+    if (counted[i]) { Kit.svg('rect', { x: x + 3, y: y + 3, width: 25, height: 19, rx: 4, fill: c.white, stroke: c.ink, 'stroke-width': 1, 'pointer-events': 'none' }, svg); Kit.svg('text', { x: x + 15.5, y: y + 17.5, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: c.ink, 'pointer-events': 'none' }, svg, inside(i)); }
+  })(i);
+  svg.setAttribute('aria-label', { ready: 'A covered field', flash: 'A crowd', guess: 'A covered field', sample: 'A field covered by twenty equal squares', end: 'The whole crowd' }[stage]);
+  show('lens', stage === 'sample' && now !== null); show('est', stage === 'guess' || stage === 'sample'); show('go', stage === 'ready' || stage === 'end'); show('all', stage === 'sample'); show('log', log.length > 0);
+  if (now !== null) { var z = Kit.clear($('zoom')); pts.forEach(function (p) { if (cell(p) === now) person(z, p, now % COLS * S, Math.floor(now / COLS) * S); }); z.setAttribute('aria-label', 'A closer look at square ' + (now + 1)); $('tally').disabled = !!counted[now]; }
+  $('go').textContent = stage === 'end' ? 'New crowd' : 'Show the crowd';
+  var t = Kit.clear($('log')), head = Kit.html('tr', {}, t); ['Estimate', 'Squares'].concat(stage === 'end' ? ['Off by', ''] : []).forEach(function (h) { Kit.html('th', {}, head, h); });
+  log.forEach(function (e) { var tr = Kit.html('tr', {}, t), off = Math.abs(e.n - pts.length); [e.n, e.k].concat(stage === 'end' ? [off, Math.round(100 * off / pts.length) + '%'] : []).forEach(function (v) { Kit.html('td', {}, tr, v); }); });
+  if (focus !== undefined) document.querySelectorAll('.sq')[focus].focus({ preventScroll: true });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function inside(i) { return pts.filter(function (p) { return cell(p) === i; }).length; }
+function tell(t) { $('say').textContent = t; }
+function ready() { clearTimeout(timer); crowd(); stage = 'ready'; open = []; counted = {}; now = null; log = []; $('num').value = ''; tell('A crowd is about to appear for two seconds. Don\u2019t try to count. How many people are there?'); draw(); }
+function flash() { stage = 'flash'; tell('Look!'); draw(); timer = setTimeout(cover, showFor); }
+function cover() { clearTimeout(timer); stage = 'guess'; tell('How many people did you see? Your first guess can be wild.'); draw(); }
+function lift(i, key) {
+  if (open.indexOf(i) < 0) { if (open.length >= 6) { tell('Six squares is all you get. Make your best estimate.'); return; } open.push(i); }
+  now = i; tell(open.length + ' of 20 squares uncovered. How many people are in the whole crowd? Lock in as many estimates as you like.'); draw(key ? i : undefined);
+}
+function lock() {
+  var t = $('num').value.replace(/[, ]/g, ''); if (!/^\d+$/.test(t) || +t < 1) { tell('Type a whole number.'); return; }
+  log.push({ n: +t, k: open.length }); $('num').value = '';
+  if (stage === 'guess') { stage = 'sample'; tell('Now the crowd is under 20 squares, all the same size. Tap a square to uncover it. Then make a better estimate.'); }
+  else tell('Got it. Uncover more squares, or show everybody.');
+  if (log.length > 4) log.splice(1, 1); draw();
+}
+function end() { stage = 'end'; now = null; tell('There are ' + pts.length + ' people. Which of your estimates was closest?'); draw(); }
+$('go').onclick = function () { if (stage === 'end') ready(); else flash(); }; $('lock').onclick = lock; $('all').onclick = end;
+$('num').onkeydown = function (e) { if (e.key === 'Enter') lock(); };
+$('tally').onclick = function () { counted[now] = true; draw(); };
+ready();
+window.selfTest = function () {
+  var bad = [], g, i; r = Kit.rng(21); showFor = 1e6;
+  for (g = 0; g < 40 && bad.length < 5; g++) {
+    ready(); if (pts.length < 165 || pts.length > 460) bad.push('crowd of ' + pts.length);
+    $('go').click(); if (document.querySelectorAll('#field .man').length !== pts.length) bad.push('the flash shows the wrong number');
+    cover(); if (document.querySelectorAll('#field .man').length) bad.push('the crowd is still showing');
+    $('num').value = 'lots'; $('lock').click(); if (log.length) bad.push('locked in a word'); $('num').value = '1,200'; $('lock').click(); if (log[0].n !== 1200) bad.push('could not read 1,200');
+    var sum = 0, seen = r.shuffle(Array.from({ length: 20 }, function (_, j) { return j; })).slice(0, 7);
+    seen.forEach(function (j, n) {
+      document.querySelectorAll('.sq')[j].dispatchEvent(new MouseEvent('click', { bubbles: true })); if (n === 6) { if (open.length !== 6) bad.push('uncovered seven'); return; }
+      var x = j % 5 * 60, y = Math.floor(j / 5) * 60, k = pts.filter(function (p) { return p[0] > x && p[0] < x + 60 && p[1] > y && p[1] < y + 60; }).length; sum += k;
+      if (document.querySelectorAll('#zoom .man').length !== k) bad.push('zoom shows the wrong people');
+      $('tally').click(); var tx = [].map.call(document.querySelectorAll('#field text'), function (t) { return +t.textContent; }); if (tx.reduce(function (a, b) { return a + b; }, 0) !== sum) bad.push('labels do not add up');
+      if (document.querySelectorAll('#field .man').length !== sum) bad.push('wrong people uncovered');
+    });
+    $('num').value = String(Math.round(sum / 6 * 20)); $('lock').click(); $('all').click();
+    var cells = [].map.call(document.querySelectorAll('#log td'), function (t) { return t.textContent; });
+    if (cells.length !== 8 || +cells[2] !== 1200 - pts.length || +cells[5] !== 6) bad.push('table: ' + cells.join(' '));
+    var tot = 0; for (i = 0; i < 20; i++) tot += inside(i); if (tot !== pts.length || document.querySelectorAll('#field .man').length !== tot) bad.push('somebody is standing on a line');
+  }
+  showFor = 2000; r = Kit.rng(); ready(); return bad;
+};
+</script>
+</body>
+</html>

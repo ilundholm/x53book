@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- written by appendices.py: edit instructors.py, outline.py or appendices.py, not this file -->
+<appendix xml:id="appendix-instructors">
+  <title>For Instructors</title>
+  <introduction>
+    <p>Hello, and thank you for trying this. These notes say what to bring, how to start, and what to listen for in every section. They're meant to be read in the five minutes before class.</p>
+    <p>One caution. This is a first draft. We checked the mathematics carefully, but nobody has taught from it yet, so every number of minutes in this appendix is a guess. If you find out what's wrong with one, please tell us.</p>
+    <p><em>How a section runs.</em> Play comes first, before anybody reads. Launch it in two minutes, give it the time listed, and stop while people still want more. Talk about what they saw. Then let the <q>why</q> subsections give names to ideas that the room already has. If you have only 50 minutes, a good class is Play, one <q>why,</q> and one task from Teacher's Lens. The rest is reading.</p>
+    <p><em>What to assign.</em> Check Yourself answers back, so it works well before class or right after it. Practice has hints and full solutions that anyone can open. That's on purpose, and it means you shouldn't grade those problems for correct answers. Grade explanations, or choose a problem and change it. The page doesn't send you anything. It remembers a student's answers in their own browser, and nowhere else.</p>
+    <p><em>Without screens.</em> Every interactive has directions for doing the same thing with paper, coins, dice or string. They're in the printed version, and behind the interactive on the web. Some of them are better that way.</p>
+    <p><em>Choosing.</em> Chapters 1 through 7 (31 sections) and Chapters 8 through 15 (40 sections) are each meant for one semester, and each is more than most semesters can hold. Every section stands mostly on its own, so skip without guilt. If you're preparing students for a licensure test, the <xref ref="appendix-praxis-map" text="title"/> shows which sections matter most for it.</p>
+    <p><em>Extra parts.</em> A few subsections begin with the word <em>Extra</em>. Nothing later depends on them, apart from a question or two that says so. They're the first thing to cut.</p>
+    <p><em>The cast.</em> Milo, Rosa, Theo and Ada are children, and each of them is sometimes right and sometimes wrong. Pundit Pat is an adult who's usually wrong and never in doubt. But not always, so make students give a reason.</p>
+    <p><em>Boss Levels.</em> Each chapter ends with one long problem that needs the whole chapter. It's a good use of the class before a test. The <q>Teach It</q> part, planning ten minutes for real children, works well as something to turn in.</p>
+    <p><em>What you'll need most often:</em> grid paper, scissors, paper strips, coins or counters in two colors, dice, a deck of cards, and calculators.</p>
+  </introduction>
+  <section xml:id="instructors-01">
+    <title>Bundles</title>
+    <p><dl width="medium">
+      <li><title>The Mind Reader</title>
+        <p>25 minutes. <em>Bring:</em> Nothing. Craft sticks and rubber bands help later.</p>
+        <p><em>Launch:</em> Do the trick before anyone opens the book. Have three students try it with their own numbers, name the circled digit each time, and say nothing about how.</p>
+        <p><em>Listen for:</em> <q>It always makes nines.</q> Good. What does a 9 have to do with a bundle of ten?</p></li>
+      <li><title>Counting Is Harder Than It Looks</title>
+        <p>20 minutes. <em>Bring:</em> A handful of coins or counters for each pair.</p>
+        <p><em>Launch:</em> Teach the ten words out loud, call and response, and don't let anyone write them down. Then ask how many counters are in your hand.</p>
+        <p><em>Listen for:</em> Students who translate into English first. What does a four-year-old get to translate into?</p></li>
+      <li><title>The Planet of Four Fingers</title>
+        <p>25 minutes. <em>Bring:</em> Paper coins marked 1, 4, 16 and 64, about six of each for a group.</p>
+        <p><em>Launch:</em> Hold up a price tag that says 213 and ask for the money. Wait.</p>
+        <p><em>Listen for:</em> 213 read as <q>two hundred thirteen.</q> Say <q>two, one, three</q> until everyone does.</p></li>
+      <li><title>Photo Finish</title>
+        <p>20 minutes. <em>Bring:</em> Strips of blank paper for zooming number lines.</p>
+        <p><em>Launch:</em> Write two official times on the board, 9.79 and 9.79, and say that one of them won the gold medal. Ask how anyone could know.</p>
+        <p><em>Listen for:</em> <q>It's longer, so it's bigger,</q> and its opposite, <q>it's longer, so it's smaller.</q> You'll probably hear both.</p></li>
+      <li><title>Close Enough</title>
+        <p>20 minutes. <em>Bring:</em> Dry beans, and sheets of paper folded into 16 boxes.</p>
+        <p><em>Launch:</em> Ask the streaming question and collect a guess from everybody on sticky notes. Don't comment on any of them. Come back to them at the end.</p>
+        <p><em>Listen for:</em> Apologies for estimating. Ask when an exact answer would be a waste of time.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> A copy of the four pages for each group is nice, but not needed.</p>
+        <p><em>Launch:</em> Read the first paragraph out loud, put people in groups of three, and leave them alone with Page 1 for ten minutes.</p>
+        <p><em>Listen for:</em> Groups that change everything into base ten right away. Ask them to stay in the senders' symbols as long as they can.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-02">
+    <title>Adding and Subtracting</title>
+    <p><dl width="medium">
+      <li><title>What Is the Story?</title>
+        <p>25 minutes. <em>Bring:</em> The texts on cards, if you're working without screens.</p>
+        <p><em>Launch:</em> Ask for words that mean <q>add,</q> and write them on the board. Play the game, and cross out a word every time it fools the bot.</p>
+        <p><em>Listen for:</em> <q>More means add.</q> Ask for a story with <em>more</em> in it that needs subtraction.</p></li>
+      <li><title>Number Talk</title>
+        <p>25 minutes. <em>Bring:</em> Nothing.</p>
+        <p><em>Launch:</em> Put <m>47+38</m> on the board, with no pencils and no phones. Record every method you hear, with a name next to each one.</p>
+        <p><em>Listen for:</em> Taking away 398 from 402. Ask how far apart the two numbers are.</p></li>
+      <li><title>Why the Algorithms Work</title>
+        <p>30 minutes. <em>Bring:</em> Base-ten blocks, or squares, lines and dots on paper.</p>
+        <p><em>Launch:</em> Have everyone do <m>403-167</m> the way they learned it, and then explain every little mark to a neighbor.</p>
+        <p><em>Listen for:</em> <q>Borrow one from the 4.</q> One what?</p></li>
+      <li><title>Below Zero</title>
+        <p>25 minutes. <em>Bring:</em> Chips or paper scraps in two colors.</p>
+        <p><em>Launch:</em> Put three positive chips where everyone can see them. Ask for 7, with one rule: you can put chips down only in pairs, one of each color.</p>
+        <p><em>Listen for:</em> <q>Two negatives make a positive.</q> Ask about <m>-3+(-5)</m>.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> A coin for each pair.</p>
+        <p><em>Launch:</em> Play one five-round game against a volunteer on the board. Then ask whether it could have ended in a tie, and take a vote.</p>
+        <p><em>Listen for:</em> <q>We tried a lot, and it never tied.</q> That's evidence. What would a reason sound like?</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-03">
+    <title>Multiplying</title>
+    <p><dl width="medium">
+      <li><title>Groups, Rows, Rectangles</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper, and 28 small things for each group.</p>
+        <p><em>Launch:</em> Show the first blurry picture and take guesses from the whole room. Then show the second one.</p>
+        <p><em>Listen for:</em> <q>Both numbers doubled, so the total doubled.</q> Ask for a picture.</p></li>
+      <li><title>Break It to Make It</title>
+        <p>25 minutes. <em>Bring:</em> Snap cubes, 10 or more for each person.</p>
+        <p><em>Launch:</em> Give the rules in one breath: break it, multiply the pieces, highest score wins. Keep a high score on the board.</p>
+        <p><em>Listen for:</em> <q>Cut it in half and you're done.</q> Point at the high score.</p></li>
+      <li><title>Cut the Rectangle</title>
+        <p>20 minutes. <em>Bring:</em> Grid paper and highlighters.</p>
+        <p><em>Launch:</em> Ask for <m>7\times 18</m> without paper, and hear three methods. Then show the rectangle and ask where each method would cut it.</p>
+        <p><em>Listen for:</em> 1001 for <m>21\times 51</m>. Ask which tiles are missing, and let the picture do the arguing.</p></li>
+      <li><title>Order Matters (Sometimes)</title>
+        <p>20 minutes. <em>Bring:</em> Nothing.</p>
+        <p><em>Launch:</em> Write the post on the board. People who say 1 stand on one side of the room, and people who say 16 stand on the other. Each side gets one minute.</p>
+        <p><em>Listen for:</em> <q>Multiplication comes before division.</q> Ask what they'd do with <m>12\div 2\times 3</m>.</p></li>
+      <li><title>Really Big, Really Small</title>
+        <p>25 minutes. <em>Bring:</em> Calculators and a calendar.</p>
+        <p><em>Launch:</em> Ask the billion-second question and have people line up by their answers, in years, before anyone calculates.</p>
+        <p><em>Listen for:</em> <q>A billion is a little more than a million.</q> Have them say both numbers in days.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Grid paper. Screens help for this one.</p>
+        <p><em>Launch:</em> Draw your own initial on the board as a 5 by 5 picture, and ask how long someone would have to wait to see it.</p>
+        <p><em>Listen for:</em> Guesses in minutes. Write them down, and look at them again at the end.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-04">
+    <title>Dividing</title>
+    <p><dl width="medium">
+      <li><title>Sharing or Measuring?</title>
+        <p>20 minutes. <em>Bring:</em> Twenty small things and some paper plates for each group.</p>
+        <p><em>Launch:</em> Two volunteers serve 12 wings at the same time. One deals to 3 people. The other fills plates with 3 each. Stop them halfway and ask what each of them is counting.</p>
+        <p><em>Listen for:</em> <q>It's the same thing.</q> The numbers are the same. Is the question?</p></li>
+      <li><title>Track 1000</title>
+        <p>20 minutes. <em>Bring:</em> A coin for each person.</p>
+        <p><em>Launch:</em> Name the seven songs together (let the class pick them), and take bets on which one is track 1000.</p>
+        <p><em>Listen for:</em> Rounding every remainder up, or dropping every remainder, without going back to the story.</p></li>
+      <li><title>Long Division, Opened Up</title>
+        <p>30 minutes. <em>Bring:</em> Play money for each group: 6 hundreds and 5 tens, about 20 more tens, and a dozen ones.</p>
+        <p><em>Launch:</em> Put the money on the table, announce that the bank just closed, and ask for four fair shares.</p>
+        <p><em>Listen for:</em> <q>4 goes into 6 once.</q> 6 what? And once for whom?</p></li>
+      <li><title>Dividing by Nothing</title>
+        <p>20 minutes. <em>Bring:</em> Phones or calculators.</p>
+        <p><em>Launch:</em> Have everyone ask a phone for <m>12\div 0</m> at the same time and read out exactly what it says.</p>
+        <p><em>Listen for:</em> <q>It's zero</q> and <q>it's infinity.</q> Ask both people to check by multiplying.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Scraps of paper to number.</p>
+        <p><em>Launch:</em> Play it for real, with five volunteers in a circle and a chant they all know. Let the class predict each round.</p>
+        <p><em>Listen for:</em> Counting all the way around, one word at a time. Is there a faster way to find the last word?</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-05">
+    <title>Fractions</title>
+    <p><dl width="medium">
+      <li><title>The Better Shooter</title>
+        <p>25 minutes. <em>Bring:</em> Chips in two colors.</p>
+        <p><em>Launch:</em> Show Week 1 and Week 2 and vote on the trophy. Only then show all 13 shots.</p>
+        <p><em>Listen for:</em> <q>So you add fractions by adding the tops and the bottoms.</q> That finds a season's record. What was the whole each time?</p></li>
+      <li><title>Fold It</title>
+        <p>20 minutes. <em>Bring:</em> Long strips of paper, at least three for each person.</p>
+        <p><em>Launch:</em> Fold a strip in half without saying anything. Open it, point at the crease, and ask its name. Fold again. Ask again.</p>
+        <p><em>Listen for:</em> <q>It got bigger, because you multiplied.</q> Point at the crease that hasn't moved.</p></li>
+      <li><title>Always One Between</title>
+        <p>25 minutes. <em>Bring:</em> Nothing.</p>
+        <p><em>Launch:</em> Play Squeeze In at the board against a volunteer, and lose.</p>
+        <p><em>Listen for:</em> <q>There's nothing between <m>\frac37</m> and <m>\frac49</m>.</q> Leave it on the board as a challenge. (The tree of fractions is marked Extra.)</p></li>
+      <li><title>Three Names, One Number</title>
+        <p>20 minutes. <em>Bring:</em> The six numbers on index cards.</p>
+        <p><em>Launch:</em> Give the cards to six people and have them line up from least to greatest without talking.</p>
+        <p><em>Listen for:</em> 0.09 placed above 0.4, because 9 is more than 4.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Calculators.</p>
+        <p><em>Launch:</em> Ask when the next leap year is, and whether 2100 will be one. Don't settle it.</p>
+        <p><em>Listen for:</em> Decimals rounded too early. A few minutes a year adds up over a thousand years.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-06">
+    <title>Fractions, Decimals and Negatives at Work</title>
+    <p><dl width="medium">
+      <li><title>The Rope Trick</title>
+        <p>45 minutes. <em>Bring:</em> Two soft ropes about 10 feet long, in different colors, or index cards and string for small groups.</p>
+        <p><em>Launch:</em> Have four volunteers make a tangle with a scribe writing down the numbers, while you wait in the hallway. Come back, ask only for the number, and call out the untangling. Practice with friends first.</p>
+        <p><em>Listen for:</em> Mistakes that show up in the rope. If the number says straight and the ropes disagree, let the class find the step that went wrong. (The proof about the robot is marked Extra.)</p></li>
+      <li><title>Tear It Up</title>
+        <p>20 minutes. <em>Bring:</em> One sheet of scrap paper for each group of three.</p>
+        <p><em>Launch:</em> Ask three people to share a sheet fairly when they can only tear things into four equal pieces. Then stop talking.</p>
+        <p><em>Listen for:</em> <q>It never ends, so nobody ever gets a third.</q> How much paper is still left to share after five rounds?</p></li>
+      <li><title>How Many Fit?</title>
+        <p>20 minutes. <em>Bring:</em> Strips of paper 18 inches long and 4 inches long, and scissors.</p>
+        <p><em>Launch:</em> Hold up the long strip as the video and a short one as the clip. Ask how many clips there are, and lay them down one at a time.</p>
+        <p><em>Listen for:</em> Four and a third clips, when a third of a <em>minute</em> was left over. Point at the leftover piece and ask what part of a clip it is.</p></li>
+      <li><title>Where Does the Point Go?</title>
+        <p>20 minutes. <em>Bring:</em> Grid paper.</p>
+        <p><em>Launch:</em> Write only the digits of one product on the board, with no point. Have the class put the point in, and give a reason that isn't a rule.</p>
+        <p><em>Listen for:</em> <q>You line up the points.</q> That's for adding. What does lining up do there?</p></li>
+      <li><title>The Movie Runs Backward</title>
+        <p>25 minutes. <em>Bring:</em> A phone that can play a video in reverse, if you have one.</p>
+        <p><em>Launch:</em> Film a student walking backward across the room at a steady pace. Play it in reverse, and ask which way they seem to go. Then switch to the bathtub.</p>
+        <p><em>Listen for:</em> <q>Two negatives make a positive,</q> used for <m>-3+(-5)</m>. Ask what got reversed.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Calculators, and tape on the floor if you'd like to walk it.</p>
+        <p><em>Launch:</em> Be the robot. Take one big step forward, half a step back, a quarter of a step forward, and stop. Ask people to point to where you'll end up.</p>
+        <p><em>Listen for:</em> <q>It never gets there.</q> True. So what do we mean when we say where the dock is?</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-07">
+    <title>Ratios and Percents</title>
+    <p><dl width="medium">
+      <li><title>Every Shade of Orange</title>
+        <p>25 minutes. <em>Bring:</em> Clear cups, water, and red and yellow food coloring, or counters in two colors.</p>
+        <p><em>Launch:</em> Mix 2 drops of red and 3 of yellow while everyone watches. In a second cup, put 4 red and 3 yellow, and ask how to make the second one match without starting over.</p>
+        <p><em>Listen for:</em> <q>Add the same to both.</q> Do exactly that, and hold up the cups.</p></li>
+      <li><title>The Better Buy</title>
+        <p>25 minutes. <em>Bring:</em> Wide rubber bands, cut open, and rulers.</p>
+        <p><em>Launch:</em> Put the three coffee prices on the board and have everybody rank them without calculating. Count the votes for the large.</p>
+        <p><em>Listen for:</em> 4 and 5 with no units. Ounces per dollar, or dollars per ounce?</p></li>
+      <li><title>A Sale on a Sale</title>
+        <p>20 minutes. <em>Bring:</em> Strips of paper 20 centimeters long, and scissors.</p>
+        <p><em>Launch:</em> Ask what 30% off and then another 20% off comes to. Vote. Then cut the strip.</p>
+        <p><em>Listen for:</em> <q>50% off.</q> 20% of what?</p></li>
+      <li><title>Proportional or Not?</title>
+        <p>25 minutes. <em>Bring:</em> Nothing.</p>
+        <p><em>Launch:</em> Read this out loud: one friend finishes a level in 6 minutes, so how long do three friends take? Write down every answer, and ask each person what they were picturing.</p>
+        <p><em>Listen for:</em> A proportion set up before anyone has asked whether doubling one thing doubles the other.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Calculators.</p>
+        <p><em>Launch:</em> Tell the hoodie story, and hand a different part to each group: dye, packs, work, price. Then make them check one another's numbers.</p>
+        <p><em>Listen for:</em> Percents added together when they have different wholes. It happens in more than one part.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-08">
+    <title>Secrets of Whole Numbers</title>
+    <p><dl width="medium">
+      <li><title>Number Necklaces</title>
+        <p>30 minutes. <em>Bring:</em> Dot paper or counters.</p>
+        <p><em>Launch:</em> Run the slideshow on a big screen without a word. Pause before 8 and before 17 and let people sketch what comes next.</p>
+        <p><em>Listen for:</em> <q>Primes are the ones that don't break up.</q> Ask what a number that does break up is telling you.</p></li>
+      <li><title>Odd Friends</title>
+        <p>25 minutes. <em>Bring:</em> Nothing.</p>
+        <p><em>Launch:</em> Give everybody one minute to shake as many hands as they like, keeping count. Then ask everyone with an odd count to stand. Count them. It'll be even, unless somebody lost count.</p>
+        <p><em>Listen for:</em> <q>We tried it five times, so it's always true.</q> The second Play is about exactly that.</p></li>
+      <li><title>The Locker Problem</title>
+        <p>25 minutes. <em>Bring:</em> Twenty playing cards for each group.</p>
+        <p><em>Launch:</em> Twenty volunteers stand in a row and turn around when their number is called. Do the first five students' trips, and ask who will end up facing front.</p>
+        <p><em>Listen for:</em> <q>The perfect squares.</q> That's the pattern. Why should a square care?</p></li>
+      <li><title>Quick Tests</title>
+        <p>30 minutes. <em>Bring:</em> Calculators.</p>
+        <p><em>Launch:</em> Put three real tickets from Gate A on the board and ask someone to forge one.</p>
+        <p><em>Listen for:</em> Adding the digits to test for 4 or 6. A rule needs a reason before it can travel.</p></li>
+      <li><title>When Will We Meet Again?</title>
+        <p>20 minutes. <em>Bring:</em> Nothing, if you can clap.</p>
+        <p><em>Launch:</em> Half the room claps on every 4th beat, and the other half on every 6th. First, everybody writes down the beat when they'll clap together.</p>
+        <p><em>Listen for:</em> <q>24.</q> It does happen at 24. Is that the first time?</p></li>
+      <li><title>Numbers That Are Not Fractions</title>
+        <p>25 minutes. <em>Bring:</em> Calculators, and patience for long division.</p>
+        <p><em>Launch:</em> Show the four mystery numbers and vote on which ones repeat. Leave the tallies up all period.</p>
+        <p><em>Listen for:</em> <q>It doesn't repeat, because I can't see it repeat.</q> (The proof about <m>\sqrt2</m> is marked Extra, and one Practice problem goes with it.)</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Grid paper.</p>
+        <p><em>Launch:</em> Assign each student a counting number. Count out loud slowly, and have people flash (stand, or raise a hand) on every multiple of their number.</p>
+        <p><em>Listen for:</em> Answers that count only the lamps in the picture. There's a lamp for every counting number.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-09">
+    <title>Algebra You Can See</title>
+    <p><dl width="medium">
+      <li><title>See It Grow</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper and three colors.</p>
+        <p><em>Launch:</em> Show the arch of size 3 for two seconds and hide it. How many blocks? How did you see them? Draw each answer on the board.</p>
+        <p><em>Listen for:</em> <q>Which one is right?</q> All of them, if they always agree. How could you be sure that they do?</p></li>
+      <li><title>The Balance</title>
+        <p>25 minutes. <em>Bring:</em> Envelopes and paper clips.</p>
+        <p><em>Launch:</em> Put <m>8+4=\underline{\quad}+5</m> on the board and ask what a second grader would write. Then ask why.</p>
+        <p><em>Listen for:</em> <q>Move it to the other side and change the sign.</q> What would you do on the scale?</p></li>
+      <li><title>Same Thing, Dressed Differently</title>
+        <p>20 minutes. <em>Bring:</em> Calculators, and paper tiles if you want them.</p>
+        <p><em>Launch:</em> Do Trick 1 with everybody's secret number at once, and have them all say the answer on three.</p>
+        <p><em>Listen for:</em> <q>I tried it with 2, and it worked.</q> Ask for a number that would be more convincing, and then for something better than a number.</p></li>
+      <li><title>Say It in Symbols</title>
+        <p>25 minutes. <em>Bring:</em> Strips of paper.</p>
+        <p><em>Launch:</em> Have everyone write the equation for six students to every professor, privately. Count the votes for <m>6S=P</m> and <m>S=6P</m> before you discuss it.</p>
+        <p><em>Listen for:</em> <m>S</m> stands for <q>students.</q> It has to stand for a number. Of what?</p></li>
+      <li><title>At Least, At Most</title>
+        <p>20 minutes. <em>Bring:</em> A number line on the floor, with tape or sheets of paper.</p>
+        <p><em>Launch:</em> Stand eleven people on the numbers from <m>-5</m> to 5. Read a rule out loud, and have people sit down if their number doesn't work.</p>
+        <p><em>Listen for:</em> <q>You flip the sign when there's a negative.</q> When, exactly? And why?</p></li>
+      <li><title>Graphs Tell Stories</title>
+        <p>30 minutes. <em>Bring:</em> Masking tape, a meter stick, and somebody to count seconds.</p>
+        <p><em>Launch:</em> Tape a line on the floor and have one person walk while another draws the graph on the board.</p>
+        <p><em>Listen for:</em> Reading a hill on the graph as a hill on the ground.</p></li>
+      <li><title>Straight or Not?</title>
+        <p>25 minutes. <em>Bring:</em> Calculators.</p>
+        <p><em>Launch:</em> Read the three offers and make everyone choose one for a 10-day job. Then ask again for 20 days.</p>
+        <p><em>Listen for:</em> <q>Pennies are always worth it</q> or <q>pennies are never worth it.</q> For how many days?</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Grid paper and two colors.</p>
+        <p><em>Launch:</em> Sketch one quilt, count both colors, and ask whether any quilt could come out even.</p>
+        <p><em>Listen for:</em> Groups that find one quilt and stop. The hard question is how to know there aren't any more.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-10">
+    <title>Data</title>
+    <p><dl width="medium">
+      <li><title>Ask a Better Question</title>
+        <p>25 minutes. <em>Bring:</em> A bowl and 100 slips of paper, 43 of them marked yes.</p>
+        <p><em>Launch:</em> Take a poll in the worst way you can think of: ask only the front row, and ask a leading question. Announce the result as news.</p>
+        <p><em>Listen for:</em> <q>Just ask more people.</q> More people of the same kind?</p></li>
+      <li><title>Picture It</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper.</p>
+        <p><em>Launch:</em> Show the two ticket graphs side by side and ask which student is lying.</p>
+        <p><em>Listen for:</em> <q>That graph is wrong.</q> The numbers are right. What does it make you feel?</p></li>
+      <li><title>About Average</title>
+        <p>20 minutes. <em>Bring:</em> A ruler, a pencil and seven coins for each group.</p>
+        <p><em>Launch:</em> Balance a ruler on a pencil with a few coins on it. Move one coin, and ask where the pencil has to go.</p>
+        <p><em>Listen for:</em> <q>The mean is the middle.</q> The middle of what?</p></li>
+      <li><title>Spread Out</title>
+        <p>25 minutes. <em>Bring:</em> Sixteen coins for each group.</p>
+        <p><em>Launch:</em> Show the ratings for the two restaurants, both with 4.0 stars, and ask who would eat where.</p>
+        <p><em>Listen for:</em> <q>A longer box has more data in it.</q> Each piece of the box plot holds about a quarter of the data. (Percentiles are marked Extra. If you skip them, skip the few questions that point back to them.)</p></li>
+      <li><title>Does One Cause the Other?</title>
+        <p>25 minutes. <em>Bring:</em> A deck of cards for each group.</p>
+        <p><em>Launch:</em> Announce that towns with more phone chargers have longer lives, and ask what the town council should do about it.</p>
+        <p><em>Listen for:</em> <q>Correlation isn't causation,</q> said like a password. Ask what else could explain this one.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Calculators and grid paper.</p>
+        <p><em>Launch:</em> Read the flyer out loud and ask what the principal should do. Then hand over the evidence.</p>
+        <p><em>Listen for:</em> Groups that decide first and look for support afterward.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-11">
+    <title>Chance</title>
+    <p><dl width="medium">
+      <li><title>Fair or Not?</title>
+        <p>25 minutes. <em>Bring:</em> Slips of paper, if you're working without screens.</p>
+        <p><em>Launch:</em> Challenge someone to a race. Be polite and let them pick a spinner first. Win. Let the next person pick first, too.</p>
+        <p><em>Listen for:</em> <q>You got lucky.</q> Have them keep a tally for the whole room.</p></li>
+      <li><title>Goal Rush</title>
+        <p>30 minutes. <em>Bring:</em> Two dice for each group.</p>
+        <p><em>Launch:</em> Give the final score, 3 to 2, and ask for the story of the match. Collect five different stories before you ask how many there are.</p>
+        <p><em>Listen for:</em> Lists with no system. Ask how they'll know when they have them all.</p></li>
+      <li><title>In the Long Run</title>
+        <p>30 minutes. <em>Bring:</em> A coin and a die for each person.</p>
+        <p><em>Launch:</em> Half the room flips a coin 50 times, and the other half makes up 50 flips. Step outside while they post the lists, come back, and sort the real ones from the fakes by looking for long streaks.</p>
+        <p><em>Listen for:</em> <q>It's due.</q> Who told the coin?</p></li>
+      <li><title>What Is It Worth?</title>
+        <p>25 minutes. <em>Bring:</em> Twenty slips of paper for each group.</p>
+        <p><em>Launch:</em> Run the wheel the last committee left behind, and keep a public count of the money.</p>
+        <p><em>Listen for:</em> <q>Most of the slots lose, so the school wins.</q></p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> A coin for each pair.</p>
+        <p><em>Launch:</em> Tell the story up to the fire alarm, and let the two sides of the room argue for Imani and for Cole.</p>
+        <p><em>Listen for:</em> <q>She has 2 of the 3 points, so she gets two thirds.</q> It sounds fair. Try it on a score of 1 to 0.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-12">
+    <title>Shapes</title>
+    <p><dl width="medium">
+      <li><title>Turn Around</title>
+        <p>30 minutes. <em>Bring:</em> Masking tape and protractors.</p>
+        <p><em>Launch:</em> Tape a big, odd shape to the floor. Walk around it, pointing one arm straight ahead, and ask how much you turned altogether.</p>
+        <p><em>Listen for:</em> The inside angle used as the turn. Have someone stand at the corner and really turn.</p></li>
+      <li><title>Will It Close?</title>
+        <p>20 minutes. <em>Bring:</em> Paper straws or dry spaghetti, about 10 for each pair.</p>
+        <p><em>Launch:</em> Snap one in two random places and ask who will bet on a triangle.</p>
+        <p><em>Listen for:</em> <q>Any three sticks make a triangle.</q> Hand that person a 5, a 10 and a 5.</p></li>
+      <li><title>Is a Square a Rectangle?</title>
+        <p>20 minutes. <em>Bring:</em> Grid paper.</p>
+        <p><em>Launch:</em> Ask whether a hot dog is a sandwich. Let it go on a little longer than is comfortable, and then ask what the argument was about.</p>
+        <p><em>Listen for:</em> <q>It's not a rectangle, it's a square.</q> Which part of the definition does it break?</p></li>
+      <li><title>Fold and Match</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper, scissors and scrap paper.</p>
+        <p><em>Launch:</em> Show half of a design with a fold line running from corner to corner. Everybody sketches the other half before anyone folds.</p>
+        <p><em>Listen for:</em> Reflections drawn as slides. Have them fold and hold it up to a window.</p></li>
+      <li><title>Treasure Map</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper.</p>
+        <p><em>Launch:</em> Bury a rectangle yourself and let the class dig. Mark every hole on the board.</p>
+        <p><em>Listen for:</em> <m>(2,5)</m> and <m>(5,2)</m> treated as the same hole.</p></li>
+      <li><title>Take It Apart</title>
+        <p>30 minutes. <em>Bring:</em> Heavy paper and scissors, or a class set of tangrams.</p>
+        <p><em>Launch:</em> Pass out the pieces and ask for a cat. Save the square for last.</p>
+        <p><em>Listen for:</em> <q>These have different areas, because they look so different.</q> Count small triangles.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Plenty of scrap paper, scissors and protractors.</p>
+        <p><em>Launch:</em> Fold a sheet, make one cut, and open a star. Practice this one beforehand.</p>
+        <p><em>Listen for:</em> Cutting first and thinking later. Ask for a sketch of the opened paper before every snip.</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-13">
+    <title>Measuring</title>
+    <p><dl width="medium">
+      <li><title>What Are You Measuring?</title>
+        <p>20 minutes. <em>Bring:</em> Paper strips, rulers and some shoes.</p>
+        <p><em>Launch:</em> Hold up two boxes, one tall and thin and one short and wide, and ask which is bigger. Don't say what you mean by <q>bigger.</q></p>
+        <p><em>Listen for:</em> Counting the marks on a ruler, not the spaces between them.</p></li>
+      <li><title>The Wrong Unit</title>
+        <p>25 minutes. <em>Bring:</em> Newspaper, tape, and a ruler or yardstick.</p>
+        <p><em>Launch:</em> Tell the story of the spacecraft. Then ask how many square inches are in a square foot, and write every answer on the board.</p>
+        <p><em>Listen for:</em> <q>Inches are smaller, so you divide.</q> Smaller units. More of them, or fewer?</p></li>
+      <li><title>Clocks and Coins</title>
+        <p>20 minutes. <em>Bring:</em> Nothing.</p>
+        <p><em>Launch:</em> Ask what time to set the alarm for the 6:10 flight, and give people one minute.</p>
+        <p><em>Listen for:</em> <m>6{:}10-2{:}50</m> done as if an hour had 100 minutes.</p></li>
+      <li><title>How Close?</title>
+        <p>20 minutes. <em>Bring:</em> Tape measures or rulers.</p>
+        <p><em>Launch:</em> Have ten people measure the same table and write the result down secretly. Post all ten.</p>
+        <p><em>Listen for:</em> <q>Somebody messed up.</q> Maybe. Would ten perfect people agree?</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Rulers and calculators.</p>
+        <p><em>Launch:</em> Read the custodian's note, and ask where you'd dig.</p>
+        <p><em>Listen for:</em> Long decimals copied from a calculator. How well do we really know the length of a pace?</p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-14">
+    <title>Perimeter and Area</title>
+    <p><dl width="medium">
+      <li><title>Same Area, New Shape</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper and scissors.</p>
+        <p><em>Launch:</em> Play the chocolate animation three times without a word. Then ask for theories.</p>
+        <p><em>Listen for:</em> <q>It's the slant.</q> It is. So where does the missing area go?</p></li>
+      <li><title>One Fence, Many Yards</title>
+        <p>25 minutes. <em>Bring:</em> Loops of string 40 cm around, centimeter grid paper, and 36 paper squares for each group.</p>
+        <p><em>Launch:</em> Stretch one loop of string over your fingers into a long, thin rectangle, and then into a square. Ask what changed.</p>
+        <p><em>Listen for:</em> <q>Same fence, same yard.</q></p></li>
+      <li><title>Half of Something</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper and scissors.</p>
+        <p><em>Launch:</em> Pull the tip of the triangle far off to the side while the class watches the numbers. Ask which one will change before you move.</p>
+        <p><em>Listen for:</em> A slanted side used as the height.</p></li>
+      <li><title>Unrolling a Circle</title>
+        <p>25 minutes. <em>Bring:</em> Jar lids, scissors and paper strips.</p>
+        <p><em>Launch:</em> Take a vote: one 18-inch pizza or two 12-inch pizzas. Keep the count.</p>
+        <p><em>Listen for:</em> <q>Two is more than one.</q> Two is also a lot more crust.</p></li>
+      <li><title>Squares on a Triangle</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper and scissors.</p>
+        <p><em>Launch:</em> Have every group cut out four matching right triangles, and ask them to leave a square hole in the tray. Then ask for two square holes.</p>
+        <p><em>Listen for:</em> <m>a+b</m> where <m>c</m> should be. If it were true, would the shortcut save any time?</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Heavy paper, compasses, scissors and thread.</p>
+        <p><em>Launch:</em> Draw the moons on the board and take a vote: do they weigh more than the triangle, or less?</p>
+        <p><em>Listen for:</em> <q>There has to be a <m>\pi</m> in it somewhere.</q></p></li>
+    </dl></p>
+  </section>
+  <section xml:id="instructors-15">
+    <title>Solids</title>
+    <p><dl width="medium">
+      <li><title>Unfold It</title>
+        <p>25 minutes. <em>Bring:</em> Grid paper with 1-inch squares, scissors, tape, and some small boxes.</p>
+        <p><em>Launch:</em> Hold up one shape made of six squares, and have everyone vote with a thumb on whether it folds into a cube. Fold it. Do three more.</p>
+        <p><em>Listen for:</em> <q>It has six squares, so it works.</q></p></li>
+      <li><title>Fill It or Wrap It</title>
+        <p>25 minutes. <em>Bring:</em> 24 cubes for each group.</p>
+        <p><em>Launch:</em> Give every group the same order, 24 soaps in one box, and award the contract to whoever uses the least cardboard.</p>
+        <p><em>Listen for:</em> Counting only the faces they can see.</p></li>
+      <li><title>Twice as Big</title>
+        <p>25 minutes. <em>Bring:</em> About 100 cubes for each group that builds both statues (11 for the small one, 88 for the big one).</p>
+        <p><em>Launch:</em> Build the small statue, and ask how many blocks to order for one that's twice as tall, twice as wide and twice as deep.</p>
+        <p><em>Listen for:</em> <q>22.</q> Let them start building.</p></li>
+      <li><title>Boss Level</title>
+        <p>45 minutes. <em>Bring:</em> Calculators, and a cube puzzle to hold up if you have one.</p>
+        <p><em>Launch:</em> Hold up a cube made of 27 smaller ones and ask whether drilling holes in it makes it easier or harder to wrap.</p>
+        <p><em>Listen for:</em> <q>There's less of it, so there's less to paint.</q></p></li>
+    </dl></p>
+  </section>
+</appendix>

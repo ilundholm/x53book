@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-07">
+  <title>Boss Level: Fifty-Two Hoodies</title>
+
+  <introduction>
+    <p>The orange hoodie got out of hand. Fifty-two people want one now, so your group is going to sell them and give the profit to the campus food pantry. You'll have to mix the dye, buy plain hoodies, plan the workday and set a price. There's a sale at the end that isn't what it says it is. You'll need this whole chapter, a calculator, and 30 to 45 minutes.</p>
+  </introduction>
+
+  <exploration xml:id="boss7-shop" label="boss7-shop">
+    <title>From two buckets to the food pantry</title>
+    <introduction>
+      <p>The perfect orange is still 2 parts red to 3 parts yellow. You've inherited two buckets of leftover dye, and you can buy more red or more yellow.</p>
+      <figure xml:id="fig-boss7-buckets">
+        <caption>What you have to work with</caption>
+        <image source="img/ch07-buckets.svg" width="90%">
+          <shortdescription>Bucket P holds 12 cups, 1 red to 2 yellow. Bucket Q holds 8 cups, 5 red to 3 yellow.</shortdescription>
+        </image>
+      </figure>
+    </introduction>
+    <task>
+      <title>Pour</title>
+      <statement><p>You pour both buckets into one tub. Pundit Pat says, <q>1 plus 5, and 2 plus 3. It's 6 to 5.</q> What's the ratio of red to yellow, really? Is it too red or too yellow? What's the least you can add to make it the perfect orange, and how much dye will you have then?</p></statement>
+      <hint><p>How many cups of red are in Bucket P? How many are in Bucket Q?</p></hint>
+      <solution>
+        <p>Bucket P has 4 cups of red and 8 of yellow. Bucket Q has 5 of red and 3 of yellow. So the tub has 9 red and 11 yellow. A part of Bucket P is 4 cups, and a part of Bucket Q is only 1 cup, so Pat was adding parts of different sizes.</p>
+        <p>For 9 cups of red, the recipe wants <m>9\div2\times3=13.5</m> cups of yellow. You have 11, so it's too red. Add 2.5 cups of yellow. That makes <m>9+13.5=22.5</m> cups.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Is it enough?</title>
+      <statement><p>One hoodie takes <m>\frac38</m> cup of dye. How many hoodies could you dye with what you have? How much dye will be left after 52?</p></statement>
+      <hint><p>How many <m>\frac38</m>s fit in 22.5?</p></hint>
+      <solution><p><m>22.5\div\frac38=22.5\times\frac83=60</m> hoodies. So you have enough for all 52, with dye for 8 more. That's <m>8\times\frac38=3</m> cups left over.</p></solution>
+    </task>
+    <task>
+      <title>Buy</title>
+      <statement>
+        <p>Plain white hoodies come only in packs. You need at least 52. Which packs should you buy?</p>
+        <p><ul>
+          <li><p>Small pack: 5 hoodies for $61</p></li>
+          <li><p>Medium pack: 12 hoodies for $150</p></li>
+          <li><p>Large pack: 20 hoodies for $230</p></li>
+        </ul></p>
+        <p>Rank them by unit price first. Then find the cheapest way to get what you need. Is there any use for the pack with the worst rate?</p>
+      </statement>
+      <hint><p>You can mix sizes. How much does it cost to get too many?</p></hint>
+      <solution><p>The unit prices are $12.20, $12.50 and $11.50, so the large pack is the best rate and the medium pack is the worst. Three large packs cost $690, but that's 60 hoodies, and you'd be paying for 8 that nobody ordered. Two large packs and one <em>medium</em> pack make exactly <m>40+12=52</m>, for <m>460+150=610</m> dollars. That's the cheapest way. (We checked every combination by computer. The next best is $624.) The pack with the worst rate is part of the best plan, because it fits.</p></solution>
+    </task>
+    <task>
+      <title>Work</title>
+      <statement>
+        <p>On dyeing day, everything soaks together for 40 minutes, however many hoodies there are. Then each one has to be rinsed and wrung out by hand, and that takes one person 2 minutes per hoodie. (Two people can share a hoodie and finish it in 1 minute.)</p>
+        <p>(a) How long does the whole job take with 4 people? With 8?</p>
+        <p>(b) Which of these are proportional, which are inversely proportional, and which are neither: the number of hoodies and the rinsing time for one person; the number of people and the rinsing time for all 52; the number of people and the time for the <em>whole job</em>?</p>
+        <p>(c) Could a big enough crew be done in 45 minutes? In 40?</p>
+      </statement>
+      <hint><p>The rinsing is a job of <m>52\times2</m> person-minutes.</p></hint>
+      <solution>
+        <p>(a) The rinsing is 104 person-minutes. Four people take <m>104\div4=26</m> minutes, so the job takes 66 minutes. Eight people take 13 minutes, so it takes 53. Doubling the crew saved only 13 minutes.</p>
+        <p>(b) Hoodies and rinsing time: proportional, <m>y=2x</m>. People and rinsing time: inversely proportional, <m>y=\frac{104}x</m>. People and the whole job: neither, <m>y=40+\frac{104}x</m>. Everybody waits for the soaking.</p>
+        <p>(c) To finish in 45 minutes, the rinsing can take only 5 minutes. <m>104\div5=20.8</m>, so you'd need 21 people. (And that many sinks. It's a model.) Nobody can do it in 40, because the rinsing always takes <em>some</em> time.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Price</title>
+      <statement>
+        <p>The hoodies cost $610, and the yellow dye and some rubber gloves cost $14 more. How much did each of the 52 hoodies cost to make? The group wants its sign to say, <q>40% of the price goes to the food pantry.</q> What should the price be? A member says, <q>Add 40% to the cost.</q> What percent of the price would go to the pantry then?</p>
+      </statement>
+      <solution><image source="img/ch07-price.svg" width="90%"><shortdescription>A bar of 5 equal parts. Three are cost, 60%, and $12. Two are for the pantry, 40%.</shortdescription></image><p>Each one cost <m>624\div52=12</m> dollars. If 40% of the <em>price</em> goes to the pantry, then the other 60% has to cover the $12. Three parts are $12, so each part is $4, and the price is $20. The pantry gets $8. If you add 40% to the cost, you get <m>1.40\times12=16.80</m>. The pantry's $4.80 is only <m>4.80\div16.80</m>, or about 28.6% of the price. It's 40% of the wrong whole.</p></solution>
+    </task>
+    <task>
+      <title>Sell</title>
+      <statement><p>By Friday, 40 hoodies have sold at $20. The other 12 people changed their minds. So the group holds a sale: 25% off, and then an extra 20% off for anybody with a student ID. Pat panics. <q>That's 45% off! You'll be selling them for $11 and losing a dollar on each one!</q> All 12 of them sell, every one to a student. What did each of those cost? Did the group lose money on them?</p></statement>
+      <solution><p>The sale price is <m>0.80\times0.75\times20=0.60\times20=12</m> dollars. That's 40% off, not 45%. It's exactly what each hoodie cost to make. The group broke even on those 12, to the penny.</p></solution>
+    </task>
+    <task>
+      <title>Is the sign still true?</title>
+      <statement><p>Look at all 52 sales together. How much money came in? How much goes to the food pantry? What percent is that? It isn't 40%, and it isn't halfway between 40% and 0%, either. How could you have known that it would be between them? Why is it so much closer to 40%?</p></statement>
+      <hint><p>You're pouring together two buckets of money. How big is each one?</p></hint>
+      <solution><p>Money in: <m>40\times20=800</m> dollars and <m>12\times12=144</m> dollars, for $944. The pantry gets <m>40\times8=320</m> dollars. <m>320\div944</m> is about 33.9%. This is the Pouring Theorem again, with money for dye. One bucket is $800, with 40% for the pantry. The other is $144, with 0%. The mix has to be between them, and it's closer to 40% because the first bucket is so much bigger. An honest sign would say, <q>40% of every full-price sale goes to the food pantry,</q> or, after the sale, <q>We raised $320.</q></p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> Fix the sale</title>
+      <statement><p>Suppose that the group had wanted <em>exactly 35%</em> of all the money to go to the pantry. What sale price should it have set for the last 12 hoodies? What fraction off of $20 is that?</p></statement>
+      <hint><p>If 35% goes to the pantry, then the other 65% has to pay for all 52 hoodies. How much money has to come in?</p></hint>
+      <solution><p>The hoodies cost $624 altogether, and that has to be 65% of the money. So the total has to be <m>624\div0.65=960</m> dollars. The first 40 brought in $800, so the last 12 have to bring in $160. That's <m>160\div12=13\frac13</m> dollars each, and <m>13\frac13</m> is <m>\frac23</m> of 20. So the sale should have been exactly <m>\frac13</m> off. (Check: the pantry gets <m>960-624=336</m> dollars, and <m>336\div960=0.35</m>. In real life, you'd charge $13.35 and take in a few cents extra.)</p></solution>
+    </task>
+    <conclusion>
+      <p>Look back at what happened. The two buckets of dye, the packs of hoodies, the coupons and the two piles of money all asked the same question: when you put two things together, what is each one a part <em>of?</em> Every one of Pat's answers came from adding numbers that had different wholes. That's most of what there is to know about ratios and percents. It's also a good reason to read the sign twice.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss7-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss7-teach-it" label="boss7-teach-it">
+      <title>Ten minutes of ratios</title>
+      <introduction>
+        <p>Plan a 10-minute activity about ratios for a sixth-grade class. This is the year when many children move from comparing by adding to comparing by multiplying, and it's a big step. Your job is to make them <em>feel</em> the difference before anybody writes a rule. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>Same taste?</em> Give each group two colors of counters: one for scoops of cocoa, and one for cups of milk. Show 2 scoops with 3 cups. Which of these tastes the same: 4 with 5, 4 with 6, or 6 with 9? Groups build each one, and try to break it up into copies of the first.</p></li>
+          <li><p><em>People on a number line.</em> Put two parallel lines of tape on the floor with the zeros together. One is for tickets, and the other is for dollars. One pair of children stands at 3 tickets and $12. Where should the next pair stand?</p></li>
+          <li><p><em>Stand up if it doubles.</em> Read a situation out loud: <q>Two people sing a song. Now four people sing it.</q> Children stand if the answer doubles, crouch if it's cut in half, and fold their arms for anything else.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to work, and 2 minutes to talk. Choose your numbers with care. Is there an answer that somebody who's <em>adding</em> would choose? What will you ask at the end?</p></statement>
+        <solution><p>Plans vary. A strong one includes a wrong answer that's worth arguing about. In <em>Same taste?</em> that's 4 with 5, which adds 2 to both. Don't tell them that it's wrong. Ask them to build it out of copies of the first cup, and let them run into the trouble. A good last question is <q>If we added one more scoop and one more cup, would it taste more like cocoa, less, or the same? How do you know?</q></p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child adds the same number to both. Ask, <q>What would happen if you took 2 away from both?</q> Two scoops with 3 cups becomes no scoops with 1 cup, and nobody thinks that tastes the same.</p></li>
+            <li><p>A child doubles correctly but can't get to 5 scoops, because it isn't a multiple of 2. Ask what goes with <em>one</em> scoop.</p></li>
+            <li><p>A child writes the ratio in the wrong order. Have everyone write labels, and read the ratios out loud with the nouns in them.</p></li>
+            <li><p>A child says that everything doubles. That's a sign that they've stopped picturing the story. Have them act out the song.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss7-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss7-map">
+      <title>Trail map</title>
+      <statement><p>On a trail map, 3 centimeters stands for 2 kilometers. A trail is 10.5 centimeters long on the map. How long is it really? You hike 4 kilometers in an hour. How long will it take you? Draw one picture with <em>three</em> number lines that answers both questions.</p></statement>
+      <answer><p>7 kilometers, and 1.75 hours (1 hour and 45 minutes)</p></answer>
+      <solution><p>10.5 centimeters is 3.5 groups of 3, so the trail is <m>3.5\times2=7</m> kilometers. At 4 kilometers an hour, that's <m>7\div4=1.75</m> hours. On the three lines, 3 centimeters, 2 kilometers and 30 minutes are across from each other, and so are 10.5 centimeters, 7 kilometers and 105 minutes.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-download">
+      <title>Waiting for a game</title>
+      <statement><p>A 6-gigabyte game takes 4 minutes to download.</p>
+      <p>(a) At the same speed, how long will a 15-gigabyte game take?</p>
+      <p>(b) How long would the 15-gigabyte game take if the connection were twice as fast?</p>
+      <p>(c) In which part did you use a proportional relationship, and in which part an inverse one?</p></statement>
+      <answer><p>(a) 10 minutes (b) 5 minutes</p></answer>
+      <solution><p>(a) 15 is 2.5 times 6, so it takes <m>2.5\times4=10</m> minutes.</p>
+      <p>(b) Twice the speed means half the time.</p>
+      <p>(c) At a fixed speed, time is proportional to size. For a fixed size, time is inversely proportional to speed.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-register">
+      <title>At the register</title>
+      <statement><p>A desk is marked $120. It's 35% off, and then 8% sales tax is added. What do you pay? What single number could you multiply $120 by to get there in one step? A friend says, <q>35% off and 8% more is 27% off.</q> Is that too high, too low, or right?</p></statement>
+      <answer><p>$84.24; multiply by 0.702; the discount is really 29.8%, so 27% is too low.</p></answer>
+      <solution><p>You pay 65% of the price, and then 108% of that: <m>1.08\times0.65=0.702</m>, and <m>0.702\times120=84.24</m>. That's 29.8% off. The tax is 8% of the smaller sale price, not 8% of $120, so it takes back less than your friend thinks.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-choir">
+      <title>Before it grew</title>
+      <statement><p>A choir grew by 20% this year and now has 90 singers. How many did it have last year? Next year, 20% of the singers will graduate. If nobody new joins, will it be back to last year's size?</p></statement>
+      <answer><p>75 singers. No, it will have 72.</p></answer>
+      <solution><p>90 is 120% of last year's number, or 6 fifths. One fifth is 15 singers, so last year had 75. Next year, 20% of 90 is 18, and that leaves 72. The choir gained 15 and will lose 18.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-savings">
+      <title>Two savers</title>
+      <statement>
+        <p>The graph shows how much Kai and Lou have saved. Who has a proportional relationship between weeks and dollars? What's the constant, and what does it mean? What was different about the other person? If they both keep going, how much will each one have after 8 weeks?</p>
+        <image source="img/ch07-savings.svg" width="92%"><shortdescription>Kai: a solid line from (0,0) through (4,100). Lou: a dashed line from (0,40) through (4,100).</shortdescription></image>
+      </statement>
+      <answer><p>Kai, with a constant of 25 dollars per week. After 8 weeks, Kai will have $200 and Lou will have $160.</p></answer>
+      <solution><p>Kai's line goes through <m>(0,0)</m> and <m>(4,100)</m>, so Kai saves <m>100\div4=25</m> dollars a week. Lou started with $40 and saves <m>(100-40)\div4=15</m> dollars a week. For Kai, 8 weeks is twice 4 weeks, so it's twice $100. That shortcut doesn't work for Lou: <m>40+8\times15=160</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-two-answers">
+      <title>Two answers on the board</title>
+      <statement><p>The class was asked: <q>5 pens cost $4. How much do 8 pens cost?</q> One student wrote $7. Another wrote $6.40. Explain how each of them was probably thinking. Then write a question that would help the first student without telling them that they're wrong.</p></statement>
+      <solution><p>The first student added 3 to both: 3 more pens, 3 more dollars. The second found that one pen costs $0.80, and <m>8\times0.80=6.40</m>. For the first student, you could ask, <q>What would 10 pens cost?</q> Many children who add will say that two packs cost $8. But their rule says <m>4+5=9</m>, and now they have something to explain. Or ask, <q>How much is each of the extra pens costing you?</q> (They'd be $1 each, and the first ones were 80 cents.)</p></solution>
+    </exercise>
+
+    <exercise label="boss7-shelter">
+      <title>Explain why they agree</title>
+      <statement><p>In a photo club, there are 2 film photographers for every 3 digital photographers. Noor says, <q>40% of the club shoots film.</q> Eli says, <q>There are about 67% as many film photographers as digital ones.</q> A third member says, <q>The number of digital photographers is 50% more than the number of film photographers.</q> Show that all three are right.</p></statement>
+      <solution><p>Draw a strip with 2 boxes for film and 3 for digital. Noor's whole is the club, 5 boxes: <m>\frac25=40\%</m>. Eli's whole is the digital group, 3 boxes: <m>\frac23\approx67\%</m>. The third member's whole is the film group, 2 boxes. The digital group has 1 more box than that, and <m>\frac12=50\%</m>. There's one club, three wholes and three true sentences.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-juice">
+      <title><m>\star</m> Watering it down</title>
+      <statement><p>A 10-cup pitcher of punch is 40% juice. You drink 2 cups, and to hide it, you fill the pitcher back up with water. What percent is juice now? The next day, you do it again. What percent is it? What percent change happens each time? If you did this every day, when would the pitcher run out of juice?</p></statement>
+      <hint><p>What fraction of the juice leaves with your 2 cups?</p></hint>
+      <answer><p>32%, and then 25.6%. Each time, the juice goes down by 20%.</p></answer>
+      <solution><p>At first there are 4 cups of juice. You drink 2 of the 10 cups, or 20% of everything, and that includes 20% of the juice. So <m>0.80\times4=3.2</m> cups are left, and in a full pitcher, that's 32%. The next day, <m>0.80\times3.2=2.56</m> cups are left, or 25.6%. It drops by 8 percentage points the first time and by 6.4 the second time, but it's a 20% decrease both times. Since you always leave 80% of whatever is there, the juice never quite runs out. It just gets harder and harder to call it punch.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss7-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss7-praxis-games">
+      <statement><p>A team's ratio of wins to losses is 7 to 3, with no ties. The team has played 40 games. How many did it win? <fillin mode="number" answer="28" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The team wins 7 of every 10 games.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>That's how many it lost.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's the size of one part. The wins are 7 parts.</p></feedback></test>
+          <test><numcmp value="37"/><feedback><p>It looks as though you subtracted 3. That would mean only 3 losses in 40 games. Is that 7 to 3?</p></feedback></test>
+          <feedback><p>Not yet. How many parts are there in all?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>There are 10 parts, so each part is 4 games. Wins: <m>7\times4=28</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-praxis-grapes">
+      <statement><p>If 2.5 pounds of grapes cost $7, what do 4 pounds cost at the same rate?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>$8.50</p></statement><feedback><p>That adds 1.5 to both. It would mean that the extra grapes cost only $1 a pound.</p></feedback></choice>
+        <choice><statement><p>$10.00</p></statement><feedback><p>That multiplies 2.5 by 4. How much does one pound cost?</p></feedback></choice>
+        <choice correct="yes"><statement><p>$11.20</p></statement><feedback><p>Yes. Each pound costs $2.80.</p></feedback></choice>
+        <choice><statement><p>$28.00</p></statement><feedback><p>That would be 4 times $7, but $7 buys 2.5 pounds, not 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss7-praxis-percent">
+      <statement><p>26 is what percent of 40? <fillin mode="number" answer="65" width="5"/> %</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>\frac{26}{40}=\frac{65}{100}</m>.</p></feedback></test>
+          <test><numcmp value="0.65"/><feedback><p>That's the decimal. What percent is it?</p></feedback></test>
+          <test><numcmp value="10.4"/><feedback><p>That's 26% <em>of</em> 40. The question gives you the part, 26, and asks for the percent.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That's how far apart they are. What <em>fraction</em> of 40 is 26?</p></feedback></test>
+          <feedback><p>Not yet. 10% of 40 is 4. How many 4s are in 26?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>26\div40=0.65</m>, or 65%.</p></solution>
+    </exercise>
+
+    <exercise label="boss7-praxis-tables">
+      <statement><p>In which situation is the second amount proportional to the first?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>The number of feet in a length, and the number of inches in it</p></statement><feedback><p>Yes. The number of inches is always 12 times the number of feet.</p></feedback></choice>
+        <choice><statement><p>The number of people sharing a cab, and the fare that each one pays</p></statement><feedback><p>When the number of people doubles, each fare is cut in half. That's an inverse relationship.</p></feedback></choice>
+        <choice><statement><p>The number of days since a book was opened, and the pages that are left</p></statement><feedback><p>At 0 days, all of the pages are left. A proportional relationship starts at <m>(0,0)</m>.</p></feedback></choice>
+        <choice><statement><p>A child's age, and the age of an older brother</p></statement><feedback><p>The difference stays the same, not the ratio.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss7-praxis-student">
+      <statement><p>A student says, <q>If a price goes up 50% and then down 50%, you're back to the original price.</q> Which activity would best help the student test this claim?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Practicing how to change 50% to a decimal and a fraction</p></statement><feedback><p>The student may be able to do that already. The trouble is with the <em>whole</em>, not with the 50%.</p></feedback></choice>
+        <choice><statement><p>Finding 50% of several different numbers</p></statement><feedback><p>This is good practice, but it doesn't put one change after another, and that's where the surprise is.</p></feedback></choice>
+        <choice><statement><p>Reviewing the rule that percent changes are multiplied</p></statement><feedback><p>A rule from the teacher may settle the argument, but it won't let the student see why their own idea fails.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Starting with 40 counters, adding 50% more, and then taking away 50% of the pile</p></statement><feedback><p>Yes. The pile goes from 40 to 60 to 30, and the student can see that the second half is half of a bigger pile.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss7-praxis-line">
+      <statement><p>The graph of a proportional relationship goes through the point <m>(8,20)</m>. Which statements must be true? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>The graph goes through <m>(0,0)</m>.</p></statement><feedback><p>Yes. Every proportional relationship starts at the corner.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The constant of proportionality is 2.5.</p></statement><feedback><p>Yes. <m>\frac{20}8=2.5</m>.</p></feedback></choice>
+        <choice><statement><p>The graph goes through <m>(9,21)</m>.</p></statement><feedback><p>That adds 1 to both. When <m>x</m> goes up by 1, <m>y</m> goes up by 2.5.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The graph goes through <m>(4,10)</m>.</p></statement><feedback><p>Yes. Half of 8 goes with half of 20.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

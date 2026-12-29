@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-the-rope-trick">
+  <title>The Rope Trick</title>
+
+  <introduction>
+    <p>Four friends hold the ends of two ropes and dance around until the ropes are in a terrible knot. You were in another room the whole time. They tell you one number, and with your back turned, you call out the steps that untie it. All you did was add some fractions.</p>
+  </introduction>
+
+  <subsection xml:id="rope-play">
+    <title>Play</title>
+
+    <exploration xml:id="rope-play-dance" label="rope-play-dance">
+      <title>Two moves, one number</title>
+      <introduction>
+        <p>Milo, Rosa, Theo and Ada stand at the corners of a square and hold two ropes. There are only two dance moves.</p>
+        <p><ul>
+          <li><p><term>Twist</term>: the two people on the right trade places. Whoever starts at the top right always lifts their rope <em>over</em> the other one.</p></li>
+          <li><p><term>Turn</term>: everybody moves one corner clockwise.</p></li>
+        </ul></p>
+        <p>Every tangle has a number, and straight ropes are 0.</p>
+        <figure xml:id="fig-rope-dance">
+          <caption>Twist and Turn. After every move, we've pulled the ropes as loose as they'll go.</caption>
+          <interactive xml:id="int-rope" label="int-rope" iframe="widgets/the-rope-trick.html" width="100%" aspect="1:1">
+            <shortdescription>Two ropes held at four corners, with twist and turn buttons, the tangle's number, and tangles to untie</shortdescription>
+            <static>
+              <p>Cut a small slit in each corner of an index card, and tuck in the ends of two strings so that they lie straight across, one along the top and one along the bottom. That's 0. To twist, trade the two ends on the right, with the top one going over. To turn, slide each end one corner clockwise. Don't tape anything down.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with straight ropes. Do <em>twist, twist, turn, twist, twist, turn, twist, twist</em>, and write down the number after every move. What does a twist do to the number? What does a turn do?</p></statement>
+        <hint><p>For the turn, compare the number just before with the number just after.</p></hint>
+        <answer><p>The numbers are 0, 1, 2, <m>-\frac12</m>, <m>\frac12</m>, <m>\frac32</m>, <m>-\frac23</m>, <m>\frac13</m>, <m>\frac43</m>. A twist adds 1. A turn flips the fraction upside down and changes its sign.</p></answer>
+      </task>
+      <task>
+        <statement><p>From wherever you are, turn, and then turn again. What happens to the number? Look at the four people. Why does that make sense?</p></statement>
+        <answer><p>The number comes back. It's the same tangle, spun halfway around, with everybody diagonally across from where they were. Flipping and changing the sign twice gets you back, too.</p></answer>
+      </task>
+      <task>
+        <statement><p>Start over with straight ropes, and turn right away. The ropes don't mind. Why does the number?</p></statement>
+        <answer><p>Flipping 0 upside down would give <m>\frac10</m>, and there's no such number. (Nothing times 0 makes 1.) The ropes just run up and down.</p></answer>
+      </task>
+      <task>
+        <statement><p>Choose Tangle 1, and uncheck <q>Show the number.</q> Try to get the ropes straight just by looking. After a minute or so, start over, check the box, and use the number.</p></statement>
+        <hint><p>You want 0. Twisting always adds 1. So what kind of number would you like to have before you twist?</p></hint>
+        <answer><p>Turn, twist, turn, and then twist four times: <m>\frac43,\ -\frac34,\ \frac14,\ -4,\ -3,\ -2,\ -1,\ 0</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Write a rule that a robot could follow to untie <em>any</em> tangle, using nothing but its number. Test your robot on the other tangles. Do the next number in your head before you press each button.</p></statement>
+        <hint><p>What should the robot do when the number is negative? When it's positive?</p></hint>
+      </task>
+    </exploration>
+
+    <p>Here's a rule that works. If the number is negative, twist. If it's positive, turn. If it's 0, take a bow. (If the ropes run up and down and there's no number at all, turn.) It works on every tangle that these two moves can make. Now let's look closely at the twist.</p>
+  </subsection>
+
+  <subsection xml:id="rope-adding">
+    <title>What does it take to add 1?</title>
+
+    <exploration xml:id="rope-play-call" label="rope-play-call">
+      <title>Call the number</title>
+      <task>
+        <statement><p>The ropes are at <m>\frac23</m>, and somebody twists. How many thirds are in 1? What's the new number?</p></statement>
+        <answer><p>There are 3 thirds in 1, so you're at <m>\frac53</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>This time, the ropes are at <m>-\frac35</m>. After the twist, Theo calls out <m>-\frac25</m>, Milo says <m>-\frac26</m>, and Rosa says <m>\frac25</m>. Who's right? What did each of the other two really do?</p></statement>
+        <hint><p>How many fifths are in 1? Start at <m>-\frac35</m> on a number line, and jump that many fifths to the right.</p></hint>
+        <answer><p>Rosa is right. She added 1 as <m>\frac55</m>. Theo added only <m>\frac15</m>. Milo added 1 to the 5 as well, and that changed the size of his pieces.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look back at every twist you've done. What part of the fraction never changes? Why not?</p></statement>
+        <answer><p>The denominator. You can cut 1 into any number of equal pieces, so you cut it to match what's there.</p></answer>
+      </task>
+    </exploration>
+
+    <figure xml:id="fig-rope-fifths">
+      <caption>One twist from <m>-\frac35</m>. One whole is 5 fifths.</caption>
+      <image source="img/ch06-line-fifths.svg" width="96%">
+        <shortdescription>A number line from negative 1 to 1 marked in fifths, with an arrow from negative three fifths to two fifths labeled 5 fifths</shortdescription>
+      </image>
+    </figure>
+
+    <p>In fifths, that twist is just <m>-3+5=2</m>. The denominator says <em>what</em> you're counting. It doesn't get added, for the same reason that 3 apples and 5 apples aren't 8 double-apples.</p>
+
+    <p>That's why the robot never needs a common denominator. The number 1 fits in anywhere.</p>
+
+    <p>What if there were a <em>nudge</em> that added <m>\frac14</m>? Say you're at <m>\frac23</m>. A 1 is exactly 3 thirds, but <m>\frac14</m> isn't a whole number of thirds. <em>Both</em> numbers need smaller pieces. What size would fit both?</p>
+
+    <figure xml:id="fig-rope-unlike">
+      <caption>Thirds and fourths don't fit each other's marks. Twelfths fit both.</caption>
+      <image source="img/ch06-unlike.svg" width="96%">
+        <shortdescription>Two thirds and one fourth shaded on equal strips; cut into twelfths they become 8 and 3 twelfths, together 11 twelfths</shortdescription>
+      </image>
+    </figure>
+
+    <p>Cut each third into 4 equal pieces and each fourth into 3. The extra cuts don't change the amounts, as we saw in <xref ref="sec-fold-it" text="title"/>. Now 8 twelfths and 3 twelfths make <m>\frac{11}{12}</m>.</p>
+
+    <theorem xml:id="thm-rope-add">
+      <title>Adding and subtracting fractions</title>
+      <statement><p><idx><h>fraction</h><h>adding and subtracting</h></idx><idx>common denominator</idx>With the same denominator, add or subtract the numerators:
+        <md>\frac ab+\frac cb=\frac{a+c}b.</md>
+        With different denominators, first rewrite both fractions with a common denominator. The product of the two denominators always works:
+        <md>\frac ab+\frac cd=\frac{ad}{bd}+\frac{bc}{bd}=\frac{ad+bc}{bd}.</md></p></statement>
+      <proof>
+        <p>The fraction <m>\frac ab</m> is <m>a</m> copies of <m>\frac1b</m>, and <m>\frac cb</m> is <m>c</m> copies of the same thing. Put them together, and you have <m>a+c</m> copies of <m>\frac1b</m>. To subtract, take copies away.</p>
+        <p>If the denominators are <m>b</m> and <m>d</m>, cut every piece of size <m>\frac1b</m> into <m>d</m> equal pieces, and every piece of size <m>\frac1d</m> into <m>b</m>. Either way, the whole now has <m>b\times d</m> equal pieces, and we're back to the first case.</p>
+      </proof>
+    </theorem>
+
+    <p>A clock does this, too. Two thirds of an hour and a fourth of an hour are 40 and 15 minutes, or 55. That's a common denominator of 60.</p>
+  </subsection>
+
+  <subsection xml:id="rope-estimate">
+    <title>About how big should it be?</title>
+
+    <p>The ropes are at <m>-\frac{12}5</m>. How many twists will the robot need to get past 0, and where will it land? Don't list every number.</p>
+
+    <p>Since <m>\frac{12}5</m> is <m>2\frac25</m>, two twists aren't enough and three are. The third lands on <m>\frac35</m>, because that's how much <m>2\frac25</m> needs to make 3.</p>
+
+    <p>Knowing about where you'll land catches most mistakes. <m>\frac{9}{10}+\frac47</m> is around <m>1\frac12</m>. Anyone who tells you it's <m>\frac{13}{17}</m> has added something to <m>\frac9{10}</m> and ended up with less.</p>
+
+    <example xml:id="ex-rope-ride">
+      <title>One more movie?</title>
+      <statement><p>Your ride leaves in <m>5\frac14</m> hours. The movie you want to watch first runs <m>2\frac23</m> hours. How much time will be left?</p></statement>
+      <solution>
+        <p><em>Guess.</em> A little less than 3 from a little more than 5 is 2 and a half or so.</p>
+        <p><em>Count up, as the robot does.</em> From <m>2\frac23</m> to 3 is <m>\frac13</m>. From 3 to 5 is 2, and then there's <m>\frac14</m> more. That's <m>2+\frac13+\frac14=2\frac{7}{12}</m> hours.</p>
+        <image source="img/ch06-count-up.svg" width="96%">
+          <shortdescription>A number line from 2 to 6 with jumps from two and two thirds to 3, to 5, and to five and one fourth</shortdescription>
+        </image>
+        <p><em>Or subtract.</em> In twelfths, it's <m>5\frac{3}{12}-2\frac{8}{12}</m>. There aren't 8 twelfths to take away, so open up one of the 5 wholes:
+          <md>
+            <mrow>5\tfrac{3}{12}-2\tfrac{8}{12}\amp=4\tfrac{15}{12}-2\tfrac{8}{12}</mrow>
+            <mrow>\amp=2\tfrac7{12}.</mrow>
+          </md></p>
+        <p>That's 2 hours and 35 minutes, or <m>{5{:}15}</m> take away <m>{2{:}40}</m>.</p>
+      </solution>
+    </example>
+
+    <p>To subtract, you may have to open up a whole. That's like trading a ten for ten ones, but here a whole is worth 12 twelfths.</p>
+  </subsection>
+
+  <subsection xml:id="rope-turn">
+    <title>What does a turn do?</title>
+
+    <p>A turn does two things at once. Changing the sign gives you the <em>opposite</em>, which we met in <xref ref="sec-below-zero" text="title"/>. Flipping the fraction gives you something new.</p>
+
+    <definition xml:id="def-rope-reciprocal">
+      <title>Reciprocal</title>
+      <statement>
+        <p><idx>reciprocal</idx>The <term>reciprocal</term> of a fraction (not 0) trades its numerator and denominator. The reciprocal of <m>\frac43</m> is <m>\frac34</m>, and the reciprocal of <m>5=\frac51</m> is <m>\frac15</m>.</p>
+      </statement>
+    </definition>
+
+    <p>So a turn gives you <em>the opposite of the reciprocal</em>. In symbols, it takes <m>x</m> to <m>-\frac1x</m>. The opposite flips you across zero. The reciprocal makes big numbers small and small numbers big.</p>
+
+    <p>Why does a turn have to do that? And when the <em>number</em> is 0, how do we know that the <em>ropes</em> are really untangled? The answers come from the mathematician John Conway, who invented this trick and performed it with four volunteers and two real ropes. He discovered that two of these tangles are the same exactly when they have the same number. (Biologists have borrowed his tangles to study how enzymes cut and rejoin loops of DNA.) We'll trust him about the ropes.</p>
+  </subsection>
+
+  <subsection xml:id="rope-why">
+    <title>Why does every tangle come undone?</title>
+
+    <p><em>Extra.</em> You can skip this part and still follow everything after it. But if you want to know why the robot never gets stuck, read on.</p>
+
+    <exploration xml:id="rope-play-shrink" label="rope-play-shrink">
+      <title>Something is shrinking</title>
+      <introduction>
+        <p>On paper, let the robot untie <m>\frac{12}5</m> (Tangle 4), and then <m>\frac74</m>.</p>
+      </introduction>
+      <task>
+        <statement><p>Write down every number along the way. Then circle the positive ones, where the robot turned.</p></statement>
+        <answer><p>From <m>\frac{12}5</m>: <m>-\frac5{12},\ \frac7{12},\ -\frac{12}7,\ -\frac57,\ \frac27,\ -\frac72,\ -\frac52,\ -\frac32,\ -\frac12,\ \frac12,\ -2,\ -1,\ 0</m>. From <m>\frac74</m>: <m>-\frac47,\ \frac37,\ -\frac73,\ -\frac43,\ -\frac13,\ \frac23,\ -\frac32,\ -\frac12,\ \frac12,\ -2,\ -1,\ 0</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look only at the numerators of the circled numbers. What do you see? Will that always happen?</p></statement>
+        <answer><p>They get smaller every time: 12, 7, 2, 1, and then 7, 3, 2, 1.</p></answer>
+      </task>
+    </exploration>
+
+    <theorem xml:id="thm-rope-robot">
+      <title>The robot always finishes</title>
+      <statement><p>Start with any fraction. Turn when the number is positive, and twist when it's negative. After some number of moves, you'll reach 0.</p></statement>
+      <proof>
+        <p>If you start with a negative number, twist until you're at 0 or above. So suppose the number is positive, <m>\frac pq</m>, such as <m>\frac{12}5</m>. A turn makes it <m>-\frac qp</m>, or <m>-\frac5{12}</m>. The old numerator is the denominator now.</p>
+        <p>Each twist adds one whole, which is <m>\frac pp</m>. Keep twisting until you first reach 0 or pass it. The last twist started <em>below</em> 0, so it can't carry you a whole unit above 0. You land on some <m>\frac rp</m>, such as <m>\frac7{12}</m>, where <m>r</m> is at least 0 and less than <m>p</m>.</p>
+        <p>So the numerator went from <m>p</m> down to a smaller whole number, <m>r</m>. The next round shrinks it again, and the next. Whole numbers can't keep getting smaller forever. Sooner or later, the numerator is 0, and so is the number.</p>
+      </proof>
+    </theorem>
+  </subsection>
+
+  <subsection xml:id="rope-lens">
+    <title>Teacher's Lens</title>
+    <p>Many fraction mistakes come from a rule that worked last week. Look for the sensible idea first.</p>
+
+    <activity xml:id="rope-lens-act" label="rope-lens-act">
+      <title>What would you say next?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo writes <m>4\frac13-1\frac23=3\frac13</m>. He explains, <q>4 minus 1 is 3, and 2 minus 1 is 1.</q></p></stack>
+          </sidebyside>
+          <p>Where have you seen this mistake before, with no fractions in sight? What could Theo do to catch it himself?</p>
+        </statement>
+        <solution><p>It's the mistake of a child who does <m>43-18=35</m>, taking the smaller digit from the larger one in every column. Theo knows to work with wholes and thirds separately, but he turned the thirds around. He can check by adding: <m>3\frac13+1\frac23</m> makes 5. Then ask him to show <m>4\frac13</m> with paper strips and really take away <m>1\frac23</m>. He'll have to cut up a whole, and that leaves <m>2\frac23</m>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada finds <m>3\frac15-1\frac35</m> this way: <q>3 minus 1 is 2. Then <m>\frac15-\frac35</m> is <m>-\frac25</m>. So it's 2, but <m>\frac25</m> too much. <m>1\frac35</m>.</q></p></stack>
+          </sidebyside>
+          <p>Is she right? Does her method always work?</p>
+        </statement>
+        <solution><p>She's right, and it always works. She subtracted the wholes, subtracted the fractional parts, and put the results together, letting one of them be negative. No trading needed. If other children look puzzled, a number line helps: go back 1 to land on <m>2\frac15</m>, and then go back <m>\frac35</m>, which passes 2 and lands <m>\frac25</m> below it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Milo adds <m>\frac16+\frac34</m> by writing <m>\frac4{24}+\frac{18}{24}=\frac{22}{24}</m>. Rosa tells him, <q>That's wrong. You have to use the <em>least</em> common denominator, and it's 12.</q></p></stack>
+          </sidebyside>
+          <p>What would you tell the two of them?</p>
+        </statement>
+        <solution><p>Milo's sum is right. Rosa would get <m>\frac2{12}+\frac9{12}=\frac{11}{12}</m>, and that's the same number as <m>\frac{22}{24}</m>. The pieces have to be the <em>same</em> size, not the <em>biggest possible</em> size. Rosa's way does keep the numbers small, and that's worth something. A question for both: <q>Would 36 work? Would 18?</q> (36 would. 18 wouldn't, because fourths don't fit.)</p></solution>
+      </task>
+      <task>
+        <statement><p>You're choosing the very first example for a fifth-grade lesson on adding fractions with different denominators. Would you choose <m>\frac12+\frac14</m>, <m>\frac13+\frac12</m>, or <m>\frac58+\frac7{12}</m>? What could go wrong with each one?</p></statement>
+        <solution><p>With <m>\frac12+\frac14</m>, only one fraction has to change, and children can do it from memory. It's friendly, but it can hide the idea. With <m>\frac13+\frac12</m>, <em>both</em> fractions have to change, the picture is small enough to draw, and sixths fit both. It also has a nice trap: <m>\frac25</m> is less than <m>\frac12</m>, so the class can reject it. <m>\frac58+\frac7{12}</m> is good practice later, but the drawing would bury the idea. You might start with <m>\frac12+\frac14</m> for two minutes, and then spend the lesson on <m>\frac13+\frac12</m>.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="rope-check">
+    <title>Check Yourself</title>
+
+    <exercise label="rope-check-twist">
+      <title>One twist</title>
+      <statement><p>The ropes are at <m>-\frac58</m>, and you twist once. The new number is how many eighths? <fillin mode="number" answer="3" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. One whole is 8 eighths, and <m>-5+8=3</m>.</p></feedback></test>
+          <test><numcmp value="-3"/><feedback><p>Right size, wrong side of zero. A twist goes up a <em>whole</em> unit. Is that enough to get past 0?</p></feedback></test>
+          <test><numcmp value="-4"/><feedback><p>That adds only one <em>eighth</em>. How many eighths are in 1?</p></feedback></test>
+          <test><numcmp value="13"/><feedback><p>You added 5 and 8. But you started 5 eighths <em>below</em> zero.</p></feedback></test>
+          <test><numcmp value="-13"/><feedback><p>That goes down by 1. A twist goes up.</p></feedback></test>
+          <feedback><p>Not yet. How many eighths are in 1?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Write 1 as eighths.</p></hint>
+      <solution><p><m>-\frac58+\frac88=\frac38</m></p></solution>
+    </exercise>
+
+    <exercise label="rope-check-robot">
+      <title>Be the robot</title>
+      <statement><p>The ropes are at <m>\frac37</m>. What does the robot do, and what's the new number?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It twists, and the number is <m>\frac{10}7</m>.</p></statement><feedback><p>That's what a twist would do, but it takes you farther from 0. What does the robot do with a positive number?</p></feedback></choice>
+        <choice><statement><p>It turns, and the number is <m>\frac73</m>.</p></statement><feedback><p>That's the reciprocal. A turn does one more thing.</p></feedback></choice>
+        <choice><statement><p>It turns, and the number is <m>-\frac37</m>.</p></statement><feedback><p>That's the opposite. A turn does one more thing.</p></feedback></choice>
+        <choice correct="yes"><statement><p>It turns, and the number is <m>-\frac73</m>.</p></statement><feedback><p>Yes, it's the opposite of the reciprocal. Now twisting will help.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rope-check-order">
+      <title>Guess and sort</title>
+      <statement><p>Put these sums in order, from least to greatest. You shouldn't need any common denominators.</p></statement>
+      <blocks>
+        <block order="3"><p><m>{\frac19+\frac1{10}}</m></p></block>
+        <block order="1"><p><m>{\frac49+\frac1{12}}</m></p></block>
+        <block order="5"><p><m>{\frac89+\frac1{11}}</m></p></block>
+        <block order="2"><p><m>{\frac78+\frac59}</m></p></block>
+        <block order="4"><p><m>{\frac89+\frac9{10}}</m></p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="rope-check-common">
+      <title>What fits?</title>
+      <statement><p>Which numbers could you use as a common denominator for <m>\frac56+\frac38</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>12</p></statement><feedback><p>Sixths fit into twelfths. Do eighths?</p></feedback></choice>
+        <choice><statement><p>14</p></statement><feedback><p>That's <m>6+8</m>. You can't cut sixths into fourteenths evenly.</p></feedback></choice>
+        <choice correct="yes"><statement><p>24</p></statement><feedback><p>Yes: <m>\frac{20}{24}+\frac9{24}</m>. It's the smallest one.</p></feedback></choice>
+        <choice correct="yes"><statement><p>48</p></statement><feedback><p>Yes. It's the product of 6 and 8, so it has to work, even though it isn't the smallest.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rope-check-mixed">
+      <title>Past the whole</title>
+      <statement><p>Fill in the missing numerator: <m>2\frac34+1\frac56</m> is 4 and <fillin mode="number" answer="7" width="4"/> twelfths.</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. There are 19 twelfths, and 12 of them make the fourth whole.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>There are 19 twelfths in all, but the 4 already used some of them.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That's <m>3+5</m>, but fourths and sixths aren't the same size. How many twelfths is each one?</p></feedback></test>
+          <feedback><p>Not yet. Turn <m>\frac34</m> and <m>\frac56</m> into twelfths. How many are there after you make a whole?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Without the fractions, <m>2+1</m> is only 3. Where did the 4 come from?</p></hint>
+      <solution><p><m>\frac9{12}+\frac{10}{12}=\frac{19}{12}=1\frac7{12}</m>, and <m>3+1\frac7{12}=4\frac7{12}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="rope-check-reciprocal">
+      <title>Reciprocals and size</title>
+      <statement correct="no"><p>True or false? The reciprocal of a positive number is always less than the number.</p></statement>
+      <feedback><p>It's false. That's what happens to numbers greater than 1, such as 4 and <m>\frac14</m>. But the reciprocal of <m>\frac25</m> is <m>\frac52</m>, which is greater. And 1 is its own reciprocal.</p></feedback>
+    </exercise>
+
+    <exercise label="rope-check-match">
+      <title>Four answers</title>
+      <statement><p>Match each expression with its value.</p></statement>
+      <cardsort>
+        <match><premise><m>\frac12+\frac13</m></premise><response order="2"><m>\frac56</m></response></match>
+        <match><premise><m>\frac12-\frac13</m></premise><response order="3"><m>\frac16</m></response></match>
+        <match><premise><m>\frac12+\frac16</m></premise><response order="4"><m>\frac23</m></response></match>
+        <match><premise><m>\frac13-\frac12</m></premise><response order="1"><m>-\frac16</m></response></match>
+      </cardsort>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="rope-practice">
+    <title>Practice</title>
+
+    <exercise label="rope-pr-compute">
+      <title>Guess, then add or subtract</title>
+      <statement><p>Estimate each answer first. Then find it exactly.</p>
+        <p>(a) <m>\frac38+\frac56</m></p>
+        <p>(b) <m>\frac9{10}-\frac34</m></p>
+        <p>(c) <m>3\frac12+2\frac45</m></p>
+        <p>(d) <m>6-2\frac37</m></p></statement>
+      <answer><p>(a) <m>\frac{29}{24}=1\frac5{24}</m>; (b) <m>\frac3{20}</m>; (c) <m>6\frac3{10}</m>; (d) <m>3\frac47</m></p></answer>
+    </exercise>
+
+    <exercise label="rope-pr-read">
+      <title>Read the strip</title>
+      <statement>
+        <p>What addition problem does this picture show? Write it with fractions whose denominators are less than 10, and then write the sum.</p>
+        <image source="img/ch06-read-sum.svg" width="92%"><shortdescription>A strip of 10 equal parts. The first 4 are shaded one way, the next 5 have stripes, and the last is empty.</shortdescription></image>
+      </statement>
+      <hint><p>Four of the ten parts have one pattern. What's a simpler name for <m>\frac4{10}</m>?</p></hint>
+      <answer><p><m>\frac25+\frac12=\frac9{10}</m></p></answer>
+    </exercise>
+
+    <exercise label="rope-pr-robot">
+      <title>Untie it</title>
+      <statement><p>Untie the tangle <m>\frac85</m> with the robot's rule. Write every move and every number. How many moves does it take?</p></statement>
+      <answer><p>10 moves</p></answer>
+      <solution><p>Turn <m>-\frac58</m>, twist <m>\frac38</m>, turn <m>-\frac83</m>, twist <m>-\frac53</m>, twist <m>-\frac23</m>, twist <m>\frac13</m>, turn <m>-3</m>, twist <m>-2</m>, twist <m>-1</m>, twist 0. That's 10 moves. The positive numbers had numerators 8, 3 and 1.</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-build">
+      <title>Tie it yourself</title>
+      <statement><p>Now go the other way. Which moves would <em>make</em> the tangle <m>\frac25</m>, starting from straight ropes?</p></statement>
+      <hint><p>The last move had to be a twist from <m>-\frac35</m>. What came before that?</p></hint>
+      <solution><p>Work backward. A twist reached <m>\frac25</m> from <m>-\frac35</m>. A turn reached <m>-\frac35</m> from <m>\frac53</m>. Two twists reached <m>\frac53</m> from <m>-\frac13</m>, a turn reached that from 3, and three twists reached 3 from 0. So: twist, twist, twist, turn, twist, twist, turn, twist. The numbers are 1, 2, 3, <m>-\frac13</m>, <m>\frac23</m>, <m>\frac53</m>, <m>-\frac35</m>, <m>\frac25</m>. (There are other ways, but this one is nice and short.)</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-smell">
+      <title>The app is wrong</title>
+      <statement><p>A homework app says that <m>\frac59+\frac47=\frac9{16}</m>. Without finding the correct sum, explain how you know that it's wrong. Then say what the app seems to have done, and why that can't be a way to add.</p></statement>
+      <solution><p>Both fractions are greater than <m>\frac12</m>, so the sum is greater than 1. But <m>\frac9{16}</m> is less than 1. The app added the numerators and added the denominators. The denominators tell how big the pieces are. Ninths and sevenths are different sizes, and putting them in one pile doesn't turn them into sixteenths. (The real sum is <m>\frac{71}{63}</m>.)</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-shift">
+      <title>Coffee shop shift</title>
+      <statement><p>Your shift at the campus coffee shop is <m>4\frac12</m> hours. You spend <m>1\frac23</m> hours at the register and <m>\frac34</m> of an hour cleaning, and the rest making drinks. How long do you spend making drinks? Do it with a common denominator, and then check it in minutes.</p></statement>
+      <solution><p><m>1\frac23+\frac34=1\frac8{12}+\frac9{12}=2\frac5{12}</m> hours. Then <m>4\frac6{12}-2\frac5{12}=2\frac1{12}</m> hours. In minutes, <m>270-100-45=125</m>, and 125 minutes is 2 hours and 5 minutes. Five minutes is <m>\frac1{12}</m> of an hour, so they agree.</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-self">
+      <title>No change</title>
+      <statement><p>Is there a number that's its own opposite? One that's its own reciprocal? Is there a tangle number that doesn't change when you turn? Explain.</p></statement>
+      <hint><p>For the last one, think about signs.</p></hint>
+      <solution><p>Only 0 is its own opposite. Both 1 and <m>-1</m> are their own reciprocals. No tangle number stays the same when you turn: a positive number becomes negative, a negative number becomes positive, and 0 doesn't get a number at all.</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-class">
+      <title>In the classroom</title>
+      <statement><p>A fourth grader draws a rectangle and shades <m>\frac12</m> of it. Next to it, the child draws a much larger rectangle and shades <m>\frac14</m> of it. Then the child counts the pieces and says, <q>2 shaded out of 6, so <m>\frac12+\frac14=\frac26</m>.</q> There are two separate problems here. What are they, and what would you ask the child to do first?</p></statement>
+      <solution><p>First, the two rectangles aren't the same whole, so the shaded parts can't be combined into one fraction that means anything. Second, the pieces are different sizes, so counting them as if they were alike doesn't work either. Fix the whole first. Give the child two strips of paper that are the same length, and ask for <m>\frac12</m> of one and <m>\frac14</m> of the other. When the child lays the two shaded pieces end to end along a third strip, it's plain that they cover more than half, and <m>\frac26</m> is less than half. Now <q>what size piece would fit both?</q> is a question the child has a reason to ask.</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-pattern">
+      <title>Neighbors</title>
+      <statement><p>Find <m>\frac12-\frac13</m>, <m>\frac13-\frac14</m> and <m>\frac14-\frac15</m>. Predict <m>\frac1{99}-\frac1{100}</m>. Then explain why the pattern works, using common denominators.</p></statement>
+      <answer><p><m>\frac16,\ \frac1{12},\ \frac1{20}</m>, and then <m>\frac1{9900}</m></p></answer>
+      <solution><p>The differences are <m>\frac16</m>, <m>\frac1{12}</m> and <m>\frac1{20}</m>. Each time, the denominator is the product of the two you started with. With the product as the common denominator, <m>\frac1{99}-\frac1{100}=\frac{100}{9900}-\frac{99}{9900}</m>. The two numerators are neighbors, so their difference is 1. The answer is <m>\frac1{9900}</m>.</p></solution>
+    </exercise>
+
+    <exercise label="rope-pr-undo">
+      <title><m>\star</m> The missing undo button</title>
+      <statement><p>Start from any tangle number except 0 and <m>-1</m>, and do <em>twist, turn, twist, turn, twist, turn</em>. What happens? Try it with <m>\frac23</m> and with a number of your own. Then prove that it always happens. How could you use it to undo a single twist, when all you're allowed to do is twist and turn?</p></statement>
+      <hint><p>Start with <m>\frac pq</m>, and write 1 as <m>\frac qq</m>. Later on, 1 will have to be something else.</p></hint>
+      <solution>
+        <p>You get back to where you started. From <m>\frac23</m>, the numbers are <m>\frac53,\ -\frac35,\ \frac25,\ -\frac52,\ -\frac32,\ \frac23</m>.</p>
+        <p>In general, start with <m>\frac pq</m>. A twist gives <m>\frac{p+q}q</m>, and a turn gives <m>-\frac q{p+q}</m>. A twist adds <m>\frac{p+q}{p+q}</m> to make <m>\frac p{p+q}</m>, and a turn gives <m>-\frac{p+q}p</m>. The last twist adds <m>\frac pp</m> to make <m>-\frac qp</m>, and the last turn gives <m>\frac pq</m>.</p>
+        <p>So after a twist, the other five moves (turn, twist, turn, twist, turn) take you back to where you were before it. That's your undo button. It's just slow. (If you start with 0 or <m>-1</m>, you'll pass through <q>no number</q> on the way, but the ropes still come back.)</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="rope-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="rope-px-ribbon">
+      <statement><p>A spool holds <m>7\frac14</m> yards of ribbon. After <m>3\frac58</m> yards are cut off, how many yards are left?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>4\frac38</m></p></statement><feedback><p>In eighths, the fractions are <m>\frac28</m> and <m>\frac58</m>. This answer subtracted them in the wrong order.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>3\frac58</m></p></statement><feedback><p>Yes: <m>7\frac28=6\frac{10}8</m>, and <m>6\frac{10}8-3\frac58=3\frac58</m>. Exactly half of the ribbon is gone.</p></feedback></choice>
+        <choice><statement><p><m>4\frac58</m></p></statement><feedback><p>The fraction is right, but one of the 7 yards had to be opened up. How many whole yards were left then?</p></feedback></choice>
+        <choice><statement><p>5</p></statement><feedback><p>It looks like the tops and the bottoms were subtracted separately, to get <m>4\frac44</m>. Write both fractions as eighths.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rope-px-error">
+      <statement><p>A student's work shows <m>\frac23+\frac15=\frac38</m> and <m>\frac14+\frac37=\frac4{11}</m>. If the student makes the same error on <m>\frac56+\frac12</m>, what answer will the student give?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\frac43</m></p></statement><feedback><p>That's the correct sum. What did this student do in the first two?</p></feedback></choice>
+        <choice><statement><p><m>\frac6{12}</m></p></statement><feedback><p>That adds the numerators but multiplies the denominators. Check it against <m>\frac38</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\frac68</m></p></statement><feedback><p>Yes. The student adds the numerators and adds the denominators. Here the result is less than <m>\frac56</m>, which is a good thing to point out.</p></feedback></choice>
+        <choice><statement><p><m>\frac66</m></p></statement><feedback><p>That keeps the larger denominator. In the student's work, both denominators got added.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rope-px-model">
+      <statement><p>A teacher wants one strip of paper, cut into equal parts, on which students can shade both <m>\frac34</m> and <m>\frac16</m> exactly. Into how many parts should the strip be cut, if the teacher wants as few parts as possible? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The students shade 9 parts and then 2 parts, for <m>\frac{11}{12}</m>.</p></feedback></test>
+          <test><numcmp value="24"/><feedback><p>That works, but a strip with fewer parts would, too.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's <m>4+6</m>. Can you shade exactly one fourth of 10 parts without cutting any?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>One sixth is fine. Can you shade three fourths of 6 parts without cutting any?</p></feedback></test>
+          <feedback><p>Not yet. You need to be able to split the parts evenly into 4 groups and also into 6 groups.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>The number of parts has to be a multiple of 4 and a multiple of 6.</p></hint>
+      <solution><p>The smallest number that's a multiple of both 4 and 6 is 12.</p></solution>
+    </exercise>
+
+    <exercise label="rope-px-between">
+      <statement><p>Which statement about the sum <m>\frac7{15}+\frac{10}{21}</m> is true?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>It's a little less than 1.</p></statement><feedback><p>Yes. Each fraction is a little less than <m>\frac12</m>, since half of 15 is <m>7\frac12</m> and half of 21 is <m>10\frac12</m>.</p></feedback></choice>
+        <choice><statement><p>It's exactly 1.</p></statement><feedback><p>It would be if each fraction were exactly <m>\frac12</m>. Is 7 half of 15?</p></feedback></choice>
+        <choice><statement><p>It's a little less than <m>\frac12</m>.</p></statement><feedback><p>That's true of each fraction alone, and of <m>\frac{17}{36}</m>, which comes from adding tops and bottoms. The sum is bigger than either one.</p></feedback></choice>
+        <choice><statement><p>It's a little more than 1.</p></statement><feedback><p>Compare each fraction with <m>\frac12</m>. Are they over or under?</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

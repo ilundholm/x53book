@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-04">
+  <title>Boss Level: The Dish Game</title>
+
+  <introduction>
+    <p>Five roommates, one sink, and a stack of pans that nobody will admit to using. They settle it the way children have settled things for generations: stand in a circle, and point at one person for each word of a chant. Whoever gets the last word is free. Then they do it again, until only one person is left. That person washes everything.</p>
+    <p>It feels like luck. By the end of this page, you'll be able to say who's going to lose before anybody opens their mouth. Then you'll learn to rig it. Take 30 to 45 minutes, and please use this power responsibly.</p>
+  </introduction>
+
+  <exploration xml:id="boss04-play" label="boss04-play">
+    <title>Who does the dishes?</title>
+    <introduction>
+      <p><em>The rules.</em> Person 1 gets the first word, person 2 gets the second, and so on around the circle. Whoever gets the <em>last</em> word goes free and leaves. The next person after them gets the first word of the next round, and the same chant starts over. The last person left does the dishes.</p>
+      <figure xml:id="boss04-fig-circle">
+        <caption>The Dish Game</caption>
+        <interactive xml:id="boss04-int-circle" label="boss04-int-circle" iframe="widgets/the-dish-game.html" width="100%" aspect="4:5">
+          <shortdescription>Choose the number of people and the length of the chant, guess who goes free, and play each round</shortdescription>
+          <static>
+            <p>Write the numbers 1 to 5 on scraps of paper, and lay them in a circle. Point to one for each letter of the alphabet, starting with 1. Take away the one that gets Z. Start over from the next scrap, and keep going until one is left.</p>
+          </static>
+        </interactive>
+      </figure>
+    </introduction>
+    <task>
+      <title>Play it</title>
+      <statement><p>Start with 5 people, and use the alphabet as the chant: 26 letters, one for each point of the finger. Guess who goes free in each round before you press Chant. Who does the dishes?</p></statement>
+      <answer><p>Person 2. The others go free in the order 1, 3, 5, 4.</p></answer>
+    </task>
+    <task>
+      <title>Round 1 without the alphabet</title>
+      <statement><p>Explain with division why person 1 is the first to go free. Then answer another question about the same round: how many letters does each person get? Is that sharing or measuring?</p></statement>
+      <hint><p>How many letters does one full trip around the circle use up?</p></hint>
+      <solution><p><m>26=5\times 5+1</m>. Five full trips use 25 letters, and the 1 letter left over, Z, goes to person 1. That's measuring: how many trips of 5 fit in 26? But each trip also gives every person one letter, so all five people get 5 letters, and person 1 gets a sixth. That's sharing. One division answers both questions, because each round trip is one group of 5.</p></solution>
+    </task>
+    <task>
+      <title>The rest of the game</title>
+      <statement><p>Now do rounds 2, 3 and 4 with division only. Be careful: the number of people changes, and so does the person who starts. In one of the rounds, the remainder is 0. Who goes free then?</p></statement>
+      <hint><p>After round 1, the circle is 2, 3, 4, 5, starting from person 2. Write the circle down again after each round, beginning with whoever starts.</p></hint>
+      <solution>
+        <p><ul>
+          <li><p><em>Round 2:</em> the circle is 2, 3, 4, 5. <m>26=6\times 4+2</m>, so the second person in line, person 3, goes free.</p></li>
+          <li><p><em>Round 3:</em> the circle is 4, 5, 2. <m>26=8\times 3+2</m>, so the second in line, person 5, goes free.</p></li>
+          <li><p><em>Round 4:</em> the circle is 2, 4. <m>26=13\times 2+0</m>. The 13 trips come out even, so the last letter goes to the <em>last</em> person in line, person 4.</p></li>
+        </ul></p>
+        <p>That leaves person 2 with the pans. Here, a remainder of 0 doesn't mean <q>nobody.</q> It means that the last trip was a full one.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Terms and conditions</title>
+      <statement><p>Person 2 demands a rematch with a longer chant. Somebody opens an app's terms and conditions, which nobody has ever read. The document is 4,218 words long. Use long division for each round. Who does the dishes? What does the <em>quotient</em> tell you, and do you care?</p></statement>
+      <hint><p>You need <m>4{,}218\div 5</m>, then <m>\div 4</m>, <m>\div 3</m> and <m>\div 2</m>. A round might have a remainder of 0.</p></hint>
+      <solution>
+        <p><ul>
+          <li><p><m>4218=843\times 5+3</m>. The third in line is person 3. Free.</p></li>
+          <li><p>The circle is 4, 5, 1, 2, and <m>4218=1054\times 4+2</m>. The second in line is person 5. Free.</p></li>
+          <li><p>The circle is 1, 2, 4, and <m>4218=1406\times 3+0</m>. The last in line is person 4. Free.</p></li>
+          <li><p>The circle is 1, 2, and <m>4218=2109\times 2+0</m>. The last in line is person 2. Free!</p></li>
+        </ul></p>
+        <p>Person 1 does the dishes, and person 2 is thrilled. The quotients tell you how many times the finger goes around, and nobody cares. The remainders decide everything. (Did you get a 0 in the middle of 1,054? In round 2, there are 2 hundreds left to share among 4, and nobody gets one.)</p>
+      </solution>
+    </task>
+    <task>
+      <title>Is that a good plan?</title>
+      <statement><p>Reading out loud at 150 words per minute, about how long would the game in the last task take? The dishes would have taken 10 minutes.</p></statement>
+      <answer><p>Nearly 2 hours</p></answer>
+      <solution><p>They read the whole thing four times, once for each round: <m>4\times 4218=16{,}872</m> words. Then <m>16{,}872\div 150</m> is about 112 minutes. The arithmetic of the game was flawless. The answer to <q>Does this make sense?</q> is no.</p></solution>
+    </task>
+    <task>
+      <title>When the game breaks</title>
+      <statement><p>What happens if the chant has 0 words? Someone says, <q>Zero divided by 5 has remainder 0, and remainder 0 means that the last person goes free.</q> Is that right? And what if the chant has 26 words and there are 0 people? Which of these is like <m>0\div 5</m>, and which is like <m>26\div 0</m>?</p></statement>
+      <solution><p>With 0 words, nobody gets pointed at, so nobody goes free, and the game never moves. The division is fine: <m>0\div 5=0</m>, with nothing left over. But the rule <q>remainder 0 means the last person</q> came from finishing a full trip, and here there are 0 full trips. A rule is only as good as the reason behind it. With 0 people, there's nobody to point to. How many trips around an empty circle does it take to use up 26 words? No number does it, because each trip uses up 0 of them. That's <m>26\div 0</m>, and it's undefined.</p></solution>
+    </task>
+    <task>
+      <title>Rig it</title>
+      <statement><p>Your least helpful roommate always insists on being person 1. Design a chant length that sticks person 1 with the dishes when there are 5 people. Then find one length that works no matter how many people show up: 2, 3, 4, 5 or 6. Explain why it works before you test it.</p></statement>
+      <hint><p>Think about who goes free when the remainder is 0, and about who starts the next round. What if that happened in <em>every</em> round?</p></hint>
+      <solution><p>If the remainder is 0, the last person in line goes free. The next person around the circle is person 1, so person 1 starts again. If the remainder is 0 in every round, then the line loses its last person every time, and person 1 is always at the front. In the end, only person 1 is left. So we need a number that 5, 4, 3 and 2 all go into evenly. <m>60</m> works: <m>60=12\times 5=15\times 4=20\times 3=30\times 2</m>. It works for 6 people too, since <m>60=10\times 6</m>. (For just 5 people, there are shorter ones that work in less tidy ways. The shortest is 4 words.)</p></solution>
+    </task>
+    <task>
+      <title>One little word</title>
+      <statement><p>You wrote your 60-word chant, and it's a masterpiece. But tonight your roommate says, <q>You go first.</q> Now <em>you're</em> person 1. You're allowed to add one word to the chant. What happens to you now? Does it matter how many people are playing?</p></statement>
+      <answer><p>With 61 words, you're the first one free, for any group of 2 to 6.</p></answer>
+      <solution><p>For any group of 2, 3, 4, 5 or 6, the first 60 words make full trips and end on the last person. Word 61 comes to you. Every one of these divisions has remainder 1, so you go free in the first round and can watch the rest from the couch. One extra word turns the most doomed seat in the circle into the safest one. That's what remainders are like. The quotient hardly notices a change of 1. The remainder is changed completely.</p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> Is the game fair?</title>
+      <statement><p>If you don't know how long the chant will be, is it bad luck to be person 1? A computer played the 5-person game with every chant from 1 word to 60 words. Each of the five people did the dishes exactly 12 times! See if you can explain it. Start here: find who does the dishes with 1, 13, 25, 37 and 49 words. What do you notice? What does adding 12 words do to round 1, and what does it do to all of the other rounds?</p></statement>
+      <hint><p>12 is a multiple of 4, of 3 and of 2, but not of 5.</p></hint>
+      <solution>
+        <p>With 1, 13, 25, 37 and 49 words, the dishes go to person 5, 2, 4, 1 and 3. Everybody gets one turn.</p>
+        <p>Here's why. Adding 12 words doesn't change the remainder for 4, 3 or 2 people, because those numbers go into 12 evenly. So rounds 2, 3 and 4 play out in just the same way, counting from whoever starts round 2. But in round 1, <m>12=2\times 5+2</m>, so the finger stops 2 people farther along. The whole story turns 2 places around the circle, and so does the unlucky person. Keep adding 12, and in five chants the bad luck visits all 5 seats: 5, 2, 4, 1, 3.</p>
+        <p>The numbers from 1 to 60 split into 12 families like that one, starting with 1, 2, 3, and so on up to 12. Each family gives every person exactly one turn at the sink. So each person gets 12 turns. As long as nobody has read this page, the game is perfectly fair.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>Children on playgrounds have been running this machine for a very long time, and most of them suspect that somebody is cheating. Now you know how it would be done. You also know the only thing that matters in a chant of 4,218 words: how many are left over.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-04-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-04-teach-it" label="boss-04-teach-it">
+      <title>Ten minutes of dividing</title>
+      <introduction>
+        <p>Plan a 10-minute activity about division for a third- or fourth-grade class. Start with one of these ideas, or one of your own.</p>
+        <p><ul>
+          <li><p><em>Freeze! (third grade).</em> Pairs get 24 counters and a secret card: <q>share among 4</q> or <q>put 4 in each group.</q> They start working, and you call <q>Freeze!</q> halfway through. Everybody walks around and guesses which card each table had.</p></li>
+          <li><p><em>Who gets the last clap? (third or fourth grade).</em> Six children stand in a circle and pass a clap around. Everyone predicts who will get clap number 22. Then they do it. Now predict clap number 50, but this time you're not going to do it. How could you be sure?</p></li>
+          <li><p><em>What happened to the extras? (fourth grade).</em> Put <m>25\div 4=6\text{ R }1</m> on the board. Each group gets a different answer, 6, 7, 1 or 6.25, and has to invent a story in which that's the right one. The class guesses which answer each story goes with.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: the grade, how you'll launch it in under a minute, what every child will predict or decide, what will be in their hands, and the one question you'll end with.</p></statement>
+        <solution><p>Plans vary. A strong one has children commit to a guess before anything is counted. It uses numbers small enough to check by doing it, and then one number too big to do, so that they need the idea. Good last questions are <q>What did you look for?</q> and <q>How would you know without counting?</q> Save the words <em>quotient</em> and <em>remainder</em> for after the children need names for them.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you might see or hear that would tell you what a child is thinking. What would you do about each one?</p></statement>
+        <solution>
+          <p>Here are some to watch for.</p>
+          <p><ul>
+            <li><p><em>Freeze!</em> A pair with a <q>4 in each group</q> card that lays out 4 circles and starts dealing. They'll end with a correct 6, so you'd never catch it from the answer. Ask, <q>What does your card say the 4 is?</q></p></li>
+            <li><p><em>Freeze!</em> A table with 4 groups of 4 and 8 left over. Nobody can tell which card they had! Don't explain it away. Ask the class why this one is impossible.</p></li>
+            <li><p><em>Who gets the last clap?</em> A child who says that clap 50 will go to child 5 because 50 ends in 0 and starts with 5. Ask who got claps 6, 12 and 18, and what those numbers have in common.</p></li>
+            <li><p><em>What happened to the extras?</em> A story for 7 that really has the answer 6, such as <q>How many full boxes?</q> Have the class act it out with 25 counters, and ask what the last box would look like.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-04-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss04-mix-stories">
+      <title>One garden, two questions</title>
+      <statement><p>Someone has 96 bulbs to plant. Write a sharing story and a measuring story for <m>96\div 8</m>. Describe how the garden looks in each one when <em>half</em> of the bulbs are planted.</p></statement>
+      <solution><p>Sharing: the bulbs go into 8 beds with the same number in each. How many per bed? (12 bulbs.) Halfway through, if they're planted one at a time around the beds, all 8 beds have 6 bulbs. Measuring: the bulbs go in rows of 8. How many rows? (12 rows.) Halfway through, there are 6 finished rows of 8, and no others have been started.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-compare">
+      <title>Which is more?</title>
+      <statement><p>Both <m>19\div 4</m> and <m>23\div 5</m> can be written as 4 R 3. Which quotient is greater, if you share the leftovers too? Explain it with a story about something that can be cut up.</p></statement>
+      <answer><p><m>19\div 4</m></p></answer>
+      <solution><p>Say 19 sandwiches are shared by 4 people, and 23 sandwiches by 5 people. Everyone gets 4 whole sandwiches, and each table has 3 left. At the first table, 3 sandwiches are cut up for 4 people. At the second, 3 sandwiches have to do for 5 people, so the pieces are smaller. The first table does better.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-scaffold">
+      <title>Both ways</title>
+      <statement><p>Find <m>1{,}836\div 17</m> with a scaffold, and again with the usual long division. In which one is it easier to lose track of the 0? Why?</p></statement>
+      <answer><p>108</p></answer>
+      <solution><p>With a scaffold, 100 groups of 17 is 1,700, which leaves 136, and 8 groups of 17 is 136. Then <m>100+8=108</m>. In long division, 17 goes into 18 once, with 1 left. Bring down the 3, and 17 goes into 13 zero times. That 0 has to be written, or you'd get 18. In the scaffold, the 100 was written as 100, so adding 8 can't go wrong. The scaffold keeps the size of each part in view.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-class">
+      <title>In a fifth-grade classroom</title>
+      <statement><p>A student writes <m>2{,}149\div 7=37</m>. What did the student do well? What would you ask that doesn't give the mistake away? Then write a new problem that would tell you whether the student has it now.</p></statement>
+      <solution><p>The student knew that 21 hundreds shared by 7 is 3 hundreds, and that 49 shared by 7 is 7. The 4 tens weren't enough to go around, and the student moved on without recording that nobody got any. The quotient is 307. You might ask, <q>About how much is 2,100 divided by 7? Does 37 fit with that?</q> or have the student check by multiplying: <m>37\times 7=259</m>, which is nowhere near 2,149. For a new problem, choose one with the same trap in it, such as <m>3{,}224\div 8=403</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-sign">
+      <title>The scrolling sign</title>
+      <statement><p>A sign at a bus stop shows 7 different messages in a loop. Each one stays up for 20 seconds. Message 1 comes on at exactly 9:00. Which message comes on at exactly 10:00?</p></statement>
+      <hint><p>How many messages finish in one hour?</p></hint>
+      <answer><p>Message 6</p></answer>
+      <solution><p>There are 3 messages in a minute, so <m>60\times 3=180</m> messages have finished by 10:00. Since <m>180=25\times 7+5</m>, there have been 25 full loops and then messages 1 through 5. Message 6 is just coming on. (If you said 5, you found the message that was <em>ending</em>.)</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-zero">
+      <title>Which ones make sense?</title>
+      <statement><p>Find each value, or say that it's undefined and why: <m>\;0\div 14</m>, <m>\;14\div 0</m>, <m>\;(8-8)\div(5-5)</m>, <m>\;(8-8)\div 5+3</m>.</p></statement>
+      <answer><p>0; undefined; undefined; 3</p></answer>
+      <solution><p><m>0\div 14=0</m>, because <m>0\times 14=0</m>. For <m>14\div 0</m>, no number times 0 is 14. The third one is <m>0\div 0</m>, where <em>every</em> number passes the test, so there's no single answer. In the last one, only the 0 is divided by 5: <m>0\div 5+3=0+3=3</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-multi">
+      <title>Candles for a cause</title>
+      <statement><p>A student group sells 240 candles for 4 dollars each. The candles cost the group 360 dollars. It took 5 volunteers 2 hours. The group gives what it earned to 3 charities, in equal amounts. How much does each charity get? Which numbers didn't you need?</p></statement>
+      <answer><p>200 dollars; the 5 volunteers and the 2 hours</p></answer>
+      <solution><p>They took in <m>240\times 4=960</m> dollars. After paying for the candles, they had <m>960-360=600</m> dollars. Each charity gets <m>600\div 3=200</m> dollars.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-mix-star">
+      <title><m>\star</m> I'm thinking of a number</title>
+      <statement><p>When my number is divided by 9, the remainder is 4. You don't know my number. What remainder do you get when it's divided by 3? What about when <em>twice</em> my number is divided by 9? Three times my number? Explain with a picture of rows.</p></statement>
+      <hint><p>Draw full rows of 9 and one short row of 4. Cut each full row into 3s.</p></hint>
+      <answer><p>1; 8; 3</p></answer>
+      <solution><p>Picture full rows of 9, and then 4 more. Every row of 9 can be cut into three 3s, so only the 4 matters. It makes one more 3, with 1 left over. For twice the number, put two copies together: more full rows of 9, and two short rows of 4, which make 8. That isn't enough for another row, so the remainder is 8. For three times the number, there are three short rows of 4, or 12, which makes one more full row and leaves 3. (Try it with 4, 13 and 22.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-04-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss04-praxis-buses">
+      <statement><p>A museum gives tours to groups of at most 18 visitors. There are 200 visitors today, and each takes one tour. What is the least number of tours the museum can run? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Eleven full tours take 198 visitors, and the last 2 need one as well.</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>Eleven tours take <m>11\times 18=198</m> visitors. Who's left?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>That's how many visitors are on the last tour.</p></feedback></test>
+          <feedback><p>Not yet. How many full groups of 18 are there in 200? Is anyone left?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>200=11\times 18+2</m>, so 12 tours are needed.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-praxis-type">
+      <statement><p>In which problem does the quotient tell the number of equal groups?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Five runners split a 60-mile relay equally. How far does each one run?</p></statement><feedback><p>The 5 is the number of groups. The quotient tells how many miles are in each.</p></feedback></choice>
+        <choice><statement><p>Sixty chairs are put in 5 equal rows. How many chairs are in a row?</p></statement><feedback><p>The rows are the groups, and there are 5 of them. The quotient tells how many are in each.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A 60-ounce pitcher fills 5-ounce cups. How many cups can be filled?</p></statement><feedback><p>Yes. Each group is 5 ounces, and the quotient, 12, counts the cups.</p></feedback></choice>
+        <choice><statement><p>Sixty dollars pays for 5 identical shirts. How much does one shirt cost?</p></statement><feedback><p>There are 5 groups, one for each shirt. The quotient tells how many dollars go with each.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss04-praxis-check">
+      <statement><p>A student finds that <m>187\div 9=20\text{ R }7</m>. Which equation shows that the answer is correct?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p><m>20\times 9+7=187</m></p></statement><feedback><p>Yes. 20 groups of 9 and the 7 left over account for all 187.</p></feedback></choice>
+        <choice><statement><p><m>20\times 7+9=149</m></p></statement><feedback><p>This mixes up the group size and the leftovers.</p></feedback></choice>
+        <choice><statement><p><m>20+9\times 7=83</m></p></statement><feedback><p>The leftover 7 gets added once. It isn't a number of groups.</p></feedback></choice>
+        <choice><statement><p><m>(20+7)\times 9=243</m></p></statement><feedback><p>This counts the 7 leftovers as 7 more groups of 9.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss04-praxis-strategy">
+      <statement><p>To find <m>396\div 4</m>, a student says, <q>400 divided by 4 is 100. But that's 4 too many, so I take away 1.</q> Which statement about this strategy is true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It is incorrect, because the student should take away 4.</p></statement><feedback><p>The 4 extra things would be shared by 4 groups. How much does each group lose?</p></feedback></choice>
+        <choice correct="yes"><statement><p>It is correct, because the 4 extra make 1 extra in each of the 4 groups.</p></statement><feedback><p>Yes: <m>396\div 4=100-1=99</m>.</p></feedback></choice>
+        <choice><statement><p>It gives the right answer here, but only by coincidence.</p></statement><feedback><p>Try <m>792\div 8</m> the same way: 100 take away 1 is 99. There's a reason that it works.</p></feedback></choice>
+        <choice><statement><p>It is incorrect, because division must begin with the digit in the largest place.</p></statement><feedback><p>That's how the standard algorithm goes. It isn't the only correct way to divide.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss04-praxis-multi">
+      <statement><p>A coach has 3 cases of 24 water bottles and sets aside 8 bottles for the staff. The rest are divided equally among 16 players. How many bottles does each player get? <fillin mode="number" answer="4" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>72-8=64</m>, and <m>64\div 16=4</m>.</p></feedback></test>
+          <test><numcmp value="4.5"/><feedback><p>That shares all 72 bottles. What about the ones for the staff?</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>That uses only one case. How many cases are there?</p></feedback></test>
+          <test><numcmp value="64"/><feedback><p>That's how many bottles there are for all of the players together.</p></feedback></test>
+          <feedback><p>Not yet. Find the total, take out the staff's bottles, and then share.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>3\times 24=72</m> bottles. <m>72-8=64</m> for the players. <m>64\div 16=4</m> for each.</p></solution>
+    </exercise>
+
+    <exercise label="boss04-praxis-reasonable">
+      <statement><p>A student finds that <m>5{,}628\div 7=84</m>. Which is the best reason for the student to doubt this answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>5,628 is even and 7 is odd, so the quotient can't be even.</p></statement><feedback><p>An even number divided by an odd number can come out even: <m>42\div 7=6</m>.</p></feedback></choice>
+        <choice><statement><p>The quotient should have the same number of digits as 5,628.</p></statement><feedback><p>That would make it at least 1,000. But <m>7\times 1{,}000</m> is more than 5,628.</p></feedback></choice>
+        <choice><statement><p>5,628 can't be divided by 7 without a remainder.</p></statement><feedback><p>It can: <m>804\times 7=5{,}628</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>5{,}600\div 7=800</m>, so the quotient should be close to 800.</p></statement><feedback><p>Yes. The estimate shows that a digit is missing. The quotient is 804.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

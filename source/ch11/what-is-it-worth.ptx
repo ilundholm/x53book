@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-what-is-it-worth">
+  <title>What Is It Worth?</title>
+
+  <introduction>
+    <p>You've been put in charge of the prize wheel at the school carnival. Make it stingy, and nobody will play. Make it generous, and the school will have to hold a bake sale to pay for its fundraiser. Somewhere in between is a game that's fun <em>and</em> pays for a field trip.</p>
+  </introduction>
+
+  <subsection xml:id="what-is-it-worth-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-carnival" label="play-carnival">
+      <title>Run the carnival</title>
+      <introduction>
+        <p>The wheel has 20 equal slots, and 500 people come each night. Every person pays for one spin. The last committee left the wheel set up for you. A spin costs $2, one slot pays $20, and eight slots pay $3.</p>
+        <figure xml:id="fig-carnival">
+          <caption>Run the carnival</caption>
+          <interactive xml:id="int-what-is-it-worth" label="int-what-is-it-worth" iframe="widgets/what-is-it-worth.html" width="100%" aspect="4:5">
+            <shortdescription>Set the price and prizes on a wheel with 20 slots, guess the school's profit, and run nights of 500 customers</shortdescription>
+            <static>
+              <p>Make 20 paper slips: one that says $20, eight that say $3, and eleven that say $0. Draw a slip, write it down, and put it back. Do that 40 times. At $2 a draw, how much did the school take in, and how much did it pay out?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>More than half of the slots pay nothing, so the school should be fine, right? Use the slider to guess what the school will make in one night. Then run one.</p></statement>
+      </task>
+      <task>
+        <statement><p>Run at least 40 more nights. What changes from night to night? What hardly changes at all?</p></statement>
+        <answer><p>Single nights bounce around by hundreds of dollars, and now and then the school comes out ahead. But the <em>average</em> settles near <m>-\$100</m>. This wheel is a money loser.</p></answer>
+      </task>
+      <task>
+        <statement><p>Here's a way to see it without running anything. Imagine 20 customers who happen to land on each slot exactly once. How much do they pay? How much do they win? What does that say about 500 customers?</p></statement>
+        <hint><p>500 is how many groups of 20?</p></hint>
+        <solution><p>They pay <m>20\times\$2=\$40</m>. They win <m>\$20+8\times\$3=\$44</m>. The school loses $4 on every 20 customers, and 500 customers make 25 groups of 20. That's a loss of <m>25\times\$4=\$100</m>.</p></solution>
+      </task>
+      <task>
+        <statement><p>Your turn. Design a wheel that people will want to play: at least 40% of the slots win something, and the big prize is $20 or more. The school should keep about $300 on a typical night. Work it out on paper, set your guess, and then run it.</p></statement>
+        <hint><p>Think about 20 customers again. How much should the school keep from each group of 20?</p></hint>
+        <solution><p>$300 from 25 groups is $12 from each group of 20. There are many good designs. For example, charge $2, so 20 customers pay $40. Then pay out $28: one $20 slot and eight $1 slots. That's 9 winning slots out of 20, or 45%. Another way is to charge $3, collect $60, and pay out about $48, with one $20 slot and nine $3 slots ($47).</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="what-is-it-worth-expected">
+    <title>What is one spin worth?</title>
+
+    <p>You can't say what the next spin will pay. But you can say what a spin is worth <em>on average</em>. Take the prizes on all 20 slots and level them out, the way we did with averages in <xref ref="sec-about-average" text="title"/>.</p>
+
+    <figure xml:id="fig-level">
+      <caption>One $20 slot, eight $3 slots and eleven $0 slots. Leveled out, they'd pay $2.20 each.</caption>
+      <image source="img/ch11-level.svg" width="92%">
+        <shortdescription>A bar for each slot: one tall, eight short and eleven empty, with a dashed line at 2 dollars 20 cents</shortdescription>
+      </image>
+    </figure>
+
+    <p>A spin costs $2.00 and is worth $2.20. The school hands every customer 20 cents, on average. With 500 customers, that's a loss of about $100 a night.</p>
+
+    <definition xml:id="def-expected-value">
+      <title>Expected value</title>
+      <statement><p><idx>expected value</idx>The <term>expected value</term> of a chance experiment with number results is the average result in the long run. To find it, multiply each result by its probability, and add.</p></statement>
+    </definition>
+
+    <p>For the committee's wheel:
+      <md>
+        <mrow>\amp 20\times\tfrac{1}{20}+3\times\tfrac{8}{20}+0\times\tfrac{11}{20}</mrow>
+        <mrow>\amp = 1.00+1.20+0 = 2.20</mrow>
+      </md>
+      The one big prize costs the school $1.00 per customer. The <q>small</q> prizes cost $1.20. Did you expect them to be the bigger expense?</p>
+
+    <theorem xml:id="thm-expected">
+      <title>Why multiply and add?</title>
+      <statement><p>Over many plays, the average result settles close to the sum of each result times its probability.</p></statement>
+      <proof><p>Suppose 1000 people spin. By the Law of Large Numbers, about <m>\tfrac{1}{20}</m> of them win $20, about <m>\tfrac{8}{20}</m> win $3, and the rest win nothing. So the total paid out is about
+        <md>
+          <mrow>20\times\left(\tfrac{1}{20}\text{ of }1000\right)</mrow>
+          <mrow>{}+3\times\left(\tfrac{8}{20}\text{ of }1000\right).</mrow>
+        </md>
+        To get the average per person, divide by 1000. Every 1000 disappears, and what's left is each prize times its probability. Any other number of people, or any other list of prizes, works the same way.</p></proof>
+    </theorem>
+
+    <p>Don't let the name fool you. Nobody should <em>expect</em> to win $2.20 on a spin. There's no such slot! It's a fact about the long run, not about you.</p>
+
+    <p><idx>fair price</idx>A price is <term>fair</term> if it equals the expected value, so that in the long run nobody comes out ahead. A carnival game isn't supposed to be fair in that sense. It's supposed to be fun, honest, and a good cause. (This is a second meaning of <em>fair</em>. In <xref ref="sec-fair-or-not" text="title"/>, a fair game gave every player the same chance of winning. Here a fair price balances what you pay against what you get back. A game can be one without being the other.)</p>
+
+    <example xml:id="ex-comet-again">
+      <title>Back to the spinners</title>
+      <statement><p>In <xref ref="sec-fair-or-not" text="title"/>, Comet (2, 5, 2, 5, 2) loses to Anchor (always 3) 60% of the time. Which spinner has the greater expected value?</p></statement>
+      <solution><p>Comet does: <m>\tfrac{2+5+2+5+2}{5}=3.2</m>, and Anchor's is 3. If each spin paid you that many dollars, you'd want Comet. If you only need to be <em>higher</em> than your opponent, you'd want Anchor. Winning often and winning a lot are two different goals.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="what-is-it-worth-tree">
+    <title>What if a game has two steps?</title>
+
+    <p>Another booth has a beanbag toss, then a card. Suppose <m>\tfrac25</m> of the players hit the target. A player who hits draws a card with a <m>\tfrac14</m> chance of $12, and otherwise wins $2. A player who misses draws from a different stack, with a <m>\tfrac13</m> chance of $1, and otherwise wins nothing.</p>
+
+    <p>That's a lot of fractions. Send 60 pretend players through, and it turns into counting.</p>
+
+    <figure xml:id="fig-toss-tree">
+      <caption>What happens to 60 typical players</caption>
+      <image source="img/ch11-toss-tree.svg" width="97%">
+        <shortdescription>A tree: 60 splits into 24 hits and 36 misses; hits split into 6 and 18, and misses into 12 and 24</shortdescription>
+      </image>
+    </figure>
+
+    <p>6 of the 60 win $12. Along that path, <m>\tfrac25\times\tfrac14=\tfrac{2}{20}=\tfrac{1}{10}</m>, and sure enough, 6 is a tenth of 60.</p>
+
+    <p>Who wins <em>something</em>? The 24 who hit, along with 12 of those who missed. That's <m>\tfrac{24}{60}+\tfrac{12}{60}=\tfrac{36}{60}=\tfrac35</m>.</p>
+
+    <principle xml:id="prin-tree">
+      <title>Multiply along, add across</title>
+      <statement><p><idx>compound event</idx>A <term>compound event</term> is made of two or more steps or parts. In a tree diagram, multiply the probabilities <em>along</em> a path to get the probability of that path. Add <em>across</em> paths that end in the event you want.</p></statement>
+    </principle>
+
+    <p>The reasons are in the picture. Going along a path takes a fraction <em>of</em> a fraction, and that's multiplying. Different paths hold different people, so nobody gets counted twice when you add.</p>
+
+    <example xml:id="ex-toss-worth">
+      <title>What's the beanbag game worth?</title>
+      <statement><p>What's a fair price for the beanbag game?</p></statement>
+      <solution><p>The 60 players win <m>6\times\$12+18\times\$2+12\times\$1=\$120</m> in all, which is <m>\$120\div60=\$2.00</m> each. So $2 is the fair price. Charge $3, and the school keeps about $1 per player.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="what-is-it-worth-buy">
+    <title>When would you pay more than it's worth?</title>
+
+    <p>All the time, and sometimes for good reasons. (The numbers here are made up, but the method works on real ones.)</p>
+
+    <p><idx>raffle</idx><em>A raffle.</em> A youth group sells 400 tickets at $5 each. First prize is a $500 bike, and five people win $20 gift cards. The prizes are worth $600, so each ticket has an expected value of <m>\$600\div400=\$1.50</m>. You pay $5 for that. As an investment, it's terrible. As a $3.50 gift to a group you love, with a little suspense included, it might be just right.</p>
+
+    <p><idx>extended warranty</idx><em>An extended warranty.</em> A store offers a $39 protection plan on a $300 tablet. Suppose 6% of the tablets break while the plan lasts, and a repair costs $250. Then the plan has an expected value of <m>0.06\times\$250=\$15</m>, and the other $24 is what you pay for peace of mind.</p>
+
+    <p>If you could cover a $250 repair, skipping plans like this will save you money in the long run, because you'll face many such choices in your life. If a sudden $250 bill would sink you, paying extra to avoid it can be sensible. Expected value tells you the price of a choice. It doesn't make the choice for you.</p>
+  </subsection>
+
+  <subsection xml:id="what-is-it-worth-lens">
+    <title>Teacher's Lens</title>
+    <p>Upper elementary students love inventing games. Their explanations tell you what they think an average is.</p>
+
+    <activity xml:id="lens-what-is-it-worth" label="lens-what-is-it-worth">
+      <title>What would you say?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>For the committee's wheel, Rosa writes, <q>The prizes are $20, $3 and $0. The average is <m>23\div3</m>, so a spin is worth almost $8.</q></p></stack>
+          </sidebyside>
+          <p>What did Rosa forget? What would help her see it?</p>
+        </statement>
+        <solution><p>Rosa knows how to find an average, but she averaged the three <em>kinds</em> of prizes as if they were equally common. The $20 is on only 1 slot out of 20. Ask, <q>If you wrote the prize on every slot, how many numbers would you be averaging?</q> She'll add 20 numbers, get 44, and divide by 20.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>To win Theo's game, you have to flip heads and then flip heads again. <q>A half and a half is one whole, so you always win!</q></p></stack>
+          </sidebyside>
+          <p>Theo laughs when he hears himself. How could you use his surprise? Why isn't this a time to add?</p>
+        </statement>
+        <solution><p>He already knows the answer can't be right, so ask him to find out why. Have him send 8 pretend players through: 4 get the first heads, and only half of <em>those</em> get the second, which leaves 2. The second half is a half of a half, so multiply: <m>\tfrac12\times\tfrac12=\tfrac14</m>. Adding works when either one of two separate paths would win. Here one path has to survive both steps.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada's game costs 1 ticket. You roll a die, and if you get a 6, you win 6 tickets. Theo says, <q>That's not fair. You lose almost every time.</q> Ada says, <q>It <em>is</em> fair.</q></p></stack>
+          </sidebyside>
+          <p>Who's right?</p>
+        </statement>
+        <solution><p>Each is using a different meaning of <q>fair,</q> and both have a point. You lose 5 times out of 6. But if six people play and each number comes up once, they pay 6 tickets and win 6 tickets. The expected value is <m>6\times\tfrac16=1</m> ticket, and that's the price. In the long run nobody gains. Before judging a game, have the class agree on a definition: the same chance to win, or a price that equals what it's worth?</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p><q>One raffle ticket is a long shot,</q> says Pat, <q>so buy twenty. The more you buy, the better the deal!</q></p></stack>
+          </sidebyside>
+          <p>What does buying 20 tickets really change? What doesn't it change?</p>
+        </statement>
+        <solution><p>With twenty tickets, your chance of winning is about 20 times as big, and Pat is right about that much. But each ticket still costs $5 and is still worth $1.50. Twenty tickets are worth $30 and cost $100. Buying more of a bad deal doesn't make it a good one. It's still a fine way to give the youth group $70.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="what-is-it-worth-check">
+    <title>Check Yourself</title>
+
+    <exercise label="wiw-check-ev">
+      <title>Four slots</title>
+      <statement><p>A spinner has four equal sections that pay $0, $0, $2 and $6. What's the expected value of a spin, in dollars? <fillin mode="number" answer="2" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The four sections add up to $8, and leveled out that's $2 each.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>You averaged only the winners. The two $0 sections come up half of the time, and they count too.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>That's the total for all four sections. What's the average for one?</p></feedback></test>
+          <test><numcmp min="2.6" max="2.7"/><feedback><p>It looks like you used $0 only once. How many sections pay $0?</p></feedback></test>
+          <feedback><p>Not yet. Imagine four spins that land on each section once.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Level out the four sections.</p></hint>
+      <solution><p><m>\tfrac{0+0+2+6}{4}=2</m>, so a spin is worth $2.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-check-possible">
+      <title>Expect the unexpected</title>
+      <statement correct="no"><p>The expected value of an experiment is always one of the results that could happen.</p></statement>
+      <feedback><p>False. When you roll a die, the expected value is 3.5, and no die has that face. It's a long-run average, so it can land between the possible results.</p></feedback>
+    </exercise>
+
+    <exercise label="wiw-check-raffle">
+      <title>Is this ticket a good deal?</title>
+      <statement><p>A club sells 250 raffle tickets for $3 each. There's one prize, worth $500. What's the expected value of a ticket?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>$0.50</p></statement><feedback><p>That's 250 divided by 500. How should $500 be shared among 250 tickets?</p></feedback></choice>
+        <choice correct="yes"><statement><p>$2.00</p></statement><feedback><p>Yes: <m>\$500\times\tfrac{1}{250}=\$2</m>. You'd be paying $3 for something worth $2, and giving $1 to the club.</p></feedback></choice>
+        <choice><statement><p>$3.00</p></statement><feedback><p>That's the price. The expected value depends on the prize and the chance of winning it.</p></feedback></choice>
+        <choice><statement><p>$500.00</p></statement><feedback><p>That's what the winner gets. The other 249 tickets are worth nothing.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wiw-check-path">
+      <title>Along the path</title>
+      <statement><p>At one booth, half of the players get past the first step. Of those, <m>\tfrac35</m> get past the second step and win. What percent of all the players win? <fillin mode="number" answer="30" width="4"/>%</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Out of 100 players, 50 get past the first step, and <m>\tfrac35</m> of 50 is 30.</p></feedback></test>
+          <test><numcmp value="110"/><feedback><p>You added, and got more than everybody. The second fraction is a fraction <em>of</em> the players who are left.</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>That's the percent of the players who <em>reached the second step</em>. What about everyone who started?</p></feedback></test>
+          <test><numcmp value="0.3"/><feedback><p>Right as a decimal. What is it as a percent?</p></feedback></test>
+          <feedback><p>Not yet. Send 100 pretend players through, one step at a time.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Start with 100 players.</p></hint>
+      <solution><p><m>\tfrac12\times\tfrac35=\tfrac{3}{10}=30\%</m></p></solution>
+    </exercise>
+
+    <exercise label="wiw-check-match">
+      <title>Same worth, different thrill</title>
+      <statement><p>Match each game with its expected value.</p></statement>
+      <cardsort>
+        <match><premise>A 1 in 2 chance of $6</premise><response order="2">$3</response></match>
+        <match><premise>A 1 in 10 chance of $50</premise><response order="3">$5</response></match>
+        <match><premise>A sure $4</premise><response order="4">$4</response></match>
+        <match><premise>A 1 in 100 chance of $600</premise><response order="5">$6</response></match>
+        <match><premise>A 1 in 5 chance of $10</premise><response order="1">$2</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="wiw-check-risk">
+      <title>One small carnival</title>
+      <statement><p>Two games each earn the school an average of $1 per customer. In Game X, the biggest prize is $5. In Game Y, one customer in 1000 wins $1000. Only 50 people are coming. Which game is the safer choice, and why?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Game Y, because hardly anyone wins the big prize</p></statement><feedback><p>Hardly anyone does, but if one person did, 50 customers couldn't come close to paying for it.</p></feedback></choice>
+        <choice><statement><p>Neither, because equal averages mean equal risk</p></statement><feedback><p>An average doesn't tell you about spread. How bad could the worst night be in each game?</p></feedback></choice>
+        <choice correct="yes"><statement><p>Game X, because one unlucky night can't cost very much</p></statement><feedback><p>Yes. With only 50 customers, there's no long run to rescue you from one $1000 prize. Smaller prizes mean less spread.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="what-is-it-worth-practice">
+    <title>Practice</title>
+
+    <exercise label="wiw-die">
+      <title>Roll for dollars</title>
+      <statement><p>You roll one die and win that many dollars. What's a fair price to play? If a booth charges $4, how much should it expect to make from 200 players?</p></statement>
+      <answer><p>$3.50; $100</p></answer>
+      <solution><p><m>\tfrac{1+2+3+4+5+6}{6}=\tfrac{21}{6}=3.5</m>. At $4, the booth keeps an average of $0.50 per player, and <m>200\times\$0.50=\$100</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-read-wheel">
+      <title>Read the wheel</title>
+      <statement>
+        <image source="img/ch11-prize-wheel.svg" width="42%"><shortdescription>A wheel with ten equal slots: one pays 10 dollars, three pay 2 dollars and six pay nothing</shortdescription></image>
+        <p>This wheel has ten equal slots. Find the probability of winning something and the expected value of a spin. What price would earn the school an average of $0.90 per customer?</p>
+      </statement>
+      <answer><p>40%; $1.60; $2.50</p></answer>
+      <solution><p>Four of the ten slots win. If every slot comes up once, the wheel pays <m>10+2+2+2=16</m> dollars, so a spin is worth <m>\$16\div10=\$1.60</m>. The price should be <m>\$1.60+\$0.90=\$2.50</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-shots">
+      <title>Two shots</title>
+      <statement><p>Jada makes 80% of her free throws. She takes two, and we'll treat them as independent. Draw a tree. Find the probability that she makes both, exactly one, and neither. If each one is worth a point, what's the expected number of points?</p></statement>
+      <hint><p>Send 100 pretend trips to the line through your tree.</p></hint>
+      <answer><p>64%, 32% and 4%; 1.6 points</p></answer>
+      <solution><p>Both: <m>0.8\times0.8=0.64</m>. Neither: <m>0.2\times0.2=0.04</m>. Exactly one happens along two paths: <m>0.8\times0.2+0.2\times0.8=0.32</m>. The expected value is <m>2\times0.64+1\times0.32=1.6</m>, which is what you'd guess from <q>two shots, each worth 0.8.</q></p></solution>
+    </exercise>
+
+    <exercise label="wiw-rain">
+      <title>Plan for rain</title>
+      <statement><p>A camp sells tickets to an outdoor concert for $5. On a dry day, 120 people come. If it rains, 40 people do. The forecast says a 30% chance of rain. What's the expected attendance, and what are the expected ticket sales? Will exactly that many people show up?</p></statement>
+      <answer><p>96 people; $480; no</p></answer>
+      <solution><p><m>0.7\times120+0.3\times40=84+12=96</m> people, and <m>96\times\$5=\$480</m>. On the day itself it'll be about 120 or about 40. Still, if the camp holds a concert every week with a forecast like that, 96 is a good number for planning the season.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-plan">
+      <title>Cracked screens</title>
+      <statement><p>A phone protection plan costs $8 a month for 24 months. Suppose there's a 20% chance of needing one $240 repair in that time. (These numbers are made up.) Compare the cost of the plan with its expected value. Give one good reason to skip it and one good reason to buy it anyway.</p></statement>
+      <answer><p>The plan costs $192, and its expected value is $48.</p></answer>
+      <solution><p>The plan costs <m>24\times\$8=\$192</m>, and it's worth <m>0.2\times\$240=\$48</m>. One reason to skip it is that you could put $8 a month in a jar, and after two years you'd have most of the cost of a repair even if you needed one. One reason to buy it is that the break could come in the first month, when the jar is empty and you can't be without a phone.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-explain">
+      <title>Explain why</title>
+      <statement><p>A friend says, <q>The expected value of a die is 3.5? I've rolled dice my whole life and never got a 3.5.</q> Explain what 3.5 does tell you. Use the words <q>average</q> and <q>long run,</q> and make a prediction about 1000 rolls.</p></statement>
+      <solution><p>The 3.5 isn't a prediction for one roll. It's where the average settles in the long run. If you roll a die 1000 times and add up everything, the total will be close to 3500, because each face comes up about <m>\tfrac16</m> of the time.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-class-game">
+      <title>A fifth-grade game</title>
+      <statement><p>A group of fifth graders designed a game. You pay 1 ticket and roll two dice. If they match, you win 5 tickets. The students say it's a fair price <q>because there are 6 numbers and 1 of them has to match.</q> Is it? What should the prize be? What would you ask the group to do?</p></statement>
+      <hint><p>What fraction of the 36 outcomes are doubles?</p></hint>
+      <solution><p>Doubles have probability <m>\tfrac{6}{36}=\tfrac16</m>, so the students' thinking about the chance is good. The second die has 1 chance in 6 of matching the first. But then the game is worth <m>5\times\tfrac16=\tfrac56</m> of a ticket, which is a little less than the price. A prize of 6 tickets would make it fair. Ask them to imagine 6 players, one of whom wins. How many tickets go in, and how many come out? Then let them test it by playing 60 times. (If the class store wants to make a small profit, 5 is a good choice!)</p></solution>
+    </exercise>
+
+    <exercise label="wiw-two-wheels">
+      <title>Two booths, one average</title>
+      <statement><p>Design two different wheels with 10 equal slots, each with an expected value of exactly $1. Make one that people would call exciting and one that they'd call steady. Which one would you want at a carnival with 30 visitors? With 3000?</p></statement>
+      <solution><p>In each wheel, the ten slots have to add up to $10. For example, one $10 slot and nine $0 slots is exciting, and ten $1 slots is as steady as it gets. With 30 visitors, the exciting wheel could pay out far more than you planned, so steady is safer. With 3000 visitors, the Law of Large Numbers is on your side, and the exciting wheel will pay close to $1 per visitor.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-reroll">
+      <title><m>\star</m> Keep it or roll again?</title>
+      <statement><p>Roll a die, and you may keep that many dollars. Or you may give it up and roll one more time, but then you have to take what you get. Which first rolls should you keep? What's the game worth if you play it well? Then suppose you're allowed to give up a roll <em>twice</em>. What should you keep on the very first roll now?</p></statement>
+      <hint><p>Work backward. What's the last roll worth before you roll it?</p></hint>
+      <solution>
+        <p>A new roll is worth $3.50. So keep a 4, 5 or 6, and roll again with a 1, 2 or 3. Half of the time you keep an average of $5, and half of the time you get a fresh roll worth $3.50: <m>\tfrac12\times5+\tfrac12\times3.5=4.25</m>. The game is worth $4.25.</p>
+        <p>With two chances to roll again, giving up the first roll leaves you with a game worth $4.25. A 4 isn't good enough anymore! Keep only a 5 or a 6. The new game is worth <m>\tfrac13\times5.5+\tfrac23\times4.25\approx4.67</m>. The more chances you have left, the pickier you can afford to be.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="what-is-it-worth-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="wiw-praxis-net">
+      <statement><p>It costs $3 to play a game. The probability of winning the $10 prize is 0.2, and otherwise the player wins nothing. If a person plays 100 times, about how much should that person expect to gain or lose overall?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Lose $100</p></statement><feedback><p>Yes. About 20 wins pay $200, and 100 games cost $300.</p></feedback></choice>
+        <choice><statement><p>Lose $300</p></statement><feedback><p>That's the cost of playing. The person should win some prizes, too.</p></feedback></choice>
+        <choice><statement><p>Gain $200</p></statement><feedback><p>That's the value of the prizes. What did it cost to play 100 times?</p></feedback></choice>
+        <choice><statement><p>Gain $700</p></statement><feedback><p>That's a gain of $7 on every game, as if the person always won.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wiw-praxis-band">
+      <statement><p>At a school, 60% of the students are in band. Of the students in band, 30% play percussion. If a student from the school is chosen at random, what is the probability, as a percent, that the student is in band and plays percussion? <fillin mode="number" answer="18" width="4"/>%</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Out of 100 students, 60 are in band, and 30% of 60 is 18.</p></feedback></test>
+          <test><numcmp value="90"/><feedback><p>You added. But the 30% is 30% <em>of the band</em>, so it's a part of the 60%.</p></feedback></test>
+          <test><numcmp value="30"/><feedback><p>That's the percent of the band. What part of the whole school is it?</p></feedback></test>
+          <test><numcmp value="50"/><feedback><p>That's 30 out of 60. But 30 is a percent of the band here, not a number of students.</p></feedback></test>
+          <feedback><p>Imagine a school with 100 students. How many are in band? How many of those play percussion?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>0.6\times0.3=0.18</m>, or 18%.</p></solution>
+    </exercise>
+
+    <exercise label="wiw-praxis-either">
+      <statement><p>A coin is flipped and a number cube with faces 1 through 6 is rolled. What is the probability of getting heads and a number less than 3?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>\tfrac{1}{12}</m></p></statement><feedback><p>That's for heads and one particular number. How many numbers are less than 3?</p></feedback></choice>
+        <choice><statement><p><m>\tfrac14</m></p></statement><feedback><p>That uses 1, 2 <em>and</em> 3. Is 3 less than 3?</p></feedback></choice>
+        <choice><statement><p><m>\tfrac56</m></p></statement><feedback><p>You added <m>\tfrac12</m> and <m>\tfrac13</m>. Both things have to happen, so multiply along the path.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>\tfrac16</m></p></statement><feedback><p>Yes: <m>\tfrac12\times\tfrac26=\tfrac{2}{12}=\tfrac16</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wiw-praxis-class">
+      <statement><p>A spinner has 5 equal sections. One is worth 10 points and four are worth 0 points. A student says, <q>The average spin is worth 5 points, because 5 is halfway between 0 and 10.</q> Which question would best help the student find the error?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>Can you find the average of 0 and 10 again?</q></p></statement><feedback><p>The student would get 5 again. That arithmetic was right.</p></feedback></choice>
+        <choice><statement><p><q>What is the greatest number of points you could get?</q></p></statement><feedback><p>The student already knows it's 10. The trouble is how often it comes up.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>If you spun 5 times and landed on each section once, how many points would you have?</q></p></statement><feedback><p>Yes. The total would be 10 points for 5 spins, an average of 2, and it shows the student that the four 0s count.</p></feedback></choice>
+        <choice><statement><p><q>What would happen if you landed on 10 every time?</q></p></statement><feedback><p>That moves away from what usually happens. The student needs to weigh the sections by how often they come up.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

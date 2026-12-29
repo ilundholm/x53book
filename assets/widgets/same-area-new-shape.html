@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endless Chocolate</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:440px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem auto}
+.row{justify-content:center;gap:8px 12px;margin:.4rem 0}
+#msg{text-align:center;min-height:1.5rem;margin:.3rem 0}
+#rule{outline:none}#rule:focus-visible .edge{stroke:#1F6670;stroke-width:4}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><button id="go" class="main">Free square, please</button><button id="fresh">New bar</button></div>
+  <svg id="pic" viewBox="0 0 300 322" role="group"></svg>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><label for="slow">Slow motion</label><input type="range" id="slow" min="0" max="100" value="0"></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="ruler"> Ruler</label>
+    <span><label for="wide">Bar</label> <select id="wide"><option value="3">3 wide</option><option value="5" selected>5 wide</option><option value="8">8 wide</option></select></span></div>
+</main>
+<script>
+// The endless chocolate trick, drawn exactly. MIT License.
+// Lengths are in squares, heights go up from the bottom of the bar. The bar is w wide and ROWS tall. The cut climbs from height LOW on the left to
+// LOW + 1 on the right. Above it, piece A is the first column and piece B is the rest. They trade places along the cut: A climbs 1 - 1/w and B drops 1/w.
+// So A sticks up by exactly one square, and without it the bar is 1/w shorter. In round n the upper score lines have already dropped n/w.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, ROWS = 6, LOW = 2, X0 = 8, Y0 = 312, PILE = 292;
+var w = 5, n = 0, t = 0, s = 40, timer = 0, running = false, instant = false, rx = 0, ry = 0;
+var COCOA = '#8A583B', LINE = '#F3DCC8', DARK = '#3F2415';
+var bar = Kit.svg('g', {}, $('pic')), rule = Kit.svg('g', { id: 'rule', role: 'img', display: 'none' }, $('pic'));
+function X(x) { return X0 + x * s; } function Y(y) { return Y0 - y * s; }
+function piece(name, x0, x1, lo, hi, lines, dx, dy) {       // columns x0 to x1; lo and hi give the bottom and top at x; lines are the heights of the score lines
+  var g = Kit.svg('g', { 'class': 'piece', 'data-name': name, 'data-dx': dx, 'data-dy': dy, transform: 'translate(' + dx * s + ' ' + -dy * s + ')' }, bar);
+  var P = [[x0, lo(x0)], [x1, lo(x1)], [x1, hi(x1)], [x0, hi(x0)]];
+  Kit.svg('polygon', { 'class': 'body', points: P.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: COCOA, 'data-pts': JSON.stringify(P) }, g);
+  var line = function (a, b, c, d, k) { Kit.svg('line', { 'class': k, x1: X(a), y1: Y(b), x2: X(c), y2: Y(d), stroke: LINE, 'stroke-width': 1.6 }, g); };
+  for (var i = Math.floor(x0) + 1; i < x1; i++) line(i, lo(i), i, hi(i), 'col');
+  lines.forEach(function (h) {                               // a level line, only where it's inside the piece
+    var a = x0, b = x1, c = (h - LOW) * w;                   // the slanted edge reaches height h at x = c
+    if (name === 'L') { if (h > LOW) a = Math.max(a, c); } else b = Math.min(b, c);
+    if (b - a > 1e-9 && (name === 'L' || h < hi(x0) - 1e-9)) line(a, h, b, h, 'score');
+  });
+  Kit.svg('polygon', { points: P.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: 'none', stroke: t > 0 && t < 1 ? DARK : LINE, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
+}
+function square(x, y) { Kit.svg('rect', { 'class': 'loose', x: x, y: y, width: s, height: s, fill: COCOA, stroke: DARK, 'stroke-width': 1.6 }, bar); }
+function pileSpot(i) { return [PILE - s, Y0 - (i + 1) * s]; }
+function part(a, b) { var u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); }
+function eaten() { return n + (t === 1 ? 1 : 0); }
+function draw() {
+  s = Math.min(40, 200 / w); Kit.clear(bar);
+  var d = n / w, k = 1 / w, top = ROWS - d, cut = function (x) { return LOW + x * k; }, flat = function (h) { return function () { return h; }; };
+  var up = .32 * (part(0, .18) - part(.62, .78)), over = part(.2, .6), fly = part(.82, 1), rows = [];
+  for (var j = LOW; j < ROWS; j++) rows.push(j + 1 - d);
+  if (!n && !t) {                                            // before the first cut there's nothing to see
+    var g = Kit.svg('g', { 'class': 'whole' }, bar), one = function (a, b, c, e) { Kit.svg('line', { x1: X(a), y1: Y(b), x2: X(c), y2: Y(e), stroke: LINE, 'stroke-width': 1.6 }, g); };
+    Kit.svg('rect', { x: X(0), y: Y(ROWS), width: w * s, height: ROWS * s, fill: COCOA }, g);
+    for (var a1 = 1; a1 < w; a1++) one(a1, 0, a1, ROWS);
+    for (a1 = 1; a1 < ROWS; a1++) one(0, a1, w, a1);
+  } else {
+  piece('L', 0, w, flat(0), cut, [1, 2], 0, 0);
+  piece('B', 1, w, cut, flat(top), rows, -over, up - k * over);
+  var Atop = t >= .82 ? top - 1 : top;                       // the extra square has broken off along its score line
+  piece('A', 0, 1, cut, flat(Atop), rows, (w - 1) * over, up + (1 - k) * over);
+  }
+  if (t === 0 || t === 1) {                                  // a clean outline around the whole bar
+    var h = top - (t ? k : 0);
+    Kit.svg('rect', { 'class': 'outline', x: X(0), y: Y(h), width: w * s, height: h * s, fill: 'none', stroke: DARK, 'stroke-width': 1.8 }, bar);
+  }
+  for (var i = 0; i < n; i++) square.apply(null, pileSpot(i));
+  if (t >= .82) { var a = [X(w - 1), Y(top + 1 - k)], b = pileSpot(n); square(a[0] + (b[0] - a[0]) * fly, a[1] + (b[1] - a[1]) * fly); }
+  $('slow').value = Math.round(100 * t);
+  $('go').disabled = eaten() >= w;
+  $('msg').textContent = 'Free squares so far: ' + eaten() + (eaten() >= w ? '. Now count the bar again.' : '');
+  $('pic').setAttribute('aria-label', 'A chocolate bar ' + w + ' squares wide, cut into three pieces, and ' + eaten() + ' loose squares');
+}
+function stop() { cancelAnimationFrame(timer); running = false; }
+function go() {
+  if (running || eaten() >= w) return;
+  if (t === 1) { n++; t = 0; }
+  if (instant) { t = 1; draw(); return; }
+  running = true; var from = t, t0 = null;
+  timer = requestAnimationFrame(function tick(now) {
+    if (t0 === null) t0 = now;
+    t = Math.min(1, from + (now - t0) / 2600); if (t === 1) running = false; else timer = requestAnimationFrame(tick);
+    draw();
+  });
+}
+function fresh() { stop(); n = 0; t = 0; draw(); makeRule(); }
+// the ruler: 0 to 7, marked in w-ths of a square. It never gets rebuilt during a drag.
+function makeRule() {
+  Kit.clear(rule); var H = 7 * s;
+  Kit.svg('rect', { 'class': 'edge', x: 0, y: -H - 8, width: 31, height: H + 8, rx: 3, fill: '#FBEFC9', 'fill-opacity': .94, stroke: K.ink, 'stroke-width': 1.4 }, rule);
+  for (var i = 0; i <= 7 * w; i++) Kit.svg('line', { 'class': 'mark', x1: 0, x2: i % w ? 7 : 13, y1: -i * s / w, y2: -i * s / w, stroke: K.ink, 'stroke-width': i % w ? 1 : 1.8 }, rule);
+  for (i = 1; i <= 7; i++) Kit.svg('text', { x: 22, y: -i * s + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: K.ink }, rule, i);
+  rule.setAttribute('aria-label', 'Ruler marked in ' + { 3: 'thirds', 5: 'fifths', 8: 'eighths' }[w] + ' of a square. Drag it, or use the arrow keys.');
+  rx = X(w) + 2; ry = Y0; place();
+}
+function place() {
+  rx = Math.max(0, Math.min(269, rx)); ry = Math.max(70, Math.min(Y0 + 7, ry));
+  rule.setAttribute('transform', 'translate(' + rx + ' ' + (Math.abs(ry - Y0) < 5 ? Y0 : ry) + ')');
+}
+Kit.drag(rule, { move: function (x, y, dx, dy) { rx += dx; ry += dy; place(); }, key: function (dx, dy) { rx += 5 * dx; ry += dy * (Math.abs(ry - Y0) < 5 && dy < 0 ? Math.max(5, s / w) : s / w); place(); } });
+$('go').onclick = go; $('fresh').onclick = fresh;
+$('slow').oninput = function () { stop(); t = +this.value / 100; draw(); };
+$('ruler').onchange = function () { rule.setAttribute('display', this.checked ? 'inline' : 'none'); };
+$('wide').onchange = function () { w = +this.value; fresh(); };
+fresh();
+
+window.selfTest = function () {                              // measure what's drawn, not what the formulas say
+  var bad = [], near = function (a, b) { return Math.abs(a - b) < 1e-6; }; instant = true;
+  function area(P) { var a = 0; P.forEach(function (p, i) { var q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; }); return Math.abs(a) / 2; }
+  function measure() {
+    var o = {}, tot = 0;
+    [].forEach.call(document.querySelectorAll('.piece'), function (g) {
+      var m = g.getAttribute('transform').match(/-?\d[\d.]*(e-?\d+)?/g).map(Number);
+      var P = g.querySelector('.body').getAttribute('points').split(' ').map(function (q) { q = q.split(',').map(Number); return [(q[0] + m[0] - 8) / s, (312 - q[1] - m[1]) / s]; });
+      o[g.getAttribute('data-name')] = P; tot += area(P);
+    });
+    var W = document.querySelector('.whole rect'); if (W) tot += W.getAttribute('width') * W.getAttribute('height') / s / s;
+    var L = document.querySelectorAll('.loose'); [].forEach.call(L, function (r) { tot += r.getAttribute('width') * r.getAttribute('height') / s / s; });
+    o.total = tot; o.loose = L.length; return o;
+  }
+  [3, 5, 8].forEach(function (v) {
+    $('wide').value = v; $('wide').onchange();
+    if (!near(measure().total, 6 * v)) bad.push(v + ': wrong start');
+    for (var r = 0; r < v; r++) {
+      for (var q = 0; q < 100; q += 2) { $('slow').value = q; $('slow').oninput(); var m = measure(); if (!near(m.total, 6 * v)) bad.push('chocolate appeared or vanished: ' + [v, r, q, m.total]); }
+      $('go').onclick(); m = measure();
+      var h = 6 - (r + 1) / v, e = m.loose - 1;
+      if (e !== r) { bad.push('pile is ' + m.loose + ' after round ' + (r + 1)); break; }
+      // the finished bar: level top at height h, pieces meet along the cut, columns 0..v covered once
+      if (![m.A[2], m.A[3], m.B[2], m.B[3]].every(function (p) { return near(p[1], h); })) bad.push('top not level ' + [v, r]);
+      if (!(near(m.B[0][0], 0) && near(m.B[1][0], v - 1) && near(m.A[0][0], v - 1) && near(m.A[1][0], v))) bad.push('columns off ' + [v, r]);
+      [m.A[0], m.A[1], m.B[0], m.B[1]].forEach(function (p) { if (!near(p[1], 2 + p[0] / v)) bad.push('gap along the cut ' + [v, r]); });
+      if (!near(area(m.A) + area(m.B) + area(m.L), v * h)) bad.push('bar area ' + [v, r]);
+      if (r < v - 1) { $('slow').value = 100; n++; t = 0; draw(); if (!near(measure().total, 6 * v)) bad.push('jump between rounds'); }
+    }
+    if (!$('go').disabled) bad.push('should stop after ' + v);
+    if (document.querySelectorAll('#rule .mark').length !== 7 * v + 1) bad.push('ruler marks');
+  });
+  $('wide').value = 5; instant = false; $('wide').onchange();
+  return bad;
+};
+</script>
+</body>
+</html>

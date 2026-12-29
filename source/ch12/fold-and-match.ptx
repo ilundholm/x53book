@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-fold-and-match">
+  <title>Fold and Match</title>
+
+  <introduction>
+    <p>A print shop is making four signs for a street fair, and the printer has jammed on every one of them. Half of each logo came out, or less. The customer can't be reached.</p>
+    <p>You can finish them anyway. Each logo came with one small promise about how it looks, and one small promise turns out to be enough.</p>
+  </introduction>
+
+  <subsection xml:id="fold-and-match-play">
+    <title>Play</title>
+
+    <exploration xml:id="fm-play-logos" label="fm-play-logos">
+      <title>Finish the logo</title>
+      <introduction>
+        <p>Tap or drag to paint triangles. Paint the whole missing part before you press the button. Then watch the printed part get carried over, and see whether yours matches.</p>
+        <figure xml:id="fm-fig-logos">
+          <caption>The Jammed Printer</caption>
+          <interactive xml:id="fm-int-logos" label="fm-int-logos" iframe="widgets/fold-and-match.html" width="100%" aspect="4:5">
+            <shortdescription>Four partly printed logos on a grid of triangles. You paint the missing part and then fold or turn to check it.</shortdescription>
+            <static>
+              <p>Draw a 6 by 6 square on grid paper and put a dashed line down the middle. Shade a design on the left side only. Trade with a partner, and finish each other's designs so the halves match when you fold on the line. Then trade again with the dashed line running from corner to corner.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Finish Logos 1 and 2. Which one was harder? What did you do differently when the fold line was slanted?</p></statement>
+        <hint><p>For Logo 2, tilt your head (or your phone) until the dashed line is upright.</p></hint>
+      </task>
+      <task>
+        <statement><p>In Logo 2, pick one printed triangle and find its partner on the other side. Imagine a straight string between the two. How does the string meet the dashed line? Where on the string does it cross?</p></statement>
+        <answer><p>It crosses the fold line at a right angle, exactly halfway along.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now finish Logo 3. Look closely at the half you were given. Have you seen it before? How can the same half have two different right answers?</p></statement>
+        <solution><p>It's the same half as in Logo 1. The printed part doesn't decide the rest by itself. The <em>promise</em> does. One logo promised to survive a fold, and the other promised to survive a half turn, and those send the same triangle to two different places.</p></solution>
+      </task>
+      <task>
+        <statement><p>For Logo 4 you got only a quarter. Why was that enough? If a logo had to look the same after every <m>60^\circ</m> turn, how much of it would you need?</p></statement>
+        <answer><p>One sixth of it. Each turn copies the printed part into a new place, and six turns of <m>60^\circ</m> go all the way around.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="fold-mirror">
+    <title>What does a fold line promise?</title>
+
+    <p>When you fold paper along a line, every point on one side lands on a partner on the other side. A mirror standing on the line would show you the same thing.</p>
+
+    <definition xml:id="fm-def-reflection">
+      <title>Line symmetry</title>
+      <statement>
+        <p><idx>reflection</idx>A <term>reflection</term> across a line sends each point straight across the line to the same distance on the other side. The segment from a point to its partner is perpendicular to the line, and the line cuts it in half. Points on the line stay put.</p>
+        <p><idx>line of symmetry</idx><idx><h>symmetry</h><h>line</h></idx>A line is a <term>line of symmetry</term> of a shape if reflecting the shape across that line gives back exactly the same shape.</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="fm-fig-partners">
+      <caption>P and its partner P′ are the same distance from the line. So are Q and Q′, but it's a shorter distance.</caption>
+      <image source="img/ch12b-partners.svg" width="88%">
+        <shortdescription>A shape and its reflection across a slanted line, with two pairs of matching points joined across the line</shortdescription>
+      </image>
+    </figure>
+
+    <p>Some shapes keep many such promises at once. A square has four lines of symmetry. A circle has one through its center in every direction, so it has infinitely many. And some shapes have none.</p>
+
+    <p>Here's one that surprises people. Cut a leaning parallelogram out of paper and look for a fold line. It <em>looks</em> so well balanced. Surely there's one somewhere?</p>
+
+    <figure xml:id="fm-fig-parallelogram">
+      <caption>Dotted outlines show where each fold would land. Neither one matches. The half turn does.</caption>
+      <image source="img/ch12b-parallelogram.svg" width="95%">
+        <shortdescription>A parallelogram folded down the middle and corner to corner, with parts sticking out, and one turned about its center</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>diagonal</idx>Trying two folds and giving up isn't a reason. There are infinitely many lines to try. But we don't have to, because the corners have only a few places to go. (A <term>diagonal</term> is a segment that joins two corners that aren't next to each other.)</p>
+
+    <theorem xml:id="fm-thm-parallelogram">
+      <title>The missing fold line</title>
+      <statement><p>A parallelogram that isn't a rectangle or a rhombus has no line of symmetry. But every parallelogram looks the same after a half turn around the middle of a diagonal.</p></statement>
+      <proof>
+        <p><image source="img/ch12b-corners.svg" width="96%"><shortdescription>A leaning parallelogram with its sharp and wide corners labeled, and a copy with a pin in the middle of one diagonal</shortdescription></image></p>
+        <p><em>No fold.</em> The parallelogram leans, so it has two sharp corners, across from each other, and two wide corners, also across from each other. Suppose some fold did work. It would have to put sharp corners on sharp corners and wide on wide.</p>
+        <p>Could the fold leave both sharp corners where they are? Then the fold line is the diagonal between them, and the wide corners trade places. So two neighboring sides land on each other, which makes them equal. Then all four sides are equal, and it's a rhombus. We said it isn't one. The same thing goes wrong if both wide corners stay put.</p>
+        <p>So the sharp corners would have to trade places, and the wide corners, too. The segment between two partners always meets the fold line at a right angle. So both diagonals would be perpendicular to the same line, and that makes them parallel. But the diagonals of a parallelogram cross. So no fold works.</p>
+        <p><em>A half turn.</em> Put a pin in the middle of one diagonal. A half turn swaps the two ends of that diagonal. It also turns every line into a parallel one, since after a half turn you're facing exactly backward. So the two sides that meet at one end of the diagonal land along the two sides that meet at the other end. The four side lines trade places with each other, and the whole shape lands on itself.</p>
+      </proof>
+    </theorem>
+
+    <p>There's a bonus in that proof. The half turn carries each side onto the <em>opposite</em> side, so opposite sides of a parallelogram are always equal. Our definition only said they were parallel.</p>
+  </subsection>
+
+  <subsection xml:id="fold-turns">
+    <title>Can one promise force another?</title>
+
+    <definition xml:id="fm-def-rotation">
+      <title>Rotational symmetry</title>
+      <statement>
+        <p><idx>rotation</idx>A <term>rotation</term> turns every point by the same angle around one fixed point, the <term>center</term>.</p>
+        <p><idx>rotational symmetry</idx><idx><h>symmetry</h><h>rotational</h></idx>A shape has <term>rotational symmetry</term> if some turn between <m>0^\circ</m> and <m>360^\circ</m> around its center gives back exactly the same shape. The number of times it matches during one full turn is its <term>order</term>.</p>
+      </statement>
+    </definition>
+
+    <p>Everything looks the same after a full turn, so that one doesn't earn anything. A leaning parallelogram matches after <m>180^\circ</m> and again after <m>360^\circ</m>. That's order 2. Logo 4 has order 4.</p>
+
+    <p>So a design can promise to survive folds, turns, or both. You'd think you could choose whichever promises you like. Try it.</p>
+
+    <exploration xml:id="fm-play-studio" label="fm-play-studio">
+      <title>The switchboard</title>
+      <introduction>
+        <p>Each switch is a promise. Whatever you paint, the page adds just enough copies to keep every promise that's on. Watch the switches as closely as the design.</p>
+        <figure xml:id="fm-fig-studio">
+          <caption>The Switchboard</caption>
+          <interactive xml:id="fm-int-studio" label="fm-int-studio" iframe="widgets/fold-and-match.html?mode=studio" width="100%" aspect="4:5">
+            <shortdescription>Six switches for folds and turns, and a grid of triangles where every tap is copied to keep the promises that are on</shortdescription>
+            <static>
+              <p>Fold a sheet of paper in half, and then in half again the other way. Snip a few shapes out of the edges and open it. You promised two folds. Turn the paper halfway around. What else did you get?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Turn on the upright fold and paint something. Then turn on the level fold. Which switch comes on by itself?</p></statement>
+        <answer><p>The half turn.</p></answer>
+      </task>
+      <task>
+        <statement><p>Start with only the upright fold on, and predict what will happen when you add a slanted fold. How many triangles does one tap paint now?</p></statement>
+        <answer><p>Every switch comes on. One tap paints 8 triangles.</p></answer>
+      </task>
+      <task>
+        <statement><p>A customer wants a design with exactly three of the four folds. Another wants a quarter turn and exactly one fold. What do you tell them?</p></statement>
+        <solution><p>Neither one can be made. With any three folds on, the fourth comes on by itself. And if a design has one fold and survives a quarter turn, then turning the design also turns its fold line, so there's another fold, and soon all four.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Why would two folds force a half turn? Follow one flag. Flip it across the upright line, and left trades with right. Flip it across the level line, and up trades with down. After both flips, left is right <em>and</em> up is down.</p>
+
+    <figure xml:id="fm-fig-two-flips">
+      <caption>Two flips across perpendicular lines do the same thing as one half turn</caption>
+      <image source="img/ch12b-two-flips.svg" width="85%">
+        <shortdescription>Flag 1 flips across an upright line to flag 2, which flips across a level line to flag 3, a half turn from flag 1</shortdescription>
+      </image>
+    </figure>
+
+    <p>That's what the world looks like after a half turn. Now suppose a design is unchanged by each flip. Do one flip, then the other. Nothing changed the first time, and nothing changed the second time, so nothing has changed in all. And together the two flips are a half turn. The design never promised it. It just couldn't avoid it.</p>
+
+    <p>Regular polygons (equal sides and equal angles) have as much symmetry as a polygon with that many sides can.</p>
+
+    <figure xml:id="fm-fig-regular">
+      <caption>A regular polygon with <m>n</m> sides has <m>n</m> lines of symmetry and rotational symmetry of order <m>n</m></caption>
+      <image source="img/ch12b-regular.svg" width="92%">
+        <shortdescription>A regular triangle, square, pentagon and hexagon with 3, 4, 5 and 6 fold lines through their centers</shortdescription>
+      </image>
+    </figure>
+
+    <example xml:id="fm-ex-octagon">
+      <title>What a stop sign promises</title>
+      <statement><p>What are the symmetries of a regular octagon (without the word on it)?</p></statement>
+      <solution><p>It has 8 lines of symmetry: 4 that join opposite corners and 4 that join the middles of opposite sides. It matches itself 8 times in a full turn, so the smallest turn that works is <m>360^\circ\div 8=45^\circ</m>.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="fold-congruent">
+    <title>When are two shapes the same?</title>
+
+    <p>We've been using three moves. Each has an everyday name and a formal one, and children use the everyday names first.</p>
+
+    <p><ul>
+      <li><p><idx>translation</idx>A <em>slide</em> is a <term>translation</term>. Every point moves the same distance in the same direction.</p></li>
+      <li><p>A <em>turn</em> is a rotation.</p></li>
+      <li><p>A <em>flip</em> is a reflection.</p></li>
+    </ul></p>
+
+    <figure xml:id="fm-fig-moves">
+      <caption>One flag, moved in three ways</caption>
+      <image source="img/ch12b-moves.svg" width="92%">
+        <shortdescription>On a grid, a flag shape and three copies of it: one slid over, one turned on its side, and one flipped across a line</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="fm-def-congruent">
+      <title>Congruent</title>
+      <statement><p><idx>congruent</idx>Two shapes are <term>congruent</term> if you can carry one exactly onto the other with slides, turns and flips.</p></statement>
+    </definition>
+
+    <p>These moves don't stretch or bend anything, so congruent shapes have the same side lengths, the same angles and the same area. That's what we meant by <q>same size and same shape</q> in <xref ref="sec-will-it-close" text="title"/>, when we said that three sides decide a triangle.</p>
+
+    <p>Now symmetry and congruence fit together. Congruence is about moving one shape onto <em>another</em>. Symmetry is about moving a shape onto <em>itself</em>. Close your eyes while a friend moves a paper square. If they gave it a quarter turn, you'll never know. A symmetry is a move that hides itself.</p>
+  </subsection>
+
+  <subsection xml:id="fold-lens">
+    <title>Teacher's Lens</title>
+    <p>Symmetry is one of the few topics where a child can check an answer completely alone. Fold it. Turn it. Keep scissors and scrap paper close by, and let the paper do the correcting.</p>
+
+    <activity xml:id="fm-lens-fold" label="fm-lens-fold">
+      <title>What would the paper say?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q>A rectangle has four lines of symmetry. If you cut it from corner to corner, you get two halves that are exactly the same.</q></p></stack>
+          </sidebyside>
+          <p>What's true in Rosa's reason? What should she do next?</p>
+        </statement>
+        <solution>
+          <p>She's right that the diagonal makes two congruent triangles. But a line of symmetry asks for more: the halves have to land on each other <em>when you fold</em>. Have her fold a sheet of paper from corner to corner.</p>
+          <image source="img/ch12b-rosa.svg" width="70%"><shortdescription>A rectangle folded along its diagonal. The folded corner sticks out past the bottom edge.</shortdescription></image>
+          <p>The triangles match by a half turn, not by a flip. So a rectangle that isn't a square has only two lines of symmetry. A good follow-up: <q>For which rectangles would your fold work?</q></p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <image source="img/ch12b-milo.svg" width="60%"><shortdescription>An L shape to the left of a dashed line, and an identical L shape, facing the same way, to the right of it</shortdescription></image>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo was asked to finish this design so that the dashed line is a line of symmetry. <q>Done! I made the other half the same.</q></p></stack>
+          </sidebyside>
+          <p>What move did Milo use? What could he do to find the trouble himself?</p>
+        </statement>
+        <solution><p>Milo did a slide. His copy is careful and congruent to the original, and <q>the same</q> is a fair way to describe it. It faces the wrong way for a fold. Ask him to fold on the line and hold the paper up to a window. Then talk about one square at a time: <q>This one touches the line. How far from the line should its partner be?</q> Counting squares <em>away from the line</em>, instead of from left to right, usually fixes it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo says, <q>The letter S isn't symmetric. I tried every fold.</q></p></stack>
+          </sidebyside>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada turns the page upside down. <q>Then why is it still an S?</q></p></stack>
+          </sidebyside>
+          <p>Who's right? What would you say to the class?</p>
+        </statement>
+        <solution><p>Both of them noticed something true. A block letter S has no line of symmetry, so Theo's folds had to fail. It does have rotational symmetry of order 2. The word <q>symmetric</q> by itself hides which promise you mean. Many people use it only for folds. Ask the class to say it more exactly: <q>It has turn symmetry but no fold symmetry.</q> Then send them looking for more letters like S. (N and Z work.)</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="fold-check">
+    <title>Check Yourself</title>
+
+    <exercise label="fm-check-letters">
+      <title>Fold a letter</title>
+      <statement><p>Think of plain block capital letters. Which of these have at least one line of symmetry? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>N</p></statement><feedback><p>N looks the same after a half turn, but no fold works. Try folding a paper one.</p></feedback></choice>
+        <choice correct="yes"><statement><p>E</p></statement><feedback><p>Yes. The fold is level, right through the middle bar.</p></feedback></choice>
+        <choice correct="yes"><statement><p>H</p></statement><feedback><p>Yes. It has two, one upright and one level. (So it has a half turn, too.)</p></feedback></choice>
+        <choice><statement><p>Z</p></statement><feedback><p>Z has a half turn but no fold. It has that in common with a leaning parallelogram.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fm-check-count">
+      <title>How many folds?</title>
+      <statement><p>Match each shape with its number of lines of symmetry.</p></statement>
+      <cardsort>
+        <match><premise>a leaning parallelogram with two different side lengths</premise><response order="5">0</response></match>
+        <match><premise>a triangle with sides 5, 5 and 3</premise><response order="4">1</response></match>
+        <match><premise>a 4 by 7 rectangle</premise><response order="2">2</response></match>
+        <match><premise>an equilateral triangle</premise><response order="1">3</response></match>
+        <match><premise>a square</premise><response order="3">4</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="fm-check-turn">
+      <title>Smallest turn</title>
+      <statement><p>A hubcap has 5 identical spokes, evenly spaced. What's the smallest turn, in degrees, that makes it look the same? <fillin mode="number" answer="72" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Five equal turns share <m>360^\circ</m>.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's the order, the number of times it matches in a full turn. How big is each of those turns?</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>You split a half turn into five parts. How many degrees until the hubcap is all the way around?</p></feedback></test>
+          <test><numcmp value="108"/><feedback><p>That's the inside angle of a regular pentagon. How far does one spoke travel to reach the next one?</p></feedback></test>
+          <test><numcmp value="360"/><feedback><p>That always works, for anything. Is there a smaller turn?</p></feedback></test>
+          <feedback><p>Not yet. How far apart are two neighboring spokes?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>360^\circ\div 5=72^\circ</m></p></solution>
+    </exercise>
+
+    <exercise label="fm-check-pinwheel">
+      <title>Turns without folds</title>
+      <statement correct="no"><p>True or false: if a shape has rotational symmetry, then it has at least one line of symmetry.</p></statement>
+      <feedback><p>It's false. A leaning parallelogram has a half turn and no fold line. So does the letter S, and a pinwheel can have a quarter turn and no fold line. Two crossing folds force a turn, but a turn doesn't force a fold.</p></feedback>
+    </exercise>
+
+    <exercise label="fm-check-move">
+      <title>Name the move</title>
+      <statement>
+        <p>Which single move carries flag A onto flag B?</p>
+        <image source="img/ch12b-which-move.svg" width="90%"><shortdescription>Flag A stands upright with its banner pointing right. Flag B lies on its side with its banner pointing up.</shortdescription></image>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p>A slide</p></statement><feedback><p>After a slide, the pole would still be upright.</p></feedback></choice>
+        <choice><statement><p>A flip across an upright line</p></statement><feedback><p>After that flip, the pole would still be upright, with the banner on its left.</p></feedback></choice>
+        <choice><statement><p>A half turn</p></statement><feedback><p>A half turn would leave the pole upright, with the banner at the bottom.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A quarter turn to the left</p></statement><feedback><p>Yes. Tip your head to the left and B looks just like A. Nothing got flipped.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fm-check-forced">
+      <title>What comes free?</title>
+      <statement><p>A tile design has both of its diagonals as lines of symmetry. What else <em>must</em> be true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It has an upright line of symmetry.</p></statement><feedback><p>It might, but it doesn't have to. Try the switchboard with only the two slanted folds.</p></feedback></choice>
+        <choice correct="yes"><statement><p>It looks the same after a half turn.</p></statement><feedback><p>Yes. The diagonals of a square are perpendicular, and flips across two perpendicular lines make a half turn.</p></feedback></choice>
+        <choice><statement><p>It looks the same after a quarter turn.</p></statement><feedback><p>Two flips across perpendicular lines give a half turn, not a quarter turn.</p></feedback></choice>
+        <choice><statement><p>It's painted in only one color.</p></statement><feedback><p>It can have many colors, as long as partners have the same one.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fold-practice">
+    <title>Practice</title>
+
+    <exercise label="fm-four-logos">
+      <statement>
+        <p>We made up these four logos. For each one, find the number of lines of symmetry and the order of its rotational symmetry (or say that it has none).</p>
+        <image source="img/ch12b-logos.svg" width="92%"><shortdescription>A is a tilted arrow with a notched tail, B has three blades, C is a bow tie, and D is a bolt</shortdescription></image>
+      </statement>
+      <answer><p>A: 1 line, no rotational symmetry. B: no lines, order 3. C: 2 lines, order 2. D: no lines, order 2.</p></answer>
+      <solution><p>A's fold line runs from its tip to the notch in its tail, so it's tilted. B matches every <m>120^\circ</m>, but each blade leans to one side, so a flip makes the blades lean the other way. C has an upright and a level fold line, and those two force a half turn. D has only the half turn.</p></solution>
+    </exercise>
+
+    <exercise label="fm-draw">
+      <statement><p>On grid paper, draw (a) a hexagon with exactly one line of symmetry, (b) a hexagon with exactly two, and (c) a hexagon with a half turn but no line of symmetry. (The hexagons don't have to be regular.)</p></statement>
+      <hint><p>For (c), start with three corners and turn each of them halfway around a center point.</p></hint>
+      <solution><p>There are many answers. (a) An L shape with two equal arms has one fold line, and it's slanted. Or put a tall triangle on top of a square and a short one underneath, with their tips in line. (b) A long hexagon: a rectangle with the same triangle on its left and right ends. (c) Take the hexagon from (b) and slide its whole top edge to the right and its whole bottom edge the same distance to the left. The half turn survives and both folds are gone.</p></solution>
+    </exercise>
+
+    <exercise label="fm-shade">
+      <statement>
+        <p>What's the smallest number of squares you can shade so that <em>both</em> dashed lines become lines of symmetry? Which squares are they?</p>
+        <image source="img/ch12b-shade.svg" width="65%"><shortdescription>A 5 by 5 grid with 5 shaded squares, and dashed lines through its middle row and its middle column</shortdescription></image>
+      </statement>
+      <hint><p>Take one shaded square at a time. How many partners does it need?</p></hint>
+      <answer><p>10</p></answer>
+      <solution><p>The corner square needs 3 partners, the other corners. The square next to the middle column (row 2, column 2) needs 3 as well. The one at the right edge (row 4, column 5) needs 3: the matching squares in rows 2 and 4 at both edges. The square in row 2 of the middle column is <em>on</em> the upright line, so it needs only 1, in row 4. The center square is on both lines and needs none. That's <m>3+3+3+1=10</m>.</p></solution>
+    </exercise>
+
+    <exercise label="fm-hole-punch">
+      <statement><p>Fold a sheet of paper in half, and fold it in half again the other way. Punch one hole through all the layers, away from the folds. Before you open it, predict how many holes there will be and draw where they are. Then explain why the opened sheet has to look the same upside down.</p></statement>
+      <answer><p>4 holes</p></answer>
+      <solution><p>There are four layers, so there are 4 holes, at the corners of a rectangle. Each crease is a line of symmetry of the pattern, and the creases are perpendicular. Flipping across one and then the other changes nothing, and together those flips make a half turn. So the pattern looks the same after a half turn, which is what <q>upside down</q> means.</p></solution>
+    </exercise>
+
+    <exercise label="fm-kite">
+      <statement><p>Explain why <em>every</em> kite has at least one line of symmetry. (A kite has two pairs of equal neighboring sides.) Which kites have more than one?</p></statement>
+      <hint><p>Two equal sides meet at one corner, and the other two meet at another corner. Draw the diagonal that joins those corners. Then remember what three sides decide (<xref ref="sec-will-it-close" text="title"/>).</p></hint>
+      <solution><p>Call the kite ABCD, with <m>AB=AD</m> and <m>CB=CD</m>. Draw the diagonal from A to C. Triangles ABC and ADC have the same three side lengths, so they're congruent, and flipping one across AC lands it on the other. So AC is a line of symmetry. A kite whose four sides are all equal is a rhombus, and the same reasoning works for its other diagonal. So a rhombus has at least 2 lines, and a square has 4.</p></solution>
+    </exercise>
+
+    <exercise label="fm-tags">
+      <statement><p>A coat check hands out round tags with two-digit numbers from 10 to 99, in plain block digits. The digits 0, 1 and 8 look the same after a half turn, and 6 and 9 turn into each other. A tag is <em>risky</em> if someone holding it upside down would read a different two-digit number from 10 to 99. How many tags are risky? Which tags read the same both ways?</p></statement>
+      <hint><p>When you turn a tag, the digits also trade places. What happens to 10?</p></hint>
+      <answer><p>12 are risky. The tags 11, 69, 88 and 96 read the same both ways.</p></answer>
+      <solution><p>Both digits have to come from 0, 1, 6, 8 and 9. The first digit can't be 0, and the last can't be 0 either, because the upside-down number would start with 0 (10 turns into 01). That leaves <m>4\times 4=16</m> tags. A tag reads the same both ways when its second digit is the first one turned over: 11, 88, 69 and 96. The other <m>16-4=12</m> are risky, in six pairs: 16 and 91, 18 and 81, 19 and 61, 66 and 99, 68 and 89, and 86 and 98.</p></solution>
+    </exercise>
+
+    <exercise label="fm-class-heart">
+      <statement><p>First graders fold red paper, draw half a heart along the fold, and cut. One child opens the paper to find two separate pieces that each look like half a heart. What happened? What did this child understand already? Write a question you could ask that lets the child fix the plan without being told.</p></statement>
+      <solution><p>The child drew along the open edges instead of the fold, so there was nothing holding the halves together. (They do have two congruent half-hearts, and each is a flip of the other.) The child knew that you draw half and the paper makes the other half. Ask, <q>When you open the paper, which part of your heart will be in the middle?</q> or <q>Where does the paper stay connected?</q> Then hand over a new sheet and have them trace the fold with a finger before drawing.</p></solution>
+    </exercise>
+
+    <exercise label="fm-odd-even">
+      <statement><p>In a regular pentagon, every fold line goes through a corner and the middle of the opposite side. In a regular hexagon, that never happens. Explain the difference. Where would the 9 fold lines of a regular nonagon go? What about the 10 of a regular decagon?</p></statement>
+      <solution><p>A fold line that goes through a corner has the same number of other corners on each side. In a pentagon, that uses up 1 corner and leaves 4, which split into 2 and 2. On the far side, the line passes <em>between</em> two corners, so it hits the middle of a side. In a hexagon, a line through one corner leaves 5 others, and 5 can't be split evenly, so the line has to go through a second corner. The remaining folds use no corners at all, and join the middles of opposite sides. A nonagon has an odd number of corners, so all 9 lines go from a corner to the middle of a side. A decagon has 5 from corner to corner and 5 from side to side.</p></solution>
+    </exercise>
+
+    <exercise label="fm-two-lines">
+      <title><m>\star</m> Exactly two</title>
+      <statement><p>Suppose a shape has exactly two lines of symmetry. Explain why they have to be perpendicular. (Assume that the lines cross.)</p></statement>
+      <hint><p>Call the lines <m>k</m> and <m>m</m>. Flip the shape, with line <m>k</m> drawn on it, across line <m>m</m>. Where does line <m>k</m> go? What do you know about the place where it lands?</p></hint>
+      <solution><p>Draw both lines on the shape and flip everything across <m>m</m>. The shape lands on itself, so it looks the same as before. Line <m>k</m> lands on some line <m>k'</m>. Since <m>k</m> was a line of symmetry of the shape, <m>k'</m> is one, too, because it sits on the flipped shape just as <m>k</m> sat on the original.</p>
+      <p>But there are only two lines of symmetry, so <m>k'</m> is <m>m</m> or <m>k</m>. It isn't <m>m</m>, since only <m>m</m> itself lands on <m>m</m>. So <m>k'</m> is <m>k</m>. A line that crosses <m>m</m> and lands on itself when you flip across <m>m</m> has to be perpendicular to <m>m</m>. (At any other angle, it would lean the other way.)</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="fold-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="fm-praxis-which">
+      <statement><p>Which figure has rotational symmetry of less than a full turn but <em>no</em> line of symmetry?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A rhombus with angles of <m>50^\circ</m> and <m>130^\circ</m></p></statement><feedback><p>It has a half turn, but both of its diagonals are fold lines.</p></feedback></choice>
+        <choice><statement><p>An isosceles triangle with angles of <m>40^\circ</m>, <m>70^\circ</m> and <m>70^\circ</m></p></statement><feedback><p>This has one fold line and no rotational symmetry. It's the other way around.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A parallelogram with sides of 3 and 8 and an angle of <m>50^\circ</m></p></statement><feedback><p>Yes. It isn't a rectangle or a rhombus, so no fold works, but a half turn does.</p></feedback></choice>
+        <choice><statement><p>A 3 by 8 rectangle</p></statement><feedback><p>It has a half turn, but it also has two fold lines.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fm-praxis-nonagon">
+      <statement><p>What is the smallest angle, in degrees, through which a regular polygon with 9 sides can be rotated about its center so that it matches itself? <fillin mode="number" answer="40" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>360\div 9=40</m>.</p></feedback></test>
+          <test><numcmp value="140"/><feedback><p>That's an inside angle of the polygon. How far does each corner travel to reach the next one?</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>That's the angle between neighboring fold lines. Try turning by it: do corners land on corners?</p></feedback></test>
+          <test><numcmp value="9"/><feedback><p>That's how many times it matches in a full turn. How big is each step?</p></feedback></test>
+          <feedback><p>Not yet. The 9 corners are evenly spaced around a full turn.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>360^\circ\div 9=40^\circ</m></p></solution>
+    </exercise>
+
+    <exercise label="fm-praxis-class">
+      <statement><p>A student says that the diagonal of a 5 by 8 rectangle is a line of symmetry <q>because it makes two equal triangles.</q> Which response would best help the student test the idea?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Have the student measure both diagonals of the rectangle.</p></statement><feedback><p>The diagonals are equal, but that doesn't test the claim about folding.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Have the student cut out the rectangle and fold it along the diagonal.</p></statement><feedback><p>Yes. The corners stick out, so the student can see that two equal halves aren't enough.</p></feedback></choice>
+        <choice><statement><p>Have the student cut along the diagonal and compare the areas of the triangles.</p></statement><feedback><p>The triangles <em>are</em> congruent, so this would seem to confirm the mistake.</p></feedback></choice>
+        <choice><statement><p>Have the student try the same thing with a square.</p></statement><feedback><p>For a square it works, so this would seem to confirm the mistake.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="fm-praxis-congruent">
+      <statement><p>Triangle T is reflected across a line, and the result is then rotated <m>90^\circ</m>. Which statement about the final triangle must be true?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>It is congruent to T.</p></statement><feedback><p>Yes. Neither move changes any length or angle.</p></feedback></choice>
+        <choice><statement><p>It has a larger perimeter than T.</p></statement><feedback><p>Flips and turns don't stretch anything, so the side lengths stay the same.</p></feedback></choice>
+        <choice><statement><p>It is in the same position as T.</p></statement><feedback><p>It usually ends up somewhere else, and facing another way.</p></feedback></choice>
+        <choice><statement><p>It is a right triangle.</p></statement><feedback><p>The <m>90^\circ</m> is how far the triangle was turned. Its own angles don't change.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

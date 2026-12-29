@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-order-matters-sometimes">
+  <title>Order Matters (Sometimes)</title>
+
+  <introduction>
+    <p>Imagine that someone posts this, with the words <q>Most people get it wrong!</q></p>
+    <p><md>8 \div 2(2+2) = \;?</md></p>
+    <p>You can guess the comments. Half of them say 16. Half of them say 1. Everybody is certain, and somebody types PEMDAS in capital letters. (Yes, we'll get to that.) Decide on your answer now, and write it down.</p>
+  </introduction>
+
+  <subsection xml:id="oms-play">
+    <title>Play</title>
+
+    <exploration xml:id="oms-play-first" label="oms-play-first">
+      <title>Which one first?</title>
+      <introduction>
+        <p>For the next few minutes, there are no rules about what to do first. Press any operation you like, and keep going until one number is left. Collect every answer the expression could possibly give. When you think you have them all, say so.</p>
+        <figure xml:id="oms-fig-first">
+          <caption>Which One First? (The dashed <m>\times</m> is one that nobody wrote.)</caption>
+          <interactive xml:id="oms-int-first" label="oms-int-first" iframe="widgets/order-matters-sometimes.html" width="100%" aspect="4:5">
+            <shortdescription>Press the operations of an expression in any order, and collect all of the answers it could give</shortdescription>
+            <static>
+              <p>Write <m>10-4+3</m> on a strip of paper. Circle any one operation with the number on each side of it, and write the result underneath. Keep going until one number is left. Then start over and circle in a different order. Do the same with <m>10+4-3</m>, <m>12\div 2\times 3</m>, <m>2\times 3\times 4</m> and <m>1+2\times 3^2</m>. How many different answers can you get from each one?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Start with the post. Find the way to get 16 and the way to get 1. Did either group make an arithmetic mistake?</p></statement>
+        <answer><p>No. One group divided 8 by 2 first. The other multiplied 2 by 4 first. All of their arithmetic is right.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try the next four expressions in the list. Which ones give the same answer no matter what you press first?</p></statement>
+        <answer><p><m>10+4-3</m> and <m>2\times 3\times 4</m>. The other two, <m>10-4+3</m> and <m>12\div 2\times 3</m>, have two answers each.</p></answer>
+      </task>
+      <task>
+        <statement><p>Before you press anything, guess how many different answers are hiding in <m>1+2\times 3^2</m>. Then hunt for all of them.</p></statement>
+        <hint><p>The small raised 2 is a button, too. It squares whatever is right beside it, even if that's a number you just made.</p></hint>
+        <answer><p>Five: 19, 27, 37, 49 and 81.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look at the two answers for <m>10-4+3</m>. How far apart are they? Swap the 3 for a 5 in your head. Now how far apart are they? What's going on?</p></statement>
+        <hint><p>What does each order do with the last number?</p></hint>
+        <solution><p>With 3, the answers are 9 and 3, which are 6 apart. With 5, they're 11 and 1, which are 10 apart. One order adds the last number and the other takes it away, so the answers are <em>two</em> copies of it apart. We'll come back to this.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Five answers from one short line of math! People had to agree on something. But some expressions didn't need any agreement. They gave the same answer every time.</p>
+  </subsection>
+
+  <subsection xml:id="oms-facts">
+    <title>What's a fact, and what's an agreement?</title>
+
+    <p>Three groups of five make the same amount as five groups of three. Cars keep to one side of the road. Which of those could a country vote to change?</p>
+
+    <p>Not the first one. It was true before there were people. It's a <em>fact</em>. But somebody had to pick a side of the road. Either side would work, and the only disaster is when people pick differently. That's an <em>agreement</em>, also called a <em>convention</em>.</p>
+
+    <p>Which one is the order of operations? Look at what's inside each reading of the post.</p>
+
+    <figure xml:id="oms-fig-boxes">
+      <caption>Two readings of <m>8\div 2(2+2)</m>. Each box gets worked out before the box around it.</caption>
+      <image source="img/ch03b-boxes.svg" width="95%">
+        <shortdescription>A: a box around 8 divided by 2, times a box around 2 plus 2, is 16. B: 8 divided by a box around 2 times 2 plus 2 is 1.</shortdescription>
+      </image>
+    </figure>
+
+    <p>Once you've drawn the boxes, the answer is a fact. But the boxes aren't in the post. Which ones to imagine is an agreement about <em>writing</em>, like which way to read a page.</p>
+
+    <definition xml:id="oms-def-order">
+      <title>The order of operations</title>
+      <statement>
+        <p><idx>order of operations</idx><idx>grouping symbols</idx>The <term>order of operations</term> is an agreement about how to read an expression.</p>
+        <p><ol>
+          <li><p><em>Grouping symbols.</em> Whatever is inside parentheses, or above or below a fraction bar, gets worked out as its own expression.</p></li>
+          <li><p><em>Exponents.</em> An exponent belongs only to the number or group it's attached to.</p></li>
+          <li><p><em>Multiplication and division</em>, together, from left to right.</p></li>
+          <li><p><em>Addition and subtraction</em>, together, from left to right.</p></li>
+        </ol></p>
+      </statement>
+    </definition>
+
+    <example xml:id="oms-ex-order">
+      <title>Four steps, one at a time</title>
+      <statement><p>Evaluate <m>30 - 12 \div 2 \times (1+2) + 2^3</m>.</p></statement>
+      <solution>
+        <p>Change one thing on each line, and copy the rest.
+          <md>
+            <mrow>\amp 30 - 12 \div 2 \times (1+2) + 2^3</mrow>
+            <mrow>\amp 30 - 12 \div 2 \times 3 + 2^3</mrow>
+            <mrow>\amp 30 - 12 \div 2 \times 3 + 8</mrow>
+            <mrow>\amp 30 - 6 \times 3 + 8</mrow>
+            <mrow>\amp 30 - 18 + 8</mrow>
+            <mrow>\amp 12 + 8 = 20</mrow>
+          </md></p>
+        <p>In the third line, the division comes first because it's on the <em>left</em>. In the fifth line, so does the subtraction.</p>
+      </solution>
+    </example>
+
+    <p>So who decided? No one person did. People who wrote a lot of algebra fell into habits, the habits spread, and schoolbooks turned them into rules.</p>
+
+    <p>But it isn't a random choice. Suppose everybody had agreed to add first. How would you write the cost of 3 coffees at 5 dollars each and 2 muffins at 4 dollars each? You'd need <m>{(3\times 5)+(2\times 4)}</m>, with parentheses on every receipt. You'd even need them to write a number in expanded form:
+      <md>352 = 3\times 100 + 5\times 10 + 2.</md>
+      Multiplying makes the groups, and adding puts the groups together. The agreement saves ink on the things we write most.</p>
+  </subsection>
+
+  <subsection xml:id="oms-when">
+    <title>When does the order really matter?</title>
+
+    <p>Some expressions don't need the agreement, because a fact takes care of them. When you only add, or only multiply, you can group however you like. That's the associative property, from <xref ref="sec-break-it-to-make-it" text="title"/>.</p>
+
+    <p>And <m>10+4-3</m> turned out to be safe, too. Have 10 dollars, get 4, spend 3. Or, since 3 of those 4 are already spent, you're really getting 1. Either way, you have 11.</p>
+
+    <p>Now flip the signs: <m>10-4+3</m>. Everything changes, and we can say by exactly how much.</p>
+
+    <figure xml:id="oms-fig-side">
+      <caption>Both readings of <m>10-4+3</m> pass through 6. Then they go opposite ways.</caption>
+      <image source="img/ch03b-wrong-side.svg" width="95%">
+        <shortdescription>A number line. From 6, one arrow goes up 3 to 9 and another goes down 3 to 3. The ends are two 3s apart.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="oms-thm-side">
+      <title>The Wrong Side Theorem</title>
+      <statement><p>For any numbers <m>a</m>, <m>b</m> and <m>c</m>, the number <m>(a-b)+c</m> is always exactly two <m>c</m>'s more than <m>a-(b+c)</m>.</p></statement>
+      <proof>
+        <p>Start with <m>a</m> dollars. Both readings take away <m>b</m>, so both of them arrive at <m>a-b</m>.</p>
+        <p>In the first reading, you're then <em>given</em> <m>c</m>. In the second, <m>c</m> was stuck in the group being taken away, so you <em>lose</em> <m>c</m> as well. One ends <m>c</m> above <m>a-b</m>, and the other ends <m>c</m> below it. They're two <m>c</m>'s apart.</p>
+      </proof>
+    </theorem>
+
+    <p>That's why the trouble starts with a minus sign. Something that was supposed to be added gets taken away. Division does the same thing to multiplication. In <m>12\div 2\times 3</m>, the 3 either multiplies or gets pulled into the group you're dividing by. (How far apart are <em>those</em> two answers? That's the starred problem in the Practice.)</p>
+
+    <exploration xml:id="oms-play-own" label="oms-play-own">
+      <title>Build a better argument starter</title>
+      <introduction>
+        <p>Now you write the post. Choose the numbers and the signs.</p>
+        <figure xml:id="oms-fig-own">
+          <caption>Make your own expression</caption>
+          <interactive xml:id="oms-int-own" label="oms-int-own" iframe="widgets/order-matters-sometimes.html?own=1" width="100%" aspect="4:3">
+            <shortdescription>Choose four numbers and three operations, then collect every answer the expression could give</shortdescription>
+            <static>
+              <p>With four numbers and three signs, there are five ways to group. For <m>9-4\times 2+1</m> they are <m>((9-4)\times 2)+1</m>, <m>(9-(4\times 2))+1</m>, <m>(9-4)\times(2+1)</m>, <m>9-((4\times 2)+1)</m> and <m>9-(4\times(2+1))</m>. Work out all five. Then make up an expression of your own.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Make an expression that uses at least one minus sign and still has only <em>one</em> possible answer. What did you have to do with the minus sign?</p></statement>
+        <hint><p>What did <m>10+4-3</m> have that <m>10-4+3</m> didn't?</p></hint>
+        <answer><p>Put it last, after nothing but plus signs, as in <m>9+4+2-1</m>. Then there's nothing after the minus sign to pull into its group. (Did you find a sneakier way, using a 1?)</p></answer>
+      </task>
+      <task>
+        <statement><p>Make one with five different answers. How big a gap can you get between the largest and the smallest?</p></statement>
+        <answer><p>Many work. For example, <m>9-4\times 2+1</m> gives 2, 11, 15, 0 and <m>-3</m>. Try large numbers, a times sign and a minus sign.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now be kind. Take your best argument starter, decide what you <em>want</em> it to mean, and rewrite it so that no one could argue.</p></statement>
+        <answer><p>Add parentheses, even ones the agreement doesn't require. <m>9-(4\times 2)+1</m> is easier on a reader than <m>9-4\times 2+1</m>.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="oms-verdict">
+    <title>So is it 16 or 1?</title>
+
+    <p>If you follow our list, then <m>2(4)</m> is an ordinary multiplication. You go from left to right and get <m>8\div 2\times 4=16</m>. That's what most schoolbook rules say, and it's the answer to give on a test like the Praxis.</p>
+
+    <p>But people who answer 1 aren't confused. Many readers see <m>2(2+2)</m>, with no sign between the 2 and the parentheses, as one thing that sticks together. The style guide for the American Physical Society's journals goes further. For fractions written with a slash, it lists multiplication as its own step, <em>ahead</em> of division. Read that way, <m>8/2(2+2)</m> is 1. Even calculators don't all agree on this one.</p>
+
+    <p>So the honest verdict is that the post is badly written. A writer who wanted to be understood would use a fraction bar, because the bar shows the boxes:
+      <md>\frac{8}{2}\,(2+2)=16 \qquad \frac{8}{2(2+2)}=1</md>
+      Nobody argues about either of those. The post was never a test of who's good at math. It was a sentence with a missing comma.</p>
+
+    <p><idx>PEMDAS</idx>You may have learned the agreement as <term>PEMDAS</term>, or <q>Please Excuse My Dear Aunt Sally.</q> Follow it letter by letter on <m>12\div 2\times 3</m>. What do you get? What does our list say?</p>
+
+    <p>M comes before D, so Aunt Sally gets <m>12\div 6=2</m>. The list says 18. Six letters look like six steps, but there are only four, because M and D are a tie, and so are A and S.</p>
+
+    <p>And an agreement about what an expression <em>means</em> doesn't tell you how to work it out. To find <m>4\times 37\times 25</m>, you can start with <m>4\times 25=100</m>. Facts give you permission.</p>
+  </subsection>
+
+  <subsection xml:id="oms-lens">
+    <title>Teacher's Lens</title>
+    <p>Nobody can figure out an agreement by thinking hard. Somebody has to tell you. So when a child gets an order-of-operations problem wrong, first ask whether they broke a fact or just haven't heard the agreement.</p>
+
+    <activity xml:id="oms-lens-what" label="oms-lens-what">
+      <title>Fact, agreement, or neither?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo writes <m>5+3\times 2=16</m>.</p></stack>
+          </sidebyside>
+          <p>What did Theo do, and why does it make sense? What story could you tell to help?</p>
+        </statement>
+        <solution><p>Theo read from left to right, the way he reads everything else, and his adding and multiplying are both correct. He needs the agreement and a reason to believe it. Try a story: <q>You have 5 dollars, and then you find 3 two-dollar bills.</q> He'll know that it's 11 dollars. Then ask which part of <m>5+3\times 2</m> is the two-dollar bills, and have him draw a box around it.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says, <q><m>10-4+3</m> is 3. You have to add before you subtract, because A comes before S.</q></p></stack>
+          </sidebyside>
+          <p>Where did Rosa's rule come from? What would you ask her?</p>
+        </statement>
+        <solution><p>Rosa is following PEMDAS exactly as it's spelled. The slogan let her down. Ask her to act it out: <q>There are 10 kids in the room. Four leave. Three come in. How many are there now?</q> Then teach the four levels, with A and S side by side on one of them. Some teachers write them on the board like stairs, with M and D sharing a step.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>For <m>6\times(50-1)</m>, Ada says, <q>I did 300 minus 6.</q> A classmate says, <q>That's against the rules! You have to do the parentheses first.</q></p></stack>
+          </sidebyside>
+          <p>Is Ada allowed to do that?</p>
+        </statement>
+        <solution><p>Yes. The parentheses say that the 6 multiplies the whole <m>50-1</m>. Ada respected that. She used the distributive property, which is a fact: 6 groups of 50, with 1 missing from each group, is <m>300-6=294</m>. The agreement tells us what the expression means, and Ada found the right value of it by a different road. Ask her to show it with a rectangle, as in <xref ref="sec-cut-the-rectangle" text="title"/>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat posts, <q>Math always has exactly one right answer. <m>8\div 2(2+2)</m> is 16, and anybody who says 1 should go back to fifth grade.</q></p></stack>
+          </sidebyside>
+          <p>Write a reply to Pat that's true, short and kind.</p>
+        </statement>
+        <solution><p>Replies will vary. A good one keeps the fact and the agreement apart: <q>If you go left to right, it's 16. Some people read <m>2(2+2)</m> as one piece, and then it's 1. Everybody's arithmetic is fine. The question left out the parentheses that would tell us which one the writer meant.</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="oms-check">
+    <title>Check Yourself</title>
+
+    <exercise label="oms-check-value">
+      <title>Whose exponent?</title>
+      <statement><p>Use the usual agreement. What is <m>20-2\times 3^2</m>? <fillin mode="number" answer="2" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Square the 3, double that, and take it from 20.</p></feedback></test>
+          <test><numcmp value="162"/><feedback><p>You subtracted first. Which operation is supposed to make its group before anything gets taken away?</p></feedback></test>
+          <test><numcmp value="-16"/><feedback><p>You squared <m>2\times 3</m>. The exponent is attached only to the 3.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p><m>3^2</m> means <m>3\times 3</m>, not <m>3\times 2</m>.</p></feedback></test>
+          <test><numcmp value="2916"/><feedback><p>That goes straight from left to right. Try drawing a box around what the exponent is attached to.</p></feedback></test>
+          <feedback><p>Not yet. Write one line for each step: exponent, then multiplication, then subtraction.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Which number is the little 2 attached to?</p></hint>
+      <solution><p><m>20-2\times 9=20-18=2</m></p></solution>
+    </exercise>
+
+    <exercise label="oms-check-safe">
+      <title>Argument-proof</title>
+      <statement><p>Which of these gives the same answer no matter which operation you do first?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>15-6+4</m></p></statement><feedback><p>This is 13 one way and 5 the other way.</p></feedback></choice>
+        <choice><statement><p><m>3+5\times 2</m></p></statement><feedback><p>This is 13 if you multiply first and 16 if you add first.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>15+6-4</m></p></statement><feedback><p>Yes. Both <m>21-4</m> and <m>15+2</m> are 17. Nothing comes after the minus sign, so nothing can land on the wrong side.</p></feedback></choice>
+        <choice><statement><p><m>24\div 6\times 2</m></p></statement><feedback><p>This is 8 one way and 2 the other way.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oms-check-left">
+      <title>Side by side</title>
+      <statement><p>Use the usual agreement. What is <m>18\div 3\times 2</m>? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Multiplication and division are tied, so you go from left to right.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>You multiplied first. M comes before D in the slogan, but the two are really a tie. What breaks the tie?</p></feedback></test>
+          <feedback><p>Not yet. Which operation is on the left?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>These two are on the same level.</p></hint>
+      <solution><p><m>18\div 3=6</m>, and <m>6\times 2=12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="oms-check-fact">
+      <title>Nobody voted on it</title>
+      <statement correct="no"><p>True or false? <q>It's a fact about numbers, like <m>3\times 5=5\times 3</m>, that you multiply before you add.</q></p></statement>
+      <feedback><p>It's false. <q>Multiply before you add</q> is an agreement about how to read an expression with no parentheses. People could have agreed on something else, as long as everybody did the same. No agreement could make <m>3\times 5</m> different from <m>5\times 3</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="oms-check-words">
+      <title>Say it in symbols</title>
+      <statement><p>Match each set of directions with its expression.</p></statement>
+      <cardsort>
+        <match><premise>Add 3 and 4. Double the result.</premise><response order="4"><m>2\times(3+4)</m></response></match>
+        <match><premise>Double 3. Then add 4.</premise><response order="3"><m>2\times 3+4</m></response></match>
+        <match><premise>Add 3 and 4. Square the result.</premise><response order="2"><m>(3+4)^2</m></response></match>
+        <match><premise>Square 4. Then add 3.</premise><response order="1"><m>3+4^2</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="oms-check-same">
+      <title>Same boxes?</title>
+      <statement><p>Which of these are equal to <m>\dfrac{24}{2\times 3}</m>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>24\div(2\times 3)</m></p></statement><feedback><p>Yes. The parentheses do the same job as the fraction bar.</p></feedback></choice>
+        <choice><statement><p><m>24\div 2\times 3</m></p></statement><feedback><p>From left to right, this is <m>12\times 3=36</m>. The 3 ended up multiplying when it should be dividing.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>24\div 2\div 3</m></p></statement><feedback><p>Yes. Share by 2, then share each part by 3. That's sharing by 6.</p></feedback></choice>
+        <choice><statement><p><m>24\div 3\times 2</m></p></statement><feedback><p>This is <m>8\times 2=16</m>. Now the 2 is on the wrong side.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oms-check-steps">
+      <title>One step at a time</title>
+      <statement><p>Put the steps in order for evaluating <m>50-3\times(2+2)^2</m> with the usual agreement.</p></statement>
+      <blocks>
+        <block order="3"><p>Add 2 and 2 to get 4.</p></block>
+        <block order="1"><p>Square the 4 to get 16.</p></block>
+        <block order="4"><p>Multiply by 3 to get 48.</p></block>
+        <block order="2"><p>Subtract from 50 to get 2.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="oms-practice">
+    <title>Practice</title>
+
+    <exercise label="oms-evaluate">
+      <statement><p>Evaluate each expression with the usual agreement. Change one thing on each line.</p>
+        <p><ol marker="(a)">
+          <li><p><m>7+3\times 8</m></p></li>
+          <li><p><m>40-12+5</m></p></li>
+          <li><p><m>36\div 4\times 3-2</m></p></li>
+          <li><p><m>2\times 5^2-(6+4)\div 2</m></p></li>
+        </ol></p></statement>
+      <answer><p>(a) 31; (b) 33; (c) 25; (d) 45</p></answer>
+      <solution><p>(a) <m>7+24=31</m>. (b) <m>28+5=33</m>. (c) <m>9\times 3-2=27-2=25</m>. (d) <m>2\times 25-10\div 2=50-5=45</m>.</p></solution>
+    </exercise>
+
+    <exercise label="oms-insert">
+      <statement><p>The expression <m>3+5\times 4-2</m> is 21 the way it's written. Put in parentheses to make it equal 30. Then make it equal 13. Then make it equal 16.</p></statement>
+      <hint><p>For 16, you'll need two pairs.</p></hint>
+      <answer><p><m>(3+5)\times 4-2=30</m>; <m>3+5\times(4-2)=13</m>; <m>(3+5)\times(4-2)=16</m></p></answer>
+    </exercise>
+
+    <exercise label="oms-tickets">
+      <statement><p>Four friends each buy a 35 dollar ticket, and each of them pays a 6 dollar fee. They use a 20 dollar gift card on the whole order. Write <em>one</em> expression for the total, and evaluate it. Which parentheses did you need, and why?</p></statement>
+      <answer><p><m>4\times(35+6)-20=144</m> dollars</p></answer>
+      <solution><p><m>4\times(35+6)-20=4\times 41-20=164-20=144</m>. Without the parentheses, <m>4\times 35+6-20</m> would charge the fee only once. You could also write <m>4\times 35+4\times 6-20</m>, which needs no parentheses.</p></solution>
+    </exercise>
+
+    <exercise label="oms-boxes">
+      <title>Read the boxes</title>
+      <statement>
+        <p>Here is an expression drawn with boxes. Write it with symbols, using as few parentheses as the agreement allows. What is its value? Then draw boxes for <m>2+3\times 4^2</m>.</p>
+        <image source="img/ch03b-read-boxes.svg" width="95%"><shortdescription>A box around 12 minus 4 sits inside a box that divides by 2. That box is added to a box around 3 times 5.</shortdescription></image>
+      </statement>
+      <answer><p><m>(12-4)\div 2+3\times 5=19</m></p></answer>
+      <solution><p>Only the subtraction needs parentheses. The value is <m>8\div 2+15=4+15=19</m>. For <m>2+3\times 4^2</m>, the smallest box holds <m>4^2</m>. The box around it holds <m>3\times 4^2</m>, and the outside box adds 2.</p></solution>
+    </exercise>
+
+    <exercise label="oms-sort">
+      <statement><p>Which of these are facts, and which are agreements? How can you tell?</p>
+        <p><ol marker="(a)">
+          <li><p><m>8+5=5+8</m></p></li>
+          <li><p><m>8+5\times 2</m> means <m>8+(5\times 2)</m>.</p></li>
+          <li><p>We write the tens to the left of the ones.</p></li>
+          <li><p><m>4\times(10+3)=4\times 10+4\times 3</m></p></li>
+          <li><p>In <m>3^2</m>, the small number tells how many 3s to multiply.</p></li>
+        </ol></p></statement>
+      <answer><p>(a) and (d) are facts. (b), (c) and (e) are agreements.</p></answer>
+      <solution><p>One test: could a planet full of careful people have chosen differently and still had everything work? They could have written the ones on the left, or put the exponent below the line. But 8 stones and 5 stones would make the same pile as 5 stones and 8 stones, whatever anybody decided.</p></solution>
+    </exercise>
+
+    <exercise label="oms-kids-hundred">
+      <title>A hundred dollars?</title>
+      <statement><p>Several fifth graders say that <m>6+4\times 10</m> is 100. You don't want to just say <q>multiply first.</q> Write a short story whose answer is <m>6+4\times 10</m>, and one question to ask about it. Then write a story that really is worth 100, and the expression that goes with it.</p></statement>
+      <solution><p>Stories vary. <q>I have 6 dollars, and I earn 10 dollars for each of 4 lawns</q> is <m>6+4\times 10=46</m>. Ask, <q>Did anybody pay you 10 dollars for each of the first 6?</q> For 100: <q>Six kids and 4 adults each buy a 10 dollar wristband,</q> which is <m>(6+4)\times 10</m>. Seeing both stories shows the children why the parentheses are there.</p></solution>
+    </exercise>
+
+    <exercise label="oms-squares">
+      <statement><p>Explain with a drawing why <m>2\times 5^2</m> and <m>(2\times 5)^2</m> are different. How many times as big is the second one?</p></statement>
+      <hint><p>Draw a square that's 5 on a side. What does each expression do to it?</p></hint>
+      <answer><p>50 and 100; it's twice as big.</p></answer>
+      <solution><p><m>2\times 5^2</m> is <em>two</em> 5 by 5 squares, which is 50 small squares. <m>(2\times 5)^2</m> is <em>one</em> 10 by 10 square, which is 100. Cut the big square in half both ways, and you'll find four 5 by 5 squares inside it. Four is twice as many as two.</p></solution>
+    </exercise>
+
+    <exercise label="oms-minus-square">
+      <title>Two computers disagree</title>
+      <statement><p>Type <c>-3^2</c> into one program and it says <m>-9</m>. Type <c>=-3^2</c> into a popular spreadsheet and it says 9. (Try it.) What boxes is each one imagining? What should you type to be sure of getting what you want?</p></statement>
+      <solution><p>The first one reads the minus sign as <q>the opposite of</q> and squares only the 3: <m>-(3^2)=-9</m>. That's the usual agreement in algebra, since the exponent belongs only to what it's attached to. The spreadsheet attaches the minus sign to the 3 first: <m>(-3)^2=9</m>. Both programs know how to multiply. They just have different agreements. Type the parentheses yourself, and it won't matter whose agreement you're using.</p></solution>
+    </exercise>
+
+    <exercise label="oms-star">
+      <title><m>\star</m> How far apart are the comments?</title>
+      <statement><p>The two answers to <m>8\div 2(4)</m> are 16 and 1, so one is 16 times the other. The two answers to <m>12\div 2(3)</m> are 18 and 2. How many times as big is the first one? Try a few more. Find a rule, and explain it. Then write a post whose two answers are 75 and 3.</p></statement>
+      <hint><p>Copy the proof of the Wrong Side Theorem, but change adding to multiplying and taking away to dividing.</p></hint>
+      <solution>
+        <p>18 is 9 times 2. When the last number is 4, one answer is 16 times the other, and when it's 3, one is 9 times the other. The rule is the last number times itself. Here's why: both readings start with <m>a\div b</m>. One then <em>multiplies</em> by <m>c</m>. In the other, <m>c</m> is in the group you're dividing by, so you <em>divide</em> by <m>c</m> instead. To climb from the second answer to the first, multiply by <m>c</m> to undo the dividing, and by <m>c</m> again. That's <m>c\times c</m>.</p>
+        <p>For the post, 75 is 25 times 3, so <m>c=5</m>. Then <m>a\div b</m> must be <m>75\div 5=15</m>. One that works is <m>30\div 2(5)</m>. If you'd like it to look more innocent, <m>30\div 2(1+4)</m>.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="oms-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="oms-praxis-value">
+      <statement><p>What is the value of <m>4+3\times(8-6)^2</m>?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>16</p></statement><feedback><p>Yes: <m>4+3\times 4=4+12</m>.</p></feedback></choice>
+        <choice><statement><p>28</p></statement><feedback><p>This adds 4 and 3 before multiplying.</p></feedback></choice>
+        <choice><statement><p>40</p></statement><feedback><p>This multiplies 3 by 2 and then squares. The exponent belongs only to the parentheses.</p></feedback></choice>
+        <choice><statement><p>196</p></statement><feedback><p>This works from left to right after the parentheses.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oms-praxis-student">
+      <statement><p>A student writes <m>30-12\div 3\times 2=28</m>. Which of these best explains the student's answer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student subtracted before dividing.</p></statement><feedback><p>That would start with <m>18\div 3=6</m> and end with 12.</p></feedback></choice>
+        <choice><statement><p>The student worked strictly from left to right.</p></statement><feedback><p>That also starts with 18, and it ends with 12.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student multiplied before dividing.</p></statement><feedback><p>Yes. <m>3\times 2=6</m>, <m>12\div 6=2</m>, and <m>30-2=28</m>. The correct value is <m>30-8=22</m>.</p></feedback></choice>
+        <choice><statement><p>The student divided 12 by 3 incorrectly.</p></statement><feedback><p>Try it with the correct <m>12\div 3=4</m> and see whether some other slip gives 28.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oms-praxis-property">
+      <statement><p>To find <m>25\times 17\times 4</m>, a student multiplies 25 by 4 and then multiplies the result by 17. Which statement is true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student broke the order of operations, because multiplication must go from left to right.</p></statement><feedback><p>Left to right settles what an expression means. When there's only multiplication, every order gives the same value.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The method is valid, because of the commutative and associative properties of multiplication.</p></statement><feedback><p>Yes. The factors were reordered and regrouped, and <m>100\times 17=1700</m>.</p></feedback></choice>
+        <choice><statement><p>The method is valid, because of the distributive property.</p></statement><feedback><p>The distributive property connects multiplication with addition or subtraction, and there's none here.</p></feedback></choice>
+        <choice><statement><p>The method gives the right answer here only because 25 times 4 is 100.</p></statement><feedback><p>The 100 makes it convenient. It would be just as valid with any numbers.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="oms-praxis-number">
+      <statement><p>What is the value of <m>5\times 2^3-6\div 2</m>? <fillin mode="number" answer="37" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>40-3=37</m>.</p></feedback></test>
+          <test><numcmp value="17"/><feedback><p>You divided <m>40-6</m> by 2. Only the 6 is being divided.</p></feedback></test>
+          <test><numcmp value="27"/><feedback><p><m>2^3</m> is <m>2\times 2\times 2</m>, not <m>2\times 3</m>.</p></feedback></test>
+          <test><numcmp value="997"/><feedback><p>You multiplied 5 by 2 before using the exponent. The exponent is attached only to the 2.</p></feedback></test>
+          <feedback><p>Not yet. Do the exponent, then the multiplication and division, then the subtraction.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>5\times 8-6\div 2=40-3=37</m></p></solution>
+    </exercise>
+  </exercises>
+</section>

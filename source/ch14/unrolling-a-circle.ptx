@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-unrolling-a-circle">
+  <title>Unrolling a Circle</title>
+
+  <introduction>
+    <p>Same price: one 18-inch pizza, or two 12-inch pizzas. You have ten seconds, and your roommates are hungry. Which gets you more pizza?</p>
+    <p>Write down your answer. (The inches measure straight across the middle.) To settle it for good, we need to know how much is inside a circle, and circles don't cooperate. You can't cover one with square tiles. So we're going to cut one up and lay it out flat.</p>
+  </introduction>
+
+  <subsection xml:id="unrolling-a-circle-play">
+    <title>Play</title>
+
+    <exploration xml:id="uc-play-unroll" label="uc-play-unroll">
+      <title>How wide will it be?</title>
+      <introduction>
+        <p>The circle is cut into wedges, like a pie. Press the button. The crust straightens out, and the two halves slide together into a row. The ruler is marked in <em>radii</em>: 1 is the distance from the center of the circle to its edge. Before you unroll anything, set your flag where you think the row will end.</p>
+        <figure xml:id="uc-fig-unroll">
+          <caption>Unroll It</caption>
+          <interactive xml:id="uc-int-unroll" label="uc-int-unroll" iframe="widgets/unrolling-a-circle.html" width="100%" aspect="3:4">
+            <shortdescription>A circle cut into 4 to 96 wedges that unrolls into a row on a ruler marked in radii, with a flag for your guess</shortdescription>
+            <static>
+              <p>Trace a large lid on paper and cut it out. Fold it in half three times, open it, and cut along the folds to get 8 wedges. Lay them in a row with the points up, down, up, down. Cut a strip of paper as long as one straight side of a wedge, and use it to measure how wide the row is. Then make another circle, fold it one more time, and do it again with 16 wedges.</p>
+              <image source="img/ch14b-row.svg" width="80%"><shortdescription>A circle cut into 16 wedges, and the same wedges in a row with points up and down</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Guess, and then unroll 4 wedges. How did you do? Now choose 8. Will more wedges make the row wider, narrower, or neither? Move your flag before you look.</p></statement>
+        <answer><p>A little wider each time. But watch how much.</p></answer>
+      </task>
+      <task>
+        <statement><p>Keep going, all the way to 96. If you could use a million wedges, how wide would the row be? Would it ever reach 4 radii?</p></statement>
+        <answer><p>It creeps up on a number a little over 3.14, and it never gets past it.</p></answer>
+      </task>
+      <task>
+        <statement><p>What shape is the row turning into? How tall is it?</p></statement>
+        <answer><p>A rectangle, or so close that you can't see the difference. It's about 1 radius tall.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look at the top and bottom edges of the row. What part of the original circle did they come from? So what do you know about the width that doesn't depend on a ruler?</p></statement>
+        <hint><p>In the picture, the two halves of the circle are different colors. Where did each half's crust go?</p></hint>
+        <solution><p>The edges are the crust. Half of the wedges point up, so half of the crust is along the bottom, and the other half is along the top. The width of the row is about <em>half of the distance around the circle</em>.</p></solution>
+      </task>
+    </exploration>
+
+    <p>You may have recognized that number. It's worth asking what it's doing there.</p>
+  </subsection>
+
+  <subsection xml:id="unrolling-around">
+    <title>How far is it around?</title>
+
+    <p><idx>radius</idx><idx>diameter</idx><idx>circumference</idx>Every point of a circle is the same distance from its center. That distance is the <term>radius</term>. The distance across, through the center, is the <term>diameter</term>, which is two radii. The distance around is the <term>circumference</term>. It's the circle's perimeter with a fancier name.</p>
+
+    <p>Now take a picture of a circle and zoom in until everything is 3 times as long. The diameter is 3 times as long. The circumference is, too. So when you divide the circumference by the diameter, the 3s cancel, and you get what you had before. Any circle is a zoomed copy of any other, so <em>all circles give the same answer</em>. A number like that deserves a name.</p>
+
+    <definition xml:id="uc-def-pi">
+      <title>Pi</title>
+      <statement>
+        <p><idx>pi</idx>The number <term><m>\pi</m></term> (pi) is the circumference of a circle divided by its diameter. It's the same for every circle. So a circle with diameter <m>d</m> and radius <m>r</m> has circumference
+        <md>C=\pi d=2\pi r.</md></p>
+      </statement>
+    </definition>
+
+    <p>How big is <m>\pi</m>? You can trap it with a picture.</p>
+
+    <figure xml:id="uc-fig-hexagon">
+      <caption>Three walks: around the hexagon, around the circle, and around the square</caption>
+      <image source="img/ch14b-hexagon.svg" width="75%">
+        <shortdescription>A circle with a regular hexagon inside touching it at six corners, and a square around it touching its four sides</shortdescription>
+      </image>
+    </figure>
+
+    <p>The hexagon is made of six equilateral triangles, so each of its sides is one radius long. Walking around it takes 6 radii, which is 3 diameters. The circle bulges past every side, so its trip is longer than that. The square is 4 diameters around. Its corners are detours, so the circle's trip is shorter. So <m>\pi</m> is between 3 and 4, and you didn't have to measure anything. (Archimedes did the same thing with polygons of 96 sides, more than 2,200 years ago.)</p>
+
+    <p>You met <m>\pi=3.14159\ldots</m> in <xref ref="sec-numbers-that-are-not-fractions" text="title"/>. Its decimal never stops and never repeats. So <m>10\pi</m> centimeters is an <em>exact</em> length, and 31.4 centimeters is an approximation. Write <m>10\pi\approx 31.4</m>, not <m>10\pi=31.4</m>. Leaving <m>\pi</m> in an answer isn't leaving it unfinished.</p>
+  </subsection>
+
+  <subsection xml:id="unrolling-inside">
+    <title>How much is inside?</title>
+
+    <p>Start with a rough idea. Build a square on the radius, and call it an <em>r-square</em>. Its area is <m>r\times r=r^2</m>.</p>
+
+    <figure xml:id="uc-fig-r-squares">
+      <caption>Four r-squares cover the circle with some to spare</caption>
+      <image source="img/ch14b-r-squares.svg" width="88%">
+        <shortdescription>A circle inside a dashed square made of four r-squares. The upper right r-square is shaded.</shortdescription>
+      </image>
+    </figure>
+
+    <p>So the area is less than <m>4r^2</m>. How much less? Now unroll it.</p>
+
+    <figure xml:id="uc-fig-row">
+      <caption>The circle and the row are made of the same 16 pieces</caption>
+      <image source="img/ch14b-row.svg" width="92%">
+        <shortdescription>A circle cut into 16 wedges above the same wedges in a row, marked r tall and half of the circumference wide</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="uc-thm-area">
+      <title>The area of a circle</title>
+      <statement><p><idx><h>area</h><h>of a circle</h></idx>A circle with radius <m>r</m> has an area of <m>A=\pi r^2</m>.</p></statement>
+      <proof>
+        <p>Cut the circle into equal wedges and lay them in a row, points up and points down in turn. Nothing was added or thrown away, so the row has the same area as the circle.</p>
+        <p>With lots of thin wedges, the row is nearly a rectangle. Its height is nearly <m>r</m>. Half of the crust runs along the bottom, so its width is nearly half of the circumference, and half of <m>2\pi r</m> is <m>\pi r</m>. The more wedges you use, the closer it gets, <em>as close as you like</em>. So the circle's area has to be
+        <md>\pi r\times r=\pi r^2.</md></p>
+      </proof>
+    </theorem>
+
+    <p>There's the answer to the big question. The circumference has a <m>\pi</m> in it because that's what <m>\pi</m> <em>means</em>. The area has a <m>\pi</m> in it because the circumference turns into the width of the row. It's the same <m>\pi</m>, passed from one formula to the other. And the picture says that the circle holds <m>\pi</m> r-squares, or a little more than three.</p>
+  </subsection>
+
+  <subsection xml:id="unrolling-honest">
+    <title>Wait, was that cheating?</title>
+
+    <p><em>Extra.</em> You can skip this part and still use the formula. But if something about that row bothers you, read on. The row is never really a rectangle. Even with 96 wedges, its edges have bumps. Why doesn't that make <m>\pi r^2</m> an approximation, like 3.14?</p>
+
+    <p>First, look at what's changing and what isn't. The circle's area is one fixed number. Cutting doesn't change it. Only our <em>picture</em> of it changes, and each new picture gives a better estimate of the same number.</p>
+
+    <p>Next, make sure the estimates really do close in. Slice straight across each wedge and cut off its bump. The part that's left is made of flat triangles, and in the row they make a perfect parallelogram, whose base is a little less than <m>\pi r</m> and whose height is a little less than <m>r</m>.</p>
+
+    <figure xml:id="uc-fig-ring">
+      <caption>With 12 wedges, all the bumps fit in a thin ring near the edge</caption>
+      <image source="img/ch14b-ring.svg" width="92%">
+        <shortdescription>A circle cut into 12 wedges with its bumps shaded, a dashed circle just inside them, and one bump magnified</shortdescription>
+      </image>
+    </figure>
+
+    <p>What about the bumps? They all live in a thin ring at the edge of the circle. The table in the interactive tells you how thin. With 24 wedges, the ring is less than <m>\tfrac1{100}</m> of the radius. With 96, it's about <m>\tfrac1{2000}</m>. Add wedges, and you can make the ring thinner than a hair, or thinner than anything else you name. Meanwhile, the parallelogram's base and height get as close as you like to <m>\pi r</m> and <m>r</m>.</p>
+
+    <p><idx>limit</idx>So suppose somebody says that the area is off from <m>\pi r^2</m> by a millionth. Use enough wedges, and the leftover room for error is less than a millionth. They're wrong. The same thing works against <em>every</em> other number, however close, so <m>\pi r^2</m> is the only one left. It's exact. This kind of reasoning is called a <term>limit</term>, and it's the idea that calculus is built on. You just did it with pie.</p>
+  </subsection>
+
+  <subsection xml:id="unrolling-pizza">
+    <title>So, which pizza?</title>
+
+    <exploration xml:id="uc-play-pizza" label="uc-play-pizza">
+      <title>One big or two small?</title>
+      <introduction>
+        <p>Here are your choices, drawn to scale. Each has a crust 1 inch wide.</p>
+        <image source="img/ch14b-pizzas.svg" width="85%"><shortdescription>One pizza 18 inches across beside two that are 12 inches across, each with a 1-inch crust</shortdescription></image>
+      </introduction>
+      <task>
+        <statement><p>Find the area of each choice. Leave <m>\pi</m> in your answers. Were your ten seconds well spent?</p></statement>
+        <hint><p>The 18 inches is a diameter. What does the formula want?</p></hint>
+        <solution><p>The radii are 9 and 6. One 18-inch pizza is <m>\pi\times 9^2=81\pi</m> square inches. Two 12-inch pizzas are <m>2\times\pi\times 6^2=72\pi</m>. The big one wins by <m>9\pi</m>, or about 28 square inches. You didn't need to know what <m>\pi</m> is to find the winner.</p></solution>
+      </task>
+      <task>
+        <statement><p>Now count only the part inside the crust. Does the gap get wider or narrower?</p></statement>
+        <hint><p>The part with toppings is a circle, too. What's its radius?</p></hint>
+        <solution><p>Take 1 inch off each radius: <m>8^2\pi=64\pi</m> against <m>2\times 5^2\pi=50\pi</m>. Now the big one wins by <m>14\pi</m>. The two small pizzas have more crust, <m>72\pi-50\pi=22\pi</m> against <m>81\pi-64\pi=17\pi</m>. If you love crust, you may have a case for the small ones.</p></solution>
+      </task>
+      <task>
+        <statement><p>How many 12-inch pizzas would it take to match a 24-inch pizza? Decide first, and then check.</p></statement>
+        <answer><p>4, since <m>12^2=144</m> is 4 times <m>6^2=36</m>.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Twice as wide isn't twice as much. When you double the radius, each r-square becomes 2 by 2, so it's worth 4 of the old ones. The circle still holds <m>\pi</m> r-squares, but every one of them is 4 times as big.</p>
+
+    <principle xml:id="uc-prin-scale">
+      <title>Growing a circle</title>
+      <statement><p>If you multiply the radius of a circle by a number, you multiply the circumference by that number, and you multiply the area by that number <em>twice</em>.</p></statement>
+    </principle>
+
+    <example xml:id="uc-ex-backward">
+      <title>From around to inside</title>
+      <statement><p>You can't get to the middle of a big tree trunk to measure across it, but you can wrap a tape around it. The tape says 200 centimeters. Estimate the area of a slice straight across the trunk.</p></statement>
+      <solution><p>Treat the slice as a circle. Since <m>2\pi r=200</m>, the radius is <m>r=\frac{100}{\pi}\approx 31.8</m> centimeters. The area is <m>\pi r^2\approx \pi\times 31.8^2\approx 3{,}180</m> square centimeters. As a check, use the row: half of the circumference is 100, so it's about 100 by 31.8, or 3,180.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="unrolling-lens">
+    <title>Teacher's Lens</title>
+    <p>Two formulas, one <m>\pi</m>, a radius and a diameter: there's a lot to mix up here. Children who have only the formulas have nothing to check them against. Children who've seen the r-squares and the row do.</p>
+
+    <activity xml:id="uc-lens-circles" label="uc-lens-circles">
+      <title>What would you show them?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo finds the area of a circle with a radius of 5 centimeters. <q>Five squared is 10, so it's <m>10\pi</m>. Hey, that's the same as the circumference!</q></p></stack>
+          </sidebyside>
+          <p>What does Milo have right? What picture would help him?</p>
+        </statement>
+        <solution><p>He knows that the area formula uses <m>\pi</m> and <m>r^2</m>, and he noticed something interesting: his two answers match. What went wrong is that he read <m>5^2</m> as <m>5\times 2</m>. So his area formula turned into <m>2\pi r</m>, which is why the answers match. Have him draw the r-square on centimeter paper and count the squares inside it. There are 25, not 10. Then ask how many r-squares fill the circle. About 3 of them should come to about 75, and <m>10\pi</m>, about 31, is barely more than one.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo says, <q>A 16-inch pizza is the same as two 8-inch pizzas. Eight plus eight is sixteen.</q></p></stack>
+          </sidebyside>
+          <p>How could you let Theo find the problem himself?</p>
+        </statement>
+        <solution><p>Theo is adding the widths, and widths do add up when you set things side by side in a line. Give him two paper circles 8 inches across and one that's 16 inches across. Have him lay the small ones on top of the big one. They fit across the middle with a lot of the big circle showing. Ask, <q>How many more small ones do you think it needs?</q> Even after he cuts them up, two more are needed, for 4 in all. Then ask him where the 4 comes from.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You want your sixth graders to discover <m>\pi</m> by measuring around things and across them. Which plan do you like better, and why?</p>
+          <p><ul>
+            <li><p>Plan 1: Every group measures the same jar lid, as carefully as it can.</p></li>
+            <li><p>Plan 2: Each group measures different circles, from a bottle cap to a hula hoop.</p></li>
+          </ul></p>
+        </statement>
+        <solution><p>Plan 2. The surprise isn't that <em>this</em> circle's number is a bit over 3. It's that <em>every</em> circle's is, whatever its size. With one lid, nobody would find that out. Plan 1 does teach something about careful measuring, and it's a good follow-up when one group's number comes out far from the others. Expect the bottle cap to give the wildest answer. When you're off by 2 millimeters, it matters a lot more on a small circle.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="unrolling-check">
+    <title>Check Yourself</title>
+
+    <exercise label="uc-check-around">
+      <title>All the way around</title>
+      <statement><p>What's the exact circumference of a circle with a radius of 7 centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>7\pi</m> cm</p></statement><feedback><p>That's half of the way around, the width of the unrolled row. You used the radius as if it were the diameter.</p></feedback></choice>
+        <choice><statement><p>43.96 cm</p></statement><feedback><p>That's a fine approximation, using 3.14 for <m>\pi</m>. The question asks for the exact value.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>14\pi</m> cm</p></statement><feedback><p>Yes. The diameter is 14, and the circumference is <m>\pi</m> diameters.</p></feedback></choice>
+        <choice><statement><p><m>49\pi</m> cm</p></statement><feedback><p>That number belongs to the area. It would be in square centimeters.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="uc-check-diameter">
+      <title>Read the label</title>
+      <statement><p>A round table is 10 feet across. Its area is <m>\pi</m> times what number? <fillin mode="number" answer="25" width="5"/> (square feet)</p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The radius is 5, so there are <m>\pi</m> r-squares with 25 square feet in each.</p></feedback></test>
+          <test><numcmp value="100"/><feedback><p>You squared the diameter. A 10 by 10 square is <em>bigger</em> than the whole table, and you'd have three of them.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That gives the circumference, or it could come from reading <m>5^2</m> as <m>5\times 2</m>. How big is a 5 by 5 square?</p></feedback></test>
+          <test><numcmp value="50"/><feedback><p>It looks as if you squared 10 and then took half. Take half first: what's the radius?</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's the radius. The area is measured in squares that are built on it.</p></feedback></test>
+          <feedback><p>Not yet. How far is it from the center of the table to the edge?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The radius is 5 feet, and <m>5^2=25</m>. The area is <m>25\pi</m> square feet.</p></solution>
+    </exercise>
+
+    <exercise label="uc-check-match">
+      <title>Which circle has which area?</title>
+      <statement><p>Match each circle with its area.</p></statement>
+      <cardsort>
+        <match><premise>radius 3</premise><response order="4"><m>9\pi</m></response></match>
+        <match><premise>diameter 4</premise><response order="5"><m>4\pi</m></response></match>
+        <match><premise>circumference <m>8\pi</m></premise><response order="1"><m>16\pi</m></response></match>
+        <match><premise>diameter 12</premise><response order="2"><m>36\pi</m></response></match>
+        <match><premise>half of its circumference is <m>5\pi</m></premise><response order="3"><m>25\pi</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="uc-check-grow">
+      <title>Three times as wide</title>
+      <statement correct="yes"><p>True or false: if one circle is 3 times as wide as another, then it's 3 times as far around and has 9 times the area.</p></statement>
+      <feedback><p>It's true. Every length is 3 times as long, including the trip around. Each r-square becomes 3 by 3, so it's worth 9 of the old ones.</p></feedback>
+    </exercise>
+
+    <exercise label="uc-check-reverse">
+      <title>Work backward</title>
+      <statement><p>One round rug has 25 times the area of another. Its circumference is how many times as long? <fillin mode="number" answer="5" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Its radius is 5 times as long, since <m>5\times 5=25</m>, and so is the trip around.</p></feedback></test>
+          <test><numcmp value="25"/><feedback><p>Area and circumference don't grow at the same speed. What would the radius have to be multiplied by?</p></feedback></test>
+          <test><numcmp value="625"/><feedback><p>You squared the 25. Try going the other way: what number squared <em>is</em> 25?</p></feedback></test>
+          <test><numcmp value="12.5"/><feedback><p>You took half of 25. Which number times itself makes 25?</p></feedback></test>
+          <feedback><p>Not yet. If the radius is multiplied by 2, the area is multiplied by 4. What gives 25?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The area is multiplied by the same number twice, and <m>5\times 5=25</m>. So the radius and the circumference are 5 times as long.</p></solution>
+    </exercise>
+
+    <exercise label="uc-check-proof">
+      <title>Put the argument in order</title>
+      <statement><p>These steps explain the area formula. Drag them into order.</p></statement>
+      <blocks>
+        <block order="3"><p>Cut the circle into many equal wedges.</p></block>
+        <block order="1"><p>Lay those wedges in a row, points up and points down in turn, so that the row has the same area as the circle.</p></block>
+        <block order="4"><p>That row is as close as you like to a rectangle that's <m>r</m> tall and half of the circumference wide.</p></block>
+        <block order="2"><p>Half of the circumference is <m>\pi r</m>, so that rectangle's area is <m>\pi r\times r=\pi r^2</m>.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="unrolling-practice">
+    <title>Practice</title>
+
+    <exercise label="uc-routine">
+      <statement><p>Find the exact circumference and the exact area of each circle. Then round each one to the nearest tenth.</p><p><ol marker="(a)">
+        <li><p>a radius of 4 inches</p></li>
+        <li><p>a diameter of 9 meters</p></li>
+        <li><p>a circumference of <m>20\pi</m> feet (find the area)</p></li>
+      </ol></p></statement>
+      <answer><p>(a) <m>8\pi\approx 25.1</m> in. and <m>16\pi\approx 50.3</m> sq. in.</p>
+      <p>(b) <m>9\pi\approx 28.3</m> m and <m>20.25\pi\approx 63.6</m> sq. m.</p>
+      <p>(c) <m>20\pi\approx 62.8</m> ft and <m>100\pi\approx 314.2</m> sq. ft</p></answer>
+    </exercise>
+
+    <exercise label="uc-biscuit">
+      <title>Biscuit's best yard</title>
+      <statement><p>In <xref ref="sec-one-fence-many-yards" text="title"/>, 40 feet of fence made a square yard of 100 square feet, and we said that a circle would give Biscuit about 127. Find the radius of the circle, and check our claim.</p></statement>
+      <hint><p>The fence is the circumference.</p></hint>
+      <answer><p>The radius is <m>20\div\pi</m>, or about 6.37 feet, and the area is <m>400\div\pi</m>, or about 127.3 square feet.</p></answer>
+      <solution><p>The fence is the circumference, so <m>2\pi r=40</m> and <m>r=20\div\pi\approx 6.37</m> feet. The area is <m>\pi\times r\times r</m>. The <m>\pi</m> in front cancels one of the two on the bottom:</p>
+        <p><md>\pi\times\frac{20}{\pi}\times\frac{20}{\pi}=\frac{400}{\pi}\approx 127.3.</md></p>
+        <p>That's 27 more square feet than the square, from the same fence.</p></solution>
+    </exercise>
+
+    <exercise label="uc-window">
+      <statement>
+        <p>This window is a rectangle with half of a circle on top.</p>
+        <p>(a) How much glass does it take?</p>
+        <p>(b) How long is the frame that goes around the outside? Give exact answers, and then round to the nearest tenth.</p>
+        <image source="img/ch14b-window.svg" width="58%"><shortdescription>A window 6 feet wide with straight sides 7 feet tall and a half circle on top</shortdescription></image>
+      </statement>
+      <hint><p>For the frame, trace the outside with your finger. Do you ever touch the dashed line?</p></hint>
+      <answer><p>(a) <m>42+4.5\pi\approx 56.1</m> square feet.</p>
+      <p>(b) <m>20+3\pi\approx 29.4</m> feet</p></answer>
+      <solution><p>The half circle has a radius of 3 feet.</p>
+      <p>(a) The rectangle is <m>6\times 7=42</m> square feet, and the half circle is half of <m>9\pi</m>.</p>
+      <p>(b) The frame has three straight pieces, <m>7+6+7=20</m> feet, and half of the circumference, <m>3\pi</m> feet. The dashed line is inside the window, so it isn't part of the frame.</p></solution>
+    </exercise>
+
+    <exercise label="uc-half">
+      <statement><p>A chatbot says, <q>A half circle has half the area of the circle and half the perimeter.</q> Which part is right? Explain with a drawing. For a circle with a radius of 10 centimeters, how far off is the other part?</p></statement>
+      <solution><p>The area part is right. The perimeter of the half circle is half of the curved edge <em>plus</em> the straight cut across the middle, because you can walk along that edge now. For a radius of 10, half of the circle's perimeter is <m>10\pi</m>, but the half circle's perimeter is <m>10\pi+20</m>. The chatbot is 20 centimeters short, one full diameter. Cutting a shape apart keeps the total area but adds new edge.</p></solution>
+    </exercise>
+
+    <exercise label="uc-wheel">
+      <statement><p>A bike wheel is 26 inches across.</p>
+      <p>(a) How far does the bike go when the wheel turns once? Why?</p>
+      <p>(b) About how many turns does it take to go a mile, which is 63,360 inches?</p>
+      <p>(c) A child's bike has wheels that are half as wide. How many turns for that one?</p></statement>
+      <answer><p>(a) <m>26\pi\approx 81.7</m> inches; (b) about 776; (c) about 1,551</p></answer>
+      <solution><p>(a) In one turn, the whole edge of the tire rolls out along the road, so the bike goes one circumference.</p>
+      <p>(b) <m>63{,}360\div 26\pi\approx 775.7</m>.</p>
+      <p>(c) Half as wide means half as far around, so it takes twice as many turns: <m>63{,}360\div 13\pi\approx 1551.4</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uc-count-squares">
+      <statement><p>On centimeter grid paper, use a compass to draw a circle with a radius of 5 centimeters, centered where two grid lines cross. Count the squares that are completely inside. Then count all the squares that the circle's inside touches at all. What do your two counts say about the area? Does <m>\pi r^2</m> agree? How could you get a better trap?</p></statement>
+      <hint><p>Count one quarter of the circle and multiply by 4.</p></hint>
+      <solution><p>In each quarter, 15 squares are completely inside, and 22 are at least partly inside. So the area is between 60 and 88 square centimeters. Halfway between is 74, and the formula gives <m>25\pi\approx 78.5</m>, safely in the trap. For a better trap, use smaller squares. The squares that cause the trouble are the ones that the edge runs through, and with a finer grid, they cover less and less.</p></solution>
+    </exercise>
+
+    <exercise label="uc-price">
+      <statement><p>A 10-inch pizza costs $9, and a 14-inch pizza costs $15. Which one costs less for each square inch? Before you calculate, predict: is a 14-inch pizza closer to one and a half of the small ones, or two?</p></statement>
+      <answer><p>The 14-inch pizza</p></answer>
+      <solution><p>The areas are <m>25\pi</m> and <m>49\pi</m>, so the larger one is <m>\frac{49}{25}=1.96</m> times the smaller. That's almost exactly two small pizzas, which would cost $18, and you're paying $15. For each square inch, it's about 11.5 cents for the small one (<m>9\div 78.5</m>) and 9.7 cents for the large one (<m>15\div 153.9</m>). Whether you can finish it is another question.</p></solution>
+    </exercise>
+
+    <exercise label="uc-lids">
+      <statement>
+        <p>A factory stamps round lids out of square metal sheets. From one sheet, it can cut 1 big lid or 9 small ones. The scraps (gray) are recycled. Which way leaves more scrap? Guess, and then find out. Would 100 tiny lids be any different? Explain why.</p>
+        <image source="img/ch14b-lids.svg" width="85%"><shortdescription>Two equal squares, one filled by a large circle and the other by nine small circles in a 3 by 3 pattern</shortdescription></image>
+      </statement>
+      <hint><p>Give the square a side that's nice to work with, such as 6 or 12.</p></hint>
+      <answer><p>They leave exactly the same amount.</p></answer>
+      <solution><p>Say that the sheet is 6 by 6. The big lid has a radius of 3 and an area of <m>9\pi</m>. Each small lid has a radius of 1, so 9 of them have an area of <m>9\pi</m>, too. Here's why it always works. A circle fills the same fraction of the square around it, whatever the size, since one is a zoomed copy of the other. (The fraction is <m>\frac{\pi}{4}</m>, or about 79%.) The 9 small squares cover the whole sheet, and each one is 79% lid, so the sheet is 79% lid. The same goes for 100 tiny lids.</p></solution>
+    </exercise>
+
+    <exercise label="uc-class-data">
+      <statement>
+        <p>Your class measured four lids with string and rulers. (The numbers are made up, but the mistake is a real one.)</p>
+        <tabular halign="center">
+          <row header="yes" bottom="medium"><cell>Lid</cell><cell>Around (cm)</cell><cell>Across (cm)</cell></row>
+          <row><cell>A</cell><cell>25.2</cell><cell>8.0</cell></row>
+          <row><cell>B</cell><cell>31.5</cell><cell>10.1</cell></row>
+          <row><cell>C</cell><cell>20.6</cell><cell>6.5</cell></row>
+          <row><cell>D</cell><cell>33.0</cell><cell>9.4</cell></row>
+        </tabular>
+        <p>Which group should measure again? What do you think they did? What would you say to the class about why the other three numbers aren't all the same?</p>
+      </statement>
+      <hint><p>Divide around by across for each lid.</p></hint>
+      <answer><p>Group D</p></answer>
+      <solution><p>The quotients are 3.15, about 3.12, about 3.17 and about 3.51. Group D's is far from the others, and too large. Most likely, their distance across is too small because they didn't measure through the center. (The diameter is the <em>longest</em> way across, so ask them to slide the ruler until the number stops growing.) The other three are different because measuring is never perfect. Each one is close to <m>\pi</m>, and that's just what to expect from string.</p></solution>
+    </exercise>
+
+    <exercise label="uc-lanes">
+      <title><m>\star</m> The outside lane</title>
+      <statement><p>Two friends walk around a round pond on paths that are 2 meters apart. One goes along the inner path and the other along the outer path, and they stay side by side. How much farther does the outside walker go in one lap? You aren't told how big the pond is. Try a small pond, and then a pond as big around as the Earth. Explain what you find.</p></statement>
+      <hint><p>If the inner path has a radius of <m>r</m>, what's the radius of the outer one?</p></hint>
+      <answer><p><m>4\pi</m> meters, or about 12.6 meters, for any pond</p></answer>
+      <solution><p>If the inner radius is <m>r</m>, the outer one is <m>r+2</m>. The circumferences are <m>2\pi r</m> and
+      <md>2\pi(r+2)=2\pi r+4\pi.</md>
+      The outer one is <m>4\pi</m> meters longer, and <m>r</m> isn't in that answer at all. The size of the pond doesn't matter. Around a puddle or around the whole Earth, the outside walker goes about 12.6 meters farther. It feels wrong because 12.6 meters is a huge part of a trip around a puddle, and nothing compared with a trip around the Earth. But the question was <em>how much</em> farther, not how many times as far.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="unrolling-praxis">
+    <title>Praxis Practice</title>
+    <introduction><p>No circles this time. The outline for test 5003 lists the area and perimeter of polygons, so these questions review those.</p></introduction>
+
+    <exercise label="uc-praxis-tiles">
+      <statement><p>How many 6-inch by 6-inch square tiles are needed to cover a square floor mat that is 18 inches by 18 inches, with no gaps or overlaps? <fillin mode="number" answer="9" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 3 rows with 3 tiles in each.</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>That's how many fit along one side. How many rows are there?</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's 3 along one side plus 3 along the other. Draw the tiles and count them.</p></feedback></test>
+          <test><numcmp value="54"/><feedback><p>That's 324 divided by 6. One tile covers 6 by 6, which is 36 square inches.</p></feedback></test>
+          <feedback><p>Not yet. How many tiles fit along one side of the mat?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Each side holds <m>18\div 6=3</m> tiles, so it takes <m>3\times 3=9</m>. Check: <m>324\div 36=9</m>.</p></solution>
+    </exercise>
+
+    <exercise label="uc-praxis-class">
+      <statement><p>A student cuts a 12-centimeter by 5-centimeter rectangle into two pieces and tapes them together, with no overlap, to make a parallelogram that isn't a rectangle. The student says, <q>It's longer around now, so the area must be bigger.</q> Which response is best?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The student is right about the area but wrong about the perimeter.</p></statement><feedback><p>It's the other way around. The new shape can be longer around, but no paper was added.</p></feedback></choice>
+        <choice><statement><p>Neither the perimeter nor the area can change when a shape is cut and taped.</p></statement><feedback><p>The area can't, but the perimeter depends on which edges end up on the outside.</p></feedback></choice>
+        <choice><statement><p>The area is smaller now, because some of the paper was cut off.</p></statement><feedback><p>All of the paper is still there, taped in a new place.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The perimeter changed, but the area is still 60 square centimeters, because it's the same paper.</p></statement><feedback><p>Yes. The same pieces make the same area, whatever happens to the edge.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="uc-praxis-third">
+      <statement><p>A square has a perimeter of 36 centimeters. The sides of a second square are one third as long. What is the area of the second square, in square centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>12</p></statement><feedback><p>That's the second square's perimeter. How long is one side?</p></feedback></choice>
+        <choice correct="yes"><statement><p>9</p></statement><feedback><p>Yes. The sides are 9 and then 3, and <m>3\times 3=9</m>. That's one ninth of the first square's area.</p></feedback></choice>
+        <choice><statement><p>27</p></statement><feedback><p>That's one third of the first area, 81. But the square shrinks in two directions.</p></feedback></choice>
+        <choice><statement><p>81</p></statement><feedback><p>That's the area of the first square. The second has much shorter sides.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="uc-praxis-region">
+      <statement><p>A rectangular floor is 12 feet by 9 feet. A rectangular rug that is 8 feet by 5 feet lies on it. How many square feet of the floor are <em>not</em> covered by the rug?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>16</p></statement><feedback><p>That subtracts the lengths first: <m>(12-8)\times(9-5)</m>. Draw it, and see how much bare floor that leaves out.</p></feedback></choice>
+        <choice><statement><p>40</p></statement><feedback><p>That's the rug. The question asks about the floor around it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>68</p></statement><feedback><p>Yes. The floor is 108 square feet and the rug is 40, so <m>108-40=68</m>.</p></feedback></choice>
+        <choice><statement><p>148</p></statement><feedback><p>That adds the rug to the floor. The rug covers part of it.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

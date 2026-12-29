@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-at-least-at-most">
+  <title>At Least, At Most</title>
+
+  <introduction>
+    <p>You're shopping online with 41 dollars to spend, and free shipping starts at 35. There's a 14-dollar art print in your cart, and you need something to go with it. Sheets of stickers are 3 dollars each. How many should you add?</p>
+    <p>If you came up with one number, ask somebody else. They may have a different one, and you may both be right.</p>
+  </introduction>
+
+  <subsection xml:id="at-least-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-at-least" label="play-at-least">
+      <title>Who gets in?</title>
+      <introduction>
+        <p>Each rule below lets some numbers in and keeps the others out. Tap the line to test numbers. When you think you know <em>all</em> the numbers that work, put the arrow where they start or stop, and pick a graph. A filled circle includes the endpoint, and an open circle leaves it out. Then dare the page to break it.</p>
+        <figure xml:id="fig-at-least">
+          <caption>Who Gets In?</caption>
+          <interactive xml:id="int-at-least" label="int-at-least" iframe="widgets/at-least-at-most.html" width="100%" aspect="4:5">
+            <shortdescription>Test numbers on a line that you can zoom, shade the ones that satisfy a rule, and see whether the page can find a counterexample</shortdescription>
+            <static>
+              <p>Draw a number line from <m>-10</m> to 10. For the rule <m>3x+14\ge 35</m>, test ten numbers. Put a dot above each one that works and an X above each one that doesn't. Shade every number you think will work, and ask a friend to find one that proves you wrong. Do the same for <m>3x+14\le 41</m>, <m>4x-3\gt 5</m> and <m>2x+1\lt -4</m>.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Rules 1 and 2 are about your cart, and <m>x</m> is the number of sticker sheets. Graph both. What numbers of sheets get you free shipping without going over 41 dollars?</p></statement>
+        <answer><p>Rule 1 works for 7 and up. Rule 2 works for 9 and down. So you can add 7, 8 or 9 sheets.</p></answer>
+      </task>
+      <task>
+        <statement><p>Rule 2 also lets in 8.5 and <m>-4</m>. What would you say to someone who tried to put those in a cart?</p></statement>
+        <answer><p>They make the inequality true, but they don't make sense in the story. Nobody sells half a sheet or negative 4 sheets.</p></answer>
+      </task>
+      <task>
+        <statement><p>Rule 3 keeps 2 out and lets 3 in. Hunt for the <em>smallest</em> number that works. Zoom in as far as you like. What happens?</p></statement>
+        <hint><p>Does 2.1 work? Does 2.01?</p></hint>
+        <solution><p>You never get there. 2.1 works, and so do 2.01 and 2.001. Whatever number you find, the one halfway between it and 2 also works, and it's smaller. There is no smallest number that works. That's why the graph needs an open circle at 2: it marks an edge that isn't part of the answer.</p></solution>
+      </task>
+      <task>
+        <statement><p>Graph Rule 4. Then make a wrong graph on purpose, one that you think will be hard to break. What number does the page use against you?</p></statement>
+        <answer><p>Rule 4 works for every number less than <m>-2.5</m>. If your graph has the right end but the wrong kind of circle, only one number in the world can break it: <m>-2.5</m> itself.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="at-least-many">
+    <title>How can one question have a million answers?</title>
+
+    <p>In <xref ref="sec-the-balance" text="title"/>, we asked when two sides are <em>the same</em>. Most of life isn't that picky. A bridge holds up to 10 tons. A movie is for ages 13 and over. You need at least 35 dollars in the cart. Each of these has a whole crowd of numbers that work.</p>
+
+    <definition xml:id="def-inequality">
+      <title>Inequality</title>
+      <statement>
+        <p><idx>inequality</idx><idx><h>inequality</h><h>solution of</h></idx>An <term>inequality</term> is a statement that compares two numbers with <m>\lt</m> (is less than), <m>\gt</m> (is greater than), <m>\le</m> (is less than or equal to) or <m>\ge</m> (is greater than or equal to). A <term>solution</term> of an inequality is a number that makes it true, and to <term>solve</term> it is to find all of its solutions.</p>
+      </statement>
+    </definition>
+
+    <p>There are usually far too many solutions to list, so we draw them. Shade every number that works. At the edge, use a filled circle if that number works and an open one if it doesn't.</p>
+
+    <figure xml:id="fig-open-closed">
+      <caption>The same picture, except for a single number</caption>
+      <image source="img/ch09b-open-closed.svg" width="90%">
+        <shortdescription>x greater than 2 has an open circle at 2; x at least 2 has a filled circle at 2; both are shaded to the right</shortdescription>
+      </image>
+    </figure>
+
+    <p>The words cause more trouble than the symbols do. <q>At least 7</q> has the word <em>least</em> in it, so it sounds small. But the number 7 is the least you may have, so what you have is 7 <em>or more</em>: <m>x\ge 7</m>. In the same way, <q>at most 9</q> means 9 or less: <m>x\le 9</m>. If you aren't sure, test a number. You need at least 7 sheets. Would 20 do? Would 2?</p>
+
+    <figure xml:id="fig-cart">
+      <caption>Free shipping, your budget, and what you can really buy</caption>
+      <image source="img/ch09b-cart.svg" width="90%">
+        <shortdescription>A ray from 7 to the right, a ray from 9 to the left, and three separate dots at 7, 8 and 9</shortdescription>
+      </image>
+    </figure>
+
+    <p>The last line in <xref ref="fig-cart"/> is made of dots, because sheets of stickers come in whole numbers. Always go back to the story to see which numbers it allows. And when an answer has to be whole, let the story round it.</p>
+
+    <example xml:id="ex-zine">
+      <title>Which way do you round?</title>
+      <statement><p>Marisol is printing a comic to sell at a craft fair. Setting up the printer costs 45 dollars, and then each copy costs 2 dollars to print and sells for 5. How many copies does Marisol need to sell to come out at least 100 dollars ahead?</p></statement>
+      <solution>
+        <p>Let <m>c</m> be the number of copies sold, and suppose that every printed copy sells. Marisol takes in <m>5c</m> dollars and spends <m>2c+45</m>.
+          <md>
+            <mrow>5c-(2c+45) \amp\ge 100</mrow>
+            <mrow>3c-45 \amp\ge 100</mrow>
+            <mrow>3c \amp\ge 145</mrow>
+            <mrow>c \amp\ge 48\tfrac13</mrow>
+          </md></p>
+        <p>The usual rounding rule says 48. But 48 copies bring in 99 dollars after costs, and that isn't enough. Marisol needs 49 copies, for 102 dollars.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="at-least-flip">
+    <title>Why does the sign flip?</title>
+
+    <p>So far, we've solved inequalities with the same moves as equations. Now try some rules where <m>x</m> is being <em>taken away</em>.</p>
+
+    <exploration xml:id="play-flip" label="play-flip">
+      <title>Something turns around</title>
+      <introduction>
+        <figure xml:id="fig-flip">
+          <caption>Who Gets In? Three more rules</caption>
+          <interactive xml:id="int-flip" label="int-flip" iframe="widgets/at-least-at-most.html?set=flip" width="100%" aspect="4:5">
+            <shortdescription>Test numbers and graph the solutions of 10 minus 2x at most 4, 5 minus x more than 7, and 1 minus 4x less than 3</shortdescription>
+            <static>
+              <p>Test the numbers from <m>-5</m> to 5 in each rule: <m>10-2x\le 4</m>, then <m>5-x\gt 7</m>, then <m>1-4x\lt 3</m>. Shade the ones that work.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you test anything, guess: will the numbers that work for <m>10-2x\le 4</m> be the small ones or the big ones? Then graph all three rules, and write each answer as an inequality.</p></statement>
+        <answer><p>The big ones work. Rule 1: <m>x\ge 3</m>. Rule 2: <m>x\lt -2</m>. Rule 3: <m>x\gt -0.5</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Compare the sign in each rule with the sign in its answer. What do you notice?</p></statement>
+        <answer><p>They point opposite ways every time.</p></answer>
+      </task>
+      <task>
+        <statement><p>You have 10 dollars and spend 2 dollars on each game you play. When will you have 4 dollars <em>or less</em>? Use the story to explain why the answer to Rule 1 has <q>or more</q> in it.</p></statement>
+        <solution><p>You're down to 4 dollars after 3 games, and playing more games leaves you with less money. So <q>4 dollars or less</q> goes with <q>3 games or more.</q> When something is being taken away, more of it leaves less.</p></solution>
+      </task>
+    </exploration>
+
+    <p>You may have been told to <q>flip the sign when you divide by a negative.</q> Here's the reason. Every move we make on an inequality does something to the number line, and what matters is whether <em>left</em> stays on the left.</p>
+
+    <figure xml:id="fig-mirror">
+      <caption>Multiplying by <m>-1</m> reflects the number line across 0</caption>
+      <image source="img/ch09b-mirror.svg" width="90%">
+        <shortdescription>Arrows carry 2 to negative 2 and 5 to negative 5 across a mirror at 0, so the order of the two reverses</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="thm-mirror">
+      <title>The Mirror Rule</title>
+      <statement><p><idx>Mirror Rule</idx><idx><h>inequality</h><h>multiplying by a negative number</h></idx>Adding or subtracting a number on both sides of an inequality keeps its direction. So does multiplying or dividing both sides by a <em>positive</em> number. Multiplying or dividing both sides by a <em>negative</em> number reverses it.</p></statement>
+      <proof>
+        <p>On a number line, <m>a\lt b</m> means that <m>a</m> is to the left of <m>b</m>. Adding the same number to both of them slides them the same way by the same distance, so <m>a</m> is still on the left. Multiplying by a positive number stretches or shrinks the line, with 0 staying put. That changes the distances but not the order.</p>
+        <p>Multiplying by <m>-1</m> sends each number to its mirror image on the other side of 0, and a mirror trades left and right. Now <m>-a</m> is to the <em>right</em> of <m>-b</m>, so <m>-a\gt -b</m>. Multiplying by any other negative number is a stretch and then a mirror, so it reverses the order, too. Dividing by a number is the same as multiplying by its reciprocal (1 divided by that number), which has the same sign.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-two-ways">
+      <title>With a mirror and without one</title>
+      <statement><p>Solve <m>10-2x\le 4</m> in two ways.</p></statement>
+      <solution>
+        <p>With the mirror:
+          <md>
+            <mrow>10-2x \amp\le 4</mrow>
+            <mrow>-2x \amp\le -6 \quad\text{(subtract 10)}</mrow>
+            <mrow>x \amp\ge 3 \quad\text{(divide by }{-2})</mrow>
+          </md></p>
+        <p>Without it, add <m>2x</m> to both sides first, so that nothing is negative:
+          <md>
+            <mrow>10 \amp\le 4+2x</mrow>
+            <mrow>6 \amp\le 2x</mrow>
+            <mrow>3 \amp\le x</mrow>
+          </md></p>
+        <p><m>3\le x</m> and <m>x\ge 3</m> say the same thing. The sign didn't need to be flipped by a rule this time. It came out right on its own, because the <m>x</m> ended up on the other side.</p>
+      </solution>
+    </example>
+
+    <p>Here's a quick check. Test the endpoint, which should make the two sides equal: <m>10-2\cdot 3=4</m>. Then test one number from the shaded part, such as 5: <m>10-2\cdot 5=0</m>, and <m>0\le 4</m> is true. The first test catches a wrong number, and the second catches a wrong direction. (For this check, 0 is a fine number to test, unless it's the endpoint.)</p>
+  </subsection>
+
+  <subsection xml:id="at-least-lens">
+    <title>Teacher's Lens</title>
+    <p>Children compare amounts long before they can write a symbol for it. Ask anyone who has ever cut a brownie for two five-year-olds. The symbols and the phrases are what need the practice.</p>
+
+    <activity xml:id="lens-at-least" label="lens-at-least">
+      <title>Which way does it go?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>A game says, <q>You need at least 10 points to move on.</q> Milo writes <m>p\le 10</m>. He explains, <q>Least means less.</q></p></stack>
+          </sidebyside>
+          <p>What does Milo have right? How could you help him without telling him which sign to use?</p>
+        </statement>
+        <solution><p>He connected <em>least</em> with <em>less</em>, and those words really are related. He just needs to ask <em>what</em> is the least. Have him play: <q>You got 14 points. Do you move on? How about 6?</q> He'll know. Then ask him to test 14 and 6 in what he wrote. Making a list of scores that move on, and one of scores that don't, will do more good than a chart of key words.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa solves <m>3x\lt -12</m> and writes <m>x\gt -4</m>. <q>There was a negative,</q> she says, <q>so I flipped it.</q></p></stack>
+          </sidebyside>
+          <p>What does Rosa remember? What number would you ask her to test?</p>
+        </statement>
+        <solution><p>She remembers that negatives have something to do with flipping, but not that it's about the number you <em>multiply or divide by</em>. Here she divided by positive 3, so nothing flips, and the answer is <m>x\lt -4</m>. Ask her to test 0. It's in her answer, but <m>3\cdot 0=0</m> isn't less than <m>-12</m>. Then come back to the mirror and ask, <q>Did you do anything that would trade left and right?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat says, <q>Forget open circles. More than 3 starts at 4, so put a filled circle on 4 and shade from there. Same thing.</q></p></stack>
+          </sidebyside>
+          <p>Find a story in which Pat is right. Then find one in which Pat is wrong.</p>
+        </statement>
+        <solution><p>For things you count, Pat has a point: <q>more than 3 people</q> and <q>at least 4 people</q> do mean the same thing. (Even then, the graph should be separate dots, not shading.) For things you measure, Pat is wrong. A wait of more than 3 minutes could be 3 minutes and 10 seconds, and Pat's graph leaves that out. Asking <q>Are there any numbers in between?</q> is good preparation for fractions and decimals.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="at-least-check">
+    <title>Check Yourself</title>
+
+    <exercise label="alm-check-match">
+      <title>Say it in symbols</title>
+      <statement><p>Match each phrase with its inequality.</p></statement>
+      <cardsort>
+        <match><premise>at least 6 people</premise><response order="4"><m>n\ge 6</m></response></match>
+        <match><premise>no more than 6 people</premise><response order="1"><m>n\le 6</m></response></match>
+        <match><premise>fewer than 6 people</premise><response order="2"><m>n\lt 6</m></response></match>
+        <match><premise>more than 6 people</premise><response order="3"><m>n\gt 6</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="alm-check-graph">
+      <title>Read the line</title>
+      <statement>
+        <p>Which inequality does this graph show?</p>
+        <image source="img/ch09b-line-read.svg" width="90%"><shortdescription>A number line from negative 6 to 6, shaded to the left of an open circle at 4</shortdescription></image>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p><m>x\le 4</m></p></statement><feedback><p>That one lets 4 in. What kind of circle is at 4?</p></feedback></choice>
+        <choice><statement><p><m>x\gt 4</m></p></statement><feedback><p>The open circle is right. Now pick a number from the shaded part, such as 0. Is it greater than 4?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>4\gt x</m></p></statement><feedback><p>Yes. 4 is greater than <m>x</m>, so <m>x</m> is less than 4. It's written backward from what you may be used to.</p></feedback></choice>
+        <choice><statement><p><m>4\lt x</m></p></statement><feedback><p>Read it aloud: <q>4 is less than <m>x</m>.</q> Would 0 work?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="alm-check-video">
+      <title>Room for one more?</title>
+      <statement><p>Your phone has 500 megabytes free. Each video clip uses 35 megabytes, and you want to keep at least 60 megabytes empty. What's the greatest number of clips you can save? <fillin mode="number" answer="12" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. 12 clips use 420 megabytes and leave 80. One more would leave only 45.</p></feedback></test>
+          <test><numcmp value="13"/><feedback><p>13 clips use 455 megabytes. How much is left? The story decides which way to round.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>14 clips would fit on the phone, but did you keep 60 megabytes empty?</p></feedback></test>
+          <test><numcmp value="16"/><feedback><p>You may have added the 60 to the 500. Does saving some space leave you more room for clips, or less?</p></feedback></test>
+          <feedback><p>Not yet. If you keep 60 megabytes empty, how many can the clips use?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Let <m>v</m> be the number of clips. Then <m>35v+60\le 500</m>.</p></hint>
+      <solution><p>Subtract 60: <m>35v\le 440</m>. Divide by 35: <m>v\le 12.57\ldots</m> The greatest whole number that works is 12.</p></solution>
+    </exercise>
+
+    <exercise label="alm-check-tf">
+      <title>True or false?</title>
+      <statement correct="no"><p>The solutions of <m>-3x\gt 12</m> are all the numbers greater than <m>-4</m>.</p></statement>
+      <feedback><p>False. The endpoint <m>-4</m> is right, but try 0, which is greater than <m>-4</m>: <m>-3\cdot 0=0</m>, and 0 isn't greater than 12. Dividing by <m>-3</m> reverses the order, so the solutions are <m>x\lt -4</m>.</p></feedback>
+    </exercise>
+
+    <exercise label="alm-check-which">
+      <title>Who gets in?</title>
+      <statement><p>Which of these numbers make <m>7-2x\le 1</m> true? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p><m>-4</m></p></statement><feedback><p><m>-4</m> gives <m>7+8=15</m>, which is far too big.</p></feedback></choice>
+        <choice><statement><p>0</p></statement><feedback><p>0 gives 7, and 7 isn't less than or equal to 1.</p></feedback></choice>
+        <choice correct="yes"><statement><p>3</p></statement><feedback><p>3 gives exactly 1, and <q>or equal to</q> lets it in.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10</p></statement><feedback><p>10 gives <m>7-20=-13</m>, which is less than 1.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="alm-check-order">
+      <title>Put it in order</title>
+      <statement><p>These lines solve <m>4(x-2)\lt 6x+2</m> without ever dividing by a negative number. Drag them into order.</p></statement>
+      <blocks>
+        <block order="3"><p><m>{4(x-2)\lt 6x+2}</m></p></block>
+        <block order="5"><p><m>{4x-8\lt 6x+2}</m></p></block>
+        <block order="1"><p><m>{-8\lt 2x+2}</m></p></block>
+        <block order="4"><p><m>{-10\lt 2x}</m></p></block>
+        <block order="2"><p><m>{-5\lt x}</m></p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="at-least-practice">
+    <title>Practice</title>
+
+    <exercise label="alm-solve">
+      <statement><p>Solve each inequality and graph the solutions. Test the endpoint and one other number.</p>
+        <p>(a) <m>5x-4\le 21</m></p>
+        <p>(b) <m>8-x\lt 3</m></p>
+        <p>(c) <m>-\dfrac{x}{3}\ge 2</m></p></statement>
+      <answer><p>(a) <m>x\le 5</m> (b) <m>x\gt 5</m> (c) <m>x\le -6</m></p></answer>
+      <solution><p>(a) Add 4 to get <m>5x\le 25</m>, so <m>x\le 5</m>. The graph has a filled circle at 5 and is shaded to the left.</p>
+        <p>(b) Add <m>x</m> and subtract 3 to get <m>5\lt x</m>. The graph has an open circle at 5 and is shaded to the right.</p>
+        <p>(c) Multiply both sides by <m>-3</m> and reverse the direction: <m>x\le -6</m>. The graph has a filled circle at <m>-6</m> and is shaded to the left. Check with <m>-9</m>: <m>-\frac{-9}{3}=3</m>, and <m>3\ge 2</m>.</p></solution>
+    </exercise>
+
+    <exercise label="alm-stories">
+      <statement>
+        <p>Write an inequality for each graph. Then make up a story for each one. Choose quantities that make sense for <em>every</em> number that's shaded.</p>
+        <image source="img/ch09b-line-two.svg" width="92%"><shortdescription>Graph A is shaded right from a filled circle at negative 1. Graph B is shaded left from an open circle at 3.</shortdescription></image>
+      </statement>
+      <hint><p>Both graphs include negative numbers and fractions. What kinds of things can be negative?</p></hint>
+      <solution><p>A is <m>x\ge -1</m> and B is <m>x\lt 3</m>. Temperatures make good stories. A: <q>The greenhouse alarm stays quiet as long as it's no colder than 1 degree below zero.</q> B: <q>The heater comes on whenever it's below 3 degrees.</q> Elevations and account balances work, too. The number of people in a room doesn't, since it can't be negative or a fraction.</p></solution>
+    </exercise>
+
+    <exercise label="alm-round">
+      <statement><p>(a) A camp has 58 people who all want to go canoeing at once. A canoe holds 3. How many canoes do they need?</p>
+        <p>(b) You have 50 dollars, and smoothies cost 6 dollars each. How many can you buy?</p>
+        <p>Write an inequality for each. One calculation gives 19.33&#8230;, and the other gives 8.33&#8230; Why is one of them rounded up and the other rounded down?</p></statement>
+      <answer><p>(a) <m>3c\ge 58</m>; 20 canoes. (b) <m>6s\le 50</m>; 8 smoothies.</p></answer>
+      <solution><p>The canoes have to hold <em>at least</em> 58 people, so <m>c</m> can be anything from 19.33&#8230; up, and the first whole number there is 20. With 19, somebody is left on the dock. The smoothies can cost <em>at most</em> 50 dollars, so <m>s</m> can be anything from 8.33&#8230; down, and the first whole number there is 8. The direction of the inequality tells you which way to go.</p></solution>
+    </exercise>
+
+    <exercise label="alm-karaoke">
+      <statement><p>One karaoke place charges 40 dollars for the room and 5 dollars a person. Another charges 9 dollars a person and nothing for the room. For what sizes of group is the first place cheaper? Write an inequality and solve it. What happens right at the edge?</p></statement>
+      <answer><p>Groups of 11 or more</p></answer>
+      <solution><p>Let <m>p</m> be the number of people. The first place is cheaper when <m>40+5p\lt 9p</m>. Subtract <m>5p</m>: <m>40\lt 4p</m>, so <m>p\gt 10</m>. With exactly 10 people, both places cost 90 dollars. So the first place is cheaper for groups of 11 or more.</p></solution>
+    </exercise>
+
+    <exercise label="alm-all-none">
+      <statement><p>One of these is true for every number, and the other is never true. Decide which is which <em>without</em> doing any algebra steps, and explain.</p>
+        <p>(a) <m>2x+1\lt 2x+4</m></p>
+        <p>(b) <m>2(x+3)\gt 2x+10</m></p></statement>
+      <hint><p>Think of two people walking side by side at the same speed.</p></hint>
+      <solution><p>(a) is always true. Both sides have the same <m>2x</m>, and 1 more is less than 4 more, whatever <m>x</m> is.</p>
+      <p>(b) is never true. The left side is <m>2x+6</m>, and that's always 4 less than <m>2x+10</m>. When the two sides have the same number of <m>x</m>'s, neither one ever catches up, so the numbers left over decide it once and for all.</p></solution>
+    </exercise>
+
+    <exercise label="alm-between">
+      <title>In a fourth-grade classroom</title>
+      <statement><p>You ask for numbers that are greater than 5 and less than 6. Theo says, <q>There aren't any. It goes 5, 6.</q> Ada says, <q>I bet there are a lot.</q> What is each child thinking about? Write two questions that would keep this conversation going.</p></statement>
+      <solution><p>Theo is thinking of counting numbers, and for those he's right: nothing comes between 5 and 6. Ada is thinking of a line, with room between the marks. Good questions: <q>If you're 5 now, will you be 6 tomorrow? What could you say in between?</q> <q>Can you name a number between 5 and <m>5\tfrac12</m>? And one between 5 and that one?</q> The second question can go on forever, and children enjoy finding that out.</p></solution>
+    </exercise>
+
+    <exercise label="alm-opposite">
+      <statement><p>An airline charges extra for bags that weigh <em>over</em> 50 pounds. A trainee writes <m>w\gt 50</m> for the bags that cost extra and <m>w\lt 50</m> for the bags that don't. Which bag has been forgotten? What's the opposite of <q>more than</q>? What's the opposite of <q>at least</q>?</p></statement>
+      <solution><p>A bag that weighs exactly 50 pounds isn't on either list. The bags that don't cost extra are the ones with <m>w\le 50</m>. The opposite of <q>more than</q> is <q>at most,</q> and the opposite of <q>at least</q> is <q>less than.</q> Every number belongs to one side or the other, so exactly one side has to take the endpoint.</p></solution>
+    </exercise>
+
+    <exercise label="alm-bowling">
+      <statement><p>Tomás bowled 88 and 107 in the first two games. What score in the third game would bring the average up to at least 100? Solve it with an inequality. Then explain it without one, by talking about how far each score is above or below 100.</p></statement>
+      <answer><p>At least 105</p></answer>
+      <solution><p>Let <m>g</m> be the third score. We need <m>\dfrac{88+107+g}{3}\ge 100</m>, so <m>195+g\ge 300</m> and <m>g\ge 105</m>. Without algebra: 88 is 12 below 100, and 107 is 7 above. Together, that's 5 points short, so the third game has to be at least 5 above.</p></solution>
+    </exercise>
+
+    <exercise label="alm-hidden-sign">
+      <title><m>\star</m> A sign you can't see</title>
+      <statement><p>To solve <m>\dfrac{6}{x}\gt 2</m>, Theo multiplies both sides by <m>x</m>. He gets <m>6\gt 2x</m>, and then <m>x\lt 3</m>.</p>
+        <p>(a) Find a number in Theo's answer that doesn't work.</p>
+        <p>(b) What did Theo assume about <m>x</m> without saying so?</p>
+        <p>(c) What are the solutions really?</p></statement>
+      <hint><p>The Mirror Rule asks a question about the number you multiply by. Can Theo answer it?</p></hint>
+      <solution><p>(a) Any negative number fails. For instance, <m>x=-1</m> gives <m>-6</m>, which isn't greater than 2. (And 0 isn't allowed at all, because we can't divide by 0.)</p>
+        <p>(b) He kept the direction the same, so he assumed that <m>x</m> is positive. But <m>x</m> is a number we don't know, and it might be negative.</p>
+        <p>(c) Take the two cases separately. If <m>x</m> is positive, Theo's steps are fine, and we get the positive numbers less than 3. If <m>x</m> is negative, then <m>6\div x</m> is negative, so it can't be greater than 2. The solutions are the numbers between 0 and 3, not including either one.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="at-least-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="alm-praxis-model">
+      <statement><p>A cargo van can carry at most 1,500 pounds. The driver and equipment weigh 260 pounds, and each box weighs 40 pounds. Which inequality gives the numbers of boxes, <m>b</m>, that the van can carry?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>40b+260\ge 1500</m></p></statement><feedback><p>This says the load is 1,500 pounds or more. What does <q>at most</q> allow?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>40b+260\le 1500</m></p></statement><feedback><p>Yes. The boxes, the driver and the equipment together can't go over 1,500. That allows up to 31 boxes.</p></feedback></choice>
+        <choice><statement><p><m>300b\le 1500</m></p></statement><feedback><p>This counts the driver and equipment again with every box.</p></feedback></choice>
+        <choice><statement><p><m>40b-260\le 1500</m></p></statement><feedback><p>This lets the driver make the van <em>lighter</em>. Is the 260 part of the load?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="alm-praxis-least">
+      <statement><p>What is the least integer that satisfies <m>5x-7\gt 2x+11</m>? <fillin mode="number" answer="7" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The solutions are <m>x\gt 6</m>, and 7 is the first integer past 6.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>At 6, both sides are 23. Is 23 greater than 23?</p></feedback></test>
+          <test><numcmp value="2"/><feedback><p>It looks as though you got <m>3x\gt 4</m>. To undo <q>minus 7,</q> what do you do to both sides?</p></feedback></test>
+          <test><numcmp value="3"/><feedback><p>It looks as though you got <m>7x\gt 18</m>. The <m>2x</m> has to be subtracted from both sides.</p></feedback></test>
+          <feedback><p>Not yet. Put your number in, and then try the integer just below it.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Subtract <m>2x</m>: <m>3x-7\gt 11</m>. Add 7: <m>3x\gt 18</m>. Divide by 3: <m>x\gt 6</m>. The least integer greater than 6 is 7.</p></solution>
+    </exercise>
+
+    <exercise label="alm-praxis-student">
+      <statement>
+        <p>A student's work is shown.</p>
+        <p><md>
+          <mrow>-2x+3 \amp\gt 11</mrow>
+          <mrow>-2x \amp\gt 8</mrow>
+          <mrow>x \amp\gt -4</mrow>
+        </md></p>
+        <p>Which statement about the student's work is true?</p>
+      </statement>
+      <choices randomize="no">
+        <choice><statement><p>The work is correct.</p></statement><feedback><p>Test 0, which is in the student's answer: <m>-2\cdot 0+3=3</m>, and 3 isn't greater than 11.</p></feedback></choice>
+        <choice><statement><p>The error is in the first step. The inequality should be reversed when 3 is subtracted.</p></statement><feedback><p>Subtracting slides both numbers the same way, so the order stays the same.</p></feedback></choice>
+        <choice><statement><p>The error is in the last step. The right side should be 4.</p></statement><feedback><p><m>8\div(-2)</m> is <m>-4</m>, so that number is right. What about the order?</p></feedback></choice>
+        <choice correct="yes"><statement><p>The error is in the last step. The inequality should be reversed.</p></statement><feedback><p>Yes. Dividing by <m>-2</m> reverses the order, so the solutions are <m>x\lt -4</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="alm-praxis-graph">
+      <statement><p>Which describes the graph of the solutions of <m>6-3x\ge 12</m> on a number line?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>A closed circle at <m>-2</m>, shaded to the left</p></statement><feedback><p>Yes. The solutions are <m>x\le -2</m>. For example, <m>-3</m> gives 15.</p></feedback></choice>
+        <choice><statement><p>A closed circle at <m>-2</m>, shaded to the right</p></statement><feedback><p>0 is in this graph, but <m>6-3\cdot 0=6</m>, which is less than 12.</p></feedback></choice>
+        <choice><statement><p>An open circle at <m>-2</m>, shaded to the left</p></statement><feedback><p>At <m>-2</m>, the left side is exactly 12. Does <m>\ge</m> let that in?</p></feedback></choice>
+        <choice><statement><p>A closed circle at 2, shaded to the left</p></statement><feedback><p>At 2, the left side is 0. The endpoint should make it 12.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

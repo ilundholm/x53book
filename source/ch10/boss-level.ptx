@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-10">
+  <title>Boss Level: The Smudged Report</title>
+
+  <introduction>
+    <p>A flyer makes a big claim, a principal is ready to act on it, and somebody has spilled coffee on the evidence. Every tool in this chapter gets a turn. Set aside 30 to 45 minutes, and find a partner who likes to argue.</p>
+  </introduction>
+
+  <exploration xml:id="boss-smudged" label="boss-smudged">
+    <title>Twice as many books</title>
+    <introduction>
+      <p>Maple Fork is an elementary school with an after-school reading club called the Page Turners. The club's new flyer says: <em>Page Turners read twice as many books!</em></p>
+      <p>The principal is impressed, and plans to require the club for every child. First, though, the principal asks you to look at the report. Someone has spilled coffee on it, and the list of members is ruined. Here's what you can still read.</p>
+      <figure xml:id="fig-report">
+        <caption>What's left of the report. In the histogram, a child who read exactly 10 books would be in the bar from 10 to 15.</caption>
+        <image source="img/ch10b-report.svg" width="100%">
+          <shortdescription>Box plot 1, 7, 14, 16.5, 19. Histogram: 2 children from 0 to 5, none from 5 to 10, 4 from 10 to 15, 3 from 15 to 20.</shortdescription>
+        </image>
+      </figure>
+      <p><ul>
+        <li><p>There are 9 members. The mean number of books they read this spring is 12.</p></li>
+        <li><p>The box plot shows 1, 7, 14, 16.5 and 19.</p></li>
+        <li><p>On a dry scrap of the list, you can make out the numbers 12 and 17.</p></li>
+      </ul></p>
+    </introduction>
+    <task>
+      <title>Rescue the list</title>
+      <statement><p>Find all nine numbers. Explain how you know that yours is the only list that fits.</p></statement>
+      <hint><p>Draw nine blanks in order. The box plot fills in three of them right away. Then ask what Q1 and Q3 say about <em>pairs</em> of blanks.</p></hint>
+      <hint><p>The histogram says that exactly four numbers are from 10 to 14. You know that the fifth number is 14, so what's the sixth?</p></hint>
+      <solution>
+        <p>The members read 1, 2, 12, 13, 14, 14, 16, 17 and 19 books.</p>
+        <p>The 1st number is 1, the 5th is 14, and the 9th is 19. The histogram puts two numbers below 5 and four from 10 to 14, so the 3rd through 6th are from 10 to 14. The 6th can't be less than the 5th, so it's 14 too.</p>
+        <p>Q1 is halfway between the 2nd and 3rd, so those add up to 14. Q3 is halfway between the 7th and 8th, so those add up to 33. The 12 and the 17 have to go somewhere. If the 7th and 8th add up to 33 and one of them is 17, the other is 16. (The 17 can't go anywhere else.)</p>
+        <p>The total has to be <m>9\times12=108</m>. So far we have 1, then a pair that makes 14, then the 4th number, then 14 and 14, then a pair that makes 33, then 19. That's 95 without the 4th number, so the 4th is 13. That leaves only the 3rd place for the 12, and the 2nd is <m>14-12=2</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Check the flyer</title>
+      <statement>
+        <p>For comparison, the report has nine children who aren't in the club. They read 1, 2, 2, 3, 3, 4, 6, 16 and 17 books.</p>
+        <p>Is the flyer's claim true? Which average did the writer use? What would the other average have said? Then draw a dot plot of each group on the same scale. What do you see that no average or box plot would have told you?</p>
+      </statement>
+      <hint><p>Look for gaps.</p></hint>
+      <solution>
+        <p>The nonmembers read a total of 54 books, for a mean of 6. The members' mean is 12, so <q>twice as many</q> is true of the means. The medians are 14 and 3, so the writer could have bragged that a typical member reads <em>more than four times</em> as many.</p>
+        <p>But each dot plot has two clumps with a wide gap between them. Among the members, nobody read from 3 to 11 books. The mean of 12 is close to only a few of them, and the nonmembers' mean of 6 describes exactly one child. When data come in two clumps, it's a good bet that there are two kinds of <em>something</em> in there.</p>
+      </solution>
+    </task>
+    <task>
+      <title>The missing column</title>
+      <statement><p>You call the school and ask who these children are. In both groups, everyone who read more than 10 books is in second grade, where the books have 30 pages. Everyone else is in fifth grade, where the books have 300. Find the mean number of books for second-grade members, second-grade nonmembers, fifth-grade members and fifth-grade nonmembers. Who read more?</p></statement>
+      <solution>
+        <image source="img/ch10b-two-clubs.svg" width="100%"><shortdescription>Dot plots for members and nonmembers. Members: 7 second graders, 2 fifth graders. Nonmembers: 2 and 7.</shortdescription></image>
+        <tabular halign="center" row-headers="yes">
+          <row header="yes" bottom="medium"><cell>Mean books</cell><cell>Members</cell><cell>Not members</cell></row>
+          <row><cell>Second grade</cell><cell>15</cell><cell>16.5</cell></row>
+          <row bottom="minor"><cell>Fifth grade</cell><cell>1.5</cell><cell>3</cell></row>
+          <row><cell>Everyone</cell><cell>12</cell><cell>6</cell></row>
+        </tabular>
+        <p>The members' totals are 105 books for 7 second graders and 3 books for 2 fifth graders. The nonmembers' totals are 33 books for 2 second graders and 21 books for 7 fifth graders. In second grade, the <em>nonmembers</em> read more. In fifth grade, the nonmembers read more again. And yet the members' overall mean is twice as high.</p>
+      </solution>
+    </task>
+    <task>
+      <title>How is that possible?</title>
+      <statement><p>Explain it to the principal without using any formulas. Then test your explanation: suppose the club had 2 second graders and 7 fifth graders instead, with the same means for each grade. What would the members' overall mean be?</p></statement>
+      <solution><p>Second graders read lots of short books. Fifth graders read a few long ones. Seven of the nine members are second graders, so the members' mean is mostly about second graders. Seven of the nine nonmembers are fifth graders, so their mean is mostly about fifth graders. The flyer isn't comparing the club with no club. It's comparing second grade with fifth grade.</p>
+      <p>With 2 second graders and 7 fifth graders, the members' total would be <m>2\times15+7\times1.5=40.5</m>, for a mean of 4.5. That's <em>less</em> than the nonmembers' 6. The same club with the same results would now look like a failure.</p></solution>
+    </task>
+    <task>
+      <title>So does the club do harm?</title>
+      <statement><p>The principal looks at your table, frowns, and reaches for the phone to cancel the club. Give at least three reasons to put the phone down.</p></statement>
+      <hint><p>How many children are in each box of your table? And who decides to join a reading club?</p></hint>
+      <solution><p>Here are four. (1) The groups are tiny. The fifth-grade members are just two children, and one long book could change that mean a lot. (2) Nobody was assigned to the club. Maybe teachers send children there who are having a hard time with reading, and they'd have read even less without it. (3) We don't know how these 18 children were chosen for the report. (4) Counting books is a strange way to measure reading. A child who works through one enormous novel gets a 1. The data don't show that the club helps, and they don't show that it hurts. They were never able to answer that question.</p></solution>
+    </task>
+    <task>
+      <title>Ask a better question</title>
+      <statement><p>Next fall, 60 children want to join, but there's room for 30. That's an opportunity. Write a statistical question that's worth answering, and design a fair way to answer it. Say who gets in, what you'll measure, how you'll keep the grades from fooling you again, and which display you'll use to show the results.</p></statement>
+      <solution><p>Plans vary. Here's one. The question: <em>How many minutes a week do children read when they're in the club, compared with similar children who aren't?</em> Draw names from a hat within each grade, so that half of the second graders who want in get in, and half of the fifth graders. (If a grade has an odd number, one group gets an extra child. That's fine.) (The rest get the first spots next semester.) Everyone keeps a reading log for 8 weeks. Minutes are fairer than books, since they don't depend on how long the books are. Then draw box plots of the two groups for each grade, one above the other on the same scale. All 60 children <em>wanted</em> to join, so nobody can say that the club got only the eager ones.</p></solution>
+    </task>
+    <task>
+      <title>Write the honest flyer</title>
+      <statement><p>Rewrite the flyer's claim in 25 words or fewer, so that it's true, it doesn't mislead anybody, and it still makes a child want to come. Then tell the principal, in one sentence, what to do about requiring the club.</p></statement>
+      <solution><p>Answers vary. You might say: <q>Page Turners: nine readers, 108 books, and there's a chair with your name on it.</q> For the principal: <q>Don't require it or cancel it yet, because this report can't tell us whether it works, but a drawing in the fall could.</q></p></solution>
+    </task>
+    <task>
+      <title><m>\star</m> The club that does nothing</title>
+      <statement><p>Suppose a club makes no difference at all. Every second grader reads 15 books, and every fifth grader reads 5, club or no club. There are 10 members and 10 nonmembers. Find <em>every</em> way to choose the number of second graders in each group so that a flyer could truthfully say <q>Our members read twice as many!</q> And what's the biggest boast that's possible?</p></statement>
+      <hint><p>Start with 10 fifth graders, whose mean is 5. What happens to the mean each time you trade a fifth grader for a second grader?</p></hint>
+      <solution>
+        <p>Each trade adds 10 books to a group of 10 children, so the mean goes up by 1. A group with <m>a</m> second graders has a mean of <m>5+a</m>. If the members have <m>a</m> second graders and the nonmembers have <m>b</m>, then we need
+        <md>5+a = 2(5+b),</md>
+        or <m>a=5+2b</m>. Neither number can be more than 10, so there are three ways: 5 and 0, 7 and 1, or 9 and 2.</p>
+        <p>The biggest boast is all second graders against all fifth graders. The means are 15 and 5, so <q>three times as many!</q> is possible from a club that does nothing.</p>
+      </solution>
+    </task>
+    <conclusion>
+      <p>When a trend in every group turns around as soon as the groups are combined, it's called <em>Simpson's paradox</em>, after the statistician Edward Simpson, who wrote about it in 1951. (Others had noticed it before him.) Now you've caught it twice, once with a scatterplot and once with nothing but averages. The question that catches it is always the same: <em>who's in each group?</em></p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-10-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-10-teach-it" label="boss-10-teach-it">
+      <title>Ten minutes of data</title>
+      <introduction>
+        <p>Plan a 10-minute activity about data for a third-grade class. Children care about data when it's about <em>them</em>, so have them make it, not just read it. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>How long is 30 seconds?</em> Everyone stands up with eyes closed, and sits down when they think 30 seconds have passed. A helper calls out times to write down. Make a dot plot, and then do it again. Did the dots move? Did they squeeze together?</p></li>
+          <li><p><em>What could this be?</em> Show a dot plot with 20 dots between 0 and 12 and no title. Children suggest what it could be about, and what it couldn't.</p></li>
+          <li><p><em>Everyone gets the same.</em> Four children hold 2, 9, 4 and 5 cubes. Without counting the total, the class directs them to trade until it's even.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to collect and draw, and 2 minutes to talk. What will children predict? How will <em>every</em> child get into the graph? What one question will you ask at the end?</p></statement>
+        <solution><p>Plans vary. A strong one has a prediction, a graph that's big enough to see from the back row, and one sticky note or dot for each child. The last question should need the whole graph, such as <q>What would you tell a visitor about our class?</q> A question like <q>How many people said 28?</q> uses only one dot.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child who sees only their own dot. That's how everyone starts. Ask, <q>Are most people near you, or far from you?</q></p></li>
+            <li><p>A child who stacks dots with uneven spacing, so that 3 dots look taller than 4. Ask whether the heights tell the truth. Sticky notes that touch each other solve it.</p></li>
+            <li><p>A child who's embarrassed to be the outlier. Before you start, say that every graph needs surprising dots, and choose something nobody could feel bad about.</p></li>
+            <li><p>A child who says that the tallest stack <q>won.</q> Ask what it won. A tall stack means that many people were alike.</p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-10-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss10-library">
+      <title>Hours of operation</title>
+      <statement><p>A campus library wants to know whether it should stay open past midnight. On Tuesday at 10 a.m., a worker asks the first 50 people who walk in, and 80% say that the hours are fine as they are. What population does the library care about? Why might this sample be misleading? Describe a better one.</p></statement>
+      <solution><p>The population is everyone who uses the library or would like to, which could be the whole campus. People who show up at 10 in the morning are likely to be the ones the current hours suit. Night owls, and people who work during the day, are missing. Asking 500 morning visitors would just give the same bias a bigger sample. It would be better to choose names at random from a list of all the students and employees, and to follow up with the ones who don't answer.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-stem">
+      <title>Stems and leaves</title>
+      <statement>
+        <p>Ten people timed how long they could balance a spoon on their nose, in seconds. (Sadly, these data are made up.) Here, <m>2\mid3</m> means 23 seconds.</p>
+        <tabular halign="left">
+          <col right="medium" halign="right"/><col/>
+          <row header="yes" bottom="medium"><cell>Stem</cell><cell>Leaves</cell></row>
+          <row><cell>1</cell><cell>2 5 8</cell></row>
+          <row><cell>2</cell><cell>0 3 3 7</cell></row>
+          <row><cell>3</cell><cell>1 4</cell></row>
+          <row><cell>4</cell><cell></cell></row>
+          <row><cell>5</cell><cell>9</cell></row>
+        </tabular>
+        <p>Find the median, the range and the IQR. Describe the shape. Without calculating, is the mean more or less than the median?</p>
+      </statement>
+      <answer><p>Median 23, range 47, IQR 13. The mean is greater.</p></answer>
+      <solution><p>In order, the times are 12, 15, 18, 20, 23, 23, 27, 31, 34 and 59. The 5th and 6th are both 23. Q1 is 18 and Q3 is 31. Most of the times are in one cluster from 12 to 34, and there's a gap and then an outlier at 59. That far-off value pulls the mean up without moving the median. (The mean is 26.2.)</p></solution>
+    </exercise>
+
+    <exercise label="boss10-road">
+      <title>One more day</title>
+      <statement><p>On a road trip, you drove a mean of 140 miles a day for four days. How far would you have to drive on the fifth day to bring the mean up to 150? Explain it with totals, and then explain it with leveling.</p></statement>
+      <answer><p>190 miles</p></answer>
+      <solution><p>With totals: five days at 150 is 750 miles, and you've done <m>4\times140=560</m>, so you need 190. With leveling: the fifth day has to provide its own 150, plus 10 more for each of the four earlier days, and <m>150+40=190</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-crop">
+      <title>Double the satisfaction</title>
+      <statement><p>A phone company's bar graph shows customer satisfaction at 54 out of 100, compared with 52 for its competitor. The company's bar looks exactly twice as tall. Where does the axis start? If the axis started at 0, how many times as tall would it look?</p></statement>
+      <hint><p>Let the axis start at <m>s</m>. How tall is each bar?</p></hint>
+      <answer><p>At 50; about 1.04 times as tall</p></answer>
+      <solution><p>If the axis starts at <m>s</m>, the bars look <m>54-s</m> and <m>52-s</m> tall. For one to be twice the other, <m>54-s=2(52-s)</m>, so <m>s=50</m>. The bars are 4 and 2 units tall. Starting from 0, the ratio is <m>\tfrac{54}{52}\approx1.04</m>, and you'd hardly be able to tell the bars apart.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-puzzle">
+      <title>300th place</title>
+      <statement><p>Out of 2,500 people in an online puzzle race, Ana finished 300th. (First place is the fastest.) About what percentile is that? Ana solved 9 of the 12 puzzles. Is 75 another way to say the percentile?</p></statement>
+      <hint><p>Look back at <xref ref="sec-spread-out" text="title"/>.</p></hint>
+      <answer><p>About the 88th percentile. No.</p></answer>
+      <solution><p>There were 299 people ahead of Ana, so 2,201 of the 2,500 did as well as Ana or worse. That's about 88%. Solving 9 of 12 is 75 <em>percent</em> correct. It compares Ana with the puzzles, and the percentile compares Ana with the people.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-combine">
+      <title>Explain why</title>
+      <statement><p>Room 5 and Room 6 each count the books in their desks. Both rooms have a median of 10 and a range of 8. Now put the two rooms together.</p>
+      <p>(a) Must the combined median be 10?</p>
+      <p>(b) Must the combined range be 8? Explain, or give an example that breaks it.</p></statement>
+      <hint><p>For (a), think about how many children are at or below 10, and how many are at or above it.</p></hint>
+      <solution><p>(a) Yes. In each room, at least half of the children are at or below 10, and at least half are at or above it. That's still true when you put the rooms together, so 10 is still in the middle. (If nobody has exactly 10, then in each room the two middle values are the same distance below and above 10. The closer pair ends up in the middle of the combined list, and halfway between them is 10 again.)</p>
+      <p>(b) No. If Room 5 goes from 2 to 10 and Room 6 goes from 10 to 18, the combined range is 16. For example, 2, 10, 10 and 10, 10, 18.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-bookstores">
+      <title>A crime wave</title>
+      <statement><p>A scatterplot of 40 towns shows that towns with more bookstores have more stolen bicycles. The association is strong. What's the likely lurking variable? What could you graph instead, so that it stops lurking?</p></statement>
+      <answer><p>The number of people in the town. Graph bookstores per 1,000 people and stolen bicycles per 1,000 people.</p></answer>
+      <solution><p>Big towns have more of nearly everything: bookstores, bicycles, thieves, dentists. Dividing by the number of people compares towns fairly. If there's still a trend after that, it's worth another look. If the dots turn into a shapeless cloud, the bookstores are off the hook.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-fours">
+      <title><m>\star</m> Five fours</title>
+      <statement><p>Make a list of whole numbers with a mean of 4, a median of 4, a mode of 4 (and no other mode), a range of 4 <em>and</em> an IQR of 4. What's the shortest list that works? Explain why nothing shorter does.</p></statement>
+      <hint><p>If the IQR is the same as the range, what does the box plot look like? What does that say about the numbers at each end of the list?</p></hint>
+      <solution>
+        <p>The shortest has seven numbers: 2, 2, 4, 4, 4, 6, 6.</p>
+        <p>If the IQR equals the range, then the box fills the whole plot. Q1 is the smallest number and Q3 is the largest. With 4, 5, 6 or 7 numbers, that means that the first two are the same and the last two are the same. (With 2 or 3 numbers, there isn't room for a repeated 4 along with two different ends.) For 4 to be the only mode, it has to show up <em>more</em> than twice, and it can't be the smallest or largest number, or else the mean of 4 would be impossible. So we need at least three 4s in the middle and two numbers at each end. That's seven.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-10-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss10-praxis-question">
+      <statement><p>Which of the following is a statistical question?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>How many desks are in Room 14?</p></statement><feedback><p>You can answer this by counting once. The answer doesn't vary.</p></feedback></choice>
+        <choice><statement><p>What time does the second-grade lunch period begin?</p></statement><feedback><p>There's a single answer on the schedule.</p></feedback></choice>
+        <choice correct="yes"><statement><p>How long do the students in Room 14 take to get to school?</p></statement><feedback><p>Yes. The answers will be different for different students, so you need data, and a way to describe how the data vary.</p></feedback></choice>
+        <choice><statement><p>How many days are in the school year?</p></statement><feedback><p>That's a fact to look up, and it's the same for everyone.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss10-praxis-circle">
+      <statement><p>A circle graph shows how 240 students get to school. The section labeled <q>Bus</q> is 35% of the circle, and the section labeled <q>Walk</q> is 20% of the circle. How many more students take the bus than walk? <fillin mode="number" answer="36" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 15% of 240 is 36.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>That's the difference in percent. How many students is 15% of 240?</p></feedback></test>
+          <test><numcmp value="84"/><feedback><p>That's how many take the bus. The question asks how many <em>more</em>.</p></feedback></test>
+          <test><numcmp value="48"/><feedback><p>That's how many walk.</p></feedback></test>
+          <test><numcmp value="132"/><feedback><p>That's how many do one or the other. Subtract instead of adding.</p></feedback></test>
+          <feedback><p>Find the number of students in each section, and then compare them.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>35% of 240 is 84, and 20% of 240 is 48. The difference is 36.</p></solution>
+    </exercise>
+
+    <exercise label="boss10-praxis-remove">
+      <statement><p>The mean of six numbers is 15. One of the numbers, 20, is removed. What is the mean of the remaining five numbers?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>14</p></statement><feedback><p>Yes. The total was <m>6\times15=90</m>. Without the 20, it's 70, and <m>70\div5=14</m>.</p></feedback></choice>
+        <choice><statement><p>15</p></statement><feedback><p>The number that was removed was above the mean, so the mean has to go down.</p></feedback></choice>
+        <choice><statement><p>16</p></statement><feedback><p>Taking away a number that's above the mean can't raise the mean.</p></feedback></choice>
+        <choice><statement><p>18</p></statement><feedback><p>That's <m>90\div5</m>. The 20 has to come out of the total, too.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss10-praxis-display">
+      <statement><p>A teacher has 25 quiz scores between 41 and 98. The teacher wants a display that shows the shape of the distribution and also keeps every individual score. Which display is most appropriate?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A box plot</p></statement><feedback><p>A box plot keeps only five numbers.</p></feedback></choice>
+        <choice><statement><p>A histogram</p></statement><feedback><p>It shows the shape, but scores that fall in the same bin can't be told apart.</p></feedback></choice>
+        <choice><statement><p>A circle graph</p></statement><feedback><p>That's for the parts of a whole. It wouldn't show the shape or the individual scores.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A stem-and-leaf plot</p></statement><feedback><p>Yes. Each leaf is one score, and the rows of leaves show the shape.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss10-praxis-cause">
+      <statement><p>A school wants to find out whether a new math game improves students' fluency with facts. Which plan would provide the strongest evidence that the game causes an improvement?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Ask students who play the game whether they think it helps them</p></statement><feedback><p>Opinions are worth hearing, but there's nobody to compare with.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Randomly assign half of the students to play the game, and compare the gains of the two halves</p></statement><feedback><p>Yes. Random assignment makes the two groups alike in other ways, so a big difference in gains points to the game.</p></feedback></choice>
+        <choice><statement><p>Compare the students who chose to play the game with the students who chose not to</p></statement><feedback><p>Students who choose a math game may already like math. That's a lurking variable.</p></feedback></choice>
+        <choice><statement><p>Compare the scores of the fourth graders who play the game with those of third graders who don't</p></statement><feedback><p>Those groups are a year apart. Grade level could explain the whole difference.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss10-praxis-class">
+      <statement><p>Third graders want to know which game the students at their school like best for recess. Each child plans to ask three friends. Which suggestion from the teacher would most improve the data?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Ask six friends instead of three.</p></statement><feedback><p>More friends means more data, but they're still friends, probably in the same grade. The bias stays.</p></feedback></choice>
+        <choice><statement><p>Show the results in a circle graph instead of a bar graph.</p></statement><feedback><p>A new display can't fix the way the data were collected.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Draw 40 names at random from a list of everyone in the school, and ask those students.</p></statement><feedback><p>Yes. Every student in every grade has the same chance of being asked.</p></feedback></choice>
+        <choice><statement><p>Ask only students who play at recess every day.</p></statement><feedback><p>That leaves out some of the students they want to know about.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

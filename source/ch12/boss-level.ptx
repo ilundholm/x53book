@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-boss-12">
+  <title>Boss Level: One Snip</title>
+
+  <introduction>
+    <p>Get a few sheets of paper you don't need and a pair of scissors. You're going to fold a sheet, make <em>one</em> straight cut, and open it to find a perfect five-pointed star. Then you'll explain why it worked.</p>
+    <p>Set aside 30 to 45 minutes. You'll use angles, names of shapes, symmetry, coordinates and area, so nearly everything in this chapter gets a turn.</p>
+  </introduction>
+
+  <exploration xml:id="boss-one-snip" label="boss-one-snip">
+    <title>How much can one cut do?</title>
+    <introduction>
+      <p>There's one rule: after the folding, you get a single straight snip. Predict before you open. Use real paper first. The interactive is good for trying cuts quickly, and for folds that are hard to make.</p>
+      <figure xml:id="boss12-fig-snip">
+        <caption>One Snip</caption>
+        <interactive xml:id="boss12-int-snip" label="boss12-int-snip" iframe="widgets/one-snip.html" width="100%" aspect="3:4">
+          <shortdescription>Choose how many times to fold, aim one straight cut across the folded corner, and open the paper</shortdescription>
+          <static><p>Everything here can be done with paper, scissors and a protractor.</p></static>
+        </interactive>
+      </figure>
+    </introduction>
+    <task>
+      <title>Two folds</title>
+      <statement>
+        <p>Fold a sheet in half, and in half again the other way. Snip straight across the corner where the folds meet. Open the piece you cut off.</p>
+        <image source="img/ch12b-snip-steps.svg" width="88%"><shortdescription>A sheet folded in half, then in half again, then a dashed cut across the corner where the folds meet</shortdescription></image>
+        <p>What shape is it? Try some other cuts across the same corner. Which quadrilaterals can you get, and which can't you get? Why?</p>
+      </statement>
+      <hint><p>How many sides does your shape have? Which cut made each side?</p></hint>
+      <solution><p>It's always a rhombus. One snip went through four layers, so it made all four sides, and they're all the same length. If the snip makes <m>45^\circ</m> angles with the folds, the corners are <m>90^\circ</m> and the rhombus is a square. You can't get a rectangle with two different side lengths, or a kite that isn't a rhombus, because those have unequal sides. You also can't get a leaning parallelogram with unequal sides. Besides the side lengths, there's a second reason: the two creases are fold lines of the shape, and that parallelogram has none.</p></solution>
+    </task>
+    <task>
+      <title>One more fold</title>
+      <statement><p>Fold twice as before. Then fold once more, so that the two folded edges land on each other. You have 8 layers and a <m>45^\circ</m> point. Snip across it and open. Then find snips that give you (a) a regular octagon, (b) a square, and (c) a star with four points.</p></statement>
+      <hint><p>Look at one corner of the opened shape. The fold line cuts it in half. How does the corner compare with the angle you cut?</p></hint>
+      <solution>
+        <p>A corner of the opened shape sits on a fold line, and the two sides of the fold match. So each corner is <em>twice</em> the angle between the snip and the fold. Call the two angles <m>a</m> and <m>b</m>. The folded piece is a triangle with a <m>45^\circ</m> point, so <m>a+b=135^\circ</m>. When you open it, the corners take turns: <m>2a</m>, <m>2b</m>, <m>2a</m>, <m>2b</m>, and so on.</p>
+        <p>(a) For equal corners, <m>a=b=67.5^\circ</m>. The corners are <m>135^\circ</m>, and all 8 sides are equal, so the octagon is regular.</p>
+        <p>(b) Snip at <m>90^\circ</m> to one fold. Then <m>2b=180^\circ</m>, which is flat, so those four corners disappear. The other four are <m>2\times 45^\circ=90^\circ</m>.</p>
+        <p>(c) Make <m>b</m> more than <m>90^\circ</m>. Then <m>2b</m> is a reflex angle, which is a dent, and you have a star.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Plan the star</title>
+      <statement>
+        <p>For five points you need five fold lines. Fold a sheet in half. Mark a point on the fold, near the middle, and use a protractor to draw lines from it every <m>36^\circ</m>. Fold back and forth along them, like a fan, until you have a thin wedge with a <m>36^\circ</m> point.</p>
+        <image source="img/ch12b-five-folds.svg" width="88%"><shortdescription>A half sheet with its fold at the bottom. Four lines from the middle of the fold make five 36 degree angles.</shortdescription></image>
+        <p>In an evenly drawn five-pointed star, each tip is <m>36^\circ</m>. (You can check that with the driver in <xref ref="sec-turn-around" text="title"/>.) What angle should your snip make with each folded edge? Work it out <em>before</em> you cut. Then cut, close enough to the point that the snip goes through every layer.</p>
+      </statement>
+      <hint><p>The tip gets doubled when you open it. What do the three angles of the folded triangle add up to?</p></hint>
+      <solution><p>Each tip is twice the angle of the snip, so <m>a=36^\circ\div 2=18^\circ</m>. The folded triangle has a <m>36^\circ</m> point and an <m>18^\circ</m> angle, so the third angle is <m>180^\circ-36^\circ-18^\circ=126^\circ</m>. At the dents, the inside angle is <m>2\times 126^\circ=252^\circ</m>. Check with the angle sum for a polygon with 10 sides: <m>5\times 36+5\times 252=1440</m>, and <m>8\times 180=1440</m>, too.</p></solution>
+    </task>
+    <task>
+      <title>Just turn the scissors</title>
+      <statement><p>Keep the same five folds. Which snip gives a regular pentagon? Which gives a regular decagon? As the angle at the tip grows from <m>18^\circ</m> to <m>72^\circ</m>, what happens to the star?</p></statement>
+      <hint><p>A regular pentagon has 5 corners, but the snip makes 10. What has to happen to the other five?</p></hint>
+      <solution>
+        <p>Always, <m>a+b=180^\circ-36^\circ=144^\circ</m>. For the pentagon, five of the corners have to go flat, so <m>b=90^\circ</m> and <m>a=54^\circ</m>. The corners that are left are <m>108^\circ</m>, just right for a regular pentagon. For the decagon, all ten corners match, so <m>a=b=72^\circ</m>, and the corners are <m>144^\circ</m>.</p>
+        <image source="img/ch12b-five-family.svg" width="92%"><shortdescription>A five-pointed star, a regular decagon and a regular pentagon, each with five fold lines and one shaded wedge</shortdescription></image>
+        <p>As the tip angle grows, the star gets fatter, and its dents get shallower. At <m>54^\circ</m> the dents go flat, and the star has turned into a pentagon. After that they push outward, until at <m>72^\circ</m> you have a decagon. They're one family of shapes, and all you did was turn the scissors.</p>
+      </solution>
+    </task>
+    <task>
+      <title>Put it on the map</title>
+      <statement><p>Now draw a snip without scissors. Put the center of the paper at the origin. The fold lines are the two axes and the two slanted lines halfway between them (four fold lines in all). In the folded wedge, the snip goes from <m>(6, 0)</m> to <m>(2, 2)</m>. List the corners of the opened shape in order, plot it, and find its area.</p></statement>
+      <hint><p>Each fold line reflects the snip. What do reflections across the axes do to coordinates? What about reflections across the slanted lines?</p></hint>
+      <solution>
+        <p>Trading coordinates and changing signs gives every corner: <m>(6, 0)</m>, <m>(2, 2)</m>, <m>(0, 6)</m>, <m>(-2, 2)</m>, <m>(-6, 0)</m>, <m>(-2, -2)</m>, <m>(0, -6)</m> and <m>(2, -2)</m>. It's a star with four points.</p>
+        <image source="img/ch12b-star-map.svg" width="88%"><shortdescription>A four-pointed star on a coordinate plane with its four fold lines, and the triangle (0, 0), (6, 0), (2, 2) shaded</shortdescription></image>
+        <p>The star is made of 8 congruent triangles, one for each layer. The shaded one has corners <m>(0, 0)</m>, <m>(6, 0)</m> and <m>(2, 2)</m>. Put it in a 6 by 2 box and take away the two corners: <m>12-2-4=6</m>. So the star has an area of <m>8\times 6=48</m> square units. That's exactly one third of the 12 by 12 square around it.</p>
+      </solution>
+    </task>
+    <task>
+      <title><m>\star</m> The stubborn rectangle</title>
+      <statement><p>So far, every shape has had equal sides. Can you cut out a rectangle that <em>isn't</em> a square with one straight snip, somewhere in the middle of a sheet? Draw the rectangle first. Then look for folds that put all four of its sides on top of one line.</p></statement>
+      <hint><p>Start with the rectangle's two fold lines. Now only two edges are left, half of a long side and half of a short one, and they meet at a square corner. What fold would lay one along the other?</p></hint>
+      <solution>
+        <p>Center the rectangle on the sheet, and fold in half both ways. The rectangle's outline is now just two edges that meet at a corner. Fold through that corner, on the line that cuts its <m>90^\circ</m> angle in half. The upright edge swings around and lands along the level one. Now the whole outline lies on one straight line, so one snip gets all of it.</p>
+        <image source="img/ch12b-rect-snip.svg" width="90%"><shortdescription>A quarter sheet with a slanted fold through the rectangle's corner. After folding, the outline is one straight line.</shortdescription></image>
+      </solution>
+    </task>
+    <conclusion>
+      <p>The trick is always the same. Folding on a line that cuts an angle in half puts one side of the angle on top of the other. How far can you push it? In the late 1990s, Erik Demaine, Martin Demaine and Anna Lubiw proved that you can fold a sheet so that one straight cut makes <em>any</em> shape with straight sides. A swan is possible. So is the word SWAN, in straight-edged letters.</p>
+    </conclusion>
+  </exploration>
+
+  <subsection xml:id="boss-12-teach">
+    <title>Teach It</title>
+
+    <investigation xml:id="boss-12-teach-it" label="boss-12-teach-it">
+      <title>Ten minutes of shapes</title>
+      <introduction>
+        <p>Plan a 10-minute activity about shapes for a second-grade class. Second graders can fold, build and sort, and they love to be asked for a prediction. Most of them aren't ready for degrees. Start with one of these ideas, or with your own.</p>
+        <p><ul>
+          <li><p><em>What will it be?</em> Fold a sheet in half twice and snip the folded corner while everyone watches. Before you open it, each child draws a guess. Then they make their own.</p></li>
+          <li><p><em>Finish my half.</em> Partners sit on opposite sides of a strip of tape. One lays down a pattern block, and the other lays its mirror image. After ten blocks, they trade jobs.</p></li>
+          <li><p><em>Build it from triangles.</em> Give each pair 6 equilateral triangles. How many different shapes can they make with sides that match up? They name each one, or make up a name and describe it.</p></li>
+        </ul></p>
+      </introduction>
+      <task>
+        <statement><p>Write your plan: 2 minutes to launch it, 6 minutes to make things, and 2 minutes to talk. What will children predict? What will they have in their hands? What question will you end with?</p></statement>
+        <solution><p>Plans vary. A strong one has every child commit to a guess (a drawing works better than a raised hand), puts the materials in their hands within two minutes, and ends with a question about <em>why</em>, such as <q>I made only one cut. Where did four sides come from?</q> Have extra paper ready. The first cut often goes across the open corner instead of the folded one, and that's worth talking about, too.</p></solution>
+      </task>
+      <task>
+        <statement><p>Name two things you'll watch and listen for, and say what you'll do when you see them.</p></statement>
+        <solution>
+          <p>Here are some good ones:</p>
+          <p><ul>
+            <li><p>A child who calls the opened rhombus a <q>diamond.</q> Ask what they notice about its sides, and offer the name <em>rhombus</em> as another word to use.</p></li>
+            <li><p>A child who slides a block across the tape instead of flipping it. Have them set a small mirror on the tape and compare.</p></li>
+            <li><p>A child who says that a turned shape is a new shape. Cut out a second copy, and ask whether one can be made to cover the other.</p></li>
+            <li><p>A child who's finished in one minute. Ask, <q>Can you make one that's taller than it is wide? How did you know where to cut?</q></p></li>
+          </ul></p>
+        </solution>
+      </task>
+    </investigation>
+  </subsection>
+
+  <exercises xml:id="boss-12-mixed">
+    <title>Mixed Practice</title>
+
+    <exercise label="boss12-dodecagon">
+      <title>Twelve corners</title>
+      <statement><p>A clock tower has a floor in the shape of a regular dodecagon (12 sides). How many degrees do you turn at each corner if you walk around it? How big is each inside angle? What's the sum of all the inside angles?</p></statement>
+      <answer><p><m>30^\circ</m>; <m>150^\circ</m>; <m>1800^\circ</m></p></answer>
+      <solution><p>Twelve equal turns make one full turn, so each is <m>360^\circ\div 12=30^\circ</m>. The inside angle is the rest of the straight angle, <m>150^\circ</m>. The sum is <m>12\times 150^\circ=1800^\circ</m>, which agrees with <m>10\times 180^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-third-side">
+      <title>Tent poles</title>
+      <statement><p>Two sides of a triangular tent flap are 6 feet and 11 feet. The third side is a whole number of feet. How many possibilities are there? In how many of them is the triangle isosceles?</p></statement>
+      <answer><p>11 possibilities; 2 are isosceles</p></answer>
+      <solution><p>The third side has to be more than <m>11-6=5</m> and less than <m>11+6=17</m>, so it can be 6, 7, 8, and so on up to 16. That's 11 numbers. It's isosceles when the third side is 6 or 11.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-asn">
+      <title>Always, sometimes or never?</title>
+      <statement><p>Give a reason, or an example of each kind.</p><p><ol marker="(a)">
+        <li><p>A rhombus looks the same after a half turn.</p></li>
+        <li><p>A trapezoid has a line of symmetry.</p></li>
+        <li><p>A triangle has exactly two lines of symmetry.</p></li>
+        <li><p>A quadrilateral with four lines of symmetry is a square.</p></li>
+      </ol></p></statement>
+      <answer><p>(a) always; (b) sometimes; (c) never; (d) always</p></answer>
+      <solution><p>(a) Every rhombus is a parallelogram, and every parallelogram has a half turn.</p>
+      <p>(b) A square is a trapezoid (by our definition) and has four lines. A leaning parallelogram is a trapezoid with none.</p>
+      <p>(c) A fold line of a triangle goes through a corner and makes the two sides at that corner equal. With two fold lines, all three sides would be equal, and then there are three lines.</p>
+      <p>(d) The fold lines all cross at one point, and one corner reflected across all of them lands on every corner. So all the sides match and all the angles match, and a regular quadrilateral is a square.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-two-moves">
+      <title>Two moves make one</title>
+      <statement><p>A triangle has corners <m>(1, 1)</m>, <m>(5, 1)</m> and <m>(5, 4)</m>. Reflect it across the <m>y</m>-axis. Then give the result a half turn around the origin. Where are the corners now? What single move would have done the same thing?</p></statement>
+      <answer><p><m>(1, -1)</m>, <m>(5, -1)</m> and <m>(5, -4)</m>; a reflection across the <m>x</m>-axis</p></answer>
+      <solution><p>The reflection changes the sign of every <m>x</m>. The half turn changes both signs. So <m>x</m> changes twice and ends up where it began, and <m>y</m> changes once. Changing only the sign of <m>y</m> is a reflection across the <m>x</m>-axis.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-house">
+      <title>House on a grid</title>
+      <statement><p>Plot <m>(-3, 0)</m>, <m>(3, 0)</m>, <m>(3, 4)</m>, <m>(0, 7)</m> and <m>(-3, 4)</m>, and connect them in order. Name the shape by its sides. Find its line of symmetry and its area. Is it regular?</p></statement>
+      <answer><p>A pentagon, symmetric about the <m>y</m>-axis, with an area of 33 square units. It isn't regular.</p></answer>
+      <solution><p>Decompose it into a 6 by 4 rectangle (24 squares) and a triangle on top. The triangle is half of a 6 by 3 box: 9 squares. That's 33. The bottom is 6 long and an upright side is 4 long, so the sides aren't all equal. Its angles don't match either: there are square corners at the bottom.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-fair-split">
+      <title>Fair shares</title>
+      <statement><p>Split all seven tangram pieces into two groups that have equal areas. The two large triangles against everything else is one way. Find a different way, and use fractions to show that it's fair. Can you do it so that each group gets a large triangle?</p></statement>
+      <hint><p>Count in sixteenths: 4, 4, 2, 2, 2, 1, 1.</p></hint>
+      <solution><p>Each group needs 8 sixteenths. Give each person one large triangle (4). That leaves 2, 2, 2, 1 and 1 to split into two groups of 4. One person gets two of the 2s, and the other gets a 2 and both 1s. For example, a large triangle, the square and the parallelogram make <m>\tfrac4{16}+\tfrac2{16}+\tfrac2{16}=\tfrac12</m>, and a large triangle, the medium one and the two small ones make <m>\tfrac4{16}+\tfrac2{16}+\tfrac1{16}+\tfrac1{16}=\tfrac12</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-five-odd">
+      <title>Five is odd</title>
+      <statement><p>A fourth grader says, <q>A regular pentagon can't have a line of symmetry, because you can't split five corners into two equal groups.</q> What's good about this reasoning? What did the student miss? Write a question that would help. Then use the student's idea to explain something that a regular pentagon really <em>can't</em> have.</p></statement>
+      <solution><p>The student is reasoning from a fact about numbers instead of from looks, and it's true that five corners don't split evenly. What's missing is that a corner can sit <em>on</em> the fold, and then only four are left to split. Ask, <q>Could the fold go through one of the corners?</q> The student's idea does show that a regular pentagon can't have a <em>half turn</em>. A half turn pairs up the corners, each with the one opposite, and a corner can't be its own partner, because only the center stays put. So there would have to be an even number of corners.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-lopsided">
+      <title><m>\star</m> Three folds</title>
+      <statement><p>With three fold lines through one point, evenly spaced, the folded wedge has a <m>60^\circ</m> point. Find the two angles of the snip that makes each of these: a regular hexagon, an equilateral triangle, and a star with three points. Then explain why, with three folds, you can never open the paper to a square.</p></statement>
+      <hint><p>The two angles add up to <m>120^\circ</m>, and each corner is twice one of them.</p></hint>
+      <solution><p>Regular hexagon: <m>60^\circ</m> and <m>60^\circ</m>, for corners of <m>120^\circ</m>. Equilateral triangle: <m>90^\circ</m> and <m>30^\circ</m>. Three corners go flat, and the other three are <m>60^\circ</m>. Three-pointed star: any snip with one angle over <m>90^\circ</m>, such as <m>100^\circ</m> and <m>20^\circ</m>. As for the square: the snip makes 6 equal sides, and they join into straight ones only at a flat corner. The corners take turns, so either none, or exactly three of them, are flat. That leaves 6 sides or 3, and never 4.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="boss-12-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="boss12-praxis-angles">
+      <statement><p>In a triangle, the second angle is twice the first, and the third angle is <m>30^\circ</m>. How many degrees is the first angle? <fillin mode="number" answer="50" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The angles are <m>50^\circ</m>, <m>100^\circ</m> and <m>30^\circ</m>.</p></feedback></test>
+          <test><numcmp value="100"/><feedback><p>That's the second angle. The question asks for the first.</p></feedback></test>
+          <test><numcmp value="75"/><feedback><p>You split the remaining <m>150^\circ</m> into two equal parts. One of the angles is twice as big as the other.</p></feedback></test>
+          <test><numcmp value="60"/><feedback><p>It looks as if you split all <m>180^\circ</m> into three parts. Take away the <m>30^\circ</m> first.</p></feedback></test>
+          <feedback><p>Not yet. How many degrees do the first two angles share?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The first two share <m>180^\circ-30^\circ=150^\circ</m>. That's three equal parts, one for the first angle and two for the second, so the first is <m>50^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-praxis-both">
+      <statement><p>Which pair of properties can a single triangle have?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Equilateral and right</p></statement><feedback><p>All three angles of an equilateral triangle are <m>60^\circ</m>.</p></feedback></choice>
+        <choice><statement><p>Right and obtuse</p></statement><feedback><p>Those two angles alone would add up to more than <m>180^\circ</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Isosceles and obtuse</p></statement><feedback><p>Yes. Angles of <m>120^\circ</m>, <m>30^\circ</m> and <m>30^\circ</m> will do it.</p></feedback></choice>
+        <choice><statement><p>Scalene and equilateral</p></statement><feedback><p>Scalene means that no sides are equal.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss12-praxis-names">
+      <statement><p>A quadrilateral has exactly two lines of symmetry, and both of them go through its vertices. Which is the best name for the quadrilateral?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>Rhombus</p></statement><feedback><p>Yes. Both diagonals are fold lines, so all four sides are equal. With only two lines, it isn't a square.</p></feedback></choice>
+        <choice><statement><p>Rectangle</p></statement><feedback><p>A rectangle that isn't a square also has two, but they go through the middles of its sides.</p></feedback></choice>
+        <choice><statement><p>Square</p></statement><feedback><p>A square has four lines of symmetry.</p></feedback></choice>
+        <choice><statement><p>Parallelogram</p></statement><feedback><p>It is one, but most parallelograms have no lines of symmetry. A more exact name fits.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss12-praxis-vertex">
+      <statement><p>Three vertices of parallelogram <m>PQRS</m> are <m>P(-4, -1)</m>, <m>Q(1, -1)</m> and <m>R(3, 3)</m>. What are the coordinates of <m>S</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>(-4, 3)</m></p></statement><feedback><p>That's directly above <m>P</m>. Side <m>QR</m> leans to the right, so side <m>PS</m> has to lean the same way.</p></feedback></choice>
+        <choice><statement><p><m>(-6, 3)</m></p></statement><feedback><p>From <m>Q</m> to <m>R</m> you go 2 to the <em>right</em> and 4 up. Do the same thing from <m>P</m>.</p></feedback></choice>
+        <choice><statement><p><m>(8, 3)</m></p></statement><feedback><p>That makes a parallelogram, but with its vertices in the wrong order. <m>S</m> has to be connected to both <m>R</m> and <m>P</m>.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(-2, 3)</m></p></statement><feedback><p>Yes. From <m>P</m>, go 2 right and 4 up, the same as from <m>Q</m> to <m>R</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="boss12-praxis-octagon">
+      <statement><p>A regular octagon is folded along a line of symmetry that goes through two opposite vertices. How many sides does the resulting shape have, counting the fold as a side? <fillin mode="number" answer="5" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 4 sides of the octagon and the fold.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>That's half of the octagon's sides. The fold is an edge of the new shape, too.</p></feedback></test>
+          <test><numcmp value="6"/><feedback><p>That's what you'd get from a fold through the middles of two opposite sides. This one goes through vertices.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>When you fold it, pairs of sides land on each other. How many are left to see?</p></feedback></test>
+          <feedback><p>Not yet. Sketch an octagon and draw the fold from vertex to vertex.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The fold line goes through two vertices, with 4 sides on each half. After folding, you see those 4 sides and the fold: a pentagon.</p></solution>
+    </exercise>
+
+    <exercise label="boss12-praxis-class">
+      <statement><p>A student covers a hexagon with 2 trapezoids and says that a trapezoid is <m>\tfrac12</m> of the hexagon. Then the student covers the same hexagon with 1 trapezoid and 3 triangles and says, <q>Now the trapezoid is <m>\tfrac14</m>, because there are 4 pieces.</q> Which question would best help?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>How many sides does a trapezoid have?</q></p></statement><feedback><p>The student may know that already, and it doesn't lead back to the size of the piece.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>Did the trapezoid's share of the hexagon change when you traded the other pieces?</q></p></statement><feedback><p>Yes. The trapezoid still covers the same half. The student is counting pieces that aren't equal in size.</p></feedback></choice>
+        <choice><statement><p><q>Can you cover the hexagon with 6 triangles?</q></p></statement><feedback><p>That's a good next activity, but it doesn't make the student look at the trapezoid again.</p></feedback></choice>
+        <choice><statement><p><q>Is <m>\tfrac14</m> more or less than <m>\tfrac12</m>?</q></p></statement><feedback><p>Comparing the numbers won't show the student why <m>\tfrac14</m> is the wrong name for this piece.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

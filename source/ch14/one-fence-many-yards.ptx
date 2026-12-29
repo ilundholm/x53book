@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-one-fence-many-yards">
+  <title>One Fence, Many Yards</title>
+
+  <introduction>
+    <p>You have 40 feet of fence, a big empty field, and a dog named Biscuit. Your roommate says, <q>Any rectangle is fine. Forty feet of fence is forty feet of fence.</q></p>
+    <p>Biscuit would like you to look into it.</p>
+  </introduction>
+
+  <subsection xml:id="one-fence-play">
+    <title>Play</title>
+
+    <exploration xml:id="ofy-play-yard" label="ofy-play-yard">
+      <title>A yard for Biscuit</title>
+      <introduction>
+        <p>Drag the corner of the yard. While the fence is locked, every yard you make uses all 40 feet of it. The strip at the bottom shows the fence unrolled into a straight line.</p>
+        <figure xml:id="ofy-fig-yard">
+          <caption>A Yard for Biscuit</caption>
+          <interactive xml:id="ofy-int-yard" label="ofy-int-yard" iframe="widgets/one-fence-many-yards.html" width="100%" aspect="3:4">
+            <shortdescription>Drag the corner of a rectangular yard while either its 40 feet of fence or its area of 36 square feet stays the same</shortdescription>
+            <static>
+              <p>Tie the ends of a string together so that the loop is 40 centimeters around. On centimeter grid paper, stretch it over four fingers to make different rectangles, and write down the length, width and area of each one. Then cut out 36 paper squares, make every rectangle you can that uses all 36, and find the distance around each one.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you drag anything, guess: which yard gives Biscuit the most room, and how many square feet is it? What's the worst yard you can make? Then try it.</p></statement>
+        <answer><p>The best is 10 by 10, with 100 square feet. The worst one here is 19.5 by 0.5, with less than 10 square feet. (An even thinner one would be worse.)</p></answer>
+      </task>
+      <task>
+        <statement><p>The corner leaves a trail of marks. What shape is the trail? Why?</p></statement>
+        <hint><p>What do the length and the width always add up to?</p></hint>
+        <answer><p>It's a straight line. The length and the width always add up to 20, half of the fence. So each foot the yard gets longer, it gets a foot narrower.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now lock the area. Every yard has 36 square feet, and the fence changes. Which yard needs the least fence? How much fence could you be talked into buying for a 36-square-foot yard?</p></statement>
+        <answer><p>The 6 by 6 yard needs the least, 24 feet. There's no limit on the most. Make the yard thinner, and it needs more.</p></answer>
+      </task>
+      <task>
+        <statement><p>Leave both trails on the screen. They cross in two places. What's true about the yards at the crossings?</p></statement>
+        <answer><p>They're the yards that are on both lists: 40 feet of fence and 36 square feet. They're 18 by 2 and 2 by 18.</p></answer>
+      </task>
+      <task>
+        <statement><p>Find two yards so that the first one has <em>more</em> fence and <em>less</em> room than the second.</p></statement>
+        <answer><p>There are many. A 19 by 1 yard takes 40 feet of fence and has 19 square feet. A 6 by 6 yard takes 24 feet and has 36.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="one-fence-more">
+    <title>Does more fence mean more room?</title>
+
+    <p>It feels like it should. If you build a bigger yard, you usually buy more fence. But the two numbers are measuring different things.</p>
+
+    <definition xml:id="ofy-def-perimeter">
+      <title>Perimeter</title>
+      <statement>
+        <p><idx>perimeter</idx>The <term>perimeter</term> of a flat shape is the distance around its edge. It's a length, so it's measured in units like feet or centimeters. For a polygon, add up the lengths of all the sides.</p>
+      </statement>
+    </definition>
+
+    <p>Perimeter is a length, like fence, trim or ribbon. Area is a covering, like grass, paint or carpet. For a rectangle that's <m>\ell</m> long and <m>w</m> wide, walking around takes you along each length twice and each width twice, so
+      <md>P=2\ell+2w=2(\ell+w).</md></p>
+
+    <p>Knowing one of the numbers doesn't tell you the other. With 40 feet of fence, the area can be 100 square feet, or 36, or 1. And with an area of 36 square feet, the fence can be as long as you like. Make the yard half a mile long and about a sixth of an inch wide. It still has an area of 36 square feet, and it needs more than a mile of fence. Biscuit will not be using it.</p>
+
+    <p>This is worth knowing outside of the yard. Somebody who tells you the distance around a lake, a forest or a city hasn't told you how big it is.</p>
+  </subsection>
+
+  <subsection xml:id="one-fence-square">
+    <title>Why does the square win?</title>
+
+    <p>You found that 10 by 10 beats every other rectangle you tried. But you can't try them all. So take any other yard with the same fence, get out some scissors, and see what's missing. Here's 13 by 7.</p>
+
+    <figure xml:id="ofy-fig-square">
+      <caption>Cut 3 feet off the end of the 13 by 7 yard, turn the strip, and lay it across the top.</caption>
+      <image source="img/ch14-square-wins.svg" width="100%">
+        <shortdescription>A 13 by 7 rectangle cut into 10 by 7 and 3 by 7, then stacked to nearly fill a 10 by 10 square, with a 3 by 3 hole</shortdescription>
+      </image>
+    </figure>
+
+    <p>The pieces almost make the 10 by 10 square. They leave a 3 by 3 hole. So the 13 by 7 yard has 9 square feet less than the square: <m>13\times 7=91</m>, and <m>100-9=91</m>.</p>
+
+    <theorem xml:id="ofy-thm-square">
+      <title>The best rectangle</title>
+      <statement><p>Of all the rectangles with the same perimeter, the square has the greatest area.</p></statement>
+      <proof>
+        <p>Take a rectangle that isn't a square, and the square with the same perimeter. The length and the width of the rectangle have the same total as two sides of the square. So if the rectangle is longer than the square by some amount, it's narrower by the same amount. Call that amount <m>x</m>. (In the picture, it's 3.)</p>
+        <p>Cut a strip <m>x</m> wide off the end of the rectangle. What's left is just as long as the square, and falls short of the top by <m>x</m>. Turn the strip and lay it in that space. It's the right height, but its length is the rectangle's width, which is <m>x</m> less than a side of the square. So it leaves an empty corner that's <m>x</m> by <m>x</m>.</p>
+        <p>Moving pieces doesn't change area. So the rectangle's area is less than the square's by exactly <m>x\times x</m>.</p>
+      </proof>
+    </theorem>
+
+    <p>The proof tells you more than the theorem does. A yard that's off by 1 foot (11 by 9) loses only 1 square foot. A yard that's off by 9 feet (19 by 1) loses 81. Being a little off barely matters. Being way off matters a lot.</p>
+
+    <p>What if the yard doesn't have to be a rectangle? Then you can do better than 100. Bend the 40 feet of fence into a circle, and Biscuit gets about 127 square feet. You'll see how to work that out in <xref ref="sec-unrolling-a-circle" text="title"/>.</p>
+  </subsection>
+
+  <subsection xml:id="one-fence-bites">
+    <title>What does a bite do to the fence?</title>
+
+    <exploration xml:id="ofy-play-bites" label="ofy-play-bites">
+      <title>Two bites</title>
+      <introduction>
+        <p>Both of these yards started out 10 feet by 6 feet. Then a neighbor's shed took a bite out of each one. The bites are the same size.</p>
+        <figure xml:id="ofy-fig-bites">
+          <caption>One bite at a corner, one bite along a side</caption>
+          <image source="img/ch14-bites.svg" width="100%">
+            <shortdescription>Two 10 by 6 yards. B is missing a 3 by 2 corner. C is missing a 3 by 2 notch in the middle of its top side.</shortdescription>
+          </image>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Predict first. Compared with the full rectangle, does Yard B need more fence, less fence, or the same? What about Yard C?</p></statement>
+      </task>
+      <task>
+        <statement><p>Work out the perimeter and the area of the full rectangle, Yard B and Yard C. Some side lengths aren't marked, so you'll have to figure them out.</p></statement>
+        <hint><p>In Yard B, the top is <m>10-3</m> feet long, and the right side is <m>6-2</m> feet.</p></hint>
+        <answer><p>Full rectangle: 32 feet around, 60 square feet. Yard B: 32 feet, 54 square feet. Yard C: 36 feet, 54 square feet.</p></answer>
+      </task>
+      <task>
+        <statement><p>How could you have found those perimeters without adding up six or eight sides?</p></statement>
+        <hint><p>Imagine sliding the sides of the bite outward.</p></hint>
+      </task>
+    </exploration>
+
+    <figure xml:id="ofy-fig-slide">
+      <caption>Slide the sides of each bite out to where the edge used to be.</caption>
+      <image source="img/ch14-slide.svg" width="100%">
+        <shortdescription>In yard B both sides of the bite slide out to complete the rectangle. In yard C one slides up and two sides are left over.</shortdescription>
+      </image>
+    </figure>
+
+    <p>In Yard B, the two sides of the bite slide out and land exactly where the corner used to be. The fence took a different route, but it's the same length. In Yard C, the bottom of the bite slides up to fill the gap in the top. The two walls of the bite have nowhere to go. They're extra: <m>32+2+2=36</m>.</p>
+
+    <p>Both bites took away area, and neither one saved any fence. The one along the side even cost more. That's why a rocky coast full of inlets has so much shoreline.</p>
+
+    <example xml:id="ofy-ex-missing">
+      <title>Finding the sides nobody marked</title>
+      <statement>
+        <p>All the corners in this shape are right angles. Find its perimeter and its area.</p>
+        <image source="img/ch14-missing.svg" width="90%"><shortdescription>A 15 by 9 foot shape with a notch in the top that is 6 feet wide and 4 feet deep</shortdescription></image>
+      </statement>
+      <solution>
+        <p>Nobody tells you how the top is split up on the two sides of the notch. You don't need to know. The level parts at the top, including the bottom of the notch, add up to the length of the bottom, 15 feet. The outside walls are 9 feet each, and the notch adds two walls of 4 feet:
+          <md>15+15+9+9+4+4=56\text{ feet}.</md></p>
+        <p>The area is the full rectangle without the notch:
+          <md>15\times 9-6\times 4=135-24=111.</md>
+          That's 111 square feet.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="one-fence-double">
+    <title>What happens when you double it?</title>
+
+    <p>Start with a 3 by 2 yard. Double the length only. Then double both sides.</p>
+
+    <figure xml:id="ofy-fig-double">
+      <caption>One yard, two copies, four copies</caption>
+      <image source="img/ch14-double.svg" width="100%">
+        <shortdescription>A 3 by 2 rectangle, a 6 by 2 rectangle made of two copies, and a 6 by 4 rectangle made of four copies</shortdescription>
+      </image>
+    </figure>
+
+    <table xml:id="ofy-table-double">
+      <title>What doubling does</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Yard</cell><cell>Perimeter</cell><cell>Area</cell></row>
+        <row><cell>3 by 2</cell><cell>10</cell><cell>6</cell></row>
+        <row><cell>6 by 2</cell><cell>16</cell><cell>12</cell></row>
+        <row><cell>6 by 4</cell><cell>20</cell><cell>24</cell></row>
+      </tabular>
+    </table>
+
+    <p>When both sides double, every piece of fence is twice as long, so the perimeter doubles. But the area is <em>four</em> times as much. You can see why in the picture: the big yard is 2 rows of 2 copies.</p>
+
+    <p>When only the length doubles, you get 2 copies side by side, so the area doubles. The perimeter goes up, but it doesn't double, because the fence between the copies isn't needed.</p>
+
+    <principle xml:id="ofy-prin-scale">
+      <title>Changing the sides of a rectangle</title>
+      <statement>
+        <p><ul>
+          <li><p>Multiply <em>both</em> sides by <m>k</m>, and the perimeter is multiplied by <m>k</m>, but the area is multiplied by <m>k\times k</m>.</p></li>
+          <li><p>Multiply only <em>one</em> side by <m>k</m>, and the area is multiplied by <m>k</m>. For the perimeter, there's no such rule. You have to work it out.</p></li>
+        </ul></p>
+      </statement>
+    </principle>
+
+    <p>It works for fractions, too. Half as long and half as wide means one fourth of the area. In <xref ref="sec-twice-as-big" text="title"/>, you'll see what this does to giants.</p>
+  </subsection>
+
+  <subsection xml:id="one-fence-lens">
+    <title>Teacher's Lens</title>
+    <p>Perimeter and area often get taught in the same week, as two formulas for the same rectangle. No wonder they get tangled. Children need to feel the difference between going around something and covering it before they calculate either one.</p>
+
+    <activity xml:id="ofy-lens-around" label="ofy-lens-around">
+      <title>Around or inside?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo finds the perimeter of the notched shape in the example above. He writes <m>15+9+6+4=34</m>.</p></stack>
+          </sidebyside>
+          <p>What did Milo do? What could he do with his finger, or a toy car, that would help?</p>
+        </statement>
+        <solution><p>He added every number he could see. He knows that perimeter means adding lengths, but he's reading the labels instead of the shape. Have him put a finger on one corner and trace all the way around until he's back, saying the length of each side out loud as he goes. He'll get to a side with no number, and that's the moment to stop and ask, <q>How could we figure out how long this one is?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada says, <q>If one yard fits inside of another yard, then the inside one has less area. And it needs less fence, too.</q></p></stack>
+          </sidebyside>
+          <p>Is Ada right? Test her idea with rectangles. Then try to break it.</p>
+        </statement>
+        <solution><p>The first part is always true. The outside yard has everything the inside one has, plus some more. The second part is true when both yards are rectangles with their sides lined up, because the inside one can't be longer or wider. But it isn't true for every shape. Take a rectangle that's 10 by 5, inside a 10 by 6 yard. Cut deep, thin bites into its top, so that it looks like a comb. Four bites that are 1 foot wide and 4 feet deep add <m>4\times 8=32</m> feet of fence, for 62 in all. The yard around it needs only 32. Ada asked a great question: when does a rule that works for some shapes work for all of them?</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>The class is painting a bigger copy of a mural, twice as long and twice as wide. Theo says, <q>So we need twice as much paint.</q></p></stack>
+          </sidebyside>
+          <p>Why does that sound right? What would you do in the next two minutes, with a few sheets of paper?</p>
+        </statement>
+        <solution><p>Everything he can see about the mural has doubled, so doubling the paint seems natural. And if they were putting tape around the edge, he'd be right. Hold up one sheet of paper as the small mural. Ask Theo to build one that's twice as long and twice as wide out of matching sheets. He'll need four. Then ask, <q>What do we need four times as much of? What do we need only twice as much of?</q></p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="one-fence-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ofy-check-lost">
+      <title>How much did it lose?</title>
+      <statement><p>A square garden is 12 feet on each side. A 17 by 7 garden uses the same amount of fence. How many square feet <em>less</em> does it have? Try to answer without finding either area. <fillin mode="number" answer="25" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. It's 5 feet too long and 5 feet too narrow, so it's missing a 5 by 5 corner.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That's how far off it is from the square. What <em>shape</em> is the hole that's left?</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's the difference between 17 and 7. Compare each side with the square's side, 12.</p></feedback></test>
+          <test><numcmp value="119"/><feedback><p>That's the area of the 17 by 7 garden. How much less than the square is it?</p></feedback></test>
+          <test><numcmp value="0"/><feedback><p>They use the same fence, but do they have the same area?</p></feedback></test>
+          <feedback><p>Not yet. How much longer than 12 is the garden, and how much narrower?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The garden is off by 5 feet each way, so it has <m>5\times 5=25</m> square feet less. Check: <m>12\times 12-17\times 7=144-119=25</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-check-changes">
+      <title>What happens to each one?</title>
+      <statement><p>Match each change to a rectangle with what it does.</p></statement>
+      <cardsort>
+        <match><premise>Cut a small square out of a corner</premise><response order="3">less area, same perimeter</response></match>
+        <match><premise>Cut a small square notch into the middle of a side</premise><response order="1">less area, more perimeter</response></match>
+        <match><premise>Change a 12 by 4 rectangle into an 11 by 5 one</premise><response order="2">more area, same perimeter</response></match>
+        <match><premise>Double both sides</premise><response order="5">4 times the area, twice the perimeter</response></match>
+        <match><premise>Double only the length</premise><response order="4">twice the area, less than twice the perimeter</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="ofy-check-twins">
+      <title>Twins?</title>
+      <statement correct="no"><p>True or false: if two shapes have the same perimeter <em>and</em> the same area, then they must be the same shape.</p></statement>
+      <feedback><p>It's false. Take two 10 by 6 rectangles. Cut a 3 by 2 bite out of a corner of one, and a 2 by 3 bite out of a corner of the other. Both shapes have a perimeter of 32 and an area of 54, but they don't match.</p></feedback>
+    </exercise>
+
+    <exercise label="ofy-check-counter">
+      <title>Prove them wrong</title>
+      <statement><p>Someone online claims, <q>The rectangle with the longer perimeter always has the bigger area.</q> Which pair of rectangles proves that this is wrong?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>4 by 3 and 6 by 5</p></statement><feedback><p>The second one has a longer perimeter <em>and</em> a bigger area. This pair agrees with the claim, so it can't disprove it.</p></feedback></choice>
+        <choice><statement><p>8 by 2 and 7 by 3</p></statement><feedback><p>These have the same perimeter, 20. The claim only talks about pairs where one perimeter is longer.</p></feedback></choice>
+        <choice correct="yes"><statement><p>10 by 1 and 4 by 4</p></statement><feedback><p>Yes. The first has the longer perimeter, 22 compared with 16, but the smaller area, 10 compared with 16.</p></feedback></choice>
+        <choice><statement><p>9 by 4 and 5 by 4</p></statement><feedback><p>The first one wins both ways, so this pair fits the claim. Look for one that breaks it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ofy-check-notch">
+      <title>Walk around it</title>
+      <statement><p>A rectangular patio is 20 feet by 12 feet. A flower bed is cut into the middle of one long side. The flower bed is 5 feet wide and goes 3 feet into the patio. What's the perimeter of the patio now, in feet? <fillin mode="number" answer="70" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The full rectangle is 64 feet around, and the notch adds two walls of 3 feet.</p></feedback></test>
+          <test><numcmp value="64"/><feedback><p>That's the full rectangle. It would still be right if the bite were at a corner. What's extra here?</p></feedback></test>
+          <test><numcmp value="67"/><feedback><p>The notch has two walls that are 3 feet long.</p></feedback></test>
+          <test><numcmp value="75"/><feedback><p>You added all three sides of the notch. But 5 feet of the long side disappeared when it was cut.</p></feedback></test>
+          <test><numcmp value="225"/><feedback><p>That's the area. This question asks how far it is around the patio.</p></feedback></test>
+          <feedback><p>Not yet. Sketch it, and trace all the way around with a finger.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The full rectangle has a perimeter of <m>2(20+12)=64</m> feet. The bottom of the notch replaces the 5 feet that were cut away, and the two walls are extra: <m>64+3+3=70</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-check-triple">
+      <title>Three times as big?</title>
+      <statement><p>You enlarge a photo so that it's 3 times as long and 3 times as wide. Which of these are 3 times as much as before? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>The length of ribbon that goes around the edge</p></statement><feedback><p>Yes. Every side is 3 times as long, so the total is, too.</p></feedback></choice>
+        <choice><statement><p>The amount of paper it's printed on</p></statement><feedback><p>That's area. It's 3 rows of 3 copies, so it's 9 times as much.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The distance from corner to opposite corner</p></statement><feedback><p>Yes. This is a length, and every length in the photo is 3 times as long.</p></feedback></choice>
+        <choice><statement><p>The amount of glass that covers it</p></statement><feedback><p>Glass covers the whole photo, so this is area. It's 9 times as much.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="one-fence-practice">
+    <title>Practice</title>
+
+    <exercise label="ofy-missing-side">
+      <statement><p>(a) A rug has an area of 42 square feet, and it's <m>3\tfrac12</m> feet wide. How long is it? How much fringe would go all the way around?</p>
+      <p>(b) A different rug takes 42 feet of fringe, and it's <m>8\tfrac12</m> feet wide. How long is it? What's its area?</p></statement>
+      <answer><p>(a) 12 feet long, 31 feet of fringe.</p>
+      <p>(b) <m>12\tfrac12</m> feet long, <m>106\tfrac14</m> square feet</p></answer>
+      <solution><p>(a) <m>42\div 3\tfrac12=12</m> feet, and <m>2(12+3\tfrac12)=31</m> feet.</p>
+      <p>(b) The length and the width make half of the fringe: <m>21-8\tfrac12=12\tfrac12</m> feet. The area is <m>12\tfrac12\times 8\tfrac12=\tfrac{25}2\times\tfrac{17}2=\tfrac{425}4=106\tfrac14</m> square feet.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-list">
+      <statement><p>List every rectangle that has whole-number sides and a perimeter of 22 units. Put them in order and find their areas. By how much does the area go up each time? Explain the pattern in those jumps, with a picture or in words.</p></statement>
+      <hint><p>To go from 9 by 2 to 8 by 3, what do you take off? What do you add on?</p></hint>
+      <solution><p>10 by 1, 9 by 2, 8 by 3, 7 by 4 and 6 by 5. The areas are 10, 18, 24, 28 and 30, so the jumps are 8, 6, 4 and 2. To get from 9 by 2 to 8 by 3, take a strip of 2 squares off the end, which leaves 8 by 2, and add a row of 8. That's a gain of <m>8-2=6</m>. Each time, the strip you remove is 1 longer and the row you add is 1 shorter, so the gain shrinks by 2. When the sides are nearly equal, there's almost nothing left to gain.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-stairs">
+      <statement>
+        <p>All the corners here are right angles. The steps aren't the same size, and only two lengths are marked.</p>
+        <p>(a) Can you find the perimeter?</p>
+        <p>(b) Can you find the area? For each one, find it or explain why you can't.</p>
+        <image source="img/ch14-stairs.svg" width="88%"><shortdescription>A staircase shape 12 feet along the bottom and 8 feet up the left side, with four uneven steps going down to the right</shortdescription></image>
+      </statement>
+      <hint><p>Slide all the flat parts of the steps up to the top. Slide all the upright parts to the right.</p></hint>
+      <solution><p>(a) Yes. The flat parts add up to 12 feet and the upright parts add up to 8 feet, whatever sizes the steps are. So the perimeter is <m>12+12+8+8=40</m> feet.</p>
+      <p>(b) No. If you moved one step in or out, the area would change, but the two marked lengths wouldn't. So those two numbers can't tell you the area. All you know is that it's less than <m>12\times 8=96</m> square feet.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-ten-squares">
+      <statement><p>On grid paper, join 10 squares together. (Squares that touch have to share a whole side.) Draw one arrangement with the longest perimeter you can find, and one with the shortest. What does each shared side do to the perimeter?</p></statement>
+      <hint><p>Ten separate squares have 40 sides in all.</p></hint>
+      <solution><p>Each time two squares share a side, that side disappears from the outline twice, once for each square. So the perimeter is <m>40-2\times(\text{shared sides})</m>. To connect 10 squares, you need at least 9 shared sides, so the longest perimeter is <m>40-18=22</m>. A row of 10 does it, and so do lots of twisty shapes. For the shortest, pack them tightly. A 5 by 2 rectangle has a perimeter of 14, and so does a 3 by 3 square with one more attached. You can't do better than 14. Draw the smallest box around the shape. The shape's perimeter is at least as long as the box's, by the sliding idea. And the box needs a perimeter of 14 or more, because the best box with a perimeter of 12 is 3 by 3, which holds only 9 squares.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-same-sixteen">
+      <statement><p>Naomi, a fourth grader, measures a square sandbox that's 4 feet on each side, and writes, <q>The perimeter is 16 and the area is 16. They're equal!</q> What would you say about this discovery? What happens if you measure the same sandbox in inches?</p></statement>
+      <solution><p>The calculations are right, and the matching number is worth noticing. But 16 feet and 16 square feet can't be equal, any more than 16 minutes and 16 miles can. One goes around the box and the other covers it. In inches, the sandbox is 48 on each side, so the perimeter is 192 inches and the area is 2304 square inches. The box didn't change, but the <q>equal</q> numbers did. So they were never a fact about the sandbox, only about the unit. Ask Naomi to label each 16 with what it's counting.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-frame">
+      <statement><p>A print shop charges by the inch for the wood frame around a photo, and by the square inch for the glass. For a 6 by 4 inch photo, the frame costs $5 and the glass costs $3. At the same rates, what would each one cost for an 18 by 12 inch print?</p></statement>
+      <answer><p>$15 for the frame and $27 for the glass</p></answer>
+      <solution><p>Each side is 3 times as long. The frame goes around, so it's 3 times as much: $15. The glass covers, so it's <m>3\times 3=9</m> times as much: $27. You can check with perimeters of 20 and 60 inches, and areas of 24 and 216 square inches.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-long-yard">
+      <statement><p>Pundit Pat says, <q>I once saw a yard of only 36 square feet that took 1000 feet of fence.</q> Could it be true? Find the length and width of a yard like that, or explain why there isn't one. Is there a <em>longest</em> fence for that area?</p></statement>
+      <hint><p>What if the yard were 500 feet long?</p></hint>
+      <solution><p>Pat could be telling the truth. Make the yard 500 feet long. The width has to be <m>36\div 500=0.072</m> feet, a little less than an inch. The perimeter is <m>2(500+0.072)=1000.144</m> feet. There's no longest fence because you can always double the length and cut the width in half. The area stays 36 square feet, and the two long sides of the new yard are already longer than the whole old fence. Whatever perimeter someone names, a long enough yard beats it.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-class-task">
+      <statement><p>You're planning a fourth-grade lesson. Which task would you choose, and why?</p>
+        <p><ul>
+          <li><p>Task 1: Find the perimeter and the area of an 8 by 3 rectangle.</p></li>
+          <li><p>Task 2: A rectangle has a perimeter of 22. What could its area be?</p></li>
+        </ul></p>
+        <p>Name one thing you'd learn about your students from each task.</p>
+      </statement>
+      <solution><p>Task 1 tells you quickly whether students can carry out both calculations, and whether they mix them up (24 for the perimeter, or 22 for the area). It has one right answer for each part, and it's over in a minute. Task 2 has five whole-number answers, so everyone can start and nobody's finished right away. Students have to work backward from the perimeter, and they run into the big idea on their own: the same perimeter can go with different areas. You'll learn who thinks there must be only one answer, and who looks for a system. Both have a place, but if you only have time for one, Task 2 gives students more to talk about.</p></solution>
+    </exercise>
+
+    <exercise label="ofy-barn">
+      <title><m>\star</m> Borrow a wall</title>
+      <statement><p>You still have 40 feet of fence, but now you can use a long, straight wall as one side of the yard. The other three sides are fence. What's the greatest area a rectangular yard can have? Prove it. (There's a way to do it with no new calculation, if you hold up a mirror.)</p></statement>
+      <hint><p>Imagine that the wall is a mirror. You'd see your yard and its reflection, making one bigger rectangle. How much fence would that rectangle seem to have?</p></hint>
+      <solution>
+        <p>Let the wall be a mirror. The yard and its reflection make one large rectangle, and its fence is the real 40 feet and the reflected 40 feet, 80 feet in all.</p>
+        <image source="img/ch14-barn.svg" width="80%"><shortdescription>A yard twice as long as it is wide against a wall, with its mirror image dashed above, making a square</shortdescription></image>
+        <p>The real yard is always half of the large rectangle, so to make the yard as big as possible, make the large rectangle as big as possible. It has a perimeter of 80 feet, so by the theorem in this section, the best one is a 20 by 20 square. That means that the real yard is 20 feet along the wall and 10 feet out from it. It uses <m>10+20+10=40</m> feet of fence and has an area of 200 square feet. That's twice as much as you could get without the wall.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="one-fence-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ofy-praxis-twice">
+      <statement><p>The length of a rectangle is twice its width. The perimeter of the rectangle is 30 centimeters. What is its area, in square centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>25</p></statement><feedback><p>That's the width times itself. The length is twice as much as the width.</p></feedback></choice>
+        <choice correct="yes"><statement><p>50</p></statement><feedback><p>Yes. The length and width add up to 15, so they're 10 and 5.</p></feedback></choice>
+        <choice><statement><p>56.25</p></statement><feedback><p>That's the area of a <em>square</em> with a perimeter of 30. This rectangle is twice as long as it is wide.</p></feedback></choice>
+        <choice><statement><p>200</p></statement><feedback><p>That uses 20 and 10, which add up to 30. But the perimeter counts each of them twice.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ofy-praxis-half">
+      <statement><p>The length of a rectangle is doubled, and its width is cut in half. Which statement must be true?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>The perimeter stays the same, but the area might not.</p></statement><feedback><p>Try it with a 6 by 4 rectangle, which becomes 12 by 2.</p></feedback></choice>
+        <choice><statement><p>Both the perimeter and the area stay the same.</p></statement><feedback><p>A 6 by 4 rectangle has a perimeter of 20. What about 12 by 2?</p></feedback></choice>
+        <choice><statement><p>Neither the perimeter nor the area stays the same.</p></statement><feedback><p>Multiplying one side by 2 and the other by <m>\tfrac12</m> does something neat to their product.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The area stays the same, but the perimeter might not.</p></statement><feedback><p>Yes. The area is multiplied by 2 and then by <m>\tfrac12</m>, so it doesn't change. A 6 by 4 rectangle goes from a perimeter of 20 to 28.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ofy-praxis-factor">
+      <statement><p>A rectangle has an area of 14 square inches. Its length is multiplied by 3 and its width is multiplied by 2. What is the area of the new rectangle, in square inches? <fillin mode="number" answer="84" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The new rectangle holds 2 rows of 3 copies of the old one.</p></feedback></test>
+          <test><numcmp value="70"/><feedback><p>You multiplied by <m>3+2</m>. Sketch the copies: how many fit along the length, and how many rows are there?</p></feedback></test>
+          <test><numcmp value="42"/><feedback><p>That takes care of the length. The width changed, too.</p></feedback></test>
+          <test><numcmp value="28"/><feedback><p>That takes care of the width. The length changed, too.</p></feedback></test>
+          <test><numcmp value="19"/><feedback><p>The sides were multiplied, so the area is multiplied as well.</p></feedback></test>
+          <feedback><p>Not yet. How many copies of the old rectangle would cover the new one?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>14\times 3\times 2=84</m> square inches</p></solution>
+    </exercise>
+
+    <exercise label="ofy-praxis-class">
+      <statement><p>A teacher gives each pair of students 16 square tiles. The pairs build every rectangle that uses all 16 tiles, and record the perimeter of each one. Which idea is this activity best designed to develop?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Rectangles with the same perimeter can have different areas.</p></statement><feedback><p>That would be a good lesson with a loop of string. Here, what stays the same from one rectangle to the next?</p></feedback></choice>
+        <choice><statement><p>Perimeter is measured in square units.</p></statement><feedback><p>Perimeter is a length. The tiles measure area, and their edges measure perimeter.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Rectangles with the same area can have different perimeters.</p></statement><feedback><p>Yes. Every rectangle has an area of 16 tiles, but the perimeters are 34, 20 and 16.</p></feedback></choice>
+        <choice><statement><p>Doubling the sides of a rectangle doubles its area.</p></statement><feedback><p>That isn't true, and all of these rectangles have the same area.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

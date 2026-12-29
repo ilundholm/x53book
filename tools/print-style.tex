@@ -1,0 +1,21 @@
+%% The look of the printed book. print_book.py puts this just before \begin{document}.
+\definecolor{wiwTeal}{HTML}{1F6670}
+\definecolor{wiwDark}{HTML}{174B52}
+\definecolor{wiwRust}{HTML}{B34A0E}
+\setsansfont{OpenSans}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Scale=0.92]
+\renewcommand{\divisionfont}{\sffamily\color{wiwDark}}
+\renewcommand{\blocktitlefont}{\sffamily}
+\renewcommand{\pagefont}{\sffamily\footnotesize}
+\tcbset{wiwbox/.style={enhanced, size=normal, arc=0.8mm, boxrule=0.9pt, left=9pt, right=9pt, top=6pt, bottom=7pt, toptitle=2.5pt, bottomtitle=2.5pt,
+  fonttitle=\sffamily\bfseries, coltitle=white, opacityfill=1, before skip=2.4ex plus 0.6ex, after skip=2.4ex plus 0.6ex, before upper app={\ptxsetparstyle}}}
+\tcbset{explorationstyle/.style={wiwbox, colback=white, colframe=wiwRust, colbacktitle=wiwRust}}
+\tcbset{investigationstyle/.style={wiwbox, colback=white, colframe=wiwRust, colbacktitle=wiwRust}}
+\tcbset{activitystyle/.style={wiwbox, colback=wiwRust!4, colframe=wiwRust!55, colbacktitle=wiwRust!12, coltitle=black}}
+\tcbset{theoremstyle/.style={wiwbox, colback=wiwTeal!5, colframe=wiwTeal, colbacktitle=wiwTeal}}
+\tcbset{principlestyle/.style={wiwbox, colback=wiwTeal!5, colframe=wiwTeal, colbacktitle=wiwTeal}}
+\tcbset{definitionstyle/.style={wiwbox, colback=wiwTeal!5, colframe=wiwTeal, colbacktitle=wiwTeal}}
+\tcbset{examplestyle/.style={wiwbox, colback=white, colframe=wiwTeal!60, colbacktitle=wiwTeal!12, coltitle=black}}
+%% space between paragraphs, and pictures no taller than they need to be
+\AtBeginDocument{\setlength{\parindent}{0pt}\setlength{\parskip}{0.9ex plus 0.3ex minus 0.1ex}}
+\renewcommand{\ptxsetparstyle}{\setlength{\parindent}{0pt}\setlength{\parskip}{0.9ex plus 0.3ex minus 0.1ex}}
+\tcbset{imagestyle/.style={bwminimalstyle, halign=center}}

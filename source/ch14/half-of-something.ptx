@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-half-of-something">
+  <title>Half of Something</title>
+
+  <introduction>
+    <p>Take hold of a triangle by its tip and pull. It leans over. It gets long and thin, until it looks more like a splinter than a triangle.</p>
+    <p>Four numbers on the screen describe it. One of them should change with every tug, and it doesn't. Find out which one, and then find out why.</p>
+  </introduction>
+
+  <subsection xml:id="half-of-play">
+    <title>Play</title>
+
+    <exploration xml:id="hs-play-tip" label="hs-play-tip">
+      <title>Slide the tip</title>
+      <introduction>
+        <p>The tip, C, can only move along the dashed line, which is parallel to the base.</p>
+        <figure xml:id="hs-fig-tip">
+          <caption>Slide the Tip</caption>
+          <interactive xml:id="hs-int-tip" label="hs-int-tip" iframe="widgets/half-of-something.html" width="100%" aspect="1:1">
+            <shortdescription>Drag a triangle's tip along a line parallel to its base, slice it, double it, or stand it on another side</shortdescription>
+            <static>
+              <p>On grid paper, draw a base 5 squares long. Rule a line parallel to it, 4 squares away. Choose any five points on that line, even ones that are far off to the side, and join each one to the ends of the base. Find the area of each triangle by drawing a box around it and subtracting. Then cut out one triangle and a copy of it, and fit them together along a matching side.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Before you drag: which of the four numbers do you expect to change? Now pull the tip as far as it goes, both ways. What changed, and what didn't?</p></statement>
+        <answer><p>Only the perimeter changes. The base, the height and the area all stay the same.</p></answer>
+      </task>
+      <task>
+        <statement><p>Check the <c>Slice it</c> box and drag again. Watch one slice near the top. What happens to it, and what doesn't?</p></statement>
+        <answer><p>It slides sideways, but it never gets longer or shorter.</p></answer>
+      </task>
+      <task>
+        <statement><p>Turn off the slices, and check <c>Double it</c>. What shape do the two triangles make together? What happens to that shape as you drag?</p></statement>
+        <answer><p>A parallelogram. It leans more or less as you drag, but it always has the same base and the same height.</p></answer>
+      </task>
+      <task>
+        <statement><p>Pick a lopsided triangle, and stand it on each of its three sides. Each time, multiply the base by the height. What do you notice?</p></statement>
+        <answer><p>You get 20 every time, give or take a little because the numbers are rounded. It's the same triangle, so it has the same area, 10, no matter which side is on the ground.</p></answer>
+      </task>
+      <task>
+        <statement><p>Suppose the units are feet, and you could slide the tip a whole mile to the right. What would the area be? About how long would the perimeter be?</p></statement>
+        <answer><p>The area would still be 10 square feet. The perimeter would be more than 2 miles, there and back.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="half-of-sliding">
+    <title>Why doesn't the area care?</title>
+
+    <p>Get a deck of cards and square it up. Now push the top sideways, so that the deck leans. From the side it's a different shape, but it's the same cards.</p>
+
+    <p>The slices do the same thing to the triangle. Every slice slides, and none of them changes length. So it makes sense that the area stays the same. (That's a good picture, but not a proof. A proof is coming.)</p>
+
+    <p>What <em>does</em> matter is how long the bottom is and how tall the stack is.</p>
+
+    <definition xml:id="hs-def-base">
+      <title>Base and height</title>
+      <statement>
+        <p><idx>base (of a triangle)</idx><idx>height (of a triangle)</idx>Choose any side of a triangle and call it the <term>base</term>. The <term>height</term> is the distance from the opposite corner to the line that the base is on, measured at a right angle to that line.</p>
+        <p>For a parallelogram, the base is any side. Stretch that side and the opposite one into long parallel lines. The height is the distance between those lines, again measured at a right angle.</p>
+      </statement>
+    </definition>
+
+    <p>Two surprises are hiding in there. The base doesn't have to be at the bottom, since you get to choose it. And the height usually isn't a side. It might not even be inside the triangle.</p>
+  </subsection>
+
+  <subsection xml:id="half-of-parallelogram">
+    <title>Isn't a parallelogram just side times side?</title>
+
+    <p>It works for a rectangle, so it's a natural thing to try. To test it, join four straws at the corners to make a rectangle that's 7 by 5. Then push it over.</p>
+
+    <figure xml:id="hs-fig-frames">
+      <caption>The same four straws, leaning more and more</caption>
+      <image source="img/ch14-frames.svg" width="100%">
+        <shortdescription>A 7 by 5 rectangle, then parallelograms with the same sides leaning over until one is nearly flat</shortdescription>
+      </image>
+    </figure>
+
+    <p>The sides are 7 and 5 the whole time. If the area were <m>7\times 5</m>, it would be stuck at 35. But you can watch it drain away, until the frame is flat and there's nothing inside. What's shrinking along with it is the height.</p>
+
+    <p>In the middle frame, the height is 4. Cut a right triangle off of one end, slide it to the other end, and you have a rectangle.</p>
+
+    <figure xml:id="hs-fig-cut">
+      <caption>Cut and slide. The slanted side is 5 and the height is 4. Only the height becomes a side of the rectangle.</caption>
+      <image source="img/ch14-cut-slide.svg" width="85%">
+        <shortdescription>A parallelogram with base 7, slanted side 5 and height 4. A triangle slides from one end to the other to make a rectangle.</shortdescription>
+      </image>
+    </figure>
+
+    <p>The rectangle is 7 by 4, so the parallelogram has an area of 28.</p>
+
+    <theorem xml:id="hs-thm-parallelogram">
+      <title>Area of a parallelogram</title>
+      <statement><p><idx><h>area</h><h>of a parallelogram</h></idx>The area of a parallelogram is its base times its height: <m>A=b\times h</m>.</p></statement>
+      <proof>
+        <p>Some parallelograms lean so far that no single straight-up cut goes from top to bottom. So here's a way that always works. Turn the parallelogram so that its base is level, and put it in a rectangular box. Two matching right triangles are left over. (If nothing is left over, it's already a rectangle.)</p>
+        <p>Now slide one of those triangles over to meet the other. They make a rectangle at one end of the box. The space that's left in the box is a rectangle, too, <m>b</m> long and <m>h</m> tall. The box didn't change, and neither did the triangles. So the space that's left still has the same area as the parallelogram: <m>b\times h</m>.</p>
+      </proof>
+    </theorem>
+
+    <figure xml:id="hs-fig-box">
+      <caption>The same box and the same two gold triangles, so the same area is left over</caption>
+      <image source="img/ch14-box.svg" width="85%">
+        <shortdescription>A steep parallelogram in a box with two triangles, and the same box with the triangles together beside a b by h rectangle</shortdescription>
+      </image>
+    </figure>
+  </subsection>
+
+  <subsection xml:id="half-of-half">
+    <title>Where does the half come from?</title>
+
+    <theorem xml:id="hs-thm-triangle">
+      <title>Area of a triangle</title>
+      <statement><p><idx><h>area</h><h>of a triangle</h></idx>The area of a triangle is half of its base times its height: <m>A=\tfrac12\times b\times h</m>. You may use any side as the base.</p></statement>
+      <proof>
+        <p>Make a copy of the triangle. Put a pin in the middle of one of the sides that isn't the base, and give the copy a half turn around the pin. That side lands on itself, so the two triangles fit together along it.</p>
+        <p>A half turn makes every segment parallel to where it started. So opposite sides of the new shape are parallel, and it's a parallelogram. It has the same base and the same height as the triangle, so its area is <m>b\times h</m>. It's made of two triangles that match, so each of them has half of that.</p>
+        <p>Nothing in this argument depended on which side you chose, or on what kind of triangle it was.</p>
+      </proof>
+    </theorem>
+
+    <figure xml:id="hs-fig-twin">
+      <caption>A triangle and its half turn around the dot</caption>
+      <image source="img/ch14-twin.svg" width="90%">
+        <shortdescription>A triangle with base b and height h, and a dashed copy turned around the middle of its right side to make a parallelogram</shortdescription>
+      </image>
+    </figure>
+
+    <p>So <q>one half base times height</q> is a sentence about a picture. If you ever forget which formula has the half in it, draw the copy.</p>
+
+    <example xml:id="hs-ex-outside">
+      <title>When the height is outside</title>
+      <statement>
+        <p>Find the area of the shaded triangle. Then check it without using the formula.</p>
+        <image source="img/ch14-outside.svg" width="85%"><shortdescription>A leaning triangle with base 4. Its tip is 5 units up, over a point 3 units past the end of the base.</shortdescription></image>
+      </statement>
+      <solution>
+        <p>The base is 4. The height goes from the tip straight down to the <em>line</em> that the base is on, and it's 5. So the area is <m>\tfrac12\times 4\times 5=10</m> square units. The 3 isn't part of the base, because it isn't part of the triangle.</p>
+        <p>To check, look at the large right triangle that includes the empty part. It's half of a 7 by 5 rectangle, which is <m>17\tfrac12</m>. The empty part is half of a 3 by 5 rectangle, which is <m>7\tfrac12</m>. And <m>17\tfrac12-7\tfrac12=10</m>.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="half-of-trapezoid">
+    <title>Can you get a trapezoid two ways?</title>
+
+    <p>A trapezoid has two parallel sides, and both of them are called bases. Its height is the distance between the lines they're on. You've just seen two good moves, doubling a shape and cutting it up. Either one is enough to build a formula yourself.</p>
+
+    <exploration xml:id="hs-play-trapezoid" label="hs-play-trapezoid">
+      <title>Build your own formula</title>
+      <introduction><p>Draw any trapezoid with bases of 8 and 4 and a height of 5. (There are lots of them.) Cut out two copies.</p></introduction>
+      <task>
+        <statement><p>Choose your move. <em>Double it:</em> fit both copies together to make a parallelogram. Or <em>cut it:</em> cut one copy along a diagonal. Use your move to find the trapezoid's area. Then compare with someone who chose the other one.</p></statement>
+        <hint><p>To double, give one copy a half turn. If you cut, one of the triangles stands on the short base. Turn the page upside down if it helps.</p></hint>
+        <solution>
+          <p>Doubling makes a parallelogram with a base of <m>8+4=12</m>. Its area is <m>12\times 5=60</m>, so the trapezoid's is 30. Cutting makes triangles with bases 8 and 4, both with a height of 5. Their areas are 20 and 10, which is 30 again.</p>
+          <image source="img/ch14-trapezoid.svg" width="90%"><shortdescription>A trapezoid with bases 8 and 4 joined to its half turn, and the same trapezoid cut by a diagonal into two triangles</shortdescription></image>
+        </solution>
+      </task>
+      <task>
+        <statement><p>Make your move again with bases <m>a</m> and <m>b</m> and height <m>h</m>. What formula do you get? The other move gives one that looks different. Who's right?</p></statement>
+        <answer><p>Both of you. Doubling gives <m>\tfrac12(a+b)h</m>. Cutting gives <m>\tfrac12ah+\tfrac12bh</m>. They're the area of the same shape, and the distributive property says that they're equal, too.</p></answer>
+      </task>
+      <task>
+        <statement><p>Let the short base <m>a</m> shrink to nothing. What shape do you have, and what does your formula say? What if <m>a</m> and <m>b</m> are equal?</p></statement>
+        <answer><p>With <m>a=0</m> it's a triangle, and the formula says <m>\tfrac12bh</m>. If the bases are equal, it's a parallelogram. Half of <m>a+b</m> is then <m>b</m>, so the formula says <m>bh</m>.</p></answer>
+      </task>
+    </exploration>
+
+    <p>Either move is a proof, because nothing about it depends on the 8, the 4 or the 5. Here's what you proved.</p>
+
+    <theorem xml:id="hs-thm-trapezoid">
+      <title>Area of a trapezoid</title>
+      <statement><p><idx><h>area</h><h>of a trapezoid</h></idx>A trapezoid with bases <m>a</m> and <m>b</m> and height <m>h</m> has area
+        <md>A=\tfrac12\times(a+b)\times h.</md></p></statement>
+    </theorem>
+
+    <p>This one formula contains the others: the triangle when <m>a=0</m>, and the parallelogram when <m>a=b</m>. So you don't need to memorize four formulas. You need one rectangle and a good pair of scissors.</p>
+  </subsection>
+
+  <subsection xml:id="half-of-lens">
+    <title>Teacher's Lens</title>
+    <p>Many people remember <q>half base times height</q> for life and never find out what it's half <em>of</em>. The words cause trouble, too. In everyday talk, a base is always at the bottom.</p>
+
+    <activity xml:id="hs-lens-height" label="hs-lens-height">
+      <title>What do they mean by height?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo looks at the parallelogram with base 7, slanted side 5 and height 4, and he says, <q>7 times 5 is 35. Why do they even give you the 4?</q></p></stack>
+          </sidebyside>
+          <p>What has Theo carried over from rectangles? What would you hand him?</p>
+        </statement>
+        <solution><p>For a rectangle, side times side works, because one side <em>is</em> the height. Theo hasn't met a reason to tell them apart. Hand him four straws joined at the corners. Have him make the rectangle and then push it over until it's nearly flat. <q>Did the sides change? Did the space inside change?</q> Then his own question is a great one to give back to him: <q>So what's the 4 for?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa is looking at the leaning triangle in the example. <q>This one doesn't have a height, because the line isn't in the triangle. Or maybe the base is 7, so that the line can reach it.</q></p></stack>
+          </sidebyside>
+          <p>What rule might Rosa have made up from the triangles she's seen? How could you show her that the base is still 4?</p>
+        </statement>
+        <solution><p>Every triangle in her book probably had its height drawn neatly inside. So <q>the height is inside</q> seems like part of the deal, and she tries to fix the base to make it true. Ask, <q>How tall is this triangle? If it were a leaning tower, how would you measure it?</q> You'd drop a string from the top to the ground, even if it landed outside. For the base, have her trace the triangle's sides with a finger. The bottom side stops at 4.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada finds the area of the trapezoid with bases 8 and 4 and height 5. <q>Halfway between 8 and 4 is 6. So I pretended it was a 6 by 5 rectangle. It's 30.</q></p></stack>
+          </sidebyside>
+          <p>Is that luck, or will it always work? How would you help her show why?</p>
+        </statement>
+        <solution><p>It always works. The number halfway between <m>a</m> and <m>b</m> is <m>\tfrac12(a+b)</m>, so her method is the formula in other words. To see why, find the middle of each slanted side and cut straight up and down through those two points. Each cut frees a small right triangle at one end of the long base. (If a side leans the other way, the triangle is at the top.) Swing each triangle around the midpoint by a half turn, and it fills in the corner. Now it's a rectangle, and its width is the width of the trapezoid at the halfway height.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="half-of-check">
+    <title>Check Yourself</title>
+
+    <exercise label="hs-check-extra">
+      <title>Too many numbers</title>
+      <statement><p>A triangle has sides of 13, 14 and 15 centimeters. The height that meets the 14-centimeter side is 12 centimeters. What's the area, in square centimeters? <fillin mode="number" answer="84" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The height goes with the side it meets at a right angle, so the base is 14.</p></feedback></test>
+          <test><numcmp value="168"/><feedback><p>That's the whole parallelogram, two copies of the triangle.</p></feedback></test>
+          <test><numcmp value="78"/><feedback><p>You used 13 for the base. Which side does the height of 12 go with?</p></feedback></test>
+          <test><numcmp value="90"/><feedback><p>You used 15 for the base. Which side does the height of 12 go with?</p></feedback></test>
+          <test><numcmp value="91"/><feedback><p>That's half of <m>13\times 14</m>. But 13 is a slanted side, not the height that goes with 14.</p></feedback></test>
+          <test><numcmp value="42"/><feedback><p>That's the perimeter.</p></feedback></test>
+          <feedback><p>Not yet. Choose the base and the height that meet at a right angle.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>\tfrac12\times 14\times 12=84</m> square centimeters</p></solution>
+    </exercise>
+
+    <exercise label="hs-check-slide">
+      <title>What can change?</title>
+      <statement><p>You slide a triangle's tip along a line parallel to its base. Which of these can change? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>The perimeter</p></statement><feedback><p>Yes. The two slanted sides change length as the tip moves.</p></feedback></choice>
+        <choice><statement><p>The area</p></statement><feedback><p>The base and the height stay the same, so the area does, too.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The angles</p></statement><feedback><p>Yes. Pull the tip far enough, and one of the angles at the base becomes obtuse.</p></feedback></choice>
+        <choice><statement><p>The height</p></statement><feedback><p>The tip stays on a line parallel to the base, so it's always the same distance away from it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Whether the height is inside the triangle</p></statement><feedback><p>Yes. Once the tip goes past the end of the base, the height falls outside.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hs-check-order">
+      <title>Put the reasons in order</title>
+      <statement><p>These steps explain why the area of a triangle is half of its base times its height. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="3"><p>Start with one triangle, and make a matching copy of it.</p></block>
+        <block order="1"><p>Give the copy a half turn, and fit it against a side of the original triangle.</p></block>
+        <block order="4"><p>The two triangles now form a parallelogram, with the same base and height as the original triangle.</p></block>
+        <block order="2"><p>That parallelogram has an area of base times height.</p></block>
+        <block order="5"><p>The original triangle is one of two matching parts, so its area is half of that.</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="hs-check-frame">
+      <title>Push it over</title>
+      <statement correct="no"><p>True or false: when you push over a rectangular frame made of straws, its perimeter and its area both stay the same.</p></statement>
+      <feedback><p>It's false. The perimeter does stay the same, because the straws don't change length. But the area shrinks, because the frame gets less tall as it leans. When it's flat, there's no area left.</p></feedback>
+    </exercise>
+
+    <exercise label="hs-check-match">
+      <title>Halves and wholes</title>
+      <statement><p>Each shape has a height of 6. Match it with its area.</p></statement>
+      <cardsort>
+        <match><premise>a triangle with base 8</premise><response order="5">24</response></match>
+        <match><premise>a parallelogram with base 8</premise><response order="3">48</response></match>
+        <match><premise>a trapezoid with bases 8 and 4</premise><response order="4">36</response></match>
+        <match><premise>a triangle with base 5</premise><response order="1">15</response></match>
+        <match><premise>a trapezoid with bases 9 and 5</premise><response order="2">42</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="hs-check-backward">
+      <title>Work backward</title>
+      <statement><p>A triangular sail has an area of 45 square feet, and its base is 9 feet. How tall is it, in feet? <fillin mode="number" answer="10" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Two sails would make a parallelogram with an area of 90, and <m>90\div 9=10</m>.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>That would be right for a parallelogram. This triangle is only half of one.</p></feedback></test>
+          <test><numcmp value="2.5"/><feedback><p>It looks like you took half of 45. The whole parallelogram is <em>twice</em> the triangle.</p></feedback></test>
+          <test><numcmp value="36"/><feedback><p>You subtracted. The base and the height are multiplied, not added.</p></feedback></test>
+          <feedback><p>Not yet. What would the area of two of these sails be?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>Half of <m>9\times h</m> is 45, so <m>9\times h=90</m> and <m>h=10</m> feet.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="half-of-practice">
+    <title>Practice</title>
+
+    <exercise label="hs-routine">
+      <statement><p>Find each area:</p>
+      <p>(a) a triangle with base <m>4\tfrac12</m> feet and height <m>2\tfrac23</m> feet.</p>
+      <p>(b) a parallelogram with base 3.5 meters and height 1.2 meters.</p>
+      <p>(c) a trapezoid with bases 7 inches and 10 inches and height 4 inches.</p></statement>
+      <answer><p>(a) 6 square feet; (b) 4.2 square meters; (c) 34 square inches</p></answer>
+      <solution><p>(a) <m>\tfrac12\times\tfrac92\times\tfrac83=\tfrac{72}{12}=6</m>.</p>
+      <p>(b) <m>3.5\times 1.2=4.2</m>.</p>
+      <p>(c) <m>\tfrac12\times 17\times 4=34</m>.</p></solution>
+    </exercise>
+
+    <exercise label="hs-grid">
+      <statement>
+        <p>Two of these triangles have the same area. Which two? For each triangle, tell which side you used as the base, and why you chose it.</p>
+        <image source="img/ch14-three-tri.svg" width="85%"><shortdescription>Three triangles on a grid. P has a level base of 4, Q has an upright side of 4, and R has a level base of 5 and leans left.</shortdescription></image>
+      </statement>
+      <hint><p>Look for a side that runs along a grid line. It might not be at the bottom.</p></hint>
+      <answer><p>P and Q both have area 6 square units. R has area 5.</p></answer>
+      <solution><p>A side along a grid line is easy to measure, and so is the height that goes with it. P has a level side of 4 and a height of 3: <m>\tfrac12\times 4\times 3=6</m>. For Q, use the upright side, which is 4 long. The opposite corner is 3 units away from it: 6 again. R has a level side of 5. Its tip is 2 units higher, outside past the left end: <m>\tfrac12\times 5\times 2=5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="hs-draw">
+      <statement><p>On grid paper, draw four triangles that each have an area of 6 square units: one right, one isosceles, one with its height outside, and one that has <em>no</em> side along a grid line. Which one was hardest to make? How did you check it?</p></statement>
+      <solution><p>Triangles vary. With a base of 4 and a height of 3, you can slide the tip to get the first three. Put it over an end of the base for a right triangle, over the middle for an isosceles one, and past an end for one with its height outside. The last one takes some hunting. One that works has corners at <m>(3,0)</m>, <m>(6,1)</m> and <m>(0,3)</m>. To check it, put it in a 6 by 3 box, which has area 18. The three right triangles to throw away have areas <m>1\tfrac12</m>, 6 and <m>4\tfrac12</m>, for a total of 12, and that leaves 6.</p></solution>
+    </exercise>
+
+    <exercise label="hs-three-heights">
+      <statement><p>A triangle has sides of 10, 12 and 15 inches. Without finding any of the heights, decide which side has the <em>shortest</em> height. Explain how you know. If the height that meets the 10-inch side is <m>h</m>, how long is the height that meets the 15-inch side?</p></statement>
+      <hint><p>All three choices of base give the same area.</p></hint>
+      <solution><p>The area is the same whichever side you use, so base times height is always the same number. The longest base has to go with the shortest height. That's the 15-inch side. Since 15 is <m>1\tfrac12</m> times 10, its height is <m>h</m> divided by <m>1\tfrac12</m>, which is <m>\tfrac23h</m>. Check: <m>15\times\tfrac23h=10h</m>.</p></solution>
+    </exercise>
+
+    <exercise label="hs-median">
+      <statement><p>Draw any triangle. Join one corner to the <em>middle</em> of the opposite side. That makes two smaller triangles, and most of the time they don't match. Explain why they always have the same area. Then use the idea to cut a triangle into 4 pieces of equal area in two different ways.</p></statement>
+      <hint><p>What's the base of each piece? Where's the height?</p></hint>
+      <solution><p>Use the two halves of the opposite side as bases. They're equal. Both small triangles have the same tip, so they have the same height, too. Equal bases and equal heights make equal areas, even if one triangle is acute and the other is obtuse. For 4 equal pieces, cut the opposite side into 4 equal parts and join each point to the tip. Or cut the triangle in half, and then cut each half in half, starting from any corner of it.</p></solution>
+    </exercise>
+
+    <exercise label="hs-formula-sheet">
+      <statement><p>A sixth grader asks, <q>Why is there a half in the triangle formula but not in the parallelogram one? It's so easy to mix them up.</q> Plan a two-minute answer that uses scissors and one sheet of paper. What would the child do with their own hands?</p></statement>
+      <solution><p>Answers vary. A good one: fold the sheet in half and cut a triangle through both layers, so the child has two that match. Ask them to put the two together, side against side, to make a shape with four sides. After some turning, they'll have a parallelogram. (If they get a kite, have them turn one triangle around instead of flipping it.) Then ask, <q>If you know the area of this whole shape, how would you get the area of one triangle?</q> Now the half is something they did, and next time they can rebuild it instead of trying to remember it.</p></solution>
+    </exercise>
+
+    <exercise label="hs-chatbot">
+      <statement><p>A chatbot was asked for the area of a parallelogram with sides 10 and 6 and a height of 5 that meets the side of length 10. It answered, <q>Area is the product of the sides, so <m>10\times 6=60</m>.</q> Find the right answer. Then explain why the area of a parallelogram with sides 10 and 6 can never be more than 60. When is it equal to 60?</p></statement>
+      <solution><p>The area is <m>10\times 5=50</m> square units. Use the 10 as the base. The 6 is the slanted side, which goes from the bottom to the top. The height is the <em>shortest</em> way from the bottom to the top, so it can't be more than 6, and the area can't be more than <m>10\times 6=60</m>. They're equal only when the side goes straight up, and then the parallelogram is a rectangle.</p></solution>
+    </exercise>
+
+    <exercise label="hs-kite">
+      <statement><p>A kite has diagonals of 8 inches and 14 inches. Sketch it, and find its area by using what you know about triangles. Then draw a box around the kite, with its sides parallel to the diagonals. What fraction of the box does the kite fill? Why?</p></statement>
+      <hint><p>The diagonals of a kite cross at right angles. The 14-inch one is a fold line.</p></hint>
+      <solution><p>The 14-inch diagonal cuts the kite into two matching triangles. Each one has a base of 14 inches, and its height is half of the other diagonal, 4 inches. So the area is <m>2\times\tfrac12\times 14\times 4=56</m> square inches. The box is 14 by 8, which is 112 square inches, so the kite fills exactly half. You can see why without any numbers: the diagonals cut the box into four small rectangles, and the kite covers half of each one, from corner to corner.</p></solution>
+    </exercise>
+
+    <exercise label="hs-straighten">
+      <title><m>\star</m> Straighten the fence</title>
+      <statement>
+        <p>Kai and Lena own the two parts of this field, and the fence between them has a bend in it. They want to replace it with <em>one straight</em> fence that starts at the same place at the top. Neither of them will give up any area. Where should the new fence go? You don't need any measurements. (Think about sliding a tip.)</p>
+        <image source="img/ch14-bent.svg" width="88%"><shortdescription>A rectangular field split into two parts by a fence with one bend that pokes to the right</shortdescription></image>
+      </statement>
+      <hint><p>Draw a line from the top of the fence to the bottom of the fence. Now the bend is the tip of a triangle. Which way can you slide the tip without changing the area?</p></hint>
+      <solution>
+        <p>Join the top and bottom ends of the fence with a straight line. This line and the fence make a triangle, and it's part of Kai's land. Use the line as the triangle's base. The bend is the tip, and you can slide it along a line parallel to the base without changing the area. So slide it all the way to the bottom edge of the field.</p>
+        <image source="img/ch14-straight.svg" width="88%"><shortdescription>The bend slides parallel to the dotted base line until it reaches the bottom edge, and the new straight fence goes there</shortdescription></image>
+        <p>Now one of the triangle's sides lies along the bottom edge, so it isn't a fence between them anymore. The only fence left is the straight line from the top to the place where the tip landed. The triangle still has the same area, so Kai still has the same amount of land, and so does Lena.</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="half-of-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="hs-praxis-parallelogram">
+      <statement><p>A parallelogram has sides of 12 inches and 7 inches. The height drawn to the 12-inch side is <m>5\tfrac12</m> inches. What is the area of the parallelogram, in square inches?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>33</p></statement><feedback><p>That's half of the base times the height, which is the area of a triangle.</p></feedback></choice>
+        <choice><statement><p><m>38\tfrac12</m></p></statement><feedback><p>This height goes with the 12-inch side, not the 7-inch side.</p></feedback></choice>
+        <choice correct="yes"><statement><p>66</p></statement><feedback><p>Yes: <m>12\times 5\tfrac12=66</m>.</p></feedback></choice>
+        <choice><statement><p>84</p></statement><feedback><p>That's side times side. It works only when the sides meet at right angles.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hs-praxis-house">
+      <statement><p>The front wall of a shed is a rectangle 10 feet wide and 8 feet tall, with a triangle on top. The top of the triangle is 11 feet above the ground. What is the area of the front wall, in square feet? <fillin mode="number" answer="95" width="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The rectangle is 80 square feet, and the triangle is 15.</p></feedback></test>
+          <test><numcmp value="135"/><feedback><p>You used 11 for the triangle's height. But the triangle doesn't start at the ground.</p></feedback></test>
+          <test><numcmp value="110"/><feedback><p>That would be a rectangle 11 feet tall. The top part is only half of a rectangle.</p></feedback></test>
+          <test><numcmp value="80"/><feedback><p>That's the rectangle. Add the triangle on top.</p></feedback></test>
+          <feedback><p>Not yet. How tall is just the triangle?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The triangle's height is <m>11-8=3</m> feet. The area is <m>10\times 8+\tfrac12\times 10\times 3=80+15=95</m> square feet.</p></solution>
+    </exercise>
+
+    <exercise label="hs-praxis-base">
+      <statement><p>A trapezoid has an area of 54 square centimeters and a height of 6 centimeters. One of its bases is 7 centimeters long. How long is the other base, in centimeters?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2</p></statement><feedback><p>That comes from <m>54\div 6=9</m> and <m>9-7</m>. But 9 is only <em>half</em> of the two bases together.</p></feedback></choice>
+        <choice><statement><p>9</p></statement><feedback><p>That's the average of the two bases. One of them is 7, so what's the other?</p></feedback></choice>
+        <choice correct="yes"><statement><p>11</p></statement><feedback><p>Yes. The two bases add up to <m>2\times 54\div 6=18</m>, and <m>18-7=11</m>.</p></feedback></choice>
+        <choice><statement><p>18</p></statement><feedback><p>That's both bases together.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="hs-praxis-class">
+      <statement><p>In a certain triangle, sides of 6 units and 8 units meet at a <m>50^\circ</m> angle. A student says, <q>Six times 8 is 48, and half of 48 is 24, so the area is 24 square units.</q> Which statement best describes the student's work?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>It's correct, because any two sides can be used as the base and the height.</p></statement><feedback><p>That works only when the two sides meet at a right angle.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The student used a side as the height, but that side isn't perpendicular to the base.</p></statement><feedback><p>Yes. With a <m>50^\circ</m> angle, the height is shorter than the slanted side, so the area is less than 24.</p></feedback></choice>
+        <choice><statement><p>The student should have multiplied 6 by 8 without taking half.</p></statement><feedback><p>Taking half is right for a triangle. Look at what the student used for the height.</p></feedback></choice>
+        <choice><statement><p>The student found the perimeter instead of the area.</p></statement><feedback><p>The perimeter would add up three sides. The student multiplied two of them.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

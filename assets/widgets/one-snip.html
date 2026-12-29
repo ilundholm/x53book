@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Snip</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:400px;height:auto;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.3rem auto}
+.row{justify-content:center;margin:.4rem 0;gap:7px}p{text-align:center;margin:.3rem 0}
+#n button{min-width:44px;padding:.3rem .5rem}button[aria-pressed=true]{background:#1F6670;border-color:#1F6670;color:#fff}
+.knob{outline:none}.knob:focus-visible .dot{stroke:#1F6670;stroke-width:5}
+#read b{color:#B34A0E;font-size:1.15rem}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="row"><b>Fold lines</b><span class="row" id="n" style="margin:0"></span></div>
+  <p id="how"></p>
+  <svg id="pic" viewBox="0 0 340 340" role="group"></svg>
+  <p id="read" aria-live="polite"></p>
+  <div class="row"><button class="main" id="go"></button></div>
+</main>
+<script>
+// Fold paper n times through one point, make one straight cut, and open it. The cut meets the two folded edges at whole-number angles. MIT License.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, svg = $('pic'), D = Math.PI / 180;
+var n = 2, ra = 120, a = 40, isOpen = false, MIN = 22, MAX = 156;                  // the cut meets fold A at distance ra from the center, and makes angle a there
+function wide() { return 180 / n; }
+function b() { return 180 - wide() - a; }
+function rb(r, g) { return (r === undefined ? ra : r) * Math.sin((g === undefined ? a : g) * D) / Math.sin((180 - wide() - (g === undefined ? a : g)) * D); }
+var CF = function () { return isOpen ? [170, 170] : n === 2 ? [30, 310] : n === 3 ? [22, 318] : [22, 276]; }, SC = function () { return isOpen ? 1 : 1.75; };
+function at(r, g) { var c = CF(), s = SC(); return [c[0] + s * r * Math.cos(g * D), c[1] - s * r * Math.sin(g * D)]; }
+function pt(l) { return l.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' '); }
+function shape() { var l = []; for (var i = 0; i < 2 * n; i++) l.push([i % 2 ? rb() : ra, i * wide()]); return l; }       // corners of the opened paper as [distance, direction]
+function limits() { return isOpen ? 1 : 1 / 1.75; }
+function legal(r, g) { var q = rb(r, g), top = n === 2 ? 158 : 172; return g >= 5 && 180 - wide() - g >= 5 && r >= MIN && q >= MIN && r <= MAX && q <= Math.min(MAX, top); }
+function draw() {
+  Kit.clear(svg); var w = wide(), i, L = n === 2 ? 165 : 176;
+  if (isOpen) {
+    Kit.svg('circle', { cx: 170, cy: 170, r: 164, fill: K.paper, stroke: K.light, 'stroke-width': 1.5 }, svg);
+    Kit.svg('polygon', { id: 'out', points: pt(shape().map(function (p) { return at(p[0], p[1]); })), fill: K.peach, stroke: K.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    Kit.svg('polygon', { points: pt([at(0, 0), at(ra, 0), at(rb(), w)]), fill: K.mint }, svg);
+    for (i = 0; i < n; i++) { var p = at(164, i * w), q = at(164, i * w + 180); Kit.svg('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: K.teal, 'stroke-width': 1.8, 'stroke-dasharray': '7 5' }, svg); }
+    Kit.svg('polygon', { points: pt(shape().map(function (p) { return at(p[0], p[1]); })), fill: 'none', stroke: K.ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    svg.setAttribute('aria-label', 'The opened paper, with ' + n + ' fold lines');
+  } else {
+    var s = SC(), R = L * s, c = CF(), p1 = at(L, 0), p2 = at(L, w), A = at(ra, 0), B = at(rb(), w);
+    Kit.svg('path', { d: 'M' + c + 'L' + p1 + 'A' + R + ' ' + R + ' 0 0 0 ' + p2 + 'Z', fill: K.paper, stroke: K.light, 'stroke-width': 1.5 }, svg);
+    Kit.svg('polygon', { points: pt([c, A, B]), fill: K.mint }, svg);
+    [p1, p2].forEach(function (p) { Kit.svg('line', { x1: c[0], y1: c[1], x2: p[0], y2: p[1], stroke: K.teal, 'stroke-width': 4 }, svg); });
+    var d = [B[0] - A[0], B[1] - A[1]], m = Math.hypot(d[0], d[1]), e = 26 / m;
+    Kit.svg('line', { x1: A[0] - d[0] * e, y1: A[1] - d[1] * e, x2: B[0] + d[0] * e, y2: B[1] + d[1] * e, stroke: K.orange, 'stroke-width': 3.4, 'stroke-dasharray': '9 6' }, svg);
+    knob(A, 'A', function (q) { var r = Math.hypot(q[0] - c[0], q[1] - c[1]) / s; moveA(r); }, function (k) { stepA(k); });
+    knob(B, 'B', function (q) { var r = Math.hypot(q[0] - c[0], q[1] - c[1]) / s; moveB(r); }, function (k) { stepB(k); });
+    svg.setAttribute('aria-label', 'A folded wedge of paper with a dashed line where the scissors will go');
+  }
+  [].forEach.call($('n').children, function (x) { x.setAttribute('aria-pressed', String(+x.textContent === n)); });
+  $('how').textContent = isOpen ? 'One straight snip, opened up.' : 'Folded into ' + 2 * n + ' layers. Drag A and B to aim the scissors.';
+  Kit.clear($('read')); [['At fold A, the cut makes ', a], ['At fold B: ', b()]].forEach(function (t, i) { $('read').appendChild(document.createTextNode((i ? '. ' : '') + t[0])); var v = Math.round(t[1] * 10) / 10; Kit.html('b', {}, $('read'), v + '\u00b0'); });
+  $('go').textContent = isOpen ? 'Fold it back up' : 'Snip and open'; if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+var held = null, live = null;
+function knob(p, t, mv, st) {
+  var g = Kit.svg('g', { 'class': 'knob', role: 'button', id: 'k' + t, transform: 'translate(' + p[0] + ' ' + p[1] + ')', 'aria-label': 'Where the cut meets fold ' + t + '. Use the arrow keys to move it.' }, svg);
+  Kit.svg('circle', { r: 26, fill: '#fff', 'fill-opacity': .01 }, g); Kit.svg('circle', { 'class': 'dot', r: 14, fill: '#fff', stroke: K.ink, 'stroke-width': 2 }, g); Kit.svg('text', { y: 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: K.ink }, g, t);
+  g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.setAttribute('tabindex', '0');
+  g.addEventListener('pointerdown', function (e) { e.preventDefault(); held = mv; try { svg.setPointerCapture(e.pointerId); } catch (x) {} });
+  g.addEventListener('keydown', function (e) { var k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (k) { e.preventDefault(); st(k); $('k' + t).focus(); } });
+}
+window.addEventListener('pointermove', function (e) { if (held) held(Kit.point(svg, e)); });                   // the picture is redrawn as you drag, so listen on the window
+['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, function () { held = null; }); });
+function best(list, want) { var z = null; list.forEach(function (x) { if (!z || Math.abs(x[0] - want) < Math.abs(z[0] - want)) z = x; }); return z; }
+function moveA(r) {                                                                  // keep B where it is; choose the whole-number angle that comes closest
+  var q = rb(), l = []; for (var g = 5; g < 176 - wide(); g++) { var t = q * Math.sin((180 - wide() - g) * D) / Math.sin(g * D); if (legal(t, g)) l.push([t, g]); }
+  var z = best(l, r); if (z) { ra = z[0]; a = z[1]; draw(); }
+}
+function moveB(r) { var l = []; for (var g = 5; g < 176 - wide(); g++) if (legal(ra, g)) l.push([rb(ra, g), g]); var z = best(l, r); if (z) { a = z[1]; draw(); } }
+function stepA(k) { var q = rb(), g = a - k, t = q * Math.sin((180 - wide() - g) * D) / Math.sin(g * D); if (legal(t, g)) { ra = t; a = g; draw(); } }
+function stepB(k) { if (legal(ra, a + k)) { a += k; draw(); } }
+function folds(m) { n = m; isOpen = false; a = Math.round((180 - wide()) * .4); ra = 100; while (!legal(ra, a) && ra > MIN) ra -= 4; draw(); }
+[2, 3, 4, 5, 6].forEach(function (m) { Kit.html('button', { 'aria-label': m + ' fold lines', onclick: function () { folds(m); } }, $('n'), m); });
+$('go').onclick = function () { isOpen = !isOpen; draw(); };
+folds(2);
+
+window.selfTest = function () {
+  var bad = [], r = Kit.rng(8);
+  function look() { return $('out').getAttribute('points').split(' ').map(function (p) { return p.split(',').map(Number); }); }
+  for (var t = 0; t < 400; t++) {
+    $('n').children[r.int(0, 4)].click(); if (isOpen) bad.push('new folds should start closed');
+    for (var i = 0; i < 3; i++) { r() < .5 ? moveA(r.int(20, 170)) : moveB(r.int(20, 170)); r() < .5 ? stepA(r.pick([-1, 1])) : stepB(r.pick([-1, 1])); }
+    if (!legal(ra, a) || a % 1) { bad.push('bad cut ' + [n, ra, a]); break; }
+    var said = [].map.call($('read').querySelectorAll('b'), function (x) { return parseFloat(x.textContent); }); if (Math.abs(said[0] + said[1] + 180 / n - 180) > .11) bad.push('angles of the wedge do not make 180: ' + said);
+    var ka = $('kA').getAttribute('transform').match(/[-\d.]+/g).map(Number), kb = $('kB').getAttribute('transform').match(/[-\d.]+/g).map(Number); if ([ka, kb].some(function (k) { return k[0] < 0 || k[0] > 340 || k[1] < 0 || k[1] > 340; })) bad.push('handle off the picture ' + [n, ra, a]);
+    $('go').click(); var P = look(), m = P.length; if (m !== 2 * n) bad.push('corners');
+    var L = [], sum = 0;
+    P.forEach(function (p, i) {
+      var u = P[(i + m - 1) % m], v = P[(i + 1) % m], x = [u[0] - p[0], u[1] - p[1]], y = [v[0] - p[0], v[1] - p[1]]; L.push(Math.hypot(y[0], y[1]));
+      var g = Math.atan2(x[1], x[0]) - Math.atan2(y[1], y[0]); g = ((g / D) % 360 + 360) % 360; g = 360 - g; g = Math.round(g * 10) / 10; if (g >= 360) g -= 360; sum += g;
+      if (Math.abs(g - 2 * said[i % 2]) > .8) bad.push('corner ' + i + ' is ' + g + ', not twice ' + said[i % 2] + ' with n = ' + n);
+      if (Math.hypot(p[0] - 170, p[1] - 170) > 163) bad.push('shape bigger than the paper');
+    });
+    if (Math.max.apply(0, L) - Math.min.apply(0, L) > .1) bad.push('sides not equal'); if (Math.abs(sum - (m - 2) * 180) > 3) bad.push('angle sum ' + sum);
+    $('go').click(); if (bad.length > 6) break;
+  }
+  folds(5); var hit = {}; for (var g = 5; g < 140; g++) if (legal(rbInverse(g), g)) hit[g] = 1;
+  function rbInverse(g) { for (var x = MAX; x >= MIN; x -= 2) if (legal(x, g)) return x; return 0; }
+  [18, 54, 72, 90, 126].forEach(function (g) { if (!hit[g]) bad.push('cannot cut at ' + g); });
+  folds(2); return bad;
+};
+</script>
+</body>
+</html>

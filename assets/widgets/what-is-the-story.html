@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You vs. the Key Word Bot</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+.top{display:flex;justify-content:space-between;gap:8px;font-size:.93rem;color:#5B5F66}
+.bub{border-radius:16px;padding:.55rem .85rem;margin:.45rem 0;max-width:430px}
+#text{background:#BFDDE0;border-bottom-left-radius:4px;min-height:5.2rem;font-size:1.06rem}
+#bot{background:#23262B;color:#fff;border-bottom-right-radius:4px;margin-left:auto}#bot b{color:#F8C9A8}
+mark{background:none;color:inherit;border-bottom:3px dashed #B34A0E}
+.row{margin:.45rem 0}
+#msg{min-height:1.4rem}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 6px;margin:.4rem 0;max-width:470px}
+#board h3{grid-column:1/4;font-size:.9rem;margin:.2rem 0 0;font-weight:600}
+#board button{padding:.1rem;font-size:.86rem;font-weight:600;border-width:1.5px;line-height:1.15}
+#board button.full{background:#F8C9A8;border-style:solid;color:#23262B;opacity:1}#board button.now{outline:3px solid #1F6670}
+#pic{width:100%;max-width:330px;display:block;background:#fff;border:1px solid #E8C9B2;border-radius:10px;margin:.4rem 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top"><span id="where"></span><span id="score"></span></div>
+  <div class="bub" id="text" aria-live="polite"></div>
+  <div class="bub" id="bot"></div>
+  <div class="row" id="bet"><button id="yes">Bot&rsquo;s right</button><button id="no">Bot&rsquo;s wrong</button></div>
+  <svg id="pic" role="img" viewBox="0 0 300 92"></svg>
+  <p id="msg" class="dim" aria-live="polite"></p>
+  <button id="next" class="main">Next text</button>
+  <div id="board"></div>
+</main>
+<script>
+// Twelve text messages about 5, 8 and 13. Bet on a bot that only reads key words, then sort each text by its structure. MIT License.
+var $ = function (i) { return document.getElementById(i); };
+var ROWS = [['Some join', ['start', 'change', 'end']], ['Some leave', ['start', 'change', 'end']], ['Two parts, one whole', ['one part', 'other part', 'whole']], ['Two amounts compared', ['smaller', 'difference', 'bigger']]];
+// row, column, the text, the missing number, what happens when you put the bot's answer into the story
+var T = [
+  [0, 2, 'I had 8 tabs open. Then I opened 5 more. How many are open now?', 13, '8 tabs and then 5 more. That does make 13.'],
+  [1, 2, 'Made 13 muffins. My roommates ate 8. How many can I still have?', 5, '13 muffins with 8 gone. That does leave 5.'],
+  [2, 2, '8 of us have bikes and 5 of us don\u2019t. How many of us are there in all?', 13, '8 with bikes and 5 without. That\u2019s everybody: 13.'],
+  [0, 1, 'There were 8 people in this chat. Some more joined, and now there are 13. How many joined?', 5, 'If 21 people had joined, there would be 29 of us. There are 13.'],
+  [3, 1, 'You have 13 unread messages and I have 8. How many more do you have?', 5, 'You have 13 messages. You can\u2019t have 21 more than anybody.'],
+  [1, 1, 'Left home with 13 hair ties. Came back with 5. How many did I lose?', 8, '13 hair ties, then 8 vanish, and there are 5. It works, though look at which word the bot used.'],
+  [1, 0, 'Gave away some plants today. 5 went to friends, and I still have 8. How many did I start with?', 13, 'If I\u2019d started with 3 plants, I couldn\u2019t have given away 5.'],
+  [3, 2, 'You ran 5 laps. Coach ran 8 more than you did. How many did Coach run?', 13, 'Coach\u2019s 13 laps are 8 more than your 5. It works.'],
+  [3, 0, 'I\u2019ve read 13 books this year. That\u2019s 8 more than my brother. How many has he read?', 5, 'I read more than he did, and I read 13. He can\u2019t have read 21.'],
+  [2, 0, 'There are 13 songs on this playlist in all. 5 are slow. How many aren\u2019t?', 8, 'A playlist of 13 songs can\u2019t have 18 fast ones on it.'],
+  [0, 0, 'Found 5 dollars in my coat, so I have 13 altogether. How much did I have before that?', 8, 'If I\u2019d had 18 dollars and found 5, I\u2019d have 23.'],
+  [2, 1, '13 people are going on the trip, and 8 of them can drive. How many can\u2019t?', 5, 'Only 13 people are going. 21 of them can\u2019t be passengers.']];
+var KEY = [['more', 1], ['altogether', 1], ['in all', 1], ['total', 1], ['left', -1], ['gave away', -1], ['ate', -1], ['lose', -1], ['fewer', -1], ['less', -1]];
+var HINT = ['Watch the story like a movie. The amount goes up partway through.', 'Watch the story like a movie. The amount goes down partway through.',
+  'Nobody comes or goes here. There\u2019s one group, and everything in it is one kind or the other.', 'Nobody comes or goes here. Two separate amounts are held up side by side.'];
+var k = 0, stage = 'bet', put = {}, mine = 0, back = null;     // put: cell -> text number; stage: bet, place, done, end
+function botReads(s) {                                          // the bot: first key word wins
+  var nums = s.match(/\d+/g).map(Number), hit = null, at = 1e9, low = s.toLowerCase();
+  KEY.forEach(function (w) { var i = low.search(new RegExp('\\b' + w[0] + '\\b')); if (i >= 0 && i < at) { at = i; hit = w; } });
+  var sg = hit ? hit[1] : 1, a = Math.max(nums[0], nums[1]), b = Math.min(nums[0], nums[1]);
+  return { word: hit && hit[0], at: at, sum: sg > 0 ? nums[0] + ' + ' + nums[1] : a + ' \u2212 ' + b, ans: sg > 0 ? a + b : a - b };
+}
+function right(i) { return botReads(T[i][2]).ans === T[i][3]; }
+function record() { var n = 0, all = Object.keys(put); all.forEach(function (c) { if (right(put[c])) n++; }); return [n, all.length]; }
+function strip(i) {                                             // to scale: one unit is one thing
+  var s = Kit.clear($('pic')), t = T[i], r = t[0], names = ROWS[r][1], u = 19, x0 = 26;
+  function name(c) { return c === t[1] ? '?' : ''; }
+  function box(x, y, n, fill, txt, dash) {
+    Kit.svg('rect', { x: x, y: y, width: n * u, height: 27, rx: 3, fill: fill, stroke: '#23262B', 'stroke-width': 1.5, 'stroke-dasharray': dash ? '5 4' : null }, s);
+    Kit.svg('text', { x: x + n * u / 2, y: y + 19.5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#23262B' }, s, txt);
+  }
+  function lab(x, y, w) { Kit.svg('text', { x: x, y: y, 'text-anchor': 'middle', 'font-size': 14, fill: '#5B5F66' }, s, w); }
+  var nums = t[2].match(/\d+/g).map(Number), say;
+  if (r === 3) {
+    var sm = t[1] === 0 ? 5 : t[1] === 1 ? 8 : 5, df = 13 - sm;
+    box(x0, 8, 13, '#F8C9A8', name(2) || 13); lab(x0 + 6.5 * u, 86, '');
+    box(x0, 39, sm, '#BFDDE0', name(0) || sm); box(x0 + sm * u, 39, df, '#fff', name(1) || df, 1);
+    lab(x0 + sm * u / 2, 82, 'smaller'); lab(x0 + (sm + df / 2) * u, 82, 'difference');
+  } else {
+    var whole = r === 1 ? 0 : 2, parts = r === 1 ? [1, 2] : [0, 1], known = nums.filter(function (v) { return v !== 13; });
+    var first = t[1] === whole ? known[0] : t[1] === parts[0] ? t[3] : known[0];
+    if (r === 2 && t[1] === 1) first = 8;
+    box(x0, 30, first, '#F8C9A8', name(parts[0]) || first); box(x0 + first * u, 30, 13 - first, '#BFDDE0', name(parts[1]) || 13 - first);
+    Kit.svg('path', { d: 'M' + x0 + ' 26v-5h' + 13 * u + 'v5', fill: 'none', stroke: '#23262B', 'stroke-width': 1.5 }, s);
+    Kit.svg('text', { x: x0 + 6.5 * u, y: 15, 'text-anchor': 'middle', 'font-size': 14, fill: '#23262B' }, s, names[whole] + ': ' + (name(whole) || 13));
+    lab(x0 + first * u / 2, 75, r === 1 ? 'left' : names[parts[0]]); lab(x0 + (first + 13) * u / 2, 75, r === 1 ? 'stayed' : names[parts[1]]);
+  }
+  $('pic').setAttribute('aria-label', 'A strip diagram: 5 and 8 make 13, with the ' + names[t[1]] + ' marked as unknown');
+}
+function draw(note) {
+  var i = back !== null ? back : k, t = T[i], b = botReads(t[2]), end = stage === 'end', s = t[2], rec = record();
+  $('where').textContent = back !== null ? 'Looking back' : 'Text ' + (k + 1) + ' of 12';
+  $('score').textContent = rec[1] ? 'Bot: ' + rec[0] + ' right out of ' + rec[1] : '';
+  var box = Kit.clear($('text'));
+  if (b.word) { box.appendChild(document.createTextNode(s.slice(0, b.at))); Kit.html('mark', {}, box, s.substr(b.at, b.word.length)); box.appendChild(document.createTextNode(s.slice(b.at + b.word.length))); } else box.textContent = s;
+  var bt = Kit.clear($('bot')); Kit.html('b', {}, bt, 'Key Word Bot: ');
+  bt.appendChild(document.createTextNode((b.word ? '\u201c' + b.word.charAt(0).toUpperCase() + b.word.slice(1) + '\u201d means ' + (b.sum.indexOf('+') > 0 ? 'add' : 'subtract') + '. ' : 'No key word. I\u2019ll add. ') + b.sum + ' = ' + b.ans + '.'));
+  $('bet').hidden = stage !== 'bet' || back !== null; $('next').hidden = stage !== 'done'; $('pic').toggleAttribute('hidden', !(stage === 'done' || end || back !== null));
+  if (stage === 'done' || end) strip(i);
+  $('msg').textContent = note || '';
+  var g = Kit.clear($('board'));
+  ROWS.forEach(function (r, a) {
+    Kit.html('h3', {}, g, r[0]);
+    r[1].forEach(function (c, j) {
+      var key = a + '' + j, f = put[key], got = f !== undefined;
+      var e = Kit.html('button', { 'data-c': key, 'class': (got ? 'full' : '') + ((stage === 'done' || end) && f === i ? ' now' : ''), onclick: function () { tap(a, j); } }, g, got ? c + ' = ' + T[f][3] : c);
+      if (got) Kit.html('div', { style: 'font-weight:400;font-size:.8rem' }, e, right(f) ? 'bot \u2713' : 'bot \u2717');
+      e.disabled = got ? !end : stage !== 'place';
+    });
+  });
+  if (window.fitFrame) requestAnimationFrame(fitFrame);
+}
+function bet(v) {
+  var ok = right(k); if (v === ok) mine++;
+  stage = 'place';
+  draw((v === ok ? 'Good call. ' : 'Not this time. ') + T[k][4] + ' Now sort the text: what happens in it, and which number is missing? Tap a box.');
+}
+function tap(a, j) {
+  if (stage === 'end') { back = put[a + '' + j]; draw(T[back][4]); return; }
+  if (stage !== 'place') return;
+  var t = T[k];
+  if (a !== t[0]) { draw(HINT[t[0]]); return; }
+  if (j !== t[1] && !(a === 2 && j < 2 && t[1] < 2)) { draw('That\u2019s the right kind of story. Now, which number is it asking for?'); return; }
+  var key = a + '' + j; if (put[key] !== undefined) key = a + '' + (1 - j);
+  put[key] = k; stage = k === 11 ? 'end' : 'done';
+  draw(stage === 'end' ? 'That\u2019s all twelve. Your bets: ' + mine + ' right. The bot: ' + record()[0] + '. Tap any box to read its text again.' : 'The missing number is ' + t[3] + '. Here\u2019s the story as a strip.');
+}
+$('yes').onclick = function () { bet(true); }; $('no').onclick = function () { bet(false); };
+$('next').onclick = function () { k++; stage = 'bet'; draw(); };
+draw();
+window.selfTest = function () {
+  var bad = [], save = [k, stage, put, mine], cells = {}, good = 0;
+  k = 0; stage = 'bet'; put = {}; mine = 0; back = null; draw();
+  T.forEach(function (t, i) {
+    var n = t[2].match(/\d+/g).map(Number), all = n.concat(t[3]).sort(function (a, b) { return a - b; }).join();
+    if (all !== '5,8,13') bad.push('text ' + (i + 1) + ' uses ' + all);
+    cells[t[0] + '' + t[1]] = 1;
+    var shown = +$('bot').textContent.match(/= (\d+)\./)[1], ok = shown === t[3]; if (ok) good++;
+    if (/That does|It works|That\u2019s everybody/.test(t[4]) !== ok) bad.push('text ' + (i + 1) + ': the reply does not match the bot');
+    (i % 2 ? $('no') : $('yes')).click();
+    if (/^Good call/.test($('msg').textContent) !== (ok === !(i % 2))) bad.push('bet judged wrongly on ' + (i + 1));
+    [].map.call(document.querySelectorAll('#board button'), function (e) { return e.dataset.c; }).forEach(function (c) {
+      var e = document.querySelector('[data-c="' + c + '"]');
+      if (!e.disabled && +c[0] !== t[0]) { e.click(); if (stage !== 'place') bad.push('wrong row accepted for ' + (i + 1)); }
+    });
+    var e = document.querySelector('[data-c="' + t[0] + t[1] + '"]'); if (e.disabled) e = document.querySelector('[data-c="' + t[0] + (1 - t[1]) + '"]'); e.click();
+    if (stage !== (i === 11 ? 'end' : 'done')) bad.push('right box refused for ' + (i + 1));
+    var w = [].map.call(document.querySelectorAll('#pic rect'), function (r) { return Math.round(r.getAttribute('width') / 19); });
+    if (t[0] === 3 ? w[1] + w[2] !== 13 : w[0] + w[1] !== 13) bad.push('strip ' + (i + 1) + ' is ' + w);
+    var q = [].filter.call(document.querySelectorAll('#pic text'), function (x) { return /\?/.test(x.textContent); }); if (q.length !== 1) bad.push('strip ' + (i + 1) + ' has ' + q.length + ' question marks');
+    if (i < 11) $('next').click();
+  });
+  if (Object.keys(cells).length !== 12) bad.push('the texts do not fill all 12 boxes');
+  if (good !== 5 || record()[0] !== 5) bad.push('the bot got ' + good);
+  k = save[0]; stage = save[1]; put = save[2]; mine = save[3]; back = null; draw();
+  return bad;
+};
+</script>
+</body>
+</html>

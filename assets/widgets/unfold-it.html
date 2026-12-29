@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will It Fold?</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#pic{width:100%;max-width:440px;height:auto;display:block;margin:.3rem auto;background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#pic:focus-visible{outline:3px solid #1F6670;outline-offset:2px}
+#say{min-height:3.1em;font-weight:600}
+.row{gap:8px;margin:.4rem 0}
+#tray{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+#tray button{position:relative;padding:0;min-height:38px;border-width:1.2px;border-color:#D9DBDE;border-radius:7px;display:block}
+#tray button.now{border-color:#1F6670;box-shadow:0 0 0 2px #1F6670}
+#tray button.yes{background:#BFDDE0;border-color:#1F6670}#tray button.no{background:#EDEDEE}
+#tray svg{width:86%;height:26px;display:block;margin:0 auto}
+#tray b{position:absolute;right:3px;bottom:0;font-size:12px;line-height:14px;color:#1F6670}#tray .no b{color:#5B5F66}
+.hide{display:none!important}
+@media(max-width:430px){#tray{grid-template-columns:repeat(7,1fr)}.card{padding:12px}button{padding:.35rem .7rem}}
+</style>
+</head>
+<body>
+<main class="card">
+  <p id="say" aria-live="polite"></p>
+  <svg id="pic" viewBox="0 0 360 236"></svg>
+  <div class="row" id="ask"><button id="yes" class="main">It will close</button><button id="no" class="main">It won't</button></div>
+  <div class="row hide" id="fold"><label for="t">Fold</label><input type="range" id="t" min="0" max="100" value="0"><button id="next" class="main">Next shape</button></div>
+  <div class="row"><button id="own">Draw my own</button><span id="score" class="dim"></span></div>
+  <div id="tray" role="group" aria-label="All the ways to join six squares"></div>
+</main>
+<script>
+// Fold any six joined squares and see whether they close up into a cube. Drag the picture to turn it. MIT License.
+var $ = function (i) { return document.getElementById(i); }, S = Kit.svg, K = Kit.color;
+var DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+
+// ---------- the shapes. A shape is a list of six [col, row], rows counted down.
+function norm(c) {
+  var x = Math.min.apply(null, c.map(function (p) { return p[0]; })), y = Math.min.apply(null, c.map(function (p) { return p[1]; }));
+  return c.map(function (p) { return [p[0] - x, p[1] - y]; }).sort(function (a, b) { return a[1] - b[1] || a[0] - b[0]; });
+}
+function turns(c) {
+  var out = [], i, p = c;
+  for (i = 0; i < 8; i++) { out.push(norm(p)); p = p.map(function (q) { return [-q[1], q[0]]; }); if (i === 3) p = p.map(function (q) { return [-q[0], q[1]]; }); }
+  return out;
+}
+function name(c) { return turns(c).map(function (t) { return JSON.stringify(t); }).sort()[0]; }
+function grow() {                                                   // every free hexomino, one square at a time
+  var set = { a: [[0, 0]] };
+  for (var k = 1; k < 6; k++) {
+    var next = {};
+    Object.keys(set).forEach(function (i) {
+      set[i].forEach(function (p) { DIRS.forEach(function (d) {
+        var q = [p[0] + d[0], p[1] + d[1]];
+        if (set[i].some(function (r) { return r[0] === q[0] && r[1] === q[1]; })) return;
+        var c = set[i].concat([q]); next[name(c)] = c;
+      }); });
+    });
+    set = next;
+  }
+  return Object.keys(set).map(function (i) {                         // show each one wide, not tall
+    var t = turns(set[i]).filter(function (c) { return wide(c) >= tall(c); }); return t[0];
+  });
+}
+function wide(c) { return 1 + Math.max.apply(null, c.map(function (p) { return p[0]; })); }
+function tall(c) { return 1 + Math.max.apply(null, c.map(function (p) { return p[1]; })); }
+var ALL = Kit.rng(20).shuffle(grow());
+
+// ---------- folding: a tree of hinges, found by walking out from the best-connected square
+function tree(c) {
+  var at = function (x, y) { for (var i = 0; i < c.length; i++) if (c[i][0] === x && c[i][1] === y) return i; return -1; };
+  var near = c.map(function (p) { return DIRS.map(function (d) { return at(p[0] + d[0], p[1] + d[1]); }); });
+  function far(i) { var d = [], q = [i], m = 0; d[i] = 0; while (q.length) { var a = q.shift(); near[a].forEach(function (b) { if (b >= 0 && d[b] === undefined) { d[b] = d[a] + 1; m = Math.max(m, d[b]); q.push(b); } }); } return q.length || d.filter(function (v) { return v !== undefined; }).length < c.length ? 99 : m; }
+  var root = c.map(function (_, i) { return i; }).sort(function (a, b) { return far(a) - far(b) || a - b; })[0];
+  var par = [], dir = [], q = [root], order = [], used = {}; par[root] = -1;
+  while (q.length) { var a = q.shift(); order.push(a); near[a].forEach(function (b, k) { if (b >= 0 && par[b] === undefined) { par[b] = a; dir[b] = DIRS[k]; q.push(b); used[a + ',' + b] = used[b + ',' + a] = 1; } }); }
+  var slits = [];
+  c.forEach(function (p, i) { [0, 1].forEach(function (k) { var j = near[i][k]; if (j >= 0 && !used[i + ',' + j]) slits.push(k ? [[p[0], p[1] + 1], [p[0] + 1, p[1] + 1]] : [[p[0] + 1, p[1]], [p[0] + 1, p[1] + 1]]); }); });
+  return { par: par, dir: dir, order: order, root: root, slits: slits };
+}
+// a flat point (x to the right, y down the page, z up out of the page), carried along by the folds of square i
+function carry(c, T, i, p, ang) {
+  while (T.par[i] >= 0) {
+    var a = c[T.par[i]], d = T.dir[i], h = [a[0] + .5 + d[0] / 2, a[1] + .5 + d[1] / 2];
+    var s = (p[0] - h[0]) * d[0] + (p[1] - h[1]) * d[1], u = s * Math.cos(ang) + p[2] * Math.sin(ang), z = -s * Math.sin(ang) + p[2] * Math.cos(ang);
+    p = [p[0] + (u - s) * d[0], p[1] + (u - s) * d[1], z]; i = T.par[i];
+  }
+  return p;
+}
+function clash(c, T) {                                               // squares that land in the same place
+  var spots = {};
+  c.forEach(function (q, i) { var p = carry(c, T, i, [q[0] + .5, q[1] + .5, 0], Math.PI / 2).map(function (v) { return Math.round(v * 2); }).join(); (spots[p] = spots[p] || []).push(i); });
+  return Object.keys(spots).map(function (k) { return spots[k]; }).filter(function (g) { return g.length > 1; });
+}
+
+// ---------- the picture
+var shape, T, bad, t = 0, yaw = -.5, pitch = .72, judged = {}, right = 0, asked = 0, drawing = false, mine = [], timer = 0;
+function look(p) {
+  var x = p[0] * Math.cos(yaw) - p[1] * Math.sin(yaw), y = p[0] * Math.sin(yaw) + p[1] * Math.cos(yaw);
+  return [x, y * Math.cos(pitch) - p[2] * Math.sin(pitch), y * Math.sin(pitch) + p[2] * Math.cos(pitch)];   // right, down, toward us
+}
+function faces(ang, spread) {
+  return shape.map(function (q, i) {
+    var pts = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (d) { return carry(shape, T, i, [q[0] + d[0], q[1] + d[1], 0], ang); });
+    var a = [0, 1, 2].map(function (k) { return pts[1][k] - pts[0][k]; }), b = [0, 1, 2].map(function (k) { return pts[3][k] - pts[0][k]; });
+    var m = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];             // points to the printed side
+    if (spread) { var g = bad.filter(function (g) { return g.indexOf(i) > 0; })[0]; if (g) { var off = .28 * g.indexOf(i) * spread; pts = pts.map(function (p) { return p.map(function (v, k) { return v + off * m[k]; }); }); } }
+    return { i: i, pts: pts, m: m };
+  });
+}
+function frame(ang) {                                                // the middle and size of the picture at this angle
+  var q = [].concat.apply([], faces(ang, 0).map(function (f) { return f.pts.map(look); }));
+  var x = q.map(function (p) { return p[0]; }), y = q.map(function (p) { return p[1]; });
+  var x0 = Math.min.apply(null, x), x1 = Math.max.apply(null, x), y0 = Math.min.apply(null, y), y1 = Math.max.apply(null, y);
+  return [(x0 + x1) / 2, (y0 + y1) / 2, Math.min(320 / (x1 - x0), 206 / (y1 - y0), 88)];
+}
+function draw() {
+  var svg = Kit.clear($('pic'));
+  if (drawing) return grid(svg);
+  var ang = t * Math.PI / 2, A = frame(0), B = frame(ang), k = Math.min(B[2], A[2] + (96 - A[2]) * t), spread = Math.max(0, (t - .8) / .2);
+  var put = function (p) { var q = look(p); return [180 + (q[0] - B[0]) * k, 118 + (q[1] - B[1]) * k]; };
+  var dbl = [].concat.apply([], bad);
+  faces(ang, spread).map(function (f) { f.z = f.pts.reduce(function (s, p) { return s + look(p)[2]; }, 0); return f; }).sort(function (a, b) { return a.z - b.z; }).forEach(function (f) {
+    var out = look(f.m)[2] > 0, side = look(f.m), P = f.pts.map(put), hit = t > .98 && dbl.indexOf(f.i) >= 0;
+    var fill = out ? (side[1] < -.62 ? '#FBE3D1' : side[0] > 0 ? '#F8C9A8' : '#F1B184') : '#8C9196';
+    S('polygon', { points: P.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), fill: fill, stroke: hit ? K.teal : K.ink, 'stroke-width': hit ? 4 : 1.8, 'stroke-linejoin': 'round' }, svg);
+    if (!out) return;
+    var u = [(P[1][0] - P[0][0]) / 40, (P[1][1] - P[0][1]) / 40], v = [(P[3][0] - P[0][0]) / 40, (P[3][1] - P[0][1]) / 40];
+    S('text', { transform: 'matrix(' + [u[0], u[1], v[0], v[1], P[0][0], P[0][1]].map(function (n) { return n.toFixed(4); }).join(' ') + ')', x: 20, y: 28, 'font-size': 23, 'font-weight': 700, 'text-anchor': 'middle', fill: hit ? K.teal : K.ink }, svg, f.i + 1);
+  });
+  if (t < .02) T.slits.forEach(function (s) { var a = put([s[0][0], s[0][1], 0]), b = put([s[1][0], s[1][1], 0]); S('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: K.white, 'stroke-width': 5 }, svg); S('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: K.teal, 'stroke-width': 3, 'stroke-dasharray': '4 4', 'class': 'slit' }, svg); });
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Six numbered squares' + (t < .02 ? ', lying flat' : t > .98 ? ', folded up' : ', partly folded') + '. Arrow keys turn the picture.');
+}
+function thumb(c, p) {
+  var w = wide(c), h = tall(c), s = S('svg', { viewBox: '-.1 -.1 6.2 4.2', 'aria-hidden': 'true' }, p);
+  c.forEach(function (q) { S('rect', { x: q[0] + (6 - w) / 2, y: q[1] + (4 - h) / 2, width: 1, height: 1, fill: K.peach, stroke: K.ink, 'stroke-width': .14 }, s); });
+}
+function tray() {
+  Kit.clear($('tray'));
+  ALL.forEach(function (c, i) {
+    var j = judged[i], b = Kit.html('button', { 'class': (j ? (j.closes ? 'yes' : 'no') : '') + (shape && !drawing && name(shape) === name(c) ? ' now' : ''), 'aria-label': 'Shape ' + (i + 1) + (j ? (j.closes ? ', closes' : ", doesn't close") : ', not tried yet'), onclick: function () { pick(ALL[i]); } }, $('tray'));
+    thumb(c, b); if (j) Kit.html('b', { 'aria-hidden': 'true' }, b, j.closes ? '\u2713' : '\u2717');
+  });
+  var d = Object.keys(judged).length, y = Object.keys(judged).filter(function (i) { return judged[i].closes; }).length;
+  $('score').textContent = d ? 'You called ' + right + ' of ' + asked + '. Closed so far: ' + y + '.' : '';
+}
+
+// ---------- the game
+function stage(open) { $('ask').classList.toggle('hide', open); $('fold').classList.toggle('hide', !open); }
+function pick(c) {
+  clearInterval(timer); drawing = false; shape = c; T = tree(c); bad = clash(c, T); t = 0; $('t').value = 0; yaw = -.5; pitch = .72;
+  $('own').textContent = 'Draw my own'; stage(false); $('yes').disabled = $('no').disabled = false;
+  $('say').textContent = 'Fold these six squares along the lines. Will they close up into a cube?' + (T.slits.length ? ' (A dashed line is a slit, so that the paper can bend.)' : '');
+  tray(); draw();
+}
+function verdict() {
+  if (!bad.length) return 'It closes! Six squares, six sides. Drag the picture to look around it.';
+  return "It doesn't close. Look at squares " + bad.map(function (g) { return g.map(function (i) { return i + 1; }).join(' and '); }).join(', and at ') + '.';
+}
+function call(yes) {
+  var i = ALL.map(name).indexOf(name(shape)), ok = yes === !bad.length;
+  asked++; if (ok) right++;
+  judged[i] = { closes: !bad.length };
+  stage(true); $('say').textContent = (ok ? 'You called it. ' : 'Surprise. ') + verdict(); tray(); run();
+}
+function aim() {                                                     // turn so that the doubled squares and the open side can both be seen
+  var ms = faces(Math.PI / 2, 0).map(function (f) { return f.m.map(Math.round); }), want = bad.map(function (g) { return ms[g[0]]; }), y0 = yaw, p0 = pitch, best = [yaw, pitch, -9];
+  if (!bad.length) return best;
+  [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(function (d) { if (!ms.some(function (m) { return m.join() === d.join(); })) want.push(d); });
+  for (var y = -4; y <= 3; y += .1) for (var p = -.9; p <= .9; p += .1) {
+    yaw = y; pitch = p;
+    var v = want.reduce(function (s, d, i) { return s + (i < bad.length ? 1.6 : 1) * Math.min(.45, look(d)[2]); }, 0) - .02 * Math.abs(y - y0) - .03 * Math.abs(p - p0) - (Math.abs(p) < .35 ? .2 : 0);
+    if (v > best[2]) best = [y, p, v];
+  }
+  yaw = y0; pitch = p0; return best;
+}
+function run() {
+  clearInterval(timer); t = 0; draw();
+  var n0 = Date.now(), y0 = yaw, p0 = pitch, to = aim();
+  timer = setInterval(function () { t = Math.min(1, (Date.now() - n0) / 1800); t = t < 1 ? t * t * (3 - 2 * t) : 1; $('t').value = 100 * t; yaw = y0 + (to[0] - y0) * t; pitch = p0 + (to[1] - p0) * t; draw(); if (t >= 1) clearInterval(timer); }, 30);
+}
+function next() {
+  var left = ALL.filter(function (_, i) { return !judged[i]; });
+  if (left.length) return pick(left[0]);
+  $('say').textContent = 'You tried all of them. Tap any shape to see it again, and look for what the ones with a \u2713 have in common.';
+}
+// drawing your own
+function grid(svg) {
+  svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'A grid. Tap squares to draw a shape.');
+  for (var y = 0; y < 4; y++) for (var x = 0; x < 6; x++) (function (x, y) {
+    var on = mine.some(function (q) { return q[0] === x && q[1] === y; });
+    var r = S('rect', { x: 32 + x * 50, y: 18 + y * 50, width: 48, height: 48, rx: 4, fill: on ? K.peach : '#F6F6F7', stroke: on ? K.ink : K.light, 'stroke-width': on ? 2 : 1.5, tabindex: 0, role: 'checkbox', 'aria-checked': on ? 'true' : 'false', 'aria-label': 'column ' + (x + 1) + ', row ' + (y + 1), style: 'cursor:pointer' }, svg);
+    var hit = function () { tap(x, y); };
+    r.addEventListener('click', hit); r.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hit(); var again = $('pic').querySelectorAll('rect')[y * 6 + x]; if (again && drawing) again.focus(); } });
+  })(x, y);
+}
+function tap(x, y) {
+  var i = -1; mine.forEach(function (q, k) { if (q[0] === x && q[1] === y) i = k; });
+  if (i >= 0) mine.splice(i, 1); else if (mine.length < 6) mine.push([x, y]);
+  var left = 6 - mine.length;
+  if (!left) {
+    var c = norm(mine); if (tree(c).order.length === 6) { mine = []; return pick(c); }
+    $('say').textContent = 'Every square has to share a whole side with another one. Tap a square to remove it.';
+  } else $('say').textContent = 'Tap ' + left + (left === 6 ? '' : ' more') + (left === 1 ? ' square' : ' squares') + ' to draw a shape.';
+  draw();
+}
+$('own').onclick = function () {
+  if (drawing) return next();
+  clearInterval(timer); drawing = true; mine = []; $('ask').classList.add('hide'); $('fold').classList.add('hide');
+  this.textContent = 'Never mind'; $('say').textContent = 'Tap 6 squares to draw a shape.'; tray(); draw();
+};
+$('yes').onclick = function () { call(true); }; $('no').onclick = function () { call(false); }; $('next').onclick = next;
+$('t').oninput = function () { clearInterval(timer); t = this.value / 100; draw(); };
+Kit.drag($('pic'), { move: function (x, y, dx, dy) { turnBy(dx, dy); }, key: function (dx, dy) { turnBy(dx * 14, dy * 14); } });
+function turnBy(dx, dy) { if (drawing) return; yaw -= dx / 110; pitch = Math.max(-1.5, Math.min(1.5, pitch - dy / 110)); draw(); }
+pick(ALL.filter(function (c) { return name(c) === name([[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]]); })[0]);
+
+window.selfTest = function () {
+  var out = [], keep = Math.random;
+  // 1. count the hexominoes another way: every connected set of six squares that touches the top and left of a 6 by 6 grid
+  var fixed = 0, seen = {}, st = [];
+  function joined(c) { var q = [c[0]], left = c.slice(1); while (q.length) { var a = q.pop(); left = left.filter(function (b) { if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1) { q.push(b); return false; } return true; }); } return !left.length; }
+  (function rec(i, c) {
+    if (c.length === 6) { if (joined(c) && c.some(function (p) { return !p[0]; }) && c.some(function (p) { return !p[1]; })) { fixed++; seen[name(c)] = 1; } return; }
+    if (i > 35 || c.length + 36 - i < 6) return;
+    if (c.length && Math.floor(i / 6) - c[c.length - 1][1] > 1) return;            // a skipped row can't be joined
+    rec(i + 1, c.concat([[i % 6, Math.floor(i / 6)]])); rec(i + 1, c);
+  })(0, []);
+  if (fixed !== 216) out.push('fixed hexominoes: ' + fixed);
+  if (ALL.length !== 35 || Object.keys(seen).length !== 35 || ALL.some(function (c) { return !seen[name(c)]; })) out.push('there should be 35 shapes');
+  // 2. find the nets the other way round: unroll a cube along every spanning tree of its faces
+  var nets = {}, trees = 0;
+  // a cube resting on a square: [bottom, right, down, left, up, top]; rolling it one step in direction k
+  var ROLL = [[1, 5, 2, 0, 4, 3], [2, 1, 5, 3, 0, 4], [3, 0, 2, 5, 4, 1], [4, 1, 0, 3, 5, 2]];
+  (function unroll(open, done, pos) {                                              // open: [cell, cube, direction] still to decide, done: faces placed
+    if (Object.keys(done).length === 6) { trees++; nets[name(pos)] = 1; return; }
+    if (!open.length) return;
+    var o = open[0], rest = open.slice(1), cube = ROLL[o[2]].map(function (k) { return o[1][k]; }), f = cube[0], cell = [o[0][0] + DIRS[o[2]][0], o[0][1] + DIRS[o[2]][1]];
+    if (!done[f] && !pos.some(function (p) { return p[0] === cell[0] && p[1] === cell[1]; })) {
+      var d = JSON.parse(JSON.stringify(done)); d[f] = 1;
+      unroll(rest.concat([0, 1, 2, 3].map(function (k) { return [cell, cube, k]; })), d, pos.concat([cell]));
+    }
+    unroll(rest, done, pos);
+  })([0, 1, 2, 3].map(function (k) { return [[0, 0], ['a', 'b', 'c', 'd', 'e', 'f'], k]; }), { a: 1 }, [[0, 0]]);
+  if (Object.keys(nets).length !== 11 || trees !== 384) out.push('unrolling a cube gave ' + Object.keys(nets).length + ' nets from ' + trees + ' trees');
+  // 3. play every shape through the buttons, and compare the verdicts
+  judged = {}; right = asked = 0;
+  ALL.forEach(function (c, i) {
+    $('tray').children[i].click(); var closes = !!nets[name(c)], mustSlit = c.some(function (p) { return [[1, 0], [0, 1], [1, 1]].every(function (d) { return c.some(function (q) { return q[0] === p[0] + d[0] && q[1] === p[1] + d[1]; }); }); });
+    if (mustSlit !== T.slits.length > 0) out.push('slits on shape ' + i);
+    if (mustSlit && closes) out.push('a shape with a 2 by 2 block closed');
+    (i % 3 ? $('yes') : $('no')).click(); clearInterval(timer); t = 1; draw();
+    if (!!judged[i].closes !== closes) out.push('wrong verdict on shape ' + i);
+    if (/It closes/.test($('say').textContent) !== closes) out.push('wrong message on shape ' + i);
+    var spots = {}; faces(Math.PI / 2, 0).forEach(function (f) { spots[f.m.map(Math.round).join()] = 1; });
+    if (Object.keys(spots).length === 6 !== closes) out.push('sides covered on shape ' + i);
+    if (/NaN/.test($('pic').innerHTML) || $('pic').querySelectorAll('polygon').length !== 6) out.push('drawing of shape ' + i);
+  });
+  if ($('tray').querySelectorAll('.yes').length !== 11 || $('tray').querySelectorAll('.no').length !== 24) out.push('the tray');
+  if (right !== ALL.filter(function (c, i) { return !!nets[name(c)] === !!(i % 3); }).length || asked !== 35) out.push('the score');
+  $('next').click(); if (!/all of them/.test($('say').textContent)) out.push('the end');
+  // 4. draw each shape on the grid
+  ALL.forEach(function (c, i) {
+    $('own').click(); if (!drawing) { $('own').click(); }
+    c.forEach(function (q) { $('pic').querySelectorAll('rect')[q[1] * 6 + q[0]].dispatchEvent(new MouseEvent('click')); });
+    if (drawing || name(shape) !== name(c)) out.push('drawing shape ' + i + ' by hand');
+  });
+  $('own').click(); [0, 1, 2, 3, 4, 23].forEach(function (k) { $('pic').querySelectorAll('rect')[k].dispatchEvent(new MouseEvent('click')); });
+  if (!drawing || !/share a whole side/.test($('say').textContent)) out.push('separate squares were accepted');
+  judged = {}; right = asked = 0; pick(ALL[0]);
+  return out;
+};
+</script>
+</body>
+</html>

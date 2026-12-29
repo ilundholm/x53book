@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-what-are-you-measuring">
+  <title>What Are You Measuring?</title>
+
+  <introduction>
+    <p>Which of these phones is the biggest? Pick one before you read the numbers.</p>
+    <figure xml:id="wm-fig-phones">
+      <caption>Three made-up phones</caption>
+      <image source="img/ch13-phones.svg" width="92%"><shortdescription>Phone A is the tallest, phone B has the widest front, and phone C is the thickest</shortdescription></image>
+    </figure>
+    <table xml:id="wm-table-phones">
+      <title>The numbers</title>
+      <tabular halign="center" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Phone</cell><cell>Height</cell><cell>Width</cell><cell>Thick</cell><cell>Weight</cell></row>
+        <row><cell>A</cell><cell>165 mm</cell><cell>70 mm</cell><cell>7.5 mm</cell><cell>172 g</cell></row>
+        <row><cell>B</cell><cell>150 mm</cell><cell>80 mm</cell><cell>8 mm</cell><cell>190 g</cell></row>
+        <row><cell>C</cell><cell>145 mm</cell><cell>72 mm</cell><cell>12 mm</cell><cell>230 g</cell></row>
+      </tabular>
+    </table>
+    <p>If you said A, you're right: it's the tallest. If you said B, you're right: its front covers the most. If you said C, you're also right, because it's the heaviest and it takes up the most room in a pocket. <q>Biggest</q> isn't a question yet. First you have to say what you're measuring.</p>
+  </introduction>
+
+  <subsection xml:id="wm-play">
+    <title>Play</title>
+
+    <exploration xml:id="wm-play-ruler" label="wm-play-ruler">
+      <title>How much of a ruler do you need?</title>
+      <introduction>
+        <p>These rulers have had a hard life. The first one has lost its zero. The second has lost nearly everything.</p>
+        <figure xml:id="wm-fig-ruler">
+          <caption>The Ruined Ruler</caption>
+          <interactive xml:id="wm-int-ruler" label="wm-int-ruler" iframe="widgets/what-are-you-measuring.html" width="100%" aspect="1:1">
+            <shortdescription>Slide a broken ruler, and then one with only four marks, under sticks to measure them. Then choose which marks to keep.</shortdescription>
+            <static>
+              <p>Cut a strip of paper 6 inches long. Write 1 at the left end and 7 at the right end. Then make only two more marks, 1 inch and 4 inches from the left end, and label them 2 and 5. Can you use this strip to measure things that are 1, 2, 3, 4, 5 and 6 inches long?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>On the <q>Broken</q> tab, measure all four sticks. Then line up stick A, and give the wrong answer that a person in a hurry would give. What did they forget?</p></statement>
+        <answer><p>A person in a hurry reads the number at the right end. They forgot that this ruler doesn't start at 0.</p></answer>
+      </task>
+      <task>
+        <statement><p>On the <q>Four marks</q> tab, measure all six sticks. Which pair of marks did you use for each length?</p></statement>
+        <answer><p>1 to 2 is 1 unit, 5 to 7 is 2, 2 to 5 is 3, 1 to 5 is 4, 2 to 7 is 5, and 1 to 7 is 6.</p></answer>
+      </task>
+      <task>
+        <statement><p>Four marks, six lengths. Could four marks ever measure <em>seven</em> different lengths?</p></statement>
+        <hint><p>How many ways are there to choose two marks out of four?</p></hint>
+        <solution><p>No. Each length comes from a pair of marks, and four marks have only <m>3+2+1=6</m> pairs. This ruler gets a different length from every pair, so nothing is wasted.</p></solution>
+      </task>
+      <task>
+        <statement><p>On the <q>Your marks</q> tab, keep only five marks on a ruler that's 9 units long (the two ends and three more). Can you still measure every length from 1 to 9?</p></statement>
+        <hint><p>You need two marks that are 8 apart. Where could they be? And how will you get 1?</p></hint>
+        <solution><p>Yes. There are four ways. Two of them are 0, 1, 2, 6, 9 and 0, 1, 4, 7, 9, and the other two are their mirror images. Five marks make 10 pairs, so only one length gets repeated.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Most of the marks on a ruler are there for our convenience. What does the measuring is the <em>space between</em> two of them.</p>
+  </subsection>
+
+  <subsection xml:id="wm-unit">
+    <title>What makes a good unit?</title>
+
+    <p>Every measurement takes three steps. First you choose an <term>attribute</term>, the thing about the object that you care about: how long it is, how heavy, how much it covers. Then you choose a unit that has the same attribute. Then you count how many copies of the unit it takes to match the object.</p>
+
+    <definition xml:id="wm-def-measure">
+      <title>Measuring</title>
+      <statement><p><idx>attribute</idx><idx>unit of measure</idx><idx>measurement</idx>A <term>unit</term> is an amount of an attribute that we agree to call 1. To <term>measure</term> an object is to find how many copies of the unit, counting parts of copies, match it exactly. So a measurement always has two parts, a number and a unit.</p></statement>
+    </definition>
+
+    <p>A paper clip is a fine unit of length. It's a hopeless unit of time. And even a good unit has to be used carefully: the copies can't have gaps between them, and they can't overlap.</p>
+
+    <figure xml:id="wm-fig-clips">
+      <caption>One stick, three counts. Only the first one measures it.</caption>
+      <image source="img/ch13-clips.svg" width="88%"><shortdescription>A stick measured with 6 clips end to end, with 4 clips that have gaps, and with 8 clips that overlap</shortdescription></image>
+    </figure>
+
+    <p>A ruler is a machine for doing that perfectly. Somebody already laid the units end to end and glued them down. That's why you can start anywhere. If a stick goes from the 3 to the 8, count the spaces it covers: 3 to 4, 4 to 5, 5 to 6, 6 to 7, 7 to 8. That's 5 units. The marks at 3 and 8 are only the fence posts.</p>
+
+    <p>Subtracting does the same job. The 8 says that 8 units come before that mark. Three of them come before the stick even starts. So the stick covers <m>8-3=5</m>. When it starts at 0, there's nothing to take away, and that's the only reason we like to start there.</p>
+
+    <exploration xml:id="wm-play-odd" label="wm-play-odd">
+      <title>Measure your desk with something ridiculous</title>
+      <introduction>
+        <p>Find two things of different lengths, such as a shoe and a pen, a sock and a spoon, or a phone and a key. If you can, have several copies of the short one.</p>
+      </introduction>
+      <task>
+        <statement><p>Measure the length of a desk or table with the longer object. Before you measure it with the shorter one, predict: will the number be bigger or smaller? About how many times as big?</p></statement>
+        <hint><p>How many of the short one would it take to match one long one?</p></hint>
+        <answer><p>The shorter unit gives the bigger number. If the pen fits into the shoe twice, you'll need about twice as many pens as shoes.</p></answer>
+      </task>
+      <task>
+        <statement><p>You probably had only one shoe to work with. What did you have to do to keep from leaving gaps?</p></statement>
+        <answer><p>You marked where the shoe ended, and started the next copy exactly there. Young children often need to see that step. A line of paper footprints, taped down, makes it visible.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="wm-smaller">
+    <title>Why does a smaller unit give a bigger number?</title>
+
+    <p>It feels backward the first time you notice it. A small unit sounds as if it should go with a small number.</p>
+
+    <figure xml:id="wm-fig-units">
+      <caption>The same ribbon, measured twice</caption>
+      <image source="img/ch13-units.svg" width="88%"><shortdescription>A ribbon matched by 3 pencils end to end, and by 12 erasers end to end</shortdescription></image>
+    </figure>
+
+    <theorem xml:id="wm-thm-smaller">
+      <title>Smaller unit, bigger number</title>
+      <statement><p>If it takes <m>k</m> small units to match one large unit, then the number of small units in any object is <m>k</m> times the number of large units.</p></statement>
+      <proof>
+        <p>Line up the object with copies of the large unit. Now trade each large unit for <m>k</m> small ones. The object hasn't changed, and the copies still match it with no gaps and no overlaps. But every copy has turned into <m>k</m> copies, so there are <m>k</m> times as many. (If there's part of a large unit at the end, it trades for the same part of <m>k</m> small ones.)</p>
+      </proof>
+    </theorem>
+
+    <p>In the picture, each pencil trades for 4 erasers, so 3 pencils become <m>3\times 4=12</m> erasers. The ribbon didn't grow. We just chopped it more finely. That one idea is behind every conversion in <xref ref="sec-the-wrong-unit" text="title"/>.</p>
+  </subsection>
+
+  <subsection xml:id="wm-kinds">
+    <title>How do you measure something that isn't a length?</title>
+
+    <exploration xml:id="wm-play-biggest" label="wm-play-biggest">
+      <title>Everybody wins</title>
+      <task>
+        <statement><p>A beach ball, a bowling ball and a garden hose all claim to be the biggest. Give each one an attribute that makes it right.</p></statement>
+        <answer><p>The beach ball takes up the most space. The bowling ball is the heaviest. The hose is the longest.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now rig the contest. Find two things in the room, and two attributes, so that each thing wins once.</p></statement>
+      </task>
+    </exploration>
+
+    <p>With a unit that has the attribute you want. To measure how much a rug covers, you need a unit that covers. To measure how much space a box takes up, you need a unit that takes up space.</p>
+
+    <figure xml:id="wm-fig-cover">
+      <caption>Squares cover without gaps, and so cubes fill. Circles don't.</caption>
+      <image source="img/ch13-cover-fill.svg" width="92%"><shortdescription>A rectangle covered by 12 squares, the same one with 12 circles and gaps, and a box built from cubes</shortdescription></image>
+    </figure>
+
+    <p><idx>area</idx><idx>volume</idx><idx>capacity</idx><idx>weight</idx><term>Area</term> is how much flat space a shape covers. We count <term>square units</term>, such as a square that's 1 inch on each side. <term>Volume</term> is how much space a solid takes up. We count <term>cubic units</term>. <term>Capacity</term> is how much a container can hold, often in cups or liters. <term>Weight</term> is how heavy something is.</p>
+
+    <p>So a beach ball has the most volume, a bowling ball has the most weight, and a garden hose has the most length. <q>Which is bigger?</q> always deserves the reply, <q>bigger how?</q></p>
+
+    <table xml:id="wm-table-units">
+      <title>Common units, smallest to largest</title>
+      <tabular halign="left" row-headers="yes">
+        <row header="yes" bottom="medium"><cell>Attribute</cell><cell>Customary</cell><cell>Metric</cell></row>
+        <row><cell>Length</cell><cell>inch, foot, yard, mile</cell><cell>millimeter, centimeter, meter, kilometer</cell></row>
+        <row><cell>Area</cell><cell>square inch, square foot</cell><cell>square centimeter, square meter</cell></row>
+        <row><cell>Capacity</cell><cell>fluid ounce, cup, pint, quart, gallon</cell><cell>milliliter, liter</cell></row>
+        <row><cell>Weight</cell><cell>ounce, pound, ton</cell><cell>gram, kilogram</cell></row>
+      </tabular>
+    </table>
+
+    <p>Each attribute has its own tools, too: a ruler or tape for length, tiles or grid paper for area, a measuring cup for capacity, and a scale or balance for weight. Choose one that fits the job. You <em>can</em> measure a gym with a six-inch ruler, but you'll be there all afternoon.</p>
+
+    <p>(Strictly speaking, grams and kilograms measure <em>mass</em>, how much stuff there is. On the moon you'd weigh less with the same mass. On a kitchen counter, the difference won't come up.)</p>
+
+    <example xml:id="wm-ex-choose">
+      <title>Which unit would you choose?</title>
+      <statement><p>You want to tell somebody the distance from Memphis to Bristol, at opposite ends of Tennessee. Then you want to tell them the thickness of a phone. Which units make sense, and why not use inches for both?</p></statement>
+      <solution><p>Miles (or kilometers) for the drive, and millimeters for the phone. You <em>could</em> use inches for the drive, but the number would be in the tens of millions, and nobody has a feeling for that. For the phone, an inch is bigger than the whole thing. A good unit gives you a number that's comfortable to think about.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="wm-lens">
+    <title>Teacher's Lens</title>
+    <p>Children can say <q>5 inches</q> for years without knowing what the 5 is counting. A strange starting point or a strange unit brings it out.</p>
+
+    <activity xml:id="wm-lens-three" label="wm-lens-three">
+      <title>What are they counting?</title>
+      <task>
+        <statement>
+          <image source="img/ch13-milo-ruler.svg" width="88%"><shortdescription>A ruler from 0 to 9 with a crayon above it that goes from the 1 to the 8</shortdescription></image>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo lines up his crayon like this, and says, <q>It's 8 long. You start at 1, because that's where you start counting.</q></p></stack>
+          </sidebyside>
+          <p>Where does Milo's idea come from? What could you do next?</p>
+        </statement>
+        <solution><p>When you count things, you do start at 1, so his reason is a sensible one. But the numbers on a ruler tell how many units have <em>gone by</em>, and at the 1, one has gone by already. Hand him inch tiles and ask him to build a train as long as the crayon. He'll use 7. Then lay the tiles on the ruler, starting at 0, and ask what the first tile covers. Don't stop at <q>always line it up with 0.</q> That fixes this crayon, and he'll be lost again with a broken ruler.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada and Theo walk heel to toe across the same rug. Theo counts 11 of his feet, and Ada counts 13 of hers. Ada asks, <q>So how long is it really?</q></p></stack>
+          </sidebyside>
+          <p>What's a good answer to Ada's question? What can the class learn about their feet?</p>
+        </statement>
+        <solution><p>Both of them are right: 11 Theo-feet and 13 Ada-feet are names for one length. The rug isn't <q>really</q> a number until you choose a unit. What the counts do show is that Ada's foot is shorter, since it took more of hers. Ada has found the reason for standard units. If the two of them want to order a new rug by phone, they need a unit that the store has, too.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat reports, <q>The red pencil is 9 cubes long, and the blue one is 6 paper clips long. Red wins!</q></p></stack>
+          </sidebyside>
+          <p>What would you need to know before you could agree?</p>
+        </statement>
+        <solution><p>You'd need to know how a cube compares with a paper clip. If a clip is as long as 2 cubes, then the blue pencil is 12 cubes long, and blue wins. You can compare the numbers only when the units match. Or skip the numbers, and hold the two pencils side by side.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="wm-check">
+    <title>Check Yourself</title>
+
+    <exercise label="wm-check-broken">
+      <title>No zero, no problem</title>
+      <statement><p>A pencil lies along a broken ruler from the 4 to the 11. How many units long is it? <fillin mode="number" answer="7" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Seven spaces fit between those marks.</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p>That's the number at the right end. How many units went by before the pencil started?</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>There are 8 <em>marks</em> from 4 to 11. Count the spaces between them.</p></feedback></test>
+          <test><numcmp value="15"/><feedback><p>You added. The units before the 4 aren't under the pencil, so they shouldn't be counted.</p></feedback></test>
+          <feedback><p>Not yet. Sketch the ruler and count the spaces under the pencil.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>11-4=7</m> units.</p></solution>
+    </exercise>
+
+    <exercise label="wm-check-match">
+      <title>Same tent, different questions</title>
+      <statement><p>You're shopping for a tent. Match each question with a unit that could answer it.</p></statement>
+      <cardsort>
+        <match><premise>Will I have to duck?</premise><response order="4">inches</response></match>
+        <match><premise>How much ground will it cover?</premise><response order="1">square feet</response></match>
+        <match><premise>How much air is inside it?</premise><response order="2">cubic feet</response></match>
+        <match><premise>Can I stand to carry it uphill?</premise><response order="3">pounds</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="wm-check-order">
+      <title>One bucket, four answers</title>
+      <statement><p>The same full bucket is measured in cups, gallons, fluid ounces and quarts. Put the units in order, from the one that gives the <em>smallest</em> number to the one that gives the largest.</p></statement>
+      <blocks>
+        <block order="3"><p>gallons</p></block>
+        <block order="1"><p>quarts</p></block>
+        <block order="4"><p>cups</p></block>
+        <block order="2"><p>fluid ounces</p></block>
+      </blocks>
+    </exercise>
+
+    <exercise label="wm-check-shoes">
+      <title>Whose shoe?</title>
+      <statement><p>A hallway is 60 of Imani's shoes long, and 72 of Luis's. Whose shoe is longer?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Luis's, because 72 is more than 60</p></statement><feedback><p>It took 72 of Luis's to do what 60 of Imani's did. What does that say about the size of each one?</p></feedback></choice>
+        <choice correct="yes"><statement><p>Imani's, because it took fewer of them</p></statement><feedback><p>Yes. The hallway is the same, so the larger unit goes with the smaller number.</p></feedback></choice>
+        <choice><statement><p>They're equal, because it's the same hallway</p></statement><feedback><p>The hallway is the same. If the shoes were too, the counts would match.</p></feedback></choice>
+        <choice><statement><p>You can't tell without a ruler</p></statement><feedback><p>You can't tell how many inches long they are. You can tell which one is longer.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wm-check-tf">
+      <title>Tall and wide</title>
+      <statement correct="no"><p>True or false: if one jar is taller than another, it has a greater capacity.</p></statement>
+      <feedback><p>It's false. A tall, skinny vase can hold less than a short, wide bowl. Height is a length, and capacity is about how much fits inside.</p></feedback>
+    </exercise>
+
+    <exercise label="wm-check-careful">
+      <title>What went wrong?</title>
+      <statement><p>A class measures a rug with footprints cut from paper, all the same size. Which of these would make their count too <em>large</em>? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p>Some of the footprints overlap.</p></statement><feedback><p>Yes. Part of the rug gets counted twice.</p></feedback></choice>
+        <choice><statement><p>There are gaps between the footprints.</p></statement><feedback><p>Gaps skip some of the rug, so the count comes out too small.</p></feedback></choice>
+        <choice correct="yes"><statement><p>The line of footprints starts before the edge of the rug, and those are counted.</p></statement><feedback><p>Yes. The class is counting some floor.</p></feedback></choice>
+        <choice><statement><p>They measure from the right side instead of the left.</p></statement><feedback><p>A length is the same from either end.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wm-practice">
+    <title>Practice</title>
+
+    <exercise label="wm-bottle">
+      <statement><p>A reusable water bottle is sitting on your desk. For each question, name the attribute, a unit, and a tool.</p>
+      <p>(a) Will it fit under the faucet?</p>
+      <p>(b) Will one fill last through a long hike?</p>
+      <p>(c) How big a sticker would wrap all the way around it, top to bottom?</p>
+      <p>(d) Will it pull my backpack down?</p></statement>
+      <solution><p>(a) Height, which is a length: inches or centimeters, with a ruler.</p>
+      <p>(b) Capacity: ounces, cups or milliliters, with a measuring cup.</p>
+      <p>(c) Area: square inches or square centimeters. You could wrap it in grid paper and count squares.</p>
+      <p>(d) Weight: pounds or kilograms, with a scale (and it matters whether it's full).</p></solution>
+    </exercise>
+
+    <exercise label="wm-read">
+      <statement>
+        <p>How long is the stick, in units? Give two ways to find out.</p>
+        <image source="img/ch13-broken-pencil.svg" width="88%"><shortdescription>A broken ruler from 2 to 10 marked in halves. The stick starts halfway between 3 and 4 and ends at 9.</shortdescription></image>
+      </statement>
+      <answer><p><m>5\tfrac12</m> units</p></answer>
+      <solution><p>Subtract: <m>9-3\tfrac12=5\tfrac12</m>. Or count spaces: there's half of a unit from <m>3\tfrac12</m> to 4, and then 5 whole units from 4 to 9.</p></solution>
+    </exercise>
+
+    <exercise label="wm-spoons">
+      <statement><p>A pitcher is filled by 8 mugs of water. Each mug is filled by 24 big spoonfuls. A soup bowl holds half as much as the pitcher. Measure the bowl in mugs, and then in spoonfuls. Which number is bigger, and why did that have to happen?</p></statement>
+      <answer><p>4 mugs; 96 spoonfuls</p></answer>
+      <solution><p>Half of 8 mugs is 4 mugs. Each mug trades for 24 spoonfuls, so the bowl holds <m>4\times 24=96</m> spoonfuls. A spoonful is the smaller unit, so it takes more of them to match the same bowl.</p></solution>
+    </exercise>
+
+    <exercise label="wm-mats">
+      <statement>
+        <p>Mat A and Mat B are made of the same small squares. Which one is bigger? Give two honest answers that disagree.</p>
+        <image source="img/ch13-two-mats.svg" width="88%"><shortdescription>Mat A is one row of 12 squares. Mat B is two rows of 6 squares, all the same size.</shortdescription></image>
+      </statement>
+      <solution><p>Mat A is longer: 12 units against 6. But they cover the same area, 12 square units each, so by that measure neither one is bigger. (There's a third answer. A ribbon around Mat A would have to be longer. That story is told in <xref ref="sec-one-fence-many-yards" text="title"/>.)</p></solution>
+    </exercise>
+
+    <exercise label="wm-blanks">
+      <statement><p>Someone deleted the units. Put back a sensible one for each: a classroom door is about 2 <fillin characters="8"/> tall. A paper clip weighs about 1 <fillin characters="8"/>. A bathtub holds about 40 <fillin characters="8"/>. A new pencil is about 19 <fillin characters="8"/> long. For one of them, tell what would be absurd about the next unit up.</p></statement>
+      <answer><p>meters; gram; gallons; centimeters</p></answer>
+      <solution><p>Meters, gram, gallons and centimeters. If the pencil were 19 <em>meters</em> long, it would stretch across two classrooms.</p></solution>
+    </exercise>
+
+    <exercise label="wm-squares">
+      <statement><p>Explain to a third grader why we measure area with squares instead of circles. Then name another shape that would work.</p></statement>
+      <solution><p>Something like: <q>Try to cover your desk with round lids. There are always little spaces between them that don't get counted. Squares fit right up against each other, so every bit of the desk gets counted once.</q> Other shapes that fit together without gaps would work too, such as equilateral triangles, regular hexagons or brick-shaped rectangles. Squares are handy because they line up in rows.</p></solution>
+    </exercise>
+
+    <exercise label="wm-jars">
+      <statement><p>In your first-grade class, a full tall jar is poured into an empty wide bowl. The water comes up only a little way. Rosa says, <q>There's less water now. It used to be up to here!</q> What attribute is Rosa paying attention to? What would you do next, without telling her she's wrong?</p></statement>
+      <solution><p>She's comparing <em>heights</em>, and she's right that the height went down. She hasn't yet separated height from the amount of water. Ask her to predict what will happen if you pour it all back into the jar, and then do it. Or measure both with the same small cup: count the cups that fill the jar, and then the cups you can scoop from the bowl. Then ask, <q>What changed when we poured? What didn't?</q></p></solution>
+    </exercise>
+
+    <exercise label="wm-crayons">
+      <statement><p>A second grader measures a book with crayons laid end to end and reports <q>5 crayons.</q> Another uses crayons from the same box and gets 7. Both lined them up with no gaps and no overlaps, and neither one miscounted. How is that possible? What does it tell you about choosing units for a class?</p></statement>
+      <solution><p>Crayons wear down, so <q>a crayon</q> isn't one length. A unit has to be the <em>same amount</em> every time. For a class, use things that match, such as snap cubes or new paper clips from one box. (They might also have measured different edges of the book. It's worth asking.)</p></solution>
+    </exercise>
+
+    <exercise label="wm-best-four">
+      <title><m>\star</m> The best four marks</title>
+      <statement><p>The ruler in Play had marks at 1, 2, 5 and 7. Slide the numbers down and call them 0, 1, 4 and 6. Find a different set of four marks, from 0 to 6, that also measures every length from 1 to 6. Then explain why no ruler with four marks can measure every length from 1 to 7.</p></statement>
+      <hint><p>You need a pair that's 5 apart. With marks at 0 and 6, where could the third mark be?</p></hint>
+      <solution><p>The other set is 0, 2, 5, 6, which is the first ruler turned end for end. There's no third one. To get a 5, you need a mark at 1 or at 5. Suppose it's 1. Now you have 1, 5 and 6, and the last mark has to give you 2, 3 and 4. A mark at 4 gives <m>4-1=3</m>, <m>6-4=2</m> and <m>4-0=4</m>. Marks at 2, 3 and 5 each miss something. As for seven lengths: four marks make only 6 pairs, and each pair measures one length.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="wm-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="wm-praxis-unit">
+      <statement><p>A teacher wants students to find how much paint they'll need for one wall of a stage set. Which unit is most appropriate for measuring the wall?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Feet</p></statement><feedback><p>Feet measure a length, such as the wall's height. Paint covers.</p></feedback></choice>
+        <choice><statement><p>Cubic feet</p></statement><feedback><p>That's for how much space something fills. The paint covers the wall's surface.</p></feedback></choice>
+        <choice><statement><p>Pounds</p></statement><feedback><p>The weight of the wall doesn't tell how much surface there is to cover.</p></feedback></choice>
+        <choice correct="yes"><statement><p>Square feet</p></statement><feedback><p>Yes. Paint covers an area.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wm-praxis-ruler">
+      <statement>
+        <image source="img/ch13-broken-praxis.svg" width="88%"><shortdescription>A broken ruler from 4 to 12 marked in halves. The strip goes from the 5 to halfway between 11 and 12.</shortdescription></image>
+        <p>What is the length of the strip, in units? Write a decimal. <fillin mode="number" answer="6.5" width="5"/></p>
+      </statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>11.5-5=6.5</m>.</p></feedback></test>
+          <test><numcmp value="11.5"/><feedback><p>That's where the strip ends. Where does it begin?</p></feedback></test>
+          <test><numcmp value="7.5"/><feedback><p>It looks as if you subtracted 4, where the ruler begins. The strip begins at 5.</p></feedback></test>
+          <test><numcmp value="7"/><feedback><p>Look closely at the right end. It isn't on a numbered mark.</p></feedback></test>
+          <feedback><p>Not yet. Read the mark at each end of the strip, and find how far apart they are.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The strip goes from 5 to 11.5, and <m>11.5-5=6.5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="wm-praxis-class">
+      <statement><p>A student measures a table with identical craft sticks and counts 9. Another student measures the same table with identical straws and counts 7. The teacher asks, <q>If we used toothpicks, which are shorter than the craft sticks, what could you say about the count?</q> Which reply shows the best understanding?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>It would be less than 7, because toothpicks are smaller.</q></p></statement><feedback><p>This reply matches a small unit with a small number, which is the most common mistake here.</p></feedback></choice>
+        <choice><statement><p><q>It would be 8, because that's between them.</q></p></statement><feedback><p>A toothpick isn't between a craft stick and a straw. It's shorter than both.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>It would be more than 9, because shorter things take more to get across.</q></p></statement><feedback><p>Yes. The student connects the size of the unit with the count, and says why.</p></feedback></choice>
+        <choice><statement><p><q>You can't measure a table with toothpicks.</q></p></statement><feedback><p>It would be tedious, but a toothpick has a length, so it can measure one.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="wm-praxis-estimate">
+      <statement><p>Which is the best estimate for the capacity of a coffee mug?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>35 milliliters</p></statement><feedback><p>That's a couple of big spoonfuls.</p></feedback></choice>
+        <choice correct="yes"><statement><p>350 milliliters</p></statement><feedback><p>Yes. That's about a third of a liter, or a cup and a half.</p></feedback></choice>
+        <choice><statement><p>3.5 liters</p></statement><feedback><p>That's nearly a gallon. It would be a memorable mug.</p></feedback></choice>
+        <choice><statement><p>35 liters</p></statement><feedback><p>That's around 9 gallons, more like a large cooler.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>

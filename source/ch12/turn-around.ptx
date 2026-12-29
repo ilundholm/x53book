@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-turn-around">
+  <title>Turn Around</title>
+
+  <introduction>
+    <p>Walk one lap around the building you're in, and stop where you started, facing the way you started. We don't know what your building looks like. It could be a plain box, or a library with eleven odd corners. We still know exactly how much you turned.</p>
+    <p>To see how, let's put somebody else behind the wheel.</p>
+  </introduction>
+
+  <subsection xml:id="turn-around-play">
+    <title>Play</title>
+
+    <exploration xml:id="ta-play-driver" label="ta-play-driver">
+      <title>Go, turn, repeat</title>
+      <introduction>
+        <p>This driver knows two words, <em>go</em> and <em>turn</em>. You pick the numbers. The driver repeats your program until it's back home and facing the way it started. A turn of <m>90^\circ</m> (90 degrees) is a square corner.</p>
+        <figure xml:id="ta-fig-driver">
+          <caption>The Driver</caption>
+          <interactive xml:id="ta-int-driver" label="ta-int-driver" iframe="widgets/turn-around.html" width="100%" aspect="4:5">
+            <shortdescription>A driver that repeats your go and turn program, draws its path, and records the moves and the total turn</shortdescription>
+            <static>
+              <p>Mark a starting spot on a big sheet of paper. Draw a segment 5 cm long. At its end, extend it a little with a dashed line, use a protractor to turn left <m>72^\circ</m> from the dashed line, and draw another 5 cm. Keep going until you're home. Then try turns of <m>60^\circ</m>, <m>120^\circ</m> and <m>144^\circ</m>.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Make the driver draw a triangle with three equal sides. Write down the turn you think it needs <em>before</em> you press Drive.</p></statement>
+        <hint><p>If you got a different shape, don't erase it. Press <q>One step</q> a few times, and look at which angle the orange arc is marking.</p></hint>
+        <answer><p>A turn of <m>120^\circ</m>. (Many people try 60 first and get a shape with six sides.)</p></answer>
+      </task>
+      <task>
+        <statement><p>Now draw a square, then a shape with five equal sides, then one with ten. For each one, compare the number of moves with the size of the turn.</p></statement>
+        <answer><p>The turns are <m>90^\circ</m>, <m>72^\circ</m> and <m>36^\circ</m>. Each time, moves times turn is 360.</p></answer>
+      </task>
+      <task>
+        <statement><p>Try a turn of <m>144^\circ</m>. Then find another star, one that no one near you has found. What's different about its number in the Turned column?</p></statement>
+        <answer><p>The <m>144^\circ</m> star turns <m>720^\circ</m> in all. Some others: <m>135^\circ</m> has 8 points and turns <m>1080^\circ</m>, and <m>160^\circ</m> has 9 points and turns <m>1440^\circ</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Look down your Turned column. What do all of the totals have in common? Why does that have to happen?</p></statement>
+        <hint><p>Which way is the driver facing at the start? At the end?</p></hint>
+        <solution><p>Every total is a multiple of 360: 360, 720, 1080 and so on. The driver finishes facing the way it started. The only way to do that is to spin through a whole number of full turns, and one full turn is <m>360^\circ</m>.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="turn-around-angle">
+    <title>What is an angle, really?</title>
+
+    <p>First, some words.</p>
+
+    <figure xml:id="ta-fig-words">
+      <caption>Six words you'll use all chapter. An arrowhead means <q>keeps going forever.</q></caption>
+      <image source="img/ch12-words.svg" width="95%">
+        <shortdescription>A point, a segment, a ray, a line, two parallel lines, and two perpendicular lines with a square corner mark</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="ta-def-line-words">
+      <title>Points and lines</title>
+      <statement>
+        <p><idx>point</idx><idx>line</idx><idx>segment</idx><idx>ray</idx><idx>parallel</idx><idx>perpendicular</idx>A <term>point</term> is an exact location, with no size at all. A <term>line</term> is perfectly straight and goes on forever in both directions.</p>
+        <p>A <term>segment</term> is the part of a line between two points, called its endpoints. A <term>ray</term> starts at one endpoint and goes on forever in one direction.</p>
+        <p>Two lines in the same flat surface are <term>parallel</term> if they never meet, and <term>perpendicular</term> if they cross at square corners.</p>
+      </statement>
+    </definition>
+
+    <p>Ask a class to point to an angle and most will point to a corner. That's where it lives, but it's not what we measure. We measure what the driver did there: the <em>turn</em>.</p>
+
+    <definition xml:id="ta-def-angle">
+      <title>Angle</title>
+      <statement>
+        <p><idx>angle</idx><idx>vertex</idx><idx>degree</idx>An <term>angle</term> is made of two rays with the same endpoint, called the <term>vertex</term>. Its size is the amount of turning that takes one ray to the other. A full turn is 360 <term>degrees</term>, so one degree is <m>\tfrac{1}{360}</m> of a full turn.</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="ta-fig-kinds">
+      <caption>Kinds of angles, named by how far you turn. The arc shows which turn we mean.</caption>
+      <image source="img/ch12-kinds.svg" width="95%">
+        <shortdescription>Acute 40 degrees, right 90 degrees, obtuse 125 degrees, straight 180 degrees, reflex 250 degrees</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>acute angle</idx><idx>right angle</idx><idx>obtuse angle</idx><idx>straight angle</idx><idx>reflex angle</idx>A <term>right</term> angle is a quarter turn, <m>90^\circ</m>. <term>Acute</term> angles are smaller than that. <term>Obtuse</term> angles are between <m>90^\circ</m> and <m>180^\circ</m>. A <term>straight</term> angle is a half turn, <m>180^\circ</m>, and <term>reflex</term> angles are bigger still, but less than a full turn.</p>
+
+    <p>Why 360? People chose it, long ago. It's a friendly choice. It has 24 factors, so a half, a third, a quarter, a fifth, a sixth, an eighth, a ninth and a tenth of a turn are all whole numbers of degrees.</p>
+  </subsection>
+
+  <subsection xml:id="turn-around-lines">
+    <title>What happens where lines cross?</title>
+
+    <p>When two lines cross, they make four angles. If you know one, you know them all.</p>
+
+    <figure xml:id="ta-fig-crossing">
+      <caption>Angles <m>a</m> and <m>c</m> are vertical angles. So are <m>b</m> and <m>d</m>.</caption>
+      <image source="img/ch12-crossing.svg" width="80%">
+        <shortdescription>Two crossing lines. Angles a and c face each other, and angles b and d face each other.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="ta-thm-vertical">
+      <title>Vertical angles</title>
+      <statement><p><idx>vertical angles</idx><idx>supplementary angles</idx><idx>complementary angles</idx>When two lines cross, the angles across from each other (called <term>vertical angles</term>) are equal.</p></statement>
+      <proof>
+        <p>Angles <m>a</m> and <m>b</m> together make a straight angle, so <m>a+b=180^\circ</m>. Angles <m>c</m> and <m>b</m> also make a straight angle, so <m>c+b=180^\circ</m>. Both <m>a</m> and <m>c</m> are what's left of <m>180^\circ</m> after you take away <m>b</m>. So they're equal.</p>
+      </proof>
+    </theorem>
+
+    <p>Two angles that add up to <m>180^\circ</m>, like <m>a</m> and <m>b</m>, are called <term>supplementary</term>. Two that add up to <m>90^\circ</m> are <term>complementary</term>.</p>
+
+    <p>Next, picture an avenue that crosses two parallel streets. The streets run in the same direction, so a driver on the avenue makes the <em>same turn</em> to get onto either one.</p>
+
+    <figure xml:id="ta-fig-streets">
+      <caption>Same direction, same turn</caption>
+      <image source="img/ch12-streets.svg" width="80%">
+        <shortdescription>A slanted avenue crosses two parallel streets and makes a 62 degree angle with each</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>corresponding angles</idx>Angles in matching spots like these are <term>corresponding angles</term>. When the lines are parallel, corresponding angles are equal. It works backward, too: if the turns match, the streets are parallel. So one number tells you all eight angles in the picture. Each one is <m>62^\circ</m> or <m>118^\circ</m>.</p>
+  </subsection>
+
+  <subsection xml:id="turn-around-triangles">
+    <title>Why do a triangle's angles always add up to 180?</title>
+
+    <p>You were probably told this fact in school. The driver can tell you <em>why</em>.</p>
+
+    <figure xml:id="ta-fig-triangle-walk">
+      <caption>At each corner, the turn (outside) and the angle inside the triangle make a straight angle</caption>
+      <image source="img/ch12-triangle-walk.svg" width="85%">
+        <shortdescription>A triangle with inside angles 50, 60 and 70 degrees. The turns beside them are 130, 120 and 110 degrees.</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="ta-thm-triangle-sum">
+      <title>Triangle angle sum</title>
+      <statement><p><idx><h>angle sum</h><h>of a triangle</h></idx>The three angles inside any triangle add up to <m>180^\circ</m>.</p></statement>
+      <proof>
+        <p>Drive once around the triangle. The floor is flat, so going straight never changes the way you're facing. Only the turns do. You end up facing the way you started, so your turns add up to a whole number of full turns.</p>
+        <p>But there are only three turns, all in the same direction, and each one is less than a half turn. Three of those can't reach <m>3\times 180^\circ=540^\circ</m>. So the turns add up to exactly <m>360^\circ</m>, the only multiple of 360 between 0 and 540.</p>
+        <p>At each corner, the inside angle and the turn make a straight angle, <m>180^\circ</m>. All three corners together make <m>540^\circ</m>. The turns use up <m>360^\circ</m> of that, and <m>540^\circ-360^\circ=180^\circ</m> is left for the inside angles.</p>
+      </proof>
+    </theorem>
+
+    <p>This also explains the surprise from Play. The corner of an equal-sided triangle is <m>60^\circ</m> on the <em>inside</em>, but the driver was headed straight, and has to turn <m>180^\circ-60^\circ=120^\circ</m>.</p>
+  </subsection>
+
+  <subsection xml:id="turn-around-any">
+    <title>Does it work for every shape?</title>
+
+    <exploration xml:id="ta-play-walk" label="ta-play-walk">
+      <title>Try to turn some other amount</title>
+      <introduction>
+        <p>Drag the corners to make any shape you like, and walk around it. The dial collects your turns. After the first walk, you can keep dragging and watch the dial change.</p>
+        <figure xml:id="ta-fig-walk">
+          <caption>Any shape at all</caption>
+          <interactive xml:id="ta-int-walk" label="ta-int-walk" iframe="widgets/turn-around.html?show=walk" width="100%" aspect="4:5">
+            <shortdescription>A shape with 3 to 7 corners you can drag, and a dial that adds up the turns made in walking around it</shortdescription>
+            <static>
+              <p>Tape a big shape to the floor and lay a pencil on its first side. Slide the pencil along to each corner, and turn it to point along the next side. When you're back where you started, how many times has the pencil spun around?</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Give your shape a dent. What does the walker do at that corner, and what happens to the total?</p></statement>
+        <answer><p>At the dent, the walker has to turn to the <em>right</em>. That undoes some of the left turns, and the total is still <m>360^\circ</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Now break the rule. Let the path cross itself. Can you get a total of <m>720^\circ</m>? What about <m>0^\circ</m>?</p></statement>
+        <hint><p>For 720, think of a star. For 0, start with four corners and drag one across the opposite side.</p></hint>
+        <answer><p>A five-pointed star gives <m>720^\circ</m>. A figure eight gives <m>0^\circ</m>, because the right turns undo all the left turns. (If your walker ends up going around clockwise, you may see <m>-360^\circ</m>: one full turn, to the right.)</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>polygon</idx>A <term>polygon</term> is a flat shape whose outline is one closed loop of segments, joined end to end, that don't cross or touch anywhere else. So the star and the figure eight you just drew aren't polygons. A polygon's corners are also called its <em>vertices</em> (just one is a vertex). For polygons, the total never changes. Here's why, along with a formula worth knowing.</p>
+
+    <figure xml:id="ta-fig-fan">
+      <caption>Six sides, four triangles</caption>
+      <image source="img/ch12-fan.svg" width="80%">
+        <shortdescription>A six-sided polygon cut into four triangles by segments from one corner</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="ta-thm-polygon-sum">
+      <title>Polygon angles</title>
+      <statement><p><idx><h>angle sum</h><h>of a polygon</h></idx>In a polygon with <m>n</m> sides, the inside angles add up to <m>(n-2)\times 180^\circ</m>. And if you walk around it counterclockwise, your turns add up to one full turn, <m>360^\circ</m>. (Count a turn to the right as negative.)</p></statement>
+      <proof>
+        <p>Cut the polygon into triangles by joining corners. If it has no dents, cut from one corner to all the others, as in the picture. That makes <m>n-2</m> triangles. (With dents you may have to choose your cuts with care, but there's always a way, and you still get <m>n-2</m>.) The corners of the triangles fill the corners of the polygon exactly, so the inside angles add up to <m>(n-2)\times 180^\circ</m>.</p>
+        <p>At each corner, the inside angle and the turn add up to <m>180^\circ</m>. (At a dent, the inside angle is more than <m>180^\circ</m>, so the turn counts as negative.) That's <m>n\times 180^\circ</m> in all. The inside angles use <m>n-2</m> of those half turns, so the turns get the other 2. Two half turns make <m>360^\circ</m>.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ta-ex-stop-sign">
+      <title>A stop sign</title>
+      <statement><p>A stop sign has 8 equal sides and 8 equal angles. How big is each angle?</p></statement>
+      <solution><p>The turns add up to <m>360^\circ</m>, so each one is <m>360^\circ\div 8=45^\circ</m>. Each inside angle is <m>180^\circ-45^\circ=135^\circ</m>. The formula agrees: <m>6\times 180^\circ=1080^\circ</m>, and <m>1080^\circ\div 8=135^\circ</m>.</p></solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="turn-around-lens">
+    <title>Teacher's Lens</title>
+    <p>Children often meet angles as pictures on paper, where nothing turns. Many common mistakes come from that. When you can, have them open a door, swing an arm, or drive a classmate around the room.</p>
+
+    <activity xml:id="ta-lens-turn-around" label="ta-lens-turn-around">
+      <title>Which angle is bigger?</title>
+      <task>
+        <statement>
+          <image source="img/ch12-long-arms.svg" width="80%"><shortdescription>Angle A has long arms and a narrow opening. Angle B has short arms and a wider opening.</shortdescription></image>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo says, <q>A is bigger. Look how much longer it is!</q></p></stack>
+          </sidebyside>
+          <p>What is Milo measuring? What could you do, without a protractor, that would let him change his own mind?</p>
+        </statement>
+        <solution><p>Milo is comparing the lengths of the arms. But angle A is <m>40^\circ</m> and angle B is <m>55^\circ</m>. Have him trace B and lay it on top of A with the vertices and one side matched up. Or ask, <q>If I make the arms of B longer with a ruler, do I have to turn any more?</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <image source="img/ch12-protractor.svg" width="90%"><shortdescription>A protractor on an acute angle. The ray crosses 130 on the outer scale and 50 on the inner scale.</shortdescription></image>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo writes <m>130^\circ</m> and moves on to the next one.</p></stack>
+          </sidebyside>
+          <p>How did he get that? What habit would have caught it?</p>
+        </statement>
+        <solution><p>He lined up the protractor correctly, then read the outer scale, which starts at 0 on the <em>left</em>. The flat side of this angle points right, where the inner scale says 0. Counting up from that 0 gives <m>50^\circ</m>. The habit is to name the angle first: <q>It's acute, so my answer has to be less than 90.</q></p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-ada.svg"><shortdescription>Ada</shortdescription></image>
+            <stack><p>Ada asks, <q>If I walk around a round pond, there aren't any corners. So did I turn 360, or zero?</q></p></stack>
+          </sidebyside>
+          <p>What do you think? How could the class find out?</p>
+        </statement>
+        <solution><p>She turned <m>360^\circ</m>, a tiny bit with every step. Along the way, she faced every direction once. To test it, let a class walk a polygon with 6 sides, then 12, then 36 (that's 36 turns of <m>10^\circ</m>). The turns get smaller, there are more of them, and the total never moves.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="turn-around-check">
+    <title>Check Yourself</title>
+
+    <exercise label="ta-check-nine">
+      <title>Program it</title>
+      <statement><p>You want the driver to draw a polygon with 9 equal sides and 9 equal angles. How many degrees should it turn at each corner? <fillin mode="number" answer="40" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Nine equal turns share one full turn, and <m>360\div 9=40</m>.</p></feedback></test>
+          <test><numcmp value="140"/><feedback><p>That's the angle inside the polygon. The driver was going straight ahead. How far does it have to turn from there?</p></feedback></test>
+          <test><numcmp value="20"/><feedback><p>You shared 180 among the corners. How much does the driver turn on one whole lap?</p></feedback></test>
+          <feedback><p>Not yet. What do all nine turns add up to?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>One lap is one full turn, so each turn is <m>360^\circ\div 9=40^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ta-check-crossing">
+      <title>Know one, know them all</title>
+      <statement><p>Two lines cross. One of the four angles is <m>37^\circ</m>. What are the other three?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>37^\circ</m>, <m>53^\circ</m>, <m>53^\circ</m></p></statement><feedback><p>You used angles that add up to 90. Neighbors here make a straight angle. How big is that?</p></feedback></choice>
+        <choice><statement><p><m>37^\circ</m>, <m>37^\circ</m>, <m>37^\circ</m></p></statement><feedback><p>Only the angle across from it has to match. Would four angles of <m>37^\circ</m> make a full turn?</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>37^\circ</m>, <m>143^\circ</m>, <m>143^\circ</m></p></statement><feedback><p>Yes. The one across is equal, and each neighbor is <m>180^\circ-37^\circ</m>. All four add up to <m>360^\circ</m>.</p></feedback></choice>
+        <choice><statement><p>You can't tell without measuring.</p></statement><feedback><p>You can. Start with a neighbor: together they make a straight line.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ta-check-long">
+      <title>Zooming in</title>
+      <statement correct="no"><p>True or false: if you look at a <m>20^\circ</m> angle through a lens that makes everything look 3 times as big, the angle looks like <m>60^\circ</m>.</p></statement>
+      <feedback><p>It's false. The arms look 3 times as long, but the turn from one to the other is still <m>20^\circ</m>. If angles grew too, then a square's corners would stop being square whenever you zoomed in on a photo.</p></feedback>
+    </exercise>
+
+    <exercise label="ta-check-kinds">
+      <title>Name that angle</title>
+      <statement><p>Match each amount of turning with the kind of angle it makes.</p></statement>
+      <cardsort>
+        <match><premise>one eighth of a full turn</premise><response order="5">acute</response></match>
+        <match><premise>one fourth of a full turn</premise><response order="1">right</response></match>
+        <match><premise>two fifths of a full turn</premise><response order="4">obtuse</response></match>
+        <match><premise>one half of a full turn</premise><response order="3">straight</response></match>
+        <match><premise>two thirds of a full turn</premise><response order="2">reflex</response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="ta-check-third">
+      <title>The missing corner</title>
+      <statement><p>Two angles of a triangle are <m>35^\circ</m> and <m>80^\circ</m>. How many degrees is the third? <fillin mode="number" answer="65" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: <m>35+80=115</m>, and <m>180-115=65</m>.</p></feedback></test>
+          <test><numcmp value="115"/><feedback><p>That's the sum of the two you know. (It's also the turn at the third corner.) What's left of the half turn?</p></feedback></test>
+          <test><numcmp value="245"/><feedback><p>You subtracted from 360, which is the sum of the <em>turns</em>. What do the inside angles add up to?</p></feedback></test>
+          <feedback><p>Not yet. All three inside angles add up to <m>180^\circ</m>.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>180^\circ-35^\circ-80^\circ=65^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ta-check-proof">
+      <title>Rebuild the reason</title>
+      <statement><p>These steps explain why the angles in a triangle add up to <m>180^\circ</m>. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="3"><p>Drive one lap around the triangle and finish facing the way you started.</p></block>
+        <block order="1"><p>So the three turns add up to a multiple of <m>360^\circ</m>.</p></block>
+        <block order="4"><p>Three turns, each less than <m>180^\circ</m>, can't reach <m>540^\circ</m>, so that multiple has to be <m>360^\circ</m> itself.</p></block>
+        <block order="2"><p>The turns and the inside angles together make three straight angles, <m>540^\circ</m>, so <m>180^\circ</m> is left for the inside angles.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="turn-around-practice">
+    <title>Practice</title>
+
+    <exercise label="ta-names">
+      <statement><p>Put three points <m>A</m>, <m>B</m> and <m>C</m> on your paper, not all in one line. Draw segment <m>AB</m>, line <m>AC</m>, and the ray that starts at <m>B</m> and goes through <m>C</m>. For which of the three does the order of the letters matter? Why?</p></statement>
+      <answer><p>Only the ray. Ray <m>BC</m> starts at <m>B</m> and ray <m>CB</m> starts at <m>C</m>, so they're different. Segment <m>AB</m> is the same as segment <m>BA</m>, and line <m>AC</m> is the same as line <m>CA</m>.</p></answer>
+    </exercise>
+
+    <exercise label="ta-read-angles">
+      <statement>
+        <p>The two level lines are parallel. Find angles <m>p</m>, <m>q</m> and <m>r</m>, and give a reason for each.</p>
+        <image source="img/ch12-read-angles.svg" width="80%"><shortdescription>A line crosses two parallel lines. Upper left angle is 68 degrees; p is beside it, q is in the same spot below, r is under q.</shortdescription></image>
+      </statement>
+      <answer><p><m>p=112^\circ</m>, <m>q=68^\circ</m>, <m>r=112^\circ</m></p></answer>
+      <solution><p>Angle <m>p</m> and the <m>68^\circ</m> angle make a straight angle, so <m>p=180^\circ-68^\circ=112^\circ</m>. Angle <m>q</m> is in the matching spot at the other crossing, so it's a corresponding angle: <m>68^\circ</m>. Angles <m>q</m> and <m>r</m> make a straight angle along the slanted line, so <m>r=112^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ta-clock">
+      <statement><p>How many degrees does the minute hand of a clock turn from 2:00 to 2:10? How many does the hour hand turn? At 2:10, a second grader says the hands are <q>in the same spot.</q> How far apart are they really?</p></statement>
+      <hint><p>The hour hand takes 12 hours to make a full turn.</p></hint>
+      <answer><p>The minute hand turns <m>60^\circ</m> and the hour hand turns <m>5^\circ</m>. They're <m>5^\circ</m> apart.</p></answer>
+      <solution><p>Ten minutes is <m>\tfrac16</m> of an hour, and <m>\tfrac16</m> of <m>360^\circ</m> is <m>60^\circ</m>. The hour hand turns <m>360^\circ\div 12=30^\circ</m> in an hour, so <m>5^\circ</m> in ten minutes. At 2:00 it pointed at the 2, which is <m>60^\circ</m> past the top, so at 2:10 it's at <m>65^\circ</m>. The minute hand is pointing at the 2, at <m>60^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ta-two-obtuse">
+      <statement><p>Explain why a triangle can't have two obtuse angles. Then explain it to a fourth grader who doesn't know about 180 yet, using two straws and a table edge.</p></statement>
+      <solution><p>Two angles that are each more than <m>90^\circ</m> already add up to more than <m>180^\circ</m>, and nothing would be left for the third. For the fourth grader: stand two straws on the table edge so that each one leans <em>away</em> from the other. They get farther apart as they go up, so they never meet, and there's no top corner.</p></solution>
+    </exercise>
+
+    <exercise label="ta-dart">
+      <statement>
+        <p>Find the angle marked with a question mark. If you were walking around this shape counterclockwise, what would you do at that corner?</p>
+        <image source="img/ch12-dart.svg" width="75%"><shortdescription>A dented four-sided shape. Three angles are 30, 40 and 20 degrees, and the angle at the dent is unknown.</shortdescription></image>
+      </statement>
+      <answer><p><m>270^\circ</m>. You'd turn right <m>90^\circ</m>.</p></answer>
+      <solution><p>A shape with four sides splits into 2 triangles, so its angles add up to <m>360^\circ</m>. The other three make <m>30^\circ+20^\circ+40^\circ=90^\circ</m>, which leaves <m>270^\circ</m>. The turn is <m>180^\circ-270^\circ=-90^\circ</m>, and a negative left turn is a right turn. Check the lap: <m>150+160+140-90=360</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ta-fifty">
+      <statement><p>The driver's program is <q>go 1, turn left <m>50^\circ</m>.</q> Without using the interactive, figure out how many moves it takes to get home, and how many full turns it makes. Then do the same for a turn of <m>75^\circ</m>.</p></statement>
+      <hint><p>You're looking for the first number that's a multiple of both 50 and 360.</p></hint>
+      <answer><p>36 moves and 5 full turns; 24 moves and 5 full turns.</p></answer>
+      <solution><p>The total turn has to be a multiple of 50 (one for each move) and a multiple of 360 (whole turns). The least common multiple of 50 and 360 is 1800. That's <m>1800\div 50=36</m> moves and <m>1800\div 360=5</m> turns. For 75, the least common multiple is also 1800, which gives <m>1800\div 75=24</m> moves and 5 turns. (You used the same idea in <xref ref="sec-when-will-we-meet-again" text="title"/>.)</p></solution>
+    </exercise>
+
+    <exercise label="ta-torn">
+      <statement><p>In one middle school class, every student cuts out a paper triangle, tears off the three corners, and fits them together at a point. Everyone gets a straight edge. In the class next door, students measure with protractors, and their sums include 178, 180, 181 and 183. One student concludes, <q>So it's <em>about</em> 180, but it depends on the triangle.</q> What does each activity show, and what doesn't it show? How would you answer that student?</p></statement>
+      <solution><p>Tearing makes the fact visible and easy to remember, and it uses a different triangle for every student. Measuring gives practice with the tool. But neither one proves anything about all triangles, and a corner that's off by a degree would still look straight. The student is reasoning well from the numbers. A good reply: <q>Measure the same triangle twice. Do you get the same sum?</q> The measuring wobbles, not the triangle. The reason it's exactly 180 comes from the walk around the triangle: a lap has to be a whole turn.</p></solution>
+    </exercise>
+
+    <exercise label="ta-exterior">
+      <statement><p>In a triangle, two of the inside angles are <m>x</m> and <m>y</m>. Explain why the driver's turn at the third corner is exactly <m>x+y</m>. Check it with the triangle in <xref ref="ta-fig-triangle-walk"/>.</p></statement>
+      <solution><p>Call the third inside angle <m>z</m>. The three inside angles make <m>180^\circ</m>, so <m>z=180^\circ-(x+y)</m>. The turn at that corner is <m>180^\circ-z</m>, which is <m>x+y</m>. In the picture, the turn beside the <m>70^\circ</m> angle is <m>110^\circ</m>, and <m>50+60=110</m>. The turn beside <m>60^\circ</m> is <m>120^\circ=50^\circ+70^\circ</m>, and the turn beside <m>50^\circ</m> is <m>130^\circ=60^\circ+70^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="ta-lost">
+      <statement><p>With one line, the driver always gets home in the end. Add a second line to the program and find a program that <em>never</em> brings it home. What does the total turn of your two lines have to be, and why?</p></statement>
+      <hint><p>For the driver to get steadily farther away, it has to face the same way every time the program starts over.</p></hint>
+      <solution><p>One answer: go 5, turn <m>180^\circ</m>, then go 2, turn <m>180^\circ</m>. It goes 5 forward and 2 back, so each time through it's 3 farther away. The two turns have to add up to <m>360^\circ</m>. Then the driver starts each round facing the same way, so any distance it gains is gained again and again. Since this driver's turns can't be more than <m>180^\circ</m>, both have to be <m>180^\circ</m>, with two different distances.</p></solution>
+    </exercise>
+
+    <exercise label="ta-star">
+      <title><m>\star</m> The points of a star</title>
+      <statement><p>Draw a five-pointed star without lifting your pencil, the way you'd doodle one, with five straight strokes. It can be lopsided. Predict the sum of the five angles at its tips. Then prove your prediction by walking along the strokes.</p></statement>
+      <hint><p>How many full turns do you make when you walk along a star like this? The interactive in this section will show you.</p></hint>
+      <solution><p>The tips add up to <m>180^\circ</m>. Walk along the five strokes. Every turn is in the same direction, and this time you spin around <em>twice</em>, so the turns add up to <m>720^\circ</m>. At each tip, the angle inside and the turn make a straight angle, for a total of <m>5\times 180^\circ=900^\circ</m>. That leaves <m>900^\circ-720^\circ=180^\circ</m> for the tips. In a perfectly even star, each tip is <m>36^\circ</m>, which matches the driver's turn of <m>144^\circ</m>.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="turn-around-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="ta-praxis-ray">
+      <statement><p>A flashlight beam is a good model of which figure?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>A line</p></statement><feedback><p>A line goes on forever in both directions. The beam starts somewhere.</p></feedback></choice>
+        <choice correct="yes"><statement><p>A ray</p></statement><feedback><p>Yes. It starts at the flashlight and keeps going in one direction.</p></feedback></choice>
+        <choice><statement><p>A segment</p></statement><feedback><p>A segment has two endpoints. If nothing is in the way, where does the beam end?</p></feedback></choice>
+        <choice><statement><p>A point</p></statement><feedback><p>A point is only a location. It doesn't go anywhere.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ta-praxis-parallel">
+      <statement><p>A line crosses two parallel lines. One of the eight angles formed is <m>74^\circ</m>. How many of the eight angles measure <m>106^\circ</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>1</p></statement><feedback><p>There's at least one right beside the <m>74^\circ</m> angle. What about the angle across from that one?</p></feedback></choice>
+        <choice><statement><p>2</p></statement><feedback><p>That's how many there are at one crossing. The other crossing matches it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>4</p></statement><feedback><p>Yes. Each crossing has two angles of <m>74^\circ</m> and two of <m>106^\circ</m>.</p></feedback></choice>
+        <choice><statement><p>6</p></statement><feedback><p>At each crossing, the four angles come in two equal pairs. Sketch one and label it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ta-praxis-student">
+      <statement><p>A student uses a protractor to measure an angle that's a little smaller than a right angle, and writes <m>105^\circ</m>. The protractor was lined up correctly. Which question from the teacher would best help the student find the mistake?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><q>Can you draw the sides longer?</q></p></statement><feedback><p>That can make a protractor easier to read, but the student would likely read the same wrong scale again.</p></feedback></choice>
+        <choice><statement><p><q>Did you remember the degree sign?</q></p></statement><feedback><p>The sign is there. The number is the problem.</p></feedback></choice>
+        <choice><statement><p><q>What do the angles in a triangle add up to?</q></p></statement><feedback><p>There's no triangle here, so this won't lead back to the protractor.</p></feedback></choice>
+        <choice correct="yes"><statement><p><q>Is this angle more or less than a square corner?</q></p></statement><feedback><p>Yes. The angle is acute, so 105 can't be right. The student read the wrong scale, and the other one says 75.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="ta-praxis-pentagon">
+      <statement><p>Four angles of a five-sided polygon measure <m>100^\circ</m>, <m>95^\circ</m>, <m>120^\circ</m> and <m>85^\circ</m>. How many degrees is the fifth angle? <fillin mode="number" answer="140" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Five sides make 3 triangles, <m>540^\circ</m> in all, and the four given angles use <m>400^\circ</m>.</p></feedback></test>
+          <test><numcmp value="400"/><feedback><p>That's the sum of the four angles you were given. How much do all five add up to?</p></feedback></test>
+          <test><numcmp value="500"/><feedback><p>You used <m>5\times 180</m>. How many triangles can you cut a five-sided polygon into?</p></feedback></test>
+          <test><numcmp value="320"/><feedback><p>You used <m>4\times 180</m>. Cut the polygon from one corner and count the triangles.</p></feedback></test>
+          <feedback><p>Not yet. Find the total for a five-sided polygon first.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The angles add up to <m>3\times 180^\circ=540^\circ</m>. The four given ones make <m>400^\circ</m>, so the fifth is <m>140^\circ</m>.</p></solution>
+    </exercise>
+  </exercises>
+</section>

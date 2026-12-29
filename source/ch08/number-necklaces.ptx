@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-number-necklaces">
+  <title>Number Necklaces</title>
+
+  <introduction>
+    <p>Below is a slideshow with no words and no numbers. Every picture follows the same rule, and nobody is going to tell you what it is. By the tenth picture you'll think you know it. Then 17 dots will show up.</p>
+  </introduction>
+
+  <subsection xml:id="number-necklaces-play">
+    <title>Play</title>
+
+    <exploration xml:id="play-necklaces" label="play-necklaces">
+      <title>What comes next?</title>
+      <introduction>
+        <figure xml:id="fig-necklaces">
+          <caption>Number Necklaces</caption>
+          <interactive xml:id="int-necklaces" label="int-necklaces" iframe="widgets/number-necklaces.html" width="100%" aspect="4:5">
+            <shortdescription>Shows 1 to 60 dots arranged in rings by a hidden rule, with the number of dots kept secret</shortdescription>
+            <static>
+              <p>These are the pictures for 8 through 19, in order. Sketch what you think comes next.</p>
+              <image source="img/ch08-parade.svg" width="80%"><shortdescription>Twelve pictures of 8 to 19 dots, some in clusters and some in one plain ring</shortdescription></image>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Press <q>Next picture</q> until you have a hunch. From then on, sketch or describe the next picture <em>before</em> you press. How far can you get without a miss?</p></statement>
+        <hint><p>Each press adds one dot. Before 21, ask yourself how 21 dots could be shared into equal clusters.</p></hint>
+      </task>
+      <task>
+        <statement><p>Some pictures are one plain ring with no clusters at all. Which numbers do that, from 5 up to 30? Why do you think they do?</p></statement>
+        <answer><p>5, 7, 11, 13, 17, 19, 23 and 29.</p></answer>
+        <solution><p>The rings with no clusters are 5, 7, 11, 13, 17, 19, 23 and 29. Those dots can't be shared into smaller equal clusters, except clusters of one dot. (Two dots and three dots can't be split up either. They just look like a pair and a triangle.)</p></solution>
+      </task>
+      <task>
+        <statement><p>Press <q>Surprise me.</q> Find the number of dots without counting them one by one, then type it in. Do this until it feels like reading. What are you doing in your head?</p></statement>
+        <hint><p>Find the smallest cluster. How many of those make the next bigger cluster?</p></hint>
+        <solution><p>You're multiplying. Three dots in a cluster, two clusters in a bunch and five bunches make <m>3\times 2\times 5=30</m> dots.</p></solution>
+      </task>
+      <task>
+        <statement><p>Go to 12 and press <q>Rearrange</q> a few times. Then try 30. What changes, and what never changes?</p></statement>
+        <answer><p>The order of the rings changes. The sizes of the rings don't.</p></answer>
+        <solution><p>For 12, the rings always come in sizes 2, 2 and 3, but you can wrap them in three different orders. For 30, the sizes are always 2, 3 and 5, in six different orders.</p></solution>
+      </task>
+    </exploration>
+
+    <p>Brent Yorgey invented a way of drawing numbers like this, and Stephen Von Worley turned the idea into an animation. The code here is our own, but the idea is theirs, and it's a good one: a picture of a number that shows what the number is made of.</p>
+  </subsection>
+
+  <subsection xml:id="number-necklaces-reading">
+    <title>What does a cluster tell you?</title>
+
+    <p>Here's 12 again, arranged three ways. Each picture is a multiplication fact you can see.</p>
+
+    <figure xml:id="fig-twelve">
+      <caption>The same 12 dots, three ways</caption>
+      <image source="img/ch08-twelve.svg" width="90%">
+        <shortdescription>Twelve dots drawn as 3 groups of 4, as 2 groups of 6, and as 4 groups of 3</shortdescription>
+      </image>
+    </figure>
+
+    <definition xml:id="def-factor">
+      <title>Factors and multiples</title>
+      <statement>
+        <p><idx>factor</idx><idx>multiple</idx>Let <m>a</m> and <m>n</m> be counting numbers (1, 2, 3, and so on). If you can multiply <m>a</m> by a counting number and get <m>n</m>, then <m>a</m> is a <term>factor</term> of <m>n</m>, and <m>n</m> is a <term>multiple</term> of <m>a</m>.</p>
+      </statement>
+    </definition>
+
+    <p>So 4 is a factor of 12, and 12 is a multiple of 4. It's one fact, read from two ends. In pictures: <m>a</m> is a factor of <m>n</m> when <m>n</m> dots can be shared into equal clusters of <m>a</m>, with none left over.</p>
+
+    <p>The factors of 12 are 1, 2, 3, 4, 6 and 12, and there aren't any more. The multiples of 12 are 12, 24, 36, 48, and they never stop.</p>
+
+    <definition xml:id="def-prime">
+      <title>Prime and composite numbers</title>
+      <statement>
+        <p><idx>prime number</idx><idx>composite number</idx>A <term>prime number</term> is a counting number with <em>exactly two</em> factors: 1 and itself. A <term>composite number</term> is a counting number with <em>more than two</em> factors.</p>
+      </statement>
+    </definition>
+
+    <p>The plain rings are the primes. You can share 17 dots into 17 clusters of one, or one cluster of 17, and that's all. The composite numbers are the ones that break into smaller equal clusters.</p>
+
+    <p>What about 1? It has just one factor, so it isn't prime, and it isn't composite either. That may sound like a technicality. We'll see soon that it's protecting something important.</p>
+  </subsection>
+
+  <subsection xml:id="number-necklaces-build">
+    <title>Can two people build the same number from different rings?</title>
+
+    <p>So far you've been taking numbers apart. Now go the other way. Start with one dot, and keep wrapping copies of whatever you have into a bigger ring.</p>
+
+    <exploration xml:id="play-necklace-build" label="play-necklace-build">
+      <title>The necklace workshop</title>
+      <introduction>
+        <p>The workshop has rings that hold 2, 3, 5 or 7 copies. If you have 6 dots and press <q>Ring of 5,</q> you get 5 copies of your 6 dots. You can use up to 100 dots.</p>
+        <figure xml:id="fig-necklace-build">
+          <caption>The Necklace Workshop</caption>
+          <interactive xml:id="int-necklace-build" label="int-necklace-build" iframe="widgets/number-necklaces.html?mode=build" width="100%" aspect="4:5">
+            <shortdescription>Builds dot pictures by wrapping copies into rings of 2, 3, 5 or 7, and keeps track of the numbers made</shortdescription>
+            <static>
+              <p>On paper, start with 1 and keep multiplying by 2, 3, 5 or 7, in any order, as many times as you like. Cross each number you make off a list of 1 to 30.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Which numbers from 1 to 30 can you <em>not</em> build? Decide when you're sure, and say why you're sure.</p></statement>
+        <answer><p>11, 13, 17, 19, 22, 23, 26 and 29.</p></answer>
+        <solution><p>You can't build 11, 13, 17, 19, 23 or 29, because each of those is a prime ring that the workshop doesn't have. You can't build 22 or 26 either, because they need a ring of 11 or 13. Everything else can be made from 2s, 3s, 5s and 7s, and 1 is the dot you start with.</p></solution>
+      </task>
+      <task>
+        <statement><p>Why doesn't the workshop need a ring of 4, or a ring of 6? Why doesn't it bother to sell a ring of 1?</p></statement>
+        <solution><p>A ring of 4 can be replaced by two rings of 2, and a ring of 6 by a 2 and a 3. A ring of 1 does nothing at all. You could use it a hundred times and nobody would know.</p></solution>
+      </task>
+      <task>
+        <statement><p>Here's a bet. Build 60. Then build 60 again using a different <em>collection</em> of rings, not just a different order. Take your time.</p></statement>
+        <answer><p>It can't be done. You always need 2, 2, 3 and 5.</p></answer>
+      </task>
+    </exploration>
+
+    <p><idx>factor tree</idx>If you lost that bet, you're in good company. A <term>factor tree</term> shows the same thing on paper. Break a number into two smaller factors, break those up, and stop at each prime.</p>
+
+    <figure xml:id="fig-trees">
+      <caption>Two factor trees for 60</caption>
+      <image source="img/ch08-trees.svg" width="88%">
+        <shortdescription>One tree splits 60 into 6 and 10, the other into 2 and 30. Both end in the primes 2, 2, 3 and 5.</shortdescription>
+      </image>
+    </figure>
+
+    <p><idx>prime factorization</idx>The two trees look nothing alike. They end in the same primes anyway: one 5, one 3 and two 2s. We write
+      <md>60 = 2\times 2\times 3\times 5 = 2^2\times 3\times 5</md>
+      and call it the <term>prime factorization</term> of 60. (The small raised 2 is an exponent. It tells you to multiply two 2s.)</p>
+    <p>Was that luck? No. It's a theorem, which means that somebody has proved it for every number, not only for 60.</p>
+
+    <theorem xml:id="thm-fta">
+      <title>The Fundamental Theorem of Arithmetic</title>
+      <statement><p><idx>Fundamental Theorem of Arithmetic</idx>Every counting number greater than 1 is either a prime or a product of primes. Apart from the order of the factors, there's only one way to do it.</p></statement>
+    </theorem>
+
+    <p>There are two claims in there. The first is that you can <em>always</em> get down to primes. Here's why. If your number isn't prime, it's a product of two smaller numbers, both bigger than 1. If either of those isn't prime, split it again. The pieces keep shrinking, but they can never get below 2, so the splitting has to stop. It can only stop when every piece is prime.</p>
+
+    <p>The second claim is that everybody ends up with the <em>same</em> primes. That's harder to prove, and we'll leave the proof for a number theory course. But notice what it's saying. Each number has its own recipe, and no two numbers share one.</p>
+
+    <p>Now you can see why 1 isn't a prime. If it were, 12 would have endless recipes: <m>2\times 2\times 3</m>, or <m>1\times 2\times 2\times 3</m>, or <m>1\times 1\times 2\times 2\times 3</m>. We leave 1 out so that every number gets one recipe.</p>
+  </subsection>
+
+  <subsection xml:id="number-necklaces-search">
+    <title>How long do you have to look?</title>
+
+    <p>Is 97 prime? You could try dividing it by every number from 2 to 96. Please don't. You only have to try four. The reason uses a square root: <m>\sqrt n</m> is the number you multiply by itself to get <m>n</m>, so <m>\sqrt{100}=10</m>.</p>
+
+    <theorem xml:id="thm-root">
+      <title>Stop at the square root</title>
+      <statement><p><idx>prime number, testing for</idx>If <m>n</m> is composite, then it has a prime factor that's at most <m>\sqrt{n}</m>.</p></statement>
+      <proof>
+        <p>Since <m>n</m> is composite, it's a product <m>a\times b</m> of two numbers bigger than 1. They can't both be bigger than <m>\sqrt n</m>, because then their product would be bigger than <m>\sqrt n\times\sqrt n = n</m>. So at least one of them is <m>\sqrt n</m> or less. Any prime factor of that one is at most <m>\sqrt n</m> too, and it's also a factor of <m>n</m>.</p>
+      </proof>
+    </theorem>
+
+    <example xml:id="ex-97">
+      <title>Is it prime?</title>
+      <statement><p>Decide whether 97 and 91 are prime.</p></statement>
+      <solution>
+        <p>Since <m>10\times 10=100</m>, both square roots are less than 10. The only primes to try are 2, 3, 5 and 7.</p>
+        <p>For 97, the remainders are 1, 1, 2 and 6. None of the four is a factor, so 97 is prime. For 91, the numbers 2, 3 and 5 fail, but <m>91=7\times 13</m>. So 91 is composite, even though it looks prime to almost everybody.</p>
+      </solution>
+    </example>
+
+    <p>If you want <em>all</em> the primes up to some number, there's a better way. It's about 2,200 years old, and it's named after a Greek scholar called Eratosthenes. You don't hunt for primes. You throw out everything else.</p>
+
+    <exploration xml:id="play-sieve" label="play-sieve">
+      <title>The sieve of Eratosthenes</title>
+      <introduction>
+        <p><idx>sieve of Eratosthenes</idx>Write the numbers 1 to 60 in rows of six, so the second row starts with 7. Cross out 1. Circle 2, then cross out all the bigger multiples of 2. Go to the next number that isn't crossed out, circle it, and cross out its bigger multiples. Keep going.</p>
+      </introduction>
+      <task>
+        <statement><p>When you got to 3, what was the first number you crossed out that wasn't already gone? What about 5? And 7? Explain the pattern.</p></statement>
+        <answer><p>9, 25 and 49.</p></answer>
+        <solution><p>They're 9, 25 and 49: each prime times itself. Take 7. The multiples <m>2\times 7</m>, <m>3\times 7</m>, <m>4\times 7</m>, <m>5\times 7</m> and <m>6\times 7</m> all have a factor smaller than 7, so they were crossed out earlier.</p></solution>
+      </task>
+      <task>
+        <statement><p>After 7 you can stop and circle everything that's left. Why?</p></statement>
+        <solution><p>The next prime is 11, and the first new number it could cross out is <m>11\times 11=121</m>. That's far past 60.</p></solution>
+      </task>
+      <task>
+        <statement><p>Look down your columns. Where do all the primes after 3 live? Why do they have to live there?</p></statement>
+        <hint><p>What do all the numbers in the second column have in common? The third?</p></hint>
+        <solution>
+          <p>They're all in the first and fifth columns. Going down a column adds 6 each time. The second, fourth and sixth columns hold only even numbers, and the third holds only multiples of 3. So every prime after 3 is one more or one less than a multiple of 6. (It doesn't work backward: 25 is one more than 24, and it isn't prime.)</p>
+          <image source="img/ch08-sieve.svg" width="55%"><shortdescription>The numbers 1 to 60 in rows of six, with the 17 primes circled and all other numbers crossed out</shortdescription></image>
+        </solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="number-necklaces-lens">
+    <title>Teacher's Lens</title>
+    <p>Children meet factors, multiples and primes around fourth grade. The ideas are friendly. The vocabulary is slippery, because so many of the words come in pairs.</p>
+    <p>Rosa, Theo, Milo and Ada are four children who turn up all through the book, each with their own way of thinking. Pundit Pat is an adult who's always sure and often wrong.</p>
+
+    <activity xml:id="lens-necklaces" label="lens-necklaces">
+      <title>What are they thinking?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Asked for the primes up to 15, Rosa writes <c>1, 3, 5, 7, 9, 11, 13, 15</c>.</p></stack>
+          </sidebyside>
+          <p>What rule is Rosa using? What would you ask her to do with dots?</p>
+        </statement>
+        <solution><p>Rosa listed the odd numbers. That's an understandable mix-up, since every prime after 2 is odd. She has five of the primes right, but 1, 9 and 15 don't belong, and 2 is missing. Ask her to share 9 dots into equal clusters, then 2 dots, then 1. She can sort the numbers by <em>how many</em> ways she finds, and that count is the definition.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-theo.svg"><shortdescription>Theo</shortdescription></image>
+            <stack><p>Theo says, <q>The prime factorization of 36 is <m>6\times 6</m>. Done!</q></p></stack>
+          </sidebyside>
+          <p>What does Theo understand? What question gets him moving again?</p>
+        </statement>
+        <solution><p>Theo knows the pieces have to multiply to 36, and his first split is a good one. He stopped early. Ask, <q>Is 6 prime? How do you know when a branch is finished?</q> Each 6 splits into 2 and 3, so <m>36=2^2\times 3^2</m>.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo lists the factors of 8: <c>8, 16, 24, 32</c>.</p></stack>
+          </sidebyside>
+          <p>What did Milo do well? How could you help him keep the two words straight without a slogan?</p>
+        </statement>
+        <solution><p>Those are correct multiples of 8, so his skip counting is fine. The word is the trouble. Tie each word to an action. <em>Factors</em> of 8 are what you find when you share 8 dots into equal clusters. <em>Multiples</em> of 8 are what you get when you draw more and more clusters of 8. Then ask which list could go on forever.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-pat.svg"><shortdescription>Pundit Pat</shortdescription></image>
+            <stack><p>Pundit Pat declares, <q>51 is prime. I know my times tables, and it isn't in them!</q></p></stack>
+          </sidebyside>
+          <p>Settle it. Then explain what's wrong with the <em>reason</em>, not only the answer.</p>
+        </statement>
+        <solution><p>Since <m>51=3\times 17</m>, it's composite. Most times tables stop at 10 or 12, so a number can be missing just because one of its factors is bigger than that. By our theorem, testing 2, 3, 5 and 7 is enough to decide any number under 121.</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="number-necklaces-check">
+    <title>Check Yourself</title>
+
+    <exercise label="nn-check-read">
+      <title>Read a necklace</title>
+      <statement><p>A picture has a big ring of 7 bunches. Each bunch is a ring of 3 clusters, and each cluster is a pair of dots. How many dots are there? <fillin mode="number" answer="42" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. Six dots in each bunch, and seven bunches.</p></feedback></test>
+          <test><numcmp value="12"/><feedback><p>You added the ring sizes. Each of the 7 bunches holds a whole ring of 3 pairs. How many dots are in one bunch?</p></feedback></test>
+          <test><numcmp value="21"/><feedback><p>That's the number of clusters. What's in each cluster?</p></feedback></test>
+          <test><numcmp value="13"/><feedback><p>One bunch has 6 dots, but there are 7 bunches like that, not 7 extra dots.</p></feedback></test>
+          <feedback><p>Not yet. Sketch one bunch and count its dots first.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>7\times 3\times 2 = 42</m>.</p></solution>
+    </exercise>
+
+    <exercise label="nn-check-which">
+      <title>Plain rings</title>
+      <statement><p>Which of these numbers are prime? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice><statement><p>1</p></statement><feedback><p>1 has only one factor. A prime needs exactly two.</p></feedback></choice>
+        <choice correct="yes"><statement><p>2</p></statement><feedback><p>2 is prime: its only factors are 1 and 2. Being even doesn't rule it out.</p></feedback></choice>
+        <choice><statement><p>39</p></statement><feedback><p>Try sharing 39 dots into clusters of 3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>41</p></statement><feedback><p>41 is prime. None of 2, 3 and 5 is a factor, and <m>7\times 7</m> is already past 41.</p></feedback></choice>
+        <choice><statement><p>57</p></statement><feedback><p>57 fools a lot of people. Try 3.</p></feedback></choice>
+        <choice correct="yes"><statement><p>59</p></statement><feedback><p>59 is prime. None of 2, 3, 5 and 7 is a factor.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nn-check-truefalse">
+      <title>True for every number?</title>
+      <statement correct="yes"><p>True or false: every multiple of 6 is also a multiple of 3.</p></statement>
+      <feedback><p>It's true. If you can share the dots into clusters of 6, split each cluster into two 3s, and you've shared them into clusters of 3. It doesn't work the other way: 9 is a multiple of 3 but not of 6.</p></feedback>
+    </exercise>
+
+    <exercise label="nn-check-match">
+      <title>Find the recipe</title>
+      <statement><p>Match each number with its prime factorization.</p></statement>
+      <cardsort>
+        <match><premise><m>36</m></premise><response order="3"><m>2^2\times 3^2</m></response></match>
+        <match><premise><m>48</m></premise><response order="4"><m>2^4\times 3</m></response></match>
+        <match><premise><m>54</m></premise><response order="2"><m>2\times 3^3</m></response></match>
+        <match><premise><m>72</m></premise><response order="1"><m>2^3\times 3^2</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="nn-check-stop">
+      <title>When can you stop?</title>
+      <statement><p>You want to know whether 211 is prime, so you try 2, then 3, then 5, and so on. If none of them works, what's the last <em>prime</em> you need to try? <fillin mode="number" answer="13" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. <m>13\times 13=169</m>, and the next prime is too big, since <m>17\times 17=289</m>. (None of them works, so 211 is prime.)</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>You have the right place to stop, but 14 isn't prime. If 14 were a factor, then 2 would be too, and you already tried 2.</p></feedback></test>
+          <test><numcmp value="17"/><feedback><p>That's one more than you need. What's <m>17\times 17</m>?</p></feedback></test>
+          <test><numcmp value="11"/><feedback><p><m>11\times 11</m> is only 121. A number like <m>13\times 13</m> would slip past you.</p></feedback></test>
+          <test><numcmp value="105"/><feedback><p>Going halfway is safe, but it's a lot of extra work. If one factor is big, how big is its partner?</p></feedback></test>
+          <test><numcmp value="103"/><feedback><p>Going halfway is safe, but it's a lot of extra work. If one factor is big, how big is its partner?</p></feedback></test>
+          <feedback><p>Not quite. Which primes multiplied by themselves give 211 or less?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <hint><p>Factors come in pairs. In each pair, at least one is no bigger than <m>\sqrt{211}</m>.</p></hint>
+      <solution><p>The square root of 211 is between 14 and 15. The largest prime below that is 13.</p></solution>
+    </exercise>
+
+    <exercise label="nn-check-proof">
+      <title>Put the proof in order</title>
+      <statement><p>These steps explain why a composite number <m>n</m> must have a prime factor that's at most <m>\sqrt n</m>. Drag them into an order that makes sense.</p></statement>
+      <blocks>
+        <block order="4"><p>Suppose <m>n</m> is composite. Then <m>n=a\times b</m>, where <m>a</m> and <m>b</m> are both bigger than 1.</p></block>
+        <block order="2"><p>If <m>a</m> and <m>b</m> were both bigger than <m>\sqrt n</m>, their product would be bigger than <m>n</m>, which is impossible.</p></block>
+        <block order="5"><p>So one of those two numbers is at most <m>\sqrt n</m>. Call it the small one.</p></block>
+        <block order="1"><p>The small one has a prime factor, and that prime is at most <m>\sqrt n</m> too.</p></block>
+        <block order="3"><p>That prime is also a factor of <m>n</m>, so we've found the one we wanted.</p></block>
+      </blocks>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="number-necklaces-practice">
+    <title>Practice</title>
+
+    <exercise label="nn-lists">
+      <statement><p>List all the factors of 40. Then list the first five multiples of 40. What's the only number on both lists?</p></statement>
+      <answer><p>Factors: 1, 2, 4, 5, 8, 10, 20, 40. Multiples: 40, 80, 120, 160, 200. Only 40 is on both.</p></answer>
+    </exercise>
+
+    <exercise label="nn-read-picture">
+      <statement>
+        <p>Without counting dots one at a time, say how many are in this picture. Then use the picture to name four factors of the number, other than 1 and the number itself.</p>
+        <image source="img/ch08-forty-two.svg" width="48%"><shortdescription>A ring of seven bunches. Each bunch is a ring of three pairs of dots.</shortdescription></image>
+      </statement>
+      <answer><p>42 dots. You can see clusters of 2 and bunches of 6, and there are 7 bunches and 21 pairs.</p></answer>
+      <solution><p>Each bunch has 3 pairs, or 6 dots, and there are 7 bunches: <m>7\times 6=42</m>. The clusters show the factors 2 and 6. Counting clusters shows two more: 7 bunches and 21 pairs. (3 and 14 are factors too. For those, you'd rearrange the picture.)</p></solution>
+    </exercise>
+
+    <exercise label="nn-draw">
+      <statement><p>Draw a necklace for 18 using rings of 2, 3 and 3. Then draw it with the rings in a different order. How many different orders are there?</p></statement>
+      <answer><p>Three orders. From the outside in: 3, 3, 2; or 3, 2, 3; or 2, 3, 3.</p></answer>
+      <solution><p>From the outside in, the rings can go 3, 3, 2 (three rings of three pairs), or 3, 2, 3 (three pairs of triangles), or 2, 3, 3 (two rings of three triangles). The only choice is where to put the 2, so there are three. You can check your drawings by rearranging 18 in the slideshow.</p></solution>
+    </exercise>
+
+    <exercise label="nn-trees">
+      <statement><p>Make two factor trees for 84 that start with different splits. Write the prime factorization.</p></statement>
+      <answer><p><m>84=2^2\times 3\times 7</m></p></answer>
+      <solution><p>One tree could start with <m>7\times 12</m> and another with <m>4\times 21</m>. Both end with 2, 2, 3 and 7, so <m>84=2^2\times 3\times 7</m>.</p></solution>
+    </exercise>
+
+    <exercise label="nn-test">
+      <statement><p>One of 143 and 149 is prime. Which one? Say exactly which numbers you had to try.</p></statement>
+      <hint><p><m>12\times 12=144</m> and <m>13\times 13=169</m>.</p></hint>
+      <answer><p>149 is prime, and <m>143=11\times 13</m>.</p></answer>
+      <solution><p>For both numbers it's enough to try 2, 3, 5, 7 and 11, because <m>13\times 13=169</m> is too big. For 143, the first four fail and 11 works: <m>143=11\times 13</m>. For 149, all five fail (the remainders are 1, 2, 4, 2 and 6), so it's prime.</p></solution>
+    </exercise>
+
+    <exercise label="nn-recipe">
+      <statement><p>A number's prime factorization is <m>2\times 2\times 3\times 7</m>. <em>Without</em> multiplying it out, decide which of these are factors of the number: 6, 8, 9, 14, 28. Explain how you know.</p></statement>
+      <answer><p>6, 14 and 28 are factors; 8 and 9 aren't.</p></answer>
+      <solution><p>A factor has to be built from the primes in the recipe. <m>6=2\times 3</m>, <m>14=2\times 7</m> and <m>28=2\times 2\times 7</m> can all be made from two 2s, a 3 and a 7. But <m>8=2\times 2\times 2</m> needs three 2s, and <m>9=3\times 3</m> needs two 3s.</p></solution>
+    </exercise>
+
+    <exercise label="nn-even-prime">
+      <statement><p>A friend says, <q>It's weird that 2 is the only even prime. Shouldn't there be another one somewhere out past a million?</q> Explain why there can't be. Then explain why 3 is the only multiple of 3 that's prime. Is 2 really so weird?</p></statement>
+      <solution><p>Any even number bigger than 2 has at least three factors: 1, 2 and itself. So it's composite, no matter how big it is. In the same way, any multiple of 3 bigger than 3 has 1, 3 and itself as factors. Every prime is the only prime among its own multiples. We happen to have a special word, <q>even,</q> for the multiples of 2.</p></solution>
+    </exercise>
+
+    <exercise label="nn-classroom">
+      <statement><p>You're planning a fourth-grade lesson. Each group will get some square tiles and find every rectangle that uses all of them. You have groups with 23, 24 and 25 tiles. What will each group find? (Count a 2-by-12 and a 12-by-2 as the same.) Which group would you ask to share last, and why?</p></statement>
+      <solution><p>The 24 group finds four rectangles: 1 by 24, 2 by 12, 3 by 8 and 4 by 6. The 25 group finds two: 1 by 25 and 5 by 5. The 23 group finds only 1 by 23. There's more than one good order. One is to save 23 for last, because after hearing the others, that group may think they missed something. That's the moment to ask, <q>How could we be sure there aren't any more?</q> and then give numbers like 23 a name. (Tell the 25 group that a square counts as a rectangle.)</p></solution>
+    </exercise>
+
+    <exercise label="nn-forever">
+      <title><m>\star</m> Could we run out of primes?</title>
+      <statement><p>Suppose someone claims that 2, 3, 5 and 7 are the only primes. Multiply them all together and add 1. Is your answer a multiple of any of those four? What does that tell you? Explain how the same idea defeats <em>any</em> finite list of primes.</p></statement>
+      <hint><p>What remainder do you get when you divide your number by 2? By 3? By 5? By 7?</p></hint>
+      <solution>
+        <p><m>2\times 3\times 5\times 7+1=211</m>. The product is a multiple of all four primes, so when you divide 211 by any of them, the remainder is 1. But 211 is either prime or a product of primes, so it has a prime factor, and that prime isn't on the list.</p>
+        <p>Do the same with any finite list: multiply all the primes on it and add 1. The answer has a prime factor, and it can't be on the list. So no finite list has them all. There are infinitely many primes. (The new number isn't always prime itself. <m>2\times 3\times 5\times 7\times 11\times 13+1</m> is 30,031, which is <m>59\times 509</m>. Those two primes weren't on the list, so the argument still works.)</p>
+      </solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="number-necklaces-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="nn-praxis-factorization">
+      <statement><p>What is the prime factorization of 90?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>2\times 5\times 9</m></p></statement><feedback><p>The product is 90, but 9 isn't prime.</p></feedback></choice>
+        <choice><statement><p><m>2\times 3\times 5</m></p></statement><feedback><p>These are the right primes, but the product is only 30. One of them is needed twice.</p></feedback></choice>
+        <choice><statement><p><m>3^2\times 10</m></p></statement><feedback><p>The product is 90, but 10 isn't prime.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>2\times 3^2\times 5</m></p></statement><feedback><p>Yes. Every factor is prime, and <m>2\times 9\times 5=90</m>.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nn-praxis-counterexample">
+      <statement><p>A student claims, <q>Every odd number greater than 1 is prime.</q> Which number should the teacher ask the student to look at in order to show that the claim is false?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>2</p></statement><feedback><p>2 is a prime that isn't odd. The claim is only about odd numbers, so 2 doesn't break it.</p></feedback></choice>
+        <choice correct="yes"><statement><p>21</p></statement><feedback><p>Yes. 21 is odd and greater than 1, but <m>21=3\times 7</m>, so it isn't prime.</p></feedback></choice>
+        <choice><statement><p>23</p></statement><feedback><p>23 is odd and prime, so it agrees with the claim.</p></feedback></choice>
+        <choice><statement><p>24</p></statement><feedback><p>24 isn't prime, but it isn't odd either. The claim says nothing about it.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nn-praxis-both">
+      <statement><p>Which number is both a multiple of 6 and a factor of 36?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>3</p></statement><feedback><p>3 is a factor of 36, but it's a factor of 6, not a multiple.</p></feedback></choice>
+        <choice><statement><p>9</p></statement><feedback><p>9 is a factor of 36, but you can't share 9 into clusters of 6.</p></feedback></choice>
+        <choice correct="yes"><statement><p>18</p></statement><feedback><p>Yes. <m>18=3\times 6</m> and <m>36=2\times 18</m>.</p></feedback></choice>
+        <choice><statement><p>72</p></statement><feedback><p>72 is a multiple of both 6 and 36. A factor of 36 can't be bigger than 36.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="nn-praxis-count">
+      <statement><p>How many prime numbers are between 20 and 40? <fillin mode="number" answer="4" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 23, 29, 31 and 37.</p></feedback></test>
+          <test><numcmp value="5"/><feedback><p>You have one too many. Check 21, 27, 33 and 39: they're all multiples of 3.</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>That's how many odd numbers there are. Which of them have more than two factors?</p></feedback></test>
+          <feedback><p>Not yet. Cross out the multiples of 2, then 3, then 5. What's left?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The primes are 23, 29, 31 and 37, so there are 4.</p></solution>
+    </exercise>
+  </exercises>
+</section>

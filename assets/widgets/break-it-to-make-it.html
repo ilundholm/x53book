@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break It to Make It</title>
+<link rel="stylesheet" href="widget.css"><script src="fit.js"></script><script src="kit.js"></script>
+<style>
+#train,#tiles{width:100%;height:auto;display:block;margin:.3rem auto;max-width:470px}
+#train{background:#fff;border:1px solid #E8C9B2;border-radius:10px}
+#tiles{max-width:330px}
+#train .joint{cursor:pointer;outline:none}
+#train .joint:hover .cut,#train .joint:focus-visible .cut{stroke:#1F6670;stroke-width:5;opacity:1}
+#sum{text-align:center;font-size:1.25rem;font-weight:700;margin:.2rem 0;min-height:1.9rem}
+#sum b{color:#B34A0E;font-size:1.6rem}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:.4rem auto;max-width:460px}
+@media(min-width:420px){#board{grid-template-columns:repeat(6,1fr)}}
+#board button{padding:.2rem 0;font-weight:400;font-size:.82rem;line-height:1.3;border-color:#B9BDC3;color:#23262B}
+#board button strong{display:block;font-size:1.05rem}
+#board button.now{border-color:#B34A0E;border-width:3px}
+#board button.win{background:#BFDDE0}
+.dim{margin:.2rem 0;text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg id="train" role="group"></svg>
+  <p id="sum" aria-live="polite"></p>
+  <svg id="tiles" viewBox="0 0 320 126" role="img"></svg>
+  <p class="dim">Choose a train. A check means you beat Pat.</p>
+  <div id="board" role="group" aria-label="Choose a train. Your best scores and Pat's"></div>
+</main>
+<script>
+// A train of n blocks. Press a joint to break it or join it again. The score is the product of the pieces. MIT License.
+// Pat always breaks a train into two pieces that are as equal as possible.
+var $ = function (i) { return document.getElementById(i); }, K = Kit.color, LO = 2, HI = 13, n = 10, cut = [], best = {};
+function pieces() { var p = [], k = 1; for (var i = 1; i < n; i++) if (cut[i]) { p.push(k); k = 1; } else k++; p.push(k); return p; }
+function score() { return pieces().reduce(function (a, b) { return a * b; }, 1); }
+function pat(m) { var h = Math.floor(m / 2); return h * (m - h); }
+var S, X = [], T = {};
+function build() {                                        // new train: make the parts once, so a joint keeps the keyboard focus when it's pressed
+  Kit.clear($('train')); $('train').setAttribute('viewBox', '0 0 320 92'); S = Math.min(28, (308 - 7 * (n - 1)) / n);
+  T = { block: [], joint: [], label: [] };
+  for (var i = 0; i < n; i++) T.block.push(Kit.svg('rect', { width: S, height: 34, y: 14, fill: K.peach, stroke: K.orange, 'stroke-width': 1.4 }, $('train')));
+  for (i = 0; i < n; i++) T.label.push(Kit.svg('text', { y: 76, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700, fill: K.orange }, $('train')));
+  for (i = 1; i < n; i++) (function (i) {
+    var g = Kit.svg('g', { 'class': 'joint', role: 'button', tabindex: 0 }, $('train'));
+    g.hit = Kit.svg('rect', { y: 0, height: 92, fill: 'transparent' }, g);
+    g.cut = Kit.svg('line', { 'class': 'cut', y1: 8, y2: 54, stroke: K.orange, 'stroke-width': 2.5, 'stroke-dasharray': '4 4', opacity: .55 }, g);
+    g.onclick = function () { flip(i); };
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(i); } });
+    T.joint[i] = g;
+  })(i);
+}
+function flip(i) { cut[i] = !cut[i]; draw(); }
+function draw() {
+  var p = pieces(), v = score(), wide = n * S + 7 * (p.length - 1), x = 160 - wide / 2, i, k = 0, from = x;
+  best[n] = Math.max(best[n] || 0, v);
+  X = [];
+  for (i = 0; i < n; i++) {
+    if (i && cut[i]) x += 7;
+    if (!i || cut[i]) from = x;
+    X.push(x); T.block[i].setAttribute('x', x); T.label[i].textContent = '';
+    x += S;
+    if (i === n - 1 || cut[i + 1]) { T.label[k].setAttribute('x', (from + x) / 2); T.label[k].textContent = p[k]; k++; }
+  }
+  for (i = 1; i < n; i++) {
+    var c = (X[i - 1] + S + X[i]) / 2, w = S + (cut[i] ? 7 : 0), g = T.joint[i];
+    g.hit.setAttribute('x', c - w / 2); g.hit.setAttribute('width', w); g.cut.setAttribute('x1', c); g.cut.setAttribute('x2', c);
+    g.setAttribute('aria-label', (cut[i] ? 'Join' : 'Break') + ' between blocks ' + i + ' and ' + (i + 1)); g.setAttribute('aria-pressed', String(!!cut[i]));
+    g.cut.style.visibility = cut[i] ? 'hidden' : 'visible';
+  }
+  $('train').setAttribute('aria-label', 'A train of ' + n + ' blocks in pieces of ' + p.join(', '));
+  $('sum').innerHTML = p.join(' \u00d7 ') + (p.length > 1 ? ' = ' : 'Score: ') + '<b>' + v + '</b>';
+  if (p.length === 1) $('sum').innerHTML = 'One piece. Score: <b>' + v + '</b>';
+  Kit.clear($('tiles'));
+  var a = 1; for (i = 1; i * i <= v; i++) if (v % i === 0) a = i;       // the most nearly square rectangle
+  var b = v / a, s = Math.min(18, 120 / a, 312 / b);
+  for (i = 0; i < v; i++) Kit.svg('rect', { x: 160 - b * s / 2 + (i % b) * s, y: 63 - a * s / 2 + Math.floor(i / b) * s, width: s, height: s, fill: K.mint, stroke: K.teal, 'stroke-width': .9 }, $('tiles'));
+  $('tiles').setAttribute('aria-label', 'Your score as ' + v + ' tiles');
+  for (i = LO; i <= HI; i++) {
+    var B = $('b' + i), y = best[i];
+    B.innerHTML = '<strong>' + i + (y > pat(i) ? ' \u2713' : '') + '</strong>you ' + (y || '\u2013') + '<br>Pat ' + pat(i);
+    B.className = (i === n ? 'now ' : '') + (y > pat(i) ? 'win' : ''); B.setAttribute('aria-pressed', String(i === n));
+    B.setAttribute('aria-label', i + ' blocks. Your best: ' + (y || 'none yet') + '. Pat\u2019s: ' + pat(i) + '.');
+  }
+}
+function pick(m) { n = m; cut = []; build(); draw(); }
+for (var m = LO; m <= HI; m++) (function (m) { Kit.html('button', { id: 'b' + m, onclick: function () { pick(m); } }, $('board')); })(m);
+pick(10);
+window.selfTest = function () {                           // every way to break trains of up to 10 blocks, by pressing joints
+  var bad = [], keep = best; best = {};
+  var press = function (i) { T.joint[i].dispatchEvent(new MouseEvent('click')); };
+  for (var m = 2; m <= 10; m++) {
+    $('b' + m).click(); var top = 0;
+    for (var c = 0, code = 0; c < 1 << (m - 1); c++) {
+      if (c) { var bit = 0; while (!((c >> bit) & 1)) bit++; press(bit + 1); code ^= 1 << bit; }      // Gray code: one joint at a time
+      var runs = ('1' + Array.from({ length: m - 1 }, function (_, i) { return code >> i & 1 ? '|1' : '1'; }).join('')).split('|').map(function (r) { return r.length; });
+      var v = runs.reduce(function (a, b) { return a * b; }, 1); top = Math.max(top, v);
+      var shown = +$('sum').querySelector('b').textContent;
+      if (shown !== v || $('tiles').childNodes.length !== v || best[m] !== top) bad.push(m + ' ' + runs + ': shows ' + shown + ', not ' + v);
+      if (X[0] < 2 || X[m - 1] + S > 318) bad.push(m + ' ' + runs + ': off the edge');
+      if (T.label.map(function (t) { return t.textContent; }).filter(Boolean).join() !== runs.join()) bad.push('labels wrong for ' + runs);
+    }
+    if (top !== [0, 0, 2, 3, 4, 6, 9, 12, 18, 27, 36][m]) bad.push('best for ' + m + ' is ' + top);
+    var two = 0; for (var a = 1; a < m; a++) two = Math.max(two, a * (m - a));
+    if (pat(m) !== two) bad.push('Pat ' + m);
+    if (/win/.test($('b' + m).className) !== (top > two)) bad.push('board color ' + m);
+  }
+  best = keep; pick(10);
+  return bad;
+};
+</script>
+</body>
+</html>

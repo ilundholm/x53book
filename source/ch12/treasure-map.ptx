@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec-treasure-map">
+  <title>Treasure Map</title>
+
+  <introduction>
+    <p>Someone has buried a rectangle, and it could be in any of 3,025 places. You get to dig, one hole at a time, and each hole gives you a clue.</p>
+    <p>How many holes do you think it will take? Write down a number before you read any further. You'll want to have it in writing.</p>
+  </introduction>
+
+  <subsection xml:id="treasure-map-play">
+    <title>Play</title>
+
+    <exploration xml:id="tm-play-hunt" label="tm-play-hunt">
+      <title>The buried rectangle</title>
+      <introduction>
+        <p>You choose two numbers. The first, <m>x</m>, says how far to walk to the right of the starting point (or to the left, if it's negative). The second, <m>y</m>, says how far to walk up (or down). Each hole gives you one clue about <m>x</m> and one about <m>y</m>. When you know where the rectangle is, press <q>I found it</q> and name two opposite corners.</p>
+        <figure xml:id="tm-fig-hunt">
+          <caption>The Buried Rectangle</caption>
+          <interactive xml:id="tm-int-hunt" label="tm-int-hunt" iframe="widgets/treasure-map.html" width="100%" aspect="3:4">
+            <shortdescription>A grid with a hidden rectangle. You choose a pair of numbers to dig at, and get a clue about each number.</shortdescription>
+            <static>
+              <p>Play with a partner. On grid paper, each of you draws axes from <m>-5</m> to 5 and secretly draws a rectangle along the grid lines. Take turns naming a pair of numbers. Your partner answers with one clue for each number: too far left, on the left side, inside, on the right side or too far right, and too low, on the bottom, inside, on the top or too high. The first to name two opposite corners wins.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Play the small map three times. What's your best score? Where do you like to dig first, and why?</p></statement>
+      </task>
+      <task>
+        <statement><p>Play the big map. Watch the number of rectangles that still fit. What kind of hole makes it drop the most?</p></statement>
+        <answer><p>Usually one near the middle of the places that are left. A hole near the edge almost always gives you the clue you expected, and you learn very little from that.</p></answer>
+      </task>
+      <task>
+        <statement><p>A friend finds two opposite corners, at <m>(-2, 1)</m> and <m>(4, 5)</m>. Where are the other two corners? How do you know without seeing the map?</p></statement>
+        <answer><p><m>(-2, 5)</m> and <m>(4, 1)</m></p></answer>
+        <solution><p>The left side is where <m>x=-2</m>, the right side is where <m>x=4</m>, the bottom is where <m>y=1</m> and the top is where <m>y=5</m>. Every corner is on one upright side and one level side, so there are just four ways to pair them up.</p></solution>
+      </task>
+      <task>
+        <statement><p>The big map hides 3,025 different rectangles, but a careful player <em>never</em> needs more than 4 holes. How can so few be enough?</p></statement>
+        <hint><p>How many different answers could you get from a single hole?</p></hint>
+        <solution><p>The rectangle is hiding only four numbers: its left, right, bottom and top. Each hole asks about <m>x</m> and about <m>y</m> at the same time, so you're really playing two small guessing games at once. There are 5 possible clues for <m>x</m> and 5 for <m>y</m>, which makes <m>5\times 5=25</m> possible answers to every hole. (We had a computer try every rectangle to be sure that 4 holes are always enough, and that 3 always do for the small map.)</p>
+        <p>Here's something we didn't expect. To be sure of finishing in 4, you <em>can't</em> start at the center of the big map. If both clues at <m>(0, 0)</m> are <q>inside,</q> there are still <m>25\times 25=625</m> rectangles left. Start at <m>(2, 2)</m>, and no answer leaves more than <m>21\times 21=441</m>.</p></solution>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="treasure-pairs">
+    <title>How can two numbers name a place?</title>
+
+    <p>One number can name any place on a line. A flat map needs two. So we take two number lines and cross them at their zeros.</p>
+
+    <definition xml:id="tm-def-plane">
+      <title>The coordinate plane</title>
+      <statement>
+        <p><idx>coordinate plane</idx><idx>axis</idx><idx>origin</idx>The <term>coordinate plane</term> has a level number line called the <term><m>x</m>-axis</term> and an upright one called the <term><m>y</m>-axis</term>. They cross at the <term>origin</term>, where both are 0.</p>
+        <p><idx>ordered pair</idx><idx>coordinates</idx>The <term>ordered pair</term> <m>(x, y)</m> names the point you reach from the origin by going <m>x</m> along the <m>x</m>-axis and then <m>y</m> up or down. The two numbers are the point's <term>coordinates</term>. Negative numbers go left or down.</p>
+        <p><idx>quadrant</idx>The axes cut the plane into four <term>quadrants</term>, numbered I, II, III and IV, counterclockwise from the upper right. A point on an axis isn't in any quadrant.</p>
+      </statement>
+    </definition>
+
+    <figure xml:id="tm-fig-plane">
+      <caption>To reach P, go 3 to the right and then 2 up. There's one point in each quadrant.</caption>
+      <image source="img/ch12b-plane.svg" width="95%">
+        <shortdescription>A coordinate plane from negative 5 to 5 with P (3, 2), Q (-4, 3), R (-2, -3) and S (4, -2), and quadrants I to IV</shortdescription>
+      </image>
+    </figure>
+
+    <p>The signs tell you the quadrant before you plot anything. In Quadrant II, for example, you went left and up, so <m>x</m> is negative and <m>y</m> is positive.</p>
+
+    <p>Notice what the pair does. It turns a <em>place</em> into <em>numbers</em>, so you can text it to somebody. Maps, spreadsheets, seating charts and the screen you're reading all use that idea.</p>
+  </subsection>
+
+  <subsection xml:id="treasure-order">
+    <title>Does it matter which number comes first?</title>
+
+    <p>Going right first and then up gets you to the same place as going up first and then right. So the order you <em>walk</em> in doesn't matter. The order you <em>write</em> in does, because <m>(5, 2)</m> and <m>(2, 5)</m> are different places. Putting <m>x</m> first isn't a law of nature. It's an agreement, like which side of the road to drive on, and it works as long as nobody makes an exception.</p>
+
+    <p>So what happens if somebody does? Suppose your friend reads every pair backward, for a whole drawing. It won't come out as a random mess. It will be wrong in a very neat way.</p>
+
+    <figure xml:id="tm-fig-trade">
+      <caption>Trade the coordinates, and the point jumps straight across the slanted line</caption>
+      <image source="img/ch12b-trade.svg" width="85%">
+        <shortdescription>Points (5, 2) and (2, 5) with their paths from the origin, on opposite sides of a dashed diagonal line</shortdescription>
+      </image>
+    </figure>
+
+    <theorem xml:id="tm-thm-moves">
+      <title>What coordinates do when you change them</title>
+      <statement>
+        <p><ul>
+          <li><p>Trading <m>x</m> and <m>y</m> reflects a point across the slanted line through <m>(0,0)</m>, <m>(1,1)</m>, <m>(2,2)</m> and so on.</p></li>
+          <li><p>Changing the sign of <m>x</m> reflects a point across the <m>y</m>-axis.</p></li>
+          <li><p>Changing the sign of <m>y</m> reflects a point across the <m>x</m>-axis.</p></li>
+        </ul></p>
+      </statement>
+      <proof>
+        <p>Fold the page along the slanted line. The two axes land on each other, with 1 on 1 and 2 on 2. So the path <q>5 along the <m>x</m>-axis, then 2 up</q> lands on the path <q>5 along the <m>y</m>-axis, then 2 to the right.</q> The first path ends at <m>(5, 2)</m> and the second at <m>(2, 5)</m>. The same thing works for any two numbers.</p>
+        <p>Now change the sign of <m>x</m>. The point stays at the same height, and it's just as far from the <m>y</m>-axis as before, but on the other side. That's exactly what a reflection across the <m>y</m>-axis does. Changing the sign of <m>y</m> works the same way, with up and down.</p>
+      </proof>
+    </theorem>
+
+    <p>Read the theorem's second line again, because it catches nearly everybody. Changing <m>x</m> flips the point across the <em><m>y</m></em>-axis. When you flip across an upright line, you go left or right, and left and right are the job of <m>x</m>.</p>
+
+    <figure xml:id="tm-fig-signs">
+      <caption>Start at <m>(4, 3)</m> and change signs. The four points always make a rectangle.</caption>
+      <image source="img/ch12b-signs.svg" width="92%">
+        <shortdescription>Points (4, 3), (-4, 3), (-4, -3) and (4, -3) joined by a dashed rectangle centered at the origin</shortdescription>
+      </image>
+    </figure>
+
+    <exploration xml:id="tm-play-mover" label="tm-play-mover">
+      <title>Steer with numbers</title>
+      <introduction>
+        <p>These three buttons don't touch the picture. They only change numbers. Land the triangle on the dashed outline in as few taps as you can. There are seven outlines.</p>
+        <figure xml:id="tm-fig-mover">
+          <caption>Steer with Numbers</caption>
+          <interactive xml:id="tm-int-mover" label="tm-int-mover" iframe="widgets/treasure-map.html?mode=mover" width="100%" aspect="4:5">
+            <shortdescription>A triangle on a coordinate plane that moves when you change the signs of its coordinates or trade them</shortdescription>
+            <static>
+              <p>Plot the triangle with corners <m>(2, 1)</m>, <m>(6, 2)</m> and <m>(5, 4)</m>. Make three more lists of corners: one with the sign of every <m>x</m> changed, one with both signs changed, and one with <m>x</m> and <m>y</m> traded. Plot each triangle in its own color.</p>
+            </static>
+          </interactive>
+        </figure>
+      </introduction>
+      <task>
+        <statement><p>Which single move does the same thing as changing both signs?</p></statement>
+        <hint><p>You met two flips in a row in <xref ref="sec-fold-and-match" text="title"/>.</p></hint>
+        <answer><p>A half turn around the origin.</p></answer>
+      </task>
+      <task>
+        <statement><p>Find two taps that give the triangle a quarter turn to the left. What rule turns <m>(x, y)</m> into the new point?</p></statement>
+        <hint><p>Follow the point <m>(6, 2)</m>. After a quarter turn to the left, it should be up high and a little to the left.</p></hint>
+        <answer><p>Trade <m>x</m> and <m>y</m>, then change the sign of <m>x</m>. The rule sends <m>(x, y)</m> to <m>(-y, x)</m>, so <m>(6, 2)</m> goes to <m>(-2, 6)</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Does the order of those two taps matter?</p></statement>
+        <answer><p>Yes. Change the sign of <m>x</m> first and then trade, and you get a quarter turn to the <em>right</em> instead.</p></answer>
+      </task>
+    </exploration>
+  </subsection>
+
+  <subsection xml:id="treasure-measure">
+    <title>What can you measure without a ruler?</title>
+
+    <p>Along a grid line, the coordinates already know the distance. From <m>(-3, 2)</m> to <m>(4, 2)</m>, the height never changes, so only the <m>x</m>-coordinates matter. It's 3 steps from <m>-3</m> to 0 and 4 more to reach 4, for 7 in all. Subtracting says the same thing: <m>4-(-3)=7</m>.</p>
+
+    <figure xml:id="tm-fig-steps">
+      <caption>Seven steps, but eight grid points</caption>
+      <image source="img/ch12b-steps.svg" width="92%">
+        <shortdescription>A level segment from (-3, 2) to (4, 2) with its unit steps numbered from 1 to 7</shortdescription>
+      </image>
+    </figure>
+
+    <p>Count the <em>steps</em>, not the points. And this works only along grid lines. A slanted distance is a different story, and you'll get to it in <xref ref="sec-squares-on-a-triangle" text="title"/>.</p>
+
+    <p>You can find area by counting squares. When the sides are slanted, and squares get cut into awkward bits, there's a sneaky way out. Don't measure the shape. Put it in a box, and measure what it <em>isn't</em>.</p>
+
+    <example xml:id="tm-ex-box">
+      <title>What's left in the box</title>
+      <statement>
+        <p>Find the area of the triangle with corners <m>(1, 1)</m>, <m>(7, 2)</m> and <m>(3, 5)</m>.</p>
+        <image source="img/ch12b-box.svg" width="88%"><shortdescription>The triangle inside a dashed box from (1, 1) to (7, 5), with the three leftover right triangles numbered</shortdescription></image>
+      </statement>
+      <solution>
+        <p>The box goes from 1 to 7 and from 1 to 5, so it's 6 by 4 and has 24 squares. Three right triangles fill the space around our triangle. Each is half of a rectangle, because a rectangle's diagonal cuts it into two congruent triangles.</p>
+        <p>Triangle 1 is half of a 6 by 1 rectangle, which is 3 squares. Triangle 2 is half of a 4 by 3, which is 6. Triangle 3 is half of a 2 by 4, which is 4. So our triangle has
+        <md>24-3-6-4=11</md>
+        squares.</p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="treasure-lens">
+    <title>Teacher's Lens</title>
+    <p>Children usually start with only positive numbers, in Quadrant I. The two big hurdles are the order of the pair, and the difference between counting points and counting spaces.</p>
+
+    <activity xml:id="tm-lens-points" label="tm-lens-points">
+      <title>Where did that come from?</title>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-milo.svg"><shortdescription>Milo</shortdescription></image>
+            <stack><p>Milo is asked to plot <m>(2, 6)</m>. He puts his dot at <m>(6, 2)</m> and says, <q>Up 2, over 6.</q></p></stack>
+          </sidebyside>
+          <p>What does Milo understand? Why might <q>remember, over and then up</q> not be enough, and what could you do instead?</p>
+        </statement>
+        <solution><p>He knows that each number gives a distance in one direction, and he counted correctly. The only thing he's missing is an agreement, and nobody can figure out an agreement by thinking harder. So tell him, and then give him a reason to care. Have two children sit back to back. One describes a dot picture using only pairs, and the other draws it. When a picture comes out flipped, the class can see <em>why</em> everyone has to use the same order.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <sidebyside widths="16% 78%" valign="middle">
+            <image source="img/kid-rosa.svg"><shortdescription>Rosa</shortdescription></image>
+            <stack><p>Rosa says that the distance from <m>(1, 4)</m> to <m>(6, 4)</m> is 6. <q>I counted carefully: 1, 2, 3, 4, 5, 6.</q></p></stack>
+          </sidebyside>
+          <p>What did Rosa count? What would you have her do?</p>
+        </statement>
+        <solution><p>She counted grid <em>points</em>, including the one she started on. The distance is the number of steps, <m>6-1=5</m>. Tape a grid to the floor and have her walk it, counting each time her foot lands. Or ask, <q>How far is it from <m>(1, 4)</m> to <m>(1, 4)</m>?</q> Her method says 1.</p></solution>
+      </task>
+      <task>
+        <statement>
+          <p>You need three points for a first lesson on ordered pairs. Which set would you choose, and why?</p>
+          <p><ul>
+            <li><p>Set 1: <m>(3, 3)</m>, <m>(5, 5)</m> and <m>(0, 0)</m></p></li>
+            <li><p>Set 2: <m>(1, 4)</m>, <m>(5, 2)</m> and <m>(0, 3)</m></p></li>
+          </ul></p>
+        </statement>
+        <solution><p>Set 2. Every point in Set 1 stays put when you trade its coordinates, so a child who has the order backward will get all three right, and neither of you will find out. In Set 2, trading always makes a different point. And <m>(0, 3)</m> asks something new: what does it mean to go over by 0?</p></solution>
+      </task>
+    </activity>
+  </subsection>
+
+  <exercises xml:id="treasure-check">
+    <title>Check Yourself</title>
+
+    <exercise label="tm-check-quadrant">
+      <title>Which quadrant?</title>
+      <statement><p>In which quadrant is the point <m>(-6, -1)</m>?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p>Quadrant I</p></statement><feedback><p>That's where both coordinates are positive.</p></feedback></choice>
+        <choice><statement><p>Quadrant II</p></statement><feedback><p>That's to the left and <em>up</em>. Which way does <m>-1</m> send you?</p></feedback></choice>
+        <choice correct="yes"><statement><p>Quadrant III</p></statement><feedback><p>Yes. You go left and then down.</p></feedback></choice>
+        <choice><statement><p>Quadrant IV</p></statement><feedback><p>That's to the <em>right</em> and down. Which way does <m>-6</m> send you?</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tm-check-fourth">
+      <title>The last corner</title>
+      <statement><p>Three corners of a rectangle are <m>(-4, 3)</m>, <m>(2, 3)</m> and <m>(2, -1)</m>. Where's the fourth? <m>(</m><fillin mode="number" answer="-4" width="4"/><m>,</m> <fillin mode="number" answer="-1" width="4"/><m>)</m></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Your <m>x</m> is right. It's directly below the corner at <m>(-4, 3)</m>.</p></feedback></test>
+          <test><numcmp value="-1"/><feedback><p>Did you trade the two coordinates? The first one is for left and right.</p></feedback></test>
+          <test><numcmp value="4"/><feedback><p>Check the sign. Is the left side of the rectangle to the left of the origin?</p></feedback></test>
+          <feedback><p>For <m>x</m>: the upright sides are at <m>x=2</m> and one other place. Which corner doesn't have a partner yet?</p></feedback>
+        </evaluate>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Your <m>y</m> is right. It's level with the corner at <m>(2, -1)</m>.</p></feedback></test>
+          <test><numcmp value="-4"/><feedback><p>Did you trade the two coordinates? The second one is for up and down.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>Check the sign. The bottom of the rectangle is below the <m>x</m>-axis.</p></feedback></test>
+          <feedback><p>For <m>y</m>: the level sides are at <m>y=3</m> and one other place. Which corner doesn't have a partner yet?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The sides are at <m>x=-4</m>, <m>x=2</m>, <m>y=3</m> and <m>y=-1</m>. The pairing that's missing is <m>(-4, -1)</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tm-check-moves">
+      <title>Where does it land?</title>
+      <statement><p>Start at <m>(3, -5)</m> every time. Match each move with the place it takes you.</p></statement>
+      <cardsort>
+        <match><premise>reflect across the <m>y</m>-axis</premise><response order="5"><m>(-3, -5)</m></response></match>
+        <match><premise>reflect across the <m>x</m>-axis</premise><response order="1"><m>(3, 5)</m></response></match>
+        <match><premise>half turn around the origin</premise><response order="2"><m>(-3, 5)</m></response></match>
+        <match><premise>trade the coordinates</premise><response order="3"><m>(-5, 3)</m></response></match>
+        <match><premise>slide 3 to the left</premise><response order="4"><m>(0, -5)</m></response></match>
+      </cardsort>
+    </exercise>
+
+    <exercise label="tm-check-distance">
+      <title>How far down?</title>
+      <statement><p>How many units is it from <m>(-2, 5)</m> to <m>(-2, -4)</m>? <fillin mode="number" answer="9" width="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes: 5 down to the axis and 4 more below it.</p></feedback></test>
+          <test><numcmp value="1"/><feedback><p>You found the difference between 5 and 4. Are the two points on the same side of the <m>x</m>-axis?</p></feedback></test>
+          <test><numcmp value="10"/><feedback><p>Did you count points? Count the steps between them.</p></feedback></test>
+          <test><numcmp value="-9"/><feedback><p>The size is right, but a distance can't be negative.</p></feedback></test>
+          <feedback><p>Not yet. How far is it to the <m>x</m>-axis, and how much farther after that?</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p><m>5-(-4)=9</m></p></solution>
+    </exercise>
+
+    <exercise label="tm-check-pat">
+      <title>Pat has a rule</title>
+      <statement correct="no"><p>Pundit Pat says, <q>The point <m>(-a, b)</m> is always to the left of the <m>y</m>-axis. It has a minus sign right there!</q> True or false: Pat is right.</p></statement>
+      <feedback><p>It's false. If <m>a</m> is <m>-3</m>, then <m>-a</m> is 3, and the point is on the right. And if <m>a</m> is 0, it's on the axis. The minus sign in <m>-a</m> means <q>the opposite of <m>a</m>,</q> not <q>negative.</q></p></feedback>
+    </exercise>
+
+    <exercise label="tm-check-axis">
+      <title>On the line</title>
+      <statement><p>Which points are on the <m>y</m>-axis? Choose all that apply.</p></statement>
+      <choices randomize="no" multiple-correct="yes">
+        <choice correct="yes"><statement><p><m>(0, 4)</m></p></statement><feedback><p>Yes. You don't go left or right at all.</p></feedback></choice>
+        <choice><statement><p><m>(4, 0)</m></p></statement><feedback><p>This one goes 4 to the right and 0 up, so it's on the <m>x</m>-axis.</p></feedback></choice>
+        <choice><statement><p><m>(2, 2)</m></p></statement><feedback><p>This is on the slanted line where the coordinates match, in Quadrant I.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(0, 0)</m></p></statement><feedback><p>Yes. The origin is on both axes.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(0, -7)</m></p></statement><feedback><p>Yes. It's straight down from the origin.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="treasure-practice">
+    <title>Practice</title>
+
+    <exercise label="tm-kite">
+      <statement>
+        <p>(a) Give the coordinates of A, B, C and D.</p>
+        <p>(b) What's the most special name for this quadrilateral? Give a reason.</p>
+        <p>(c) Where is its line of symmetry?</p>
+        <p>(d) Find its area.</p>
+        <image source="img/ch12b-kite.svg" width="85%"><shortdescription>Quadrilateral ABCD on a coordinate plane. A and C are level with each other, with B above and D far below.</shortdescription></image>
+      </statement>
+      <hint><p>For the area, cut the shape along the segment from A to C, or put it in a box.</p></hint>
+      <answer><p>(a) <m>(-4, 1)</m>, <m>(-1, 4)</m>, <m>(2, 1)</m>, <m>(-1, -4)</m>; (b) kite; (c) the upright line where <m>x=-1</m>; (d) 24 square units</p></answer>
+      <solution><p>From B, the two upper sides go 3 across and 3 down, one to each side, so they're equal. From D, the two lower sides go 3 across and 5 up, so they're equal, too. That's a kite. The upper and lower sides are different lengths, so it isn't a rhombus. Folding along <m>x=-1</m> puts A on C. The box around it is 6 by 8, with 48 squares. The two diagonals cut the box into four rectangles, and each side of the kite cuts one of them in half. So the kite is half of the box, 24.</p></solution>
+    </exercise>
+
+    <exercise label="tm-name-it">
+      <statement><p>Plot <m>(-2, -1)</m>, <m>(3, -1)</m>, <m>(5, 2)</m> and <m>(0, 2)</m>, and join them in order. What kind of quadrilateral is it? Use the coordinates to explain how you know. Then find its area.</p></statement>
+      <answer><p>A parallelogram; 15 square units</p></answer>
+      <solution><p>The top and bottom are both level, so they're parallel. The other two sides both go 2 across and 3 up, so they go in the same direction and are parallel, too. (It isn't a rectangle, since those sides lean. And it isn't a rhombus. The bottom is 5 long, while a slanted side is less than <m>2+3=5</m>, because it's a shortcut.) The box around it is 7 by 3, with 21 squares. The two corner triangles are each half of a 2 by 3 rectangle, 3 squares, and <m>21-3-3=15</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tm-quad-area">
+      <statement>
+        <p>Find the area of this quadrilateral.</p>
+        <image source="img/ch12b-quad.svg" width="78%"><shortdescription>A tilted quadrilateral on a grid with corners (0, 2), (3, 0), (6, 3) and (2, 5)</shortdescription></image>
+      </statement>
+      <answer><p>15.5 square units</p></answer>
+      <solution><p>The box is 6 by 5, with 30 squares. The leftover corners are half of a 3 by 2 (3), half of a 3 by 3 (4.5), half of a 4 by 2 (4) and half of a 2 by 3 (3). That's 14.5 in all, and <m>30-14.5=15.5</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tm-octagon">
+      <statement><p>The point <m>(1, 3)</m> is a corner of a polygon, and so is <m>(3, 1)</m>. Both axes are lines of symmetry of the polygon. Find all of the corners that you can be sure of, and join them in order around the origin. What do you get? Is it regular?</p></statement>
+      <answer><p>An octagon with corners <m>(1, 3)</m>, <m>(3, 1)</m>, <m>(3, -1)</m>, <m>(1, -3)</m>, <m>(-1, -3)</m>, <m>(-3, -1)</m>, <m>(-3, 1)</m> and <m>(-1, 3)</m>. It isn't regular.</p></answer>
+      <solution><p>Each point has to come with its reflections across both axes, so change the signs in every way. Joining the 8 points makes an octagon. The top side, from <m>(-1, 3)</m> to <m>(1, 3)</m>, is 2 units long. The next side goes 2 across <em>and</em> 2 down, so it's longer than 2. The sides aren't all equal, so it isn't regular, even though its angles are all <m>135^\circ</m>.</p></solution>
+    </exercise>
+
+    <exercise label="tm-text-it">
+      <statement><p>Draw a simple picture on grid paper, with 6 to 10 corners, all at grid points. Make it lopsided on purpose. Write the corners in order as a list of pairs. Now make a second list by trading the numbers in every pair. Text the <em>second</em> list to a friend and ask them to plot it. Before their picture comes back, sketch what you expect to see. Explain how you knew.</p></statement>
+      <solution><p>Your friend's picture will be a reflection of yours across the slanted line through <m>(0,0)</m> and <m>(1,1)</m>. It'll be congruent to yours, but lying on its side and facing the other way. If you turn it, it still won't match (unless your picture has a line of symmetry), because a flip isn't a turn.</p></solution>
+    </exercise>
+
+    <exercise label="tm-why-subtract">
+      <statement><p>To find the distance from <m>(-6, 2)</m> to <m>(-1, 2)</m>, one student writes <m>6+1=7</m>. For <m>(-6, 2)</m> to <m>(1, 2)</m>, the same student writes <m>6-1=5</m>. Both answers are wrong. What rule might the student be using, and what sketch would help? Give both correct distances.</p></statement>
+      <answer><p>5 and 7</p></answer>
+      <solution><p>The student may be thinking that two negatives make a plus, or may just be guessing whether to add or subtract. Have them sketch the axis first and mark both points. When the points are on the <em>same</em> side of the axis, the shorter distance is part of the longer one, so you subtract: <m>6-1=5</m>. When they're on <em>opposite</em> sides, you walk to the axis and keep going, so you add: <m>6+1=7</m>. The sketch tells you which case you're in, so there's no rule to memorize.</p></solution>
+    </exercise>
+
+    <exercise label="tm-gym-floor">
+      <statement><p>Your fifth graders make a coordinate grid on the gym floor with tape, using only positive numbers and 0. You're going to call out pairs for children to stand on. Write a list of six pairs, in order, and say what each one is there to teach or to catch.</p></statement>
+      <solution><p>Lists vary. For example: <m>(3, 3)</m>, so that everyone succeeds; <m>(2, 5)</m> and <m>(5, 2)</m> together, so that two children who should be apart find out if one of them has the order backward; <m>(0, 4)</m>, where you don't go over at all; <m>(4, 0)</m>, to compare with the last one; and <m>(0, 0)</m>, to learn that the origin counts as a place. For a last question, ask where a child would stand for <m>(-1, 2)</m>, and what the class would need to add to the floor.</p></solution>
+    </exercise>
+
+    <exercise label="tm-squares">
+      <statement><p>Two corners of a square are <m>(1, 2)</m> and <m>(5, 2)</m>. Find every square that has those two corners. (There are three.) Give the other two corners of each one.</p></statement>
+      <hint><p>Nobody said that the two corners were next to each other.</p></hint>
+      <answer><p><m>(1, 6)</m> and <m>(5, 6)</m>; <m>(1, -2)</m> and <m>(5, -2)</m>; <m>(3, 4)</m> and <m>(3, 0)</m></p></answer>
+      <solution><p>If the segment between them is a side, it's 4 long, and the square is above it or below it. If it's a diagonal, then the center of the square is halfway between, at <m>(3, 2)</m>. The other diagonal is the same length and perpendicular, so its ends are 2 above and 2 below the center: <m>(3, 4)</m> and <m>(3, 0)</m>. That square stands on a corner.</p></solution>
+    </exercise>
+
+    <exercise label="tm-count">
+      <title><m>\star</m> Where did 3,025 come from?</title>
+      <statement><p>The big map runs from <m>-5</m> to 5 in both directions. Explain why there are exactly 3,025 rectangles with sides along its grid lines. Then find the number for the small map, which runs from 0 to 6.</p></statement>
+      <hint><p>How many ways are there to choose the left and right sides?</p></hint>
+      <solution><p>The big map has 11 upright grid lines. To choose a left side and a right side, pick any two of them. There are <m>11\times 10</m> ways to pick one and then another, and that counts each pair twice, so there are <m>110\div 2=55</m> pairs. In the same way, there are 55 choices for the bottom and top. Any left-right pair can go with any bottom-top pair, so there are <m>55\times 55=3025</m> rectangles. The small map has 7 lines each way, for <m>7\times 6\div 2=21</m> pairs and <m>21\times 21=441</m> rectangles.</p></solution>
+    </exercise>
+  </exercises>
+
+  <exercises xml:id="treasure-praxis">
+    <title>Praxis Practice</title>
+
+    <exercise label="tm-praxis-perimeter">
+      <statement><p>A rectangle has vertices at <m>(-3, 4)</m>, <m>(5, 4)</m>, <m>(5, -2)</m> and <m>(-3, -2)</m>. What is its perimeter, in units? <fillin mode="number" answer="28" width="5"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><numcmp use-answer="yes"/><feedback><p>Yes. The sides are 8 and 6, and <m>2\times(8+6)=28</m>.</p></feedback></test>
+          <test><numcmp value="14"/><feedback><p>That's one long side and one short side. How many sides are there?</p></feedback></test>
+          <test><numcmp value="48"/><feedback><p>That's the area, <m>8\times 6</m>. The perimeter is the distance around.</p></feedback></test>
+          <test><numcmp value="8"/><feedback><p>Check the side lengths. From <m>-3</m> to 5, you cross 0, so it's farther than 2.</p></feedback></test>
+          <feedback><p>Not yet. Find the length of the top and the length of one upright side first.</p></feedback>
+        </evaluate>
+      </evaluation>
+      <solution><p>The top is <m>5-(-3)=8</m> units and an upright side is <m>4-(-2)=6</m> units. The perimeter is <m>8+6+8+6=28</m> units.</p></solution>
+    </exercise>
+
+    <exercise label="tm-praxis-reflect">
+      <statement><p>Point <m>K</m> is at <m>(-7, 2)</m>. It is reflected across the <m>x</m>-axis. What are the coordinates of the image?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>(7, 2)</m></p></statement><feedback><p>That's the reflection across the <m>y</m>-axis. Flipping across a level line moves a point up or down.</p></feedback></choice>
+        <choice><statement><p><m>(2, -7)</m></p></statement><feedback><p>That trades the coordinates, which is a flip across a slanted line.</p></feedback></choice>
+        <choice><statement><p><m>(7, -2)</m></p></statement><feedback><p>That changes both signs, which is a half turn around the origin.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(-7, -2)</m></p></statement><feedback><p>Yes. It stays directly below where it was, as far under the axis as it was above.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tm-praxis-class">
+      <statement><p>A student plots four points correctly: <m>(1, 1)</m>, <m>(4, 4)</m>, <m>(0, 0)</m> and <m>(2, 2)</m>. The teacher wants to find out whether the student knows the order of the coordinates. Which point should the teacher ask for next?</p></statement>
+      <choices randomize="no">
+        <choice><statement><p><m>(6, 6)</m></p></statement><feedback><p>This has the same trouble as the first four. A student with the order backward would still get it right.</p></feedback></choice>
+        <choice correct="yes"><statement><p><m>(3, 0)</m></p></statement><feedback><p>Yes. If the student has the order backward, the point will be on the wrong axis.</p></feedback></choice>
+        <choice><statement><p><m>(5, 5)</m></p></statement><feedback><p>Trading the coordinates gives the same point, so this can't tell you anything new.</p></feedback></choice>
+        <choice><statement><p>None. Four correct points are enough.</p></statement><feedback><p>All four look the same with the coordinates traded, so they can't show whether the student knows the order.</p></feedback></choice>
+      </choices>
+    </exercise>
+
+    <exercise label="tm-praxis-shape">
+      <statement><p>The points <m>(-2, 0)</m>, <m>(0, 3)</m>, <m>(2, 0)</m> and <m>(0, -3)</m> are connected in order. Which best describes the figure?</p></statement>
+      <choices randomize="no">
+        <choice correct="yes"><statement><p>A rhombus that is not a square</p></statement><feedback><p>Yes. Every side goes 2 across and 3 up or down, so the sides are equal. The corners aren't square.</p></feedback></choice>
+        <choice><statement><p>A square</p></statement><feedback><p>The sides are equal, but one diagonal is 4 and the other is 6. In a square, the diagonals match.</p></feedback></choice>
+        <choice><statement><p>A rectangle that is not a square</p></statement><feedback><p>Look at the corner at <m>(0, 3)</m>. Is it square? Compare it with the corner of the grid.</p></feedback></choice>
+        <choice><statement><p>A trapezoid with exactly one pair of parallel sides</p></statement><feedback><p>Opposite sides make the same move on the grid, so there are two pairs of parallel sides.</p></feedback></choice>
+      </choices>
+    </exercise>
+  </exercises>
+</section>
